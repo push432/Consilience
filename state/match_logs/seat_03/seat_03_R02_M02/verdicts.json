@@ -1,0 +1,246 @@
+{
+  "match_id": "seat_03_R02_M02",
+  "winner_id": "seat_03_C42",
+  "loser_id": "seat_03_C55",
+  "totals": {
+    "seat_03_C42": 288.75,
+    "seat_03_C55": 275.25
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C42",
+      "candidate_b_id": "seat_03_C55",
+      "decisive_rationale": "Both candidates derived all six required quantities accurately (eta_0_Pa_s = 100.0, tan_delta_fast = 0.05, tan_delta_slow = 10.0, l_ec_nm = 200.0, tau_cap_s = 50.0, de_fusion = 0.04, plus w_c = 0.5 rad/s), passed sandbox verification cleanly, and correctly refuted the collaborator's permanent-arrest fallacy via De_fusion = 0.04 << 1. seat_03_C42 wins (97 vs 93) on superior mathematical and dimensional rigor and adversarial flaw detection: it maintained zero dimensional errors across all turns, caught seat_03_C55's 31.6x Ohnesorge arithmetic error (1.4e4 vs 4.472e5), caught seat_03_C55's dimensionally inconsistent dF/dt integral (missing dV), and restored the exact incompressible JKR prefactor (9*pi/16)^(1/3) giving a_JKR/R ~ 0.41 while noting small-strain JKR breakdown. seat_03_C55 contributed valuable validated physical refinements on early-neck axial curvature scaling (r_yield = sqrt(l_ec * R) = 1000 nm) and distinguishing reversible sticker percolation from irreversible/glassy arrest.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C55",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "seat_03_C42 (initial): Claiming G_inf >> 2*gamma/R = 4.0 Pa yields strict dumbbell arrest with minimal necking (at G_inf = 50 Pa, JKR contact still yields substantial necking a_JKR/R ~ 0.41).",
+        "seat_03_C55 (initial): Oh ~ 1.4e4 at rho = 1000 kg/m^3 (off by sqrt(10^3); exact value is 4.472e5).",
+        "seat_03_C55 (rebuttal 1): dF/dt = -2 * int G(t - t') D:D dt' dt (dimensionally inconsistent: omits spatial volume integral dV and integrates over dt, yielding J/m^3 instead of J/s).",
+        "seat_03_C55 (rebuttal 1): a_JKR/R ~ (l_ec,eq/R)^(1/3) ~ 0.34 at G_inf = 50 Pa (omits incompressible JKR prefactor (9*pi/16)^(1/3) ~ 1.21, which gives ~0.41 where small-strain JKR theory already breaks down)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.0, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 10.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 97.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 22.5,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 94.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "During early two-sphere coalescence (r_neck << R), the axial meniscus radius is r_ax ~ r_neck^2 / (2*R), so neck capillary stress scales as sigma_cap ~ gamma * R / r_neck^2 (exceeding G_0 for r_neck < sqrt(l_ec * R) = 1000 nm) rather than gamma / r_neck (r_neck < l_ec = 200 nm).",
+          "suggested_rule": "For two-sphere droplet coalescence at r_neck << R, compute neck capillary stress using the axial meniscus curvature sigma_cap ~ gamma * R / r_neck^2 and neck-yielding scale r_yield ~ sqrt(l_ec * R), not gamma / r_neck.",
+          "verification_basis": "Verified geometrically for two tangent spheres of radius R and confirmed numerically in seat_03_C55's sandbox run (r_yield = 1000.0 nm)."
+        },
+        {
+          "delta_summary": "A transient Maxwell condensate with G_0 > 0 is already geometrically percolated on t < tau_R; therefore, crossing reversible Flory-Stockmayer percolation p_c = 1/(f - 1) is insufficient for permanent arrest unless bonds become irreversible or glassy/fibrillar arrest drives tau_R >> tau_cap.",
+          "suggested_rule": "Distinguish reversible geometric percolation (which still flows as a Maxwell liquid for t >> tau_R) from irreversible crosslinking or kinetic/glassy arrest (tau_R >> tau_cap, G_eq > 0) when evaluating permanent fusion arrest.",
+          "verification_basis": "Confirmed against ground-truth physical conclusions for S3_T02 and accepted by seat_03_C42's model scope."
+        },
+        {
+          "delta_summary": "Mesh-size estimates from plateau modulus G_0 should include the f-arm phantom-network prefactor ((f - 2)/f)^(1/3) alongside the affine (k_B T / G_0)^(1/3) bound, and crowded-buffer viscosity ratios (eta_buf / eta_0 <= 1e-4) should be explicitly bounded.",
+          "suggested_rule": "Report both affine and phantom-network mesh-size bounds xi_el = (((f - 2)/f) * k_B T / G_0)^(1/3) and explicitly bound eta_buf / eta_0 for crowded buffers.",
+          "verification_basis": "Standard rubber-elasticity relation verified in seat_03_C55's sandbox code (xi_aff = 43.5 nm, xi_ph4 = 34.5 nm)."
+        }
+      ],
+      "winner_id": "seat_03_C42"
+    },
+    {
+      "candidate_a_id": "seat_03_C55",
+      "candidate_b_id": "seat_03_C42",
+      "decisive_rationale": "Both candidates executed clean Python verifications matching all required RESULTS keys and bounds (xi_1_nm = 10.003 nm, xi_2_nm = 5.002 nm, size_ratio_1 = 0.800, size_ratio_2 = 1.599) with no instant-death violations. Candidate_B (seat_03_C42, 95/100) defeats Candidate_A (seat_03_C55, 91/100) because Candidate_B caught and corrected Candidate_A's inconsistent -12/23 Flory-Rehner exponent, corrected Candidate_A's De_2 >= 1 overstatement (proving De_2 = 0.0663 << 1 via Zimm strand time 27.1 ns), and decisively exposed Candidate_A's algebraic inversion of the f=4 phantom-network factor ((f-2)/f)^(1/3) (Candidate_A multiplied by 2^(1/3) = 1.260 to get 12.60 nm / 6.30 nm instead of 0.5^(1/3) = 0.794 to get 7.940 nm / 3.970 nm, flipping Gel 1's phantom-limit regime from caging onset Lambda=1.008 to 0.635). Candidate_A contributed two verified physical refinements (ruling out inextensibility trapping L_c < 8.0 nm at G'_2 = 32.88 kPa and quantifying Mackie-Meares substrate obstruction at phi = 0.05-0.10), which are preserved in validated_loser_deltas.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C55",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T03",
+      "rejected_claims": [
+        "Inverted f-arm phantom-network mesh size formula xi_phantom = (f/(f-2))^(1/3) * (k_B T / G')^(1/3) giving 12.60 nm and 6.30 nm at fixed measured G' (seat_03_C55); correct relation is ((f-2)/f)^(1/3) * (k_B T / G')^(1/3) giving 7.940 nm and 3.970 nm.",
+        "Inconsistent semi-dilute Flory-Rehner swelling exponent Q_eq ~ nu_eff^(-12/23) from mixing SAW mixing pressure phi^(9/4) with Gaussian elastic stress nu_eff * phi^(1/3) (seat_03_C55, initial turn).",
+        "Claim that strand-gate Deborah number De >= 1 in Gel 2 (tau_strand >= tau_diff) (seat_03_C55, initial turn); actual aqueous Zimm De = 1/(3*pi*Lambda_2) = 0.0663 << 1.",
+        "Claim that finite-extensibility topological trapping (L_c < 2*R_h = 8.0 nm) is a plausible arrest mechanism in Gel 2 at G'_2 = 32.88 kPa without checking nu_eff = G'_2 / k_B T (seat_03_C42, turn 2)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}\nDe_1=0.1327, De_2=0.0663, L_c_2(phi=0.05)=33.6 nm\nMackie-Meares substrate D/D0: phi=0.05 -> 0.819, phi=0.10 -> 0.669"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}\nPhantom (f=4): xi_1_p=7.940 nm (Lambda=1.008), xi_2_p=3.970 nm (Lambda=2.015)\nBrinkman D/D0 (Gel 1)=0.6882, tau_strand_2=27.07 ns, De_strand_2=0.3980, phi_crossover=0.090"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 22.0,
+          "physical_and_factual_validity": 26.0,
+          "weighted_total": 89.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 94.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Finite-extensibility contour-length check from nu_eff = G'/k_B T rules out L_c < 2*R_h topological trapping in Gel 2 (L_c >= 33.6 nm at phi_eq >= 0.05 for 32.88 kPa PEG).",
+          "suggested_rule": "Before invoking finite-extensibility topological trapping (L_c < 2*R_h) in a hydrogel, compute nu_eff = G'/(k_B T) and verify L_c = (phi_eq / (nu_eff * v_mon)) * l_0 against solute diameter 2*R_h at realistic swollen polymer volume fractions.",
+          "verification_basis": "Sandbox-verified by Candidate_A (L_c_2(phi=0.05) = 33.6 nm >> 8.0 nm)."
+        },
+        {
+          "delta_summary": "Mackie-Meares steric tortuosity ((1 - phi)/(1 + phi))^2 = 0.669-0.819 at phi = 0.05-0.10 reduces small-molecule substrate diffusivity more strongly than continuum Brinkman drag (~0.906) in stiff gels.",
+          "suggested_rule": "For small solutes (2*r_s << xi) in stiffer hydrogels (G' ~ 30+ kPa), include polymer volume-fraction obstruction such as Mackie-Meares ((1 - phi)/(1 + phi))^2 alongside continuum Brinkman drag rather than assuming D/D0 ~ 0.9-1.0 from Brinkman alone.",
+          "verification_basis": "Sandbox-verified by Candidate_A (Mackie-Meares D/D0 = 0.819 at phi=0.05, 0.669 at phi=0.10)."
+        }
+      ],
+      "winner_id": "seat_03_C42"
+    },
+    {
+      "candidate_a_id": "seat_03_C42",
+      "candidate_b_id": "seat_03_C55",
+      "decisive_rationale": "Both candidates passed sandbox execution with identical, machine-accurate values for D_t (0.2183 um^2/s), D_r (0.1637 s^-1), Pe_a (45.82), and D_eff_3d (102.04 um^2/s), and both correctly explained MIPS and the breakdown of T_eff on curved walls. Candidate A (seat_03_C42) wins 97.5 to 94.5 because in its final rebuttal it cleanly conceded and corrected its earlier 3D-hexatic and uniform-curvature-current slips while delivering a complete quantitative dense-suspension (phi = 0.45) MIPS spinodal calculation via Carnahan-Starling closure, proving that steric compressibility M*(dP_coll/drho) = 7.8388 um^2/s (~35.9 * D_t) dominates stabilization and shifts the spinodal threshold from -1.0243 to -1.8978 (D_coll = -4.2228 um^2/s < 0). Candidate B (seat_03_C55) wrote the M*(dP_coll/drho) term in its governing equations but omitted it from its Python verification in both rebuttals.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C55",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T05",
+      "rejected_claims": [
+        "Claim that 3D purely repulsive MIPS clusters form a 'hexatic' phase (2D KTHNY topological phase does not exist in 3D hard-sphere/steric suspensions).",
+        "Claim that uniformly curved concave walls (constant R_wall) generate steady-state tangential boundary currents for achiral (omega_0 = 0) spherical swimmers.",
+        "Claim that Pe_a = 45.82 is well above a 3D MIPS threshold of Pe_a ~ 15-25 (conflates 2D dry-ABP threshold with the 3D threshold of Pe_a ~ 30-50).",
+        "Claim that MIPS binodal coexistence is governed by a purely local effective chemical potential mu_eff(rho) = ln(rho) + ln(v(rho)) via an equilibrium Maxwell equal-area construction without Active Model B/B+ non-integrable gradient terms.",
+        "Reporting the dense (phi = 0.45) MIPS spinodal threshold as -1.0243 or -1.0343 using only finite D_t while omitting the dominant steric compressibility term M*(dP_coll/drho)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\nRe=1.00e-05, tau_r=3.0545 s, l_p=30.5454 um, T_eff=139318.04 K\nZ_CS=9.3847, M_dPcoll_drho=7.8388 um2/s, D_coll=-4.2228 um2/s\ndlnv_dlnphi=-2.3684, rhs_finite_Dt_only=-1.0243, rhs_full=-1.8978"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\ntau_p=3.0545 s, l_p=30.5454 um, T_eff=139318.04 K, Pe_a_local=11.45\ndlnv_dlnphi=-3.0000 < finite_Dt_threshold=-1.0343"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.25,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 96.75
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 27.25,
+          "weighted_total": 92.25
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Distinguish 3D MIPS dense-phase structures (active liquid, FCC/HCP crystal, or arrested glass) from 2D KTHNY hexatic phases.",
+          "suggested_rule": "Never classify dense 3D steric/hard-sphere MIPS clusters as hexatic; restrict hexatic phase terminology to strictly 2D systems.",
+          "verification_basis": "Statistical mechanics of 2D KTHNY melting vs. 3D hard-sphere phase behavior; explicitly conceded by candidate_a in Turn 3."
+        },
+        {
+          "delta_summary": "Separate uniform wall curvature effects (normal stress shift breaking Pascal's law) from spatially varying curvature effects (steady tangential boundary currents).",
+          "suggested_rule": "For achiral (omega_0 = 0) spherical swimmers, state that uniform wall curvature alters normal pressure P_mech(R_wall) with zero steady tangential current, whereas steady boundary currents require d(1/R_wall)/ds != 0, asymmetric obstacles, or chirality.",
+          "verification_basis": "Rotational symmetry of torque-free spherical ABPs on constant-curvature walls; explicitly conceded by candidate_a in Turn 3."
+        },
+        {
+          "delta_summary": "Include both v(phi)/v_0 swim-pressure suppression and virial collisional pressure P_coll(phi) in P_active(phi) = P_id + P_swim(phi) + P_coll(phi) when benchmarking against equilibrium P_HS(T_eff) at high phi.",
+          "suggested_rule": "When refuting T_eff equations of state at dense phi, compare P_HS(T_eff) against the full P_active(phi) = P_id + P_swim(phi) + P_coll(phi) (accounting for v(phi)/v_0 slowing) rather than ideal-limit P_swim alone.",
+          "verification_basis": "Active pressure decomposition in dense ABP suspensions (Solon et al., 2015 / Takatori & Brady); verified in Turn 3 rebuttal."
+        }
+      ],
+      "winner_id": "seat_03_C42"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 451.0,
+      "score_diff": 3.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -249.0,
+      "score_diff": -5.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 405.0,
+      "score_diff": 4.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

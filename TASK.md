@@ -9,8 +9,8 @@
 - [x] Initialize git repository, push to `origin/main` (`https://github.com/push432/Consilience.git`), and add `.gitignore`
 - [x] Create `PROGRESS.md`, `TASK.md`, `CHECKPOINT.md`, and `GEMINI.md`
 
-## Immediate Pending Tasks (Wait for User Confirmation Before Starting)
-1. [ ] **Commit & Push State Management Files:** Commit `PROGRESS.md`, `TASK.md`, `CHECKPOINT.md`, and `GEMINI.md` to `main` and push to `origin`.
+## Immediate Pending Tasks (In Priority Order)
+1. [x] **Commit & Push State Management Files:** Commit `PROGRESS.md`, `TASK.md`, `CHECKPOINT.md`, and `GEMINI.md` to `main` and push to `origin`.
 2. [ ] **Verify Phase 2 Zero-Cost Dry-Run Gate (`$0` API Spend):** Confirm clean `--dry-run` pass across `seat_01`..`seat_11`, `validation/run_ablation.py --seat seat_03 --dry-run`, and `council/run_council.py --squad full_council --allow-candidate --dry-run`, then clean dry-run artifacts from `state/` and `champions/`.
 3. [ ] **Resolve Live Execution Path (Phase 3 Approval Gate):** Confirm with user whether to run live tournaments via `tournament/runner.py` using external OpenAI-compatible env vars (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, optional `JUDGE_LLM_MODEL`) or wait for Antigravity workflow quota reset (resets in ~75h from `task-301` failure).
 4. [ ] **Execute Live Pilot (`seat_03`, `bracket_size: 8`):** Run/resume `seat_03` tournament (`python tournament/runner.py --seat seat_03 --resume` or fresh `seat_03` run) and verify `state/seat_03_checkpoint.json` completes without sanity/budget halts.

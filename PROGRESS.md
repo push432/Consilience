@@ -20,9 +20,9 @@
   - `load_project_context()` in `agents/matrix_generator.py` concatenates `config/project_context.md` + `config/scientific_integrity_constitution.md`, and is used by `runner.py`, `run_ablation.py`, and `run_council.py`.
   - `build_role_client()` from `tournament/llm_client.py` is wired into `runner.py`, `run_ablation.py`, and `run_council.py`.
   - Candidate rosters generated under `agents/seats/seat_01..11/candidates/` (193 files per seat: 64 candidates × 3 files + `roster_manifest.json`).
-- **Pilot Initialization & Round 1 (`seat_03`):**
-  - `seat_03` (`bracket_size: 8`) cleanly reset and Round 1/3 completed (`passed=True`, `pos_a_rate=0.5`, `max_pb=1752`, `flags=[]`).
-  - Round 1 winners (Elo `1224.0`): `seat_03_C11`, `seat_03_C32`, `seat_03_C42`, `seat_03_C55` (all 4 distilled validated deltas).
+- **Pilot Progress (`seat_03`, `bracket_size: 8`):**
+  - Round 1/3 completed (`passed=True`, `pos_a_rate=0.5`, `max_pb=1752`, `flags=[]`); winners (Elo `1224.0`): `seat_03_C11`, `seat_03_C32`, `seat_03_C42`, `seat_03_C55`.
+  - Round 2/3 completed (`passed=True`, `pos_a_rate=0.6`, `max_pb=2541`, `flags=['WARN: Elevated verbosity correlation r=0.54']`); winners: `seat_03_C11` (`1248.0`), `seat_03_C42` (`1248.0`), `seat_03_C01` (`1216.0`), `seat_03_C61` (`1215.63`).
 
 ## 2. Active Architecture & Conventions
 - **v1 Scope (`AGENTS.md`):** Verify repo, run grounded tournaments across `seat_01`..`seat_11`, validate each champion via `validation/run_ablation.py` on hidden `holdout` splits, and produce `champions/seat_01..11/playbook.md`.
