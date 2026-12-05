@@ -1,0 +1,231 @@
+{
+  "match_id": "seat_03_R01_M01",
+  "winner_id": "seat_03_C11",
+  "loser_id": "seat_03_C01",
+  "totals": {
+    "seat_03_C01": 278.5,
+    "seat_03_C11": 283.5
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C11",
+      "candidate_b_id": "seat_03_C01",
+      "decisive_rationale": "Both candidates passed all sandbox verification checks with identical core numerical results (xi_1 = 10.003 nm, xi_2 = 5.002 nm, size_ratio_1 = 0.800, size_ratio_2 = 1.599), zero instant-death violations, and strong first-principles decomposition. Candidate_A (seat_03_C11) wins narrowly (94 vs. 93, resolved via physical_and_factual_validity tie-breaker) because in the final rebuttal it: (1) caught and sandbox-verified that the third-virial term phi^3/3 at phi_2 = 0.117 and chi = 0.44 is a 65.0% correction against (1/2 - chi)*phi^2 rather than Candidate_B's claimed ~8%, (2) cleanly restricted continuum Brinkman hydrodynamic screening to Gel 1 while excluding it from Gel 2 (2*R_h/xi_2 = 1.60 > 1), whereas Candidate_B inconsistently re-introduced Brinkman_2 = 0.497 in Turn 3, and (3) quantified kinetic timescale separation (tau_sub = 3262.7 s vs. tau_enz_hop = 210649.3 s at L = 1 mm).",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C01",
+      "match_id": "seat_03_R01_M01",
+      "position_swap_checked": true,
+      "problem_id": "S3_T03",
+      "rejected_claims": [
+        "Candidate_B (Turn 2): Higher-order virial terms in -ln(1-phi) at phi_2 = 0.117 are only a ~8% correction (actually 48.8-65.0% for chi in [0.42, 0.44] because (1/2 - chi) nearly cancels in aqueous PEG).",
+        "Candidate_B (Turn 3): Applying continuum Brinkman effective-medium screening (Brinkman_2 = 0.497) to Gel 2 where 2*R_h/xi_2 = 1.60 > 1.",
+        "Candidate_A & Candidate_B (Turn 1): Mixing mean-field Flory-Rehner scaling (Q ~ N_c^(3/5), G' ~ Q^(-2)) with de Gennes semidilute blob scaling (xi ~ phi^(-3/4), G' ~ Q^(-9/4)) in a single derivation.",
+        "Candidate_A (Turn 2): Misclassifying the missing dimensionless topological factor f/2 between crosslink density nu_x and elastically active strand density nu_eff as a dimensional_error (both have dimensions L^-3)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}\nQ1/Q2_MF=2.828, Q1/Q2_dG=2.520, 3rd_virial_rel=65.0%\nD_sub/D0_MM(phi=0.117)=0.625, tau_sub=3262.7s, E_act/kBT=2.56, tau_enz_hop=210649.3s"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}\nD0_enz=6.131e-11 m^2/s, D0_sub=4.905e-10 m^2/s\nBrinkman_1=0.688, Brinkman_2=0.497\nHopping barrier in Gel 2: 0.36 to 2.56 k_B*T\nQ1/Q2_MF=2.828, Q1/Q2_deGennes=2.520\nGel 2 Mackie-Meares D_sub/D0 range: [0.747, 0.891]"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 27.0,
+          "weighted_total": 92.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Quantified that at 2*R_h/xi_2 = 1.599, the Cai-Panyukov-Rubinstein hopping barrier spans (2*R_h/xi_2 - 1)^2 = 0.36 to (2*R_h/xi_2)^2 = 2.56 k_B*T (O(1-3) k_B*T), representing crossover caging rather than deep exponential immobilization (Delta F_hop >> k_B*T).",
+          "suggested_rule": "When 1 < 2*R_h/xi < 3, bound the activated hopping barrier as [(2*R_h/xi - 1)^2, (2*R_h/xi)^2] k_B*T and treat retention as moderate kinetic slowing rather than permanent deep-caging immobilization.",
+          "verification_basis": "Candidate_B sandbox output: 'Hopping barrier in Gel 2: 0.36 to 2.56 k_B*T' and analytical Cai-Panyukov-Rubinstein scaling."
+        },
+        {
+          "delta_summary": "Propagated the assumed PEG Kuhn length bound b in [0.35, 0.70] nm into Mackie-Meares substrate obstruction bounds D_sub/D0 in [0.747, 0.891] alongside explicit bulk Stokes-Einstein reference values D0_enz and D0_sub.",
+          "suggested_rule": "Propagate uncertain polymer lengthscale bounds (such as Kuhn length b) into dimensionless obstruction and diffusivity ranges rather than reporting a single point estimate.",
+          "verification_basis": "Candidate_B sandbox output: 'D0_enz=6.131e-11 m^2/s, D0_sub=4.905e-10 m^2/s' and 'Gel 2 Mackie-Meares D_sub/D0 range: [0.747, 0.891]'."
+        }
+      ],
+      "winner_id": "seat_03_C11"
+    },
+    {
+      "candidate_a_id": "seat_03_C01",
+      "candidate_b_id": "seat_03_C11",
+      "decisive_rationale": "Both candidates executed cleanly in the sandbox, derived exact Flory-Huggins results (phi_c = 1/11 \u2248 0.09091, chi_c = 0.605, chi_s(0.05) \u2248 0.62632, chi_s(0.02) \u2248 0.76020), solved the common-tangent binodal (phi_dil \u2248 0.00977, phi_dense \u2248 0.27197), and corrected their initial symmetric-melt Ginzburg scaling (1/N) to the polymer-solution scaling (N^(-1/2)). Candidate_B (seat_03_C11) wins 97 to 94 because in its final rebuttal it identified and corrected two subtle regime/scaling errors in Candidate_A's analysis\u2014replacing linear N*(chi - 0.5) = 15 with quadratic thermal-blob scaling N*(1 - 2*chi)^2 = 9.0 (or N*(chi - 0.5)^2 = 2.25) and correcting the N_s = 1 RPA gradient stiffness to b^2/(18*phi_c) without the monomeric-solvent (1 - phi_c) factor\u2014and verified the thermal-blob scaling in Python.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C01",
+      "match_id": "seat_03_R01_M01",
+      "position_swap_checked": true,
+      "problem_id": "S3_T01",
+      "rejected_claims": [
+        "Applying symmetric polymer-melt Ginzburg scaling Gi ~ 1/N = 0.01 to an asymmetric polymer solution (N_s = 1, N = 100), where Gi_solution ~ N^(-1/2) = 0.10.",
+        "Estimating poor-solvent thermal blobs per chain as N*(chi - 0.5) = 15 instead of N/g_T ~ N*(1 - 2*chi)^2 = 9.0 (or N*(chi - 0.5)^2 = 2.25).",
+        "Using the symmetric-blend RPA gradient stiffness c ~ b^2/(18*phi_c*(1 - phi_c)) for an N_s = 1 polymer solution instead of c_sol = b^2/(18*phi_c).",
+        "Unqualified claim that mean-field theory simply overestimates the two-phase width in the 3D-Ising regime without distinguishing the upward shift of chi_c_eff > chi_c_MF from the flattening of the coexistence exponent (beta \u2248 0.326 vs 0.5)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 23.0,
+          "physical_and_factual_validity": 27.0,
+          "weighted_total": 91.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 95.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Inside the polymer-solution Ginzburg window (N^(1/2)*|chi - chi_c|/chi_c < 1), 3D-Ising fluctuations shift chi_c_eff upward above chi_c_MF = 0.605, reducing the effective quench depth (chi - chi_c_eff) at chi = 0.65 and potentially shifting the true dilute binodal upward toward or above phi_2 = 0.02 (rendering it a stable single phase rather than metastable).",
+          "suggested_rule": "When |(chi - chi_c)/chi_c| < N^(-1/2) in an N_s = 1 polymer solution, flag that fluctuation renormalization of chi_c_eff > chi_c_MF can push near-binodal dilute compositions (like phi_2 = 0.02) back into the globally stable single-phase regime, rather than only changing critical exponent beta.",
+          "verification_basis": "Standard 3D-Ising / polymer-solution fluctuation renormalization physics (chi_c_eff > chi_c_MF) applied to the mean-field binodal (phi_dil \u2248 0.00977 vs phi_2 = 0.02) at N^(1/2)*(chi - chi_c)/chi_c = 0.744 < 1."
+        }
+      ],
+      "winner_id": "seat_03_C11"
+    },
+    {
+      "candidate_a_id": "seat_03_C11",
+      "candidate_b_id": "seat_03_C01",
+      "decisive_rationale": "Both candidates executed clean Python verifications matching all six benchmark RESULTS (eta_0 = 100.0 Pa*s, tan_delta_fast = 0.05, tan_delta_slow = 10.0, l_ec = 200.0 nm, tau_cap = 50.0 s, de_fusion = 0.04) with explicit [M, L, T] dimensional checks and zero instant-death violations. Candidate_B (seat_03_C01) wins 95 to 93 because it first identified the sharp global dumbbell arrest threshold (G_eq >= gamma/R = 2 Pa, l_ec,eq <= R rather than l_ec,eq << R), separated thermodynamic percolation from kinetic/glassy aging, caught Candidate_A's 10^3 arithmetic error in Bo (2.45e-3 vs 2.5e-6), corrected its own initial Re arithmetic slip (5e-15 -> 5e-12) inside its final verification code, and correctly flagged that linear Maxwell continuum hydrodynamics breaks down at early neck radii r <= l_ec = 200 nm (where sigma >= G_0, Wi_neck >= 1, and l_ec/xi ~ 4.6 < 5). Candidate_A (seat_03_C11) contributed valuable verified insights on viscoplastic yield-stress arrest, Stokes vs. Frenkel early-neck crossover scaling (0.2-1.0 um), and thermodynamic driving free energy (-3.15e5 k_B T).",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C11",
+      "match_id": "seat_03_R01_M01",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "seat_03_C01 initial Re ~ 5e-15 (10^3 arithmetic error; actual Re = 5e-12, later corrected).",
+        "seat_03_C01 claim that r* = sqrt(l_ec * R) = 1.0 um is the 'exact' early-neck crossover radius (relies solely on Frenkel quadratic scaling; linear 3D Stokes scaling gives r* = l_ec = 200 nm).",
+        "seat_03_C11 unverified Bo ~ 2.5e-6 (10^3 arithmetic error; actual Bo = 2.45e-3).",
+        "seat_03_C11 initial arrest criterion requiring l_ec,inf << R for permanent dumbbell arrest (global arrest already begins at G_inf >= gamma / R = 2 Pa, i.e., l_ec,inf <= R).",
+        "seat_03_C11 claim that linear Maxwell continuum hydrodynamics governs early neck radii xi <= r <= l_ec = 200 nm without shear-thinning (sigma >= G_0 and Wi_neck >= 1 trigger nonlinear sticker unbinding, and l_ec / xi ~ 4.6 < 5 indicates marginal continuum separation)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 95.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Early-time elastocapillary neck crossover r* spans 0.2 um to 1.0 um depending on whether neck growth follows 3D Stokes linear scaling (r* = l_ec = 200 nm) or Frenkel quadratic meniscus-gap scaling (r* = sqrt(l_ec * R) = 1.0 um).",
+          "suggested_rule": "When bounding early-time viscoelastic neck retardation in droplet coalescence, report the crossover range from linear Stokes scaling (r* = l_ec) to Frenkel meniscus-gap scaling (r* = sqrt(l_ec * R)) rather than asserting a single asymptotic regime as exact.",
+          "verification_basis": "Verified algebraically and in Candidate_A's final Python verification (r_star_stokes_m = 200 nm, r_star_frenkel_m = 1.0 um)."
+        },
+        {
+          "delta_summary": "Interfacial free-energy driving force for volume-conserving coalescence of two R = 5.0 um droplets (R_f = 2^(1/3) R = 6.30 um, 20.6% area reduction) is Delta F_surf = -1.30e-15 J = -3.15e5 k_B T at 298 K.",
+          "suggested_rule": "Quantify the total interfacial free-energy reduction Delta F_surf in k_B T units alongside Laplace stress gamma/R to confirm thermal fluctuations cannot reverse coalescence.",
+          "verification_basis": "Verified in Candidate_A's final Python verification code (delta_F_surf_kBT < -1e5)."
+        }
+      ],
+      "winner_id": "seat_03_C01"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -462.0,
+      "score_diff": 1.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 1019.0,
+      "score_diff": -4.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 346.0,
+      "score_diff": -1.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

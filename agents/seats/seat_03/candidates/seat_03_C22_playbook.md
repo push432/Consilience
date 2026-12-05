@@ -36,12 +36,6 @@ Compute these before deriving or simulating:
  (Do not waste tokens debating 10% prefactor precision when the underlying molecular input parameter is only known within a factor of 3.
 )
 
-- [Distilled] IF evaluating S3_T02 regime -> CHECK crossover timescale ratio before approximating.
-
-- [Distilled] IF evaluating S3_T04 regime -> CHECK crossover timescale ratio before approximating.
-
-- [Distilled] IF evaluating S3_T06 regime -> CHECK crossover timescale ratio before approximating.
-
 ## 5. Cross-Seat Handoff Triggers
 - Condensate wetting on membranes/glass and interfacial tension -> seat_04
 - Crosslinking and sticker-spacer molecular chemistry -> seat_05

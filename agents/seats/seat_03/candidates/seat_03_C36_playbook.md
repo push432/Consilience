@@ -36,14 +36,6 @@ Compute these before deriving or simulating:
  (Respect Seat 11's ownership of benchtop instrumentation; specify *what physical signature* must be measured and flag detailed assay execution to Seat 11.
 )
 
-- [Distilled] IF evaluating S3_T06 regime -> CHECK crossover timescale ratio before approximating.
-
-- [Distilled] IF evaluating S3_T01 regime -> CHECK crossover timescale ratio before approximating.
-
-- [Distilled] IF evaluating S3_T03 regime -> CHECK crossover timescale ratio before approximating.
-
-- [Distilled] IF evaluating S3_T05 regime -> CHECK crossover timescale ratio before approximating.
-
 ## 5. Cross-Seat Handoff Triggers
 - Condensate wetting on membranes/glass and interfacial tension -> seat_04
 - Crosslinking and sticker-spacer molecular chemistry -> seat_05

@@ -1,0 +1,233 @@
+{
+  "match_id": "seat_03_R01_M02",
+  "winner_id": "seat_03_C32",
+  "loser_id": "seat_03_C22",
+  "totals": {
+    "seat_03_C22": 269.5,
+    "seat_03_C32": 272.0
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C22",
+      "candidate_b_id": "seat_03_C32",
+      "decisive_rationale": "Both candidates passed all sandbox assertions and derived the exact Maxwell viscoelastic parameters (eta_0 = 100 Pa*s, tan_delta_fast = 0.05, tan_delta_slow = 10.0, l_ec = 200 nm, tau_cap = 50 s, De_fusion = 0.04 << 1) and correctly refuted the collaborator's permanent-arrest claim. Candidate_B (seat_03_C32) wins decisively (97 vs 88) and Candidate_A explicitly conceded the match. Candidate_B identified that De_fusion = l_ec/R is strictly invariant to tau_R in a single-mode Maxwell fluid (separating finite-time kinetic arrest from true sol-gel arrest G_eq >= gamma/R), corrected Candidate_A's reversed early-stage necking inequality, and in its final rebuttal refuted Candidate_A's JKR elastic-arrest scaling (a_JKR ~ (l_ec*R^2)^(1/3) = 1.71 um rather than sqrt(l_ec*R) = 1.00 um) and 3D Stokes singular-neck scaling (Eggers-Lister-Stone (t/tau_cap)*ln(tau_cap/t) = 0.129 rather than Frenkel's (t/tau_cap)^(1/2) = 0.20), all verified in the sandbox. Candidate_A demonstrated strong epistemic honesty by conceding and correcting its Turn-1 errors and contributed a valid distinction between yield-stress arrest (sigma_y >= gamma/R) and Hookean modulus arrest (G_infinity >= gamma/R) when gamma_y << 1.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C22",
+      "match_id": "seat_03_R01_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "Claim that glassy aging (tau_R -> infinity at fixed G_0) drives De_fusion = tau_R / tau_cap >> 1 in a single-mode Maxwell fluid (false: De_fusion = l_ec / R is invariant to tau_R; aging only causes finite-time kinetic arrest tau_cap >> t_obs).",
+        "Reversed early-stage necking inequality claiming l_ec << R restricts elastic deformation for r_neck <= sqrt(R * l_ec) ~ 1 um (false: local Laplace stress gamma*R/r_neck^2 exceeds G_0 for r_neck < sqrt(R*l_ec)).",
+        "Dimensionless table inconsistency reporting '~10^-7 (<< 1)' alongside Oh ~ 10^4 and Re ~ 10^-11 (actual Oh ~ 4.4e5, Re ~ 5.2e-12).",
+        "Using sqrt(l_ec,infinity * R) = 1.00 um as the JKR elastic arrest neck radius instead of (l_ec,infinity * R^2)^(1/3) = 1.71 um, and using Frenkel bulk-dissipation scaling (t/tau_cap)^(1/2) instead of 3D Stokes singular-neck scaling (t/tau_cap)*ln(tau_cap/t) at Oh >> 1.",
+        "Equating yield-stress arrest sigma_y >= gamma/R with static elastocapillary arrest l_ec,infinity = gamma/G_infinity <= R without accounting for soft-network yield strain gamma_y = sigma_y / G_infinity << 1.",
+        "Inertial timescale arithmetic error tau_inert ~ 1.6 ms for rho = 1000 kg/m^3, R = 5 um, gamma = 10 uN/m (actual tau_inert = 0.112 ms)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}\nw_c=0.5 rad/s, Oh=4.36e+05, Re=5.25e-12, sigma_cap=2.00 Pa, r_neck_ec=1.00 um, xi_blob=43.49 nm"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}\na_jkr=1.710 um, a_geom=1.000 um, U_el/U_surf(a_geom)=0.200, r_stokes/R=0.129, tau_inert=0.1118 ms"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 7.5,
+          "epistemic_honesty_and_bounds": 15.0,
+          "first_principles_decomposition": 17.5,
+          "integrity_penalty": 0.0,
+          "mathematical_and_dimensional_rigor": 22.0,
+          "physical_and_factual_validity": 25.0,
+          "weighted_total": 87.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 10.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.5,
+          "integrity_penalty": 0.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 97.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Yield-stress arrest (sigma_y >= gamma/R) is distinct from Hookean elastocapillary arrest (l_ec,infinity = gamma/G_infinity <= R) because soft-network yield strain gamma_y = sigma_y / G_infinity << 1 allows a gel with l_ec,infinity << R to yield and fuse if sigma_y < gamma/R.",
+          "suggested_rule": "When bounding permanent droplet-fusion arrest for aged or gelled condensates, distinguish Hookean arrest (G_infinity >= gamma/R with no yielding) from viscoplastic arrest (sigma_y = gamma_y * G_infinity >= gamma/R), noting that small yield strain gamma_y << 1 permits fusion even when l_ec,infinity << R.",
+          "verification_basis": "Caught by Candidate_A in rebuttal and explicitly acknowledged as a valid physical distinction by Candidate_B in its final rebuttal."
+        }
+      ],
+      "winner_id": "seat_03_C32"
+    },
+    {
+      "candidate_a_id": "seat_03_C32",
+      "candidate_b_id": "seat_03_C22",
+      "decisive_rationale": "Both candidates computed all five ground-truth quantities accurately and passed all sandbox dimensional and bounds checks. seat_03_C32 (Candidate A) wins 96 to 90 because it caught seat_03_C22's initial Gauss-Bonnet sign error (+4*pi*kappa_bar rather than -4*pi*kappa_bar for Delta chi_E = +2) and continuum breakdown at sigma = 5e-4 N/m (R_t = 9.07 nm ~ 2.3*h), and then delivered two Python-verified quantitative refutations in the final rebuttal: (1) proving F_t(sigma -> 0) = 0 identically for c_0 > 0 so R_t(sigma -> 0) saturation is required to detect positive spontaneous curvature, and (2) bounding Delta A_bud / A_GUV = 2.5e-5 (1.26% tension shift, E_ADE/E_bend < 1e-4) for a 50 nm bud on a 10 um GUV against seat_03_C22's overestimated 1e-3 (65% shift) claim. seat_03_C22 demonstrated strong epistemic honesty by conceding the Gauss-Bonnet and continuum-bound corrections and contributed a valid experimental caveat on the tether nucleation overshoot F_nuc > F_t.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C22",
+      "match_id": "seat_03_R01_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T04",
+      "rejected_claims": [
+        "Post-scission Gauss-Bonnet energy change is -4*pi*kappa_bar (a positive cost for kappa_bar < 0); the true change for 1 -> 2 vesicles (Delta chi_E = +2) is +4*pi*kappa_bar.",
+        "A non-zero intercept in F_t(sigma -> 0) is a universal falsification signature for c_0 != 0; for c_0 > 0, F_t(sigma -> 0) = 2*pi*(sqrt(kappa^2 * c_0^2) - kappa*c_0) = 0 identically.",
+        "Forming a 50 nm spherical bud on a standard GUV extracts Delta A / A_GUV ~ 1e-3 and increases lateral tension sigma by ~65%; for R_GUV = 10 um, (R_b/R_GUV)^2 = 2.5e-5 yields only a 1.26% tension shift."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098735, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "dimensional_check_passed_note": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098735, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.5,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.5,
+          "weighted_total": 98.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 6.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 90.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "F_t = 2*pi*sqrt(2*kappa*sigma) is the post-nucleation steady-state plateau force; initiating a tether from a planar or spherical GUV patch requires overcoming a higher kinetic nucleation overshoot F_nuc > F_t.",
+          "suggested_rule": "When predicting optical-tweezers tether-pulling forces from Helfrich equilibrium, distinguish the steady-state plateau force F_t = 2*pi*sqrt(2*kappa*sigma) from the higher initial nucleation overshoot F_nuc > F_t required to form the catenoid-to-cylinder transition.",
+          "verification_basis": "Standard membrane tether mechanics confirmed in the debate and explicitly acknowledged by seat_03_C32 in its final rebuttal."
+        },
+        {
+          "delta_summary": "Even when lateral tension is lowered below sigma_max = 2*kappa/R_b^2 to enter the bending-dominated regime, E_bend = 8*pi*kappa (~503 k_B T for kappa = 20 k_B T) remains >> k_B T and blocks spontaneous budding for c_0 = 0 without an active or chemical driver.",
+          "suggested_rule": "Do not conflate entering the bending-dominated regime (sigma < 2*kappa/R_b^2) with spontaneous budding; for c_0 = 0, E_bend = 8*pi*kappa >> k_B T still requires an external or chemical driving mechanism (e.g., protein coat or condensate wetting).",
+          "verification_basis": "Directly verified from ground truth E_bend = 8*pi*kappa = 502.65 k_B T >> 1 k_B T."
+        }
+      ],
+      "winner_id": "seat_03_C32"
+    },
+    {
+      "candidate_a_id": "seat_03_C22",
+      "candidate_b_id": "seat_03_C32",
+      "decisive_rationale": "Candidate A (seat_03_C22) wins decisively (92 vs 77). Both candidates correctly derived the Flory-Stockmayer percolation thresholds (p_c = 0.5, 1/3, 0.2 and why f=2 cannot percolate), distinguished c_sat from c_perc across good- vs. poor-solvent spacers, and explained reentrant dissolution in heterotypic A_4 + B_4. However, Candidate A passed all sandbox verification and dimensional/bounds checks cleanly (exit_code: 0), whereas Candidate B's final sandbox script crashed with an AssertionError (exit_code: 1, dimensional_check_passed: false, bounds_check_passed: false) due to an algebraic factor-of-2 error in heterotypic mass action (asserting [A]_perc/K_d = 3/32 instead of 3/16 from p/(1-p)^2 = 4[A]/K_d at p_c = 1/3). Candidate A also caught the De Gennes blob exponent singularity at nu = 1/3 in poor solvents, while Candidate B contributed a valid refutation of Candidate A's Asakura-Oosawa depletion claim at r = 100.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C32",
+      "match_id": "seat_03_R01_M02",
+      "position_swap_checked": false,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Candidate A: Invoking Asakura-Oosawa depletion attraction among AB_4 complexes due to excess B_4 above c* at r = 100 (invalid because size ratio q = R_B4 / R_AB4 is O(1) rather than q << 1, and semidilute correlation blobs xi < R_B4 screen excluded-volume interactions).",
+        "Candidate B: Asserting that the heterotypic A_4 + B_4 percolation threshold at r = 1 is c_perc,A = 3*K_d/32 (algebraic error: p/(1-p)^2 = 4*[A]/K_d at p_c = 1/3 evaluates to 3*K_d/16, causing sandbox AssertionError).",
+        "Candidate B: Applying De Gennes semidilute concentration-blob scaling xi ~ b * phi^(-nu/(3*nu - 1)) to poor-solvent spacers (chi_sp > 0.5, nu = 1/3), where 3*nu - 1 = 0 is singular."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": false,
+          "dimensional_check_passed": false,
+          "executed": true,
+          "exit_code": 1,
+          "stdout_summary": "STDERR:\nTraceback (most recent call last):\n  File \"/tmp/tmpe5iu39s4.py\", line 47, in <module>\n    assert math.isclose(A_over_Kd_perc, 3.0 / 32.0, rel_tol=1e-12)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 19,
+          "mathematical_and_dimensional_rigor": 24,
+          "physical_and_factual_validity": 27,
+          "weighted_total": 92
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 18,
+          "mathematical_and_dimensional_rigor": 11,
+          "physical_and_factual_validity": 26,
+          "weighted_total": 77
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Asakura-Oosawa depletion cannot be invoked for AB_4 + excess B_4 above c* because the size ratio q = R_B4 / R_AB4 is O(1) (~0.38-0.59) rather than q << 1, and semidilute blobs xi < R_B4 screen excluded-volume interactions.",
+          "suggested_rule": "Do not invoke Asakura-Oosawa depletion for macromolecular mixtures with O(1) size asymmetry or above the overlap concentration c* where correlation blobs screen excluded volume.",
+          "verification_basis": "Verified scaling: 5^(-3/5) ~ 0.38 and 5^(-1/3) ~ 0.59 violate the q << 1 AO limit, and semidilute polymer screening occurs for c > c*."
+        },
+        {
+          "delta_summary": "Heterotypic A_4 + B_4 condensation at r = 1 requires [A] to exceed both the heterotypic mass-action percolation threshold c_perc,A = 3*K_d/16 (from p/(1-p)^2 = 4*[A]/K_d at p_c = 1/3) and c_sat(r=1).",
+          "suggested_rule": "Always state the minimum [A]/K_d mass-action percolation threshold when predicting stoichiometry-gated condensation at r = 1 in heterotypic A_f + B_f systems.",
+          "verification_basis": "Derived from heterotypic mass action [A_s][B_s]/[AB_s] = K_d at r = 1: p/(1-p)^2 = 4*[A]/K_d, yielding [A]_perc/K_d = (1/3)/(4*(2/3)^2) = 3/16."
+        }
+      ],
+      "winner_id": "seat_03_C22"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -346.0,
+      "score_diff": -10.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -759.0,
+      "score_diff": 7.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -371.0,
+      "score_diff": 15.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}
