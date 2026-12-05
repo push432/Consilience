@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C02",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S1_timescale_competition",
+    "bias": "C2_long_range_hydrodynamic_awareness"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Competing Transport Timescale Matrix",
+    "bias": "Long-Range Hydrodynamic & Wall-Coupling Vigilance"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C02_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C02_prompt.md"
+}

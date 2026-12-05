@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C54",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S2_force_and_mass_balance",
+    "bias": "C2_standard_state_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Exact Force, Chemical-Potential & Mass-Balance Closure",
+    "bias": "Exact Interfacial Units & Standard-State Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C54_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C54_prompt.md"
+}

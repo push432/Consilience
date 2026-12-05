@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C19",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    1,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_micro_nanofabrication_scaling",
+    "decomposition": "S1_scaling_and_bottleneck_budget",
+    "bias": "C3_ensemble_and_throughput_realism"
+  },
+  "labels": {
+    "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+    "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+    "bias": "3D Ensemble & Real-Throughput Realism"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C19_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C19_prompt.md"
+}

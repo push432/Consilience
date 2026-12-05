@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C47",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    2,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bioenergetics_regeneration",
+    "decomposition": "S4_biochemical_inverse_sizing",
+    "bias": "C3_molecular_stoichiometry_precision"
+  },
+  "labels": {
+    "paradigm": "Bioenergetics, Cofactor Recycling & Waste Poisoning",
+    "decomposition": "Inverse Enzyme, Fuel & Buffer Sizing",
+    "bias": "Exact Biochemical Unit & Stoichiometry Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C47_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C47_prompt.md"
+}

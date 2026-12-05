@@ -1,0 +1,153 @@
+version: "1.0"
+council_name: "Consilience — 11-Seat Scientific Council"
+orchestrator_prompt_path: "council/orchestrator_prompt.md"
+protocol_path: "council/council_protocol.md"
+sessions_output_dir: "council/sessions"
+
+# All 11 validated domain champions seated on the Council
+members:
+  - seat_id: "seat_01"
+    title: "Statistical Mechanics & Non-Equilibrium Thermodynamics"
+    priority_level: 1
+    playbook_path: "champions/seat_01/playbook.md"
+    candidate_fallback_path: "champions/seat_01/playbook_candidate.md"
+    library_index_path: "champions/seat_01/library_index.json"
+
+  - seat_id: "seat_02"
+    title: "Transport Phenomena & Low-Re Fluidics"
+    priority_level: 2
+    playbook_path: "champions/seat_02/playbook.md"
+    candidate_fallback_path: "champions/seat_02/playbook_candidate.md"
+    library_index_path: "champions/seat_02/library_index.json"
+
+  - seat_id: "seat_03"
+    title: "Soft Matter, Biological Condensates, Viscoelastic Biomaterials & Active Matter"
+    priority_level: 2
+    playbook_path: "champions/seat_03/playbook.md"
+    candidate_fallback_path: "champions/seat_03/playbook_candidate.md"
+    library_index_path: "champions/seat_03/library_index.json"
+
+  - seat_id: "seat_04"
+    title: "Interfacial, Colloidal & Surface Science"
+    priority_level: 2
+    playbook_path: "champions/seat_04/playbook.md"
+    candidate_fallback_path: "champions/seat_04/playbook_candidate.md"
+    library_index_path: "champions/seat_04/library_index.json"
+
+  - seat_id: "seat_05"
+    title: "Organic, Bioconjugation & Supramolecular Chemistry"
+    priority_level: 2
+    playbook_path: "champions/seat_05/playbook.md"
+    candidate_fallback_path: "champions/seat_05/playbook_candidate.md"
+    library_index_path: "champions/seat_05/library_index.json"
+
+  - seat_id: "seat_06"
+    title: "Biochemistry, Molecular Biology & Cell-Free Systems"
+    priority_level: 2
+    playbook_path: "champions/seat_06/playbook.md"
+    candidate_fallback_path: "champions/seat_06/playbook_candidate.md"
+    library_index_path: "champions/seat_06/library_index.json"
+
+  - seat_id: "seat_07"
+    title: "CRNs, Control, Information & Evolutionary Dynamics"
+    priority_level: 1
+    playbook_path: "champions/seat_07/playbook.md"
+    candidate_fallback_path: "champions/seat_07/playbook_candidate.md"
+    library_index_path: "champions/seat_07/library_index.json"
+
+  - seat_id: "seat_08"
+    title: "Computational Biology, Biophysics & Data-Driven / Physics-Based Modeling"
+    priority_level: 3
+    playbook_path: "champions/seat_08/playbook.md"
+    candidate_fallback_path: "champions/seat_08/playbook_candidate.md"
+    library_index_path: "champions/seat_08/library_index.json"
+
+  - seat_id: "seat_09"
+    title: "Applied Mathematics, Scaling & Statistics"
+    priority_level: 1
+    playbook_path: "champions/seat_09/playbook.md"
+    candidate_fallback_path: "champions/seat_09/playbook_candidate.md"
+    library_index_path: "champions/seat_09/library_index.json"
+
+  - seat_id: "seat_10"
+    title: "Nanosystems Engineering, Microfluidics & External Actuation"
+    priority_level: 3
+    playbook_path: "champions/seat_10/playbook.md"
+    candidate_fallback_path: "champions/seat_10/playbook_candidate.md"
+    library_index_path: "champions/seat_10/library_index.json"
+
+  - seat_id: "seat_11"
+    title: "Wet-Lab Execution, Photophysics & Analytical Metrology"
+    priority_level: 3
+    playbook_path: "champions/seat_11/playbook.md"
+    candidate_fallback_path: "champions/seat_11/playbook_candidate.md"
+    library_index_path: "champions/seat_11/library_index.json"
+
+# Pre-configured Squad Presets (use `full_council` for grand-challenge system design)
+squads:
+  full_council:
+    description: "All 11 experts — comprehensive multidisciplinary analysis and full constraint collision."
+    seats: [seat_01, seat_02, seat_03, seat_04, seat_05, seat_06, seat_07, seat_08, seat_09, seat_10, seat_11]
+
+  condensates_and_supramolecular:
+    description: "Biological condensates, multivalent protein/nucleic-acid/polymer self-assembly, phase separation & rheology."
+    seats: [seat_01, seat_03, seat_04, seat_05, seat_06, seat_08, seat_11]
+
+  viscoelastic_biomaterials:
+    description: "Hydrogels, crosslink chemistry, swelling/mechanics, bio-interfaces, micro/nanofabrication & nanomechanics."
+    seats: [seat_02, seat_03, seat_04, seat_05, seat_09, seat_10, seat_11]
+
+  synthetic_cell_and_active_matter:
+    description: "Bottom-up protocells, vesicles, cell-free bioenergetics, active gels/motors, CRNs & microfluidics."
+    seats: [seat_01, seat_02, seat_03, seat_04, seat_06, seat_07, seat_10, seat_11]
+
+  multiscale_modeling_and_design:
+    description: "Atomistic/CG MD, continuum PDEs, generative & physics-informed ML, identifiability & experimental observables."
+    seats: [seat_01, seat_03, seat_05, seat_08, seat_09, seat_11]
+
+# Canonical Phase 2 Adversarial Collision Matrix (only pairs whose seats are active run)
+collision_axes:
+  - id: "col_wetlab_vs_design"
+    auditors: ["seat_11", "seat_04"]
+    targets: ["seat_05", "seat_03"]
+    question: >
+      Will this molecular/condensate/biomaterial design assemble cleanly in physiological salt
+      without aggregating, fouling glass/PDMS, photobleaching, kinetically arresting, or
+      producing unmeasurable signals?
+
+  - id: "col_thermo_vs_active_crn"
+    auditors: ["seat_01", "seat_06"]
+    targets: ["seat_03", "seat_07"]
+    question: >
+      Does the chemical fuel budget (ATP/NTP/cofactors) and minimum entropy-production rate
+      actually sustain this non-equilibrium active or controlled state before phosphate/waste
+      accumulation poisons the compartment?
+
+  - id: "col_transport_vs_wellmixed"
+    auditors: ["seat_02"]
+    targets: ["seat_01", "seat_03", "seat_06"]
+    question: >
+      Do finite diffusion times, Damkohler reaction-diffusion gradients, low-Re hydrodynamics,
+      or Taylor dispersion invalidate the well-mixed or equilibrium assumptions?
+
+  - id: "col_noise_vs_biochemistry"
+    auditors: ["seat_07"]
+    targets: ["seat_06", "seat_05"]
+    question: >
+      Does single-molecule copy-number noise, translational bursting, retroactivity, or
+      off-target hybridization leak break stability or switching at realistic volumes?
+
+  - id: "col_stats_vs_sim_and_metrology"
+    auditors: ["seat_09"]
+    targets: ["seat_08", "seat_11"]
+    question: >
+      Are the mechanistic model parameters structurally and practically identifiable from the
+      proposed experiments, are simulation timescales converged (N_eff), and is biological
+      replicate power sufficient?
+
+  - id: "col_hardware_vs_physics_and_bench"
+    auditors: ["seat_10"]
+    targets: ["seat_02", "seat_03", "seat_11"]
+    question: >
+      Can we actually fabricate, encapsulate (accounting for Poisson loading and pressure drop),
+      and externally actuate this system without PDMS burst, collective heating, or phototoxicity?

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C46",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    2,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bayesian_uq_identifiability",
+    "decomposition": "S4_optimal_experiment_inverse",
+    "bias": "C2_effect_size_over_pvalues"
+  },
+  "labels": {
+    "paradigm": "Bayesian Inference, Fisher Information & Identifiability",
+    "decomposition": "Inverse Experimental Sizing & Resource Allocation",
+    "bias": "Effect-Size, Uncertainty Interval & Base-Rate Calibration"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C46_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C46_prompt.md"
+}

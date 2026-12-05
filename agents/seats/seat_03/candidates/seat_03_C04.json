@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C04",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    0,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mean_field_thermo",
+    "decomposition": "S1_timescale_lengthscale_hierarchy",
+    "bias": "C4_observable_falsifiability"
+  },
+  "labels": {
+    "paradigm": "Mean-Field Phase & Polymer Thermodynamics",
+    "decomposition": "Competing Timescale & Lengthscale Ranking",
+    "bias": "Experimental Observability & Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C04_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C04_prompt.md"
+}

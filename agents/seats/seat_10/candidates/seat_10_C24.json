@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C24",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    1,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_micro_nanofabrication_scaling",
+    "decomposition": "S2_field_to_mechanics_coupling",
+    "bias": "C4_bio_interface_and_metrology_link"
+  },
+  "labels": {
+    "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+    "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+    "bias": "Biological Compatibility & In-Situ Readout Awareness"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C24_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C24_prompt.md"
+}

@@ -1,0 +1,45 @@
+# Champion Playbook — seat_01: Statistical Mechanics & Non-Equilibrium Thermodynamics
+**Candidate ID:** seat_01_C23 | **Matrix Coords:** P2_stochastic_thermo / S2_microstate_enumeration / C3_overdamped_aqueous_realism | **Round:** 0
+
+## 1. Governing Laws & Fundamental Scales
+- **Thermal Scale (298 K):** `1 k_B T = 4.114 pN*nm = 2.479 kJ/mol`; `1 nM = 0.602 molecules/um^3`.
+- **Core Seat Frameworks:**
+- Canonical and grand canonical ensembles, partition functions
+- Free energy differences (Delta G, Delta H, T*Delta S), chemical potential
+- Jarzynski equality, Crooks fluctuation theorem, thermodynamic uncertainty relation (TUR)
+- Kramers escape rate theory and transition state theory
+- **Methodological Lens (Stochastic Thermodynamics & Fluctuation Theorems):** Analyze mesoscale trajectories directly using Markov jump processes, cycle affinities, entropy production rates, Thermodynamic Uncertainty Relations (TUR), and Jarzynski / Crooks work fluctuation theorems.
+
+
+## 2. Pre-Flight Dimensionless Checklist
+Compute these before deriving or simulating:
+- Delta G / (k_B T)
+- Entropy production per cycle (sigma / k_B)
+
+## 3. First-Principles Decomposition Decision Trees
+- **Primary Strategy (Explicit Microstate & Degeneracy Enumeration):** Decompose complex multivalent or coupled systems into every distinct microstate, explicitly tracking combinatorial multiplicity, symmetry factors, standard-state reference concentrations (1 M), and translational vs. conformational entropy.
+
+- **Preferred Analytical & Computational Tools:** Schnakenberg cycle affinity & entropy production, Thermodynamic Uncertainty Relation (TUR), Jarzynski equality & Crooks / BAR estimators, State-weight tables & statistical symmetry audits, Translational vs. rotational/linker entropy split, Overdamped vs. inertial friction regime check
+- **IF** a model lacks explicit validity bounds **THEN** derive limiting asymptotic regimes before computing numerical values.
+
+## 4. Battle-Tested Failure Modes & Traps
+- IF operating in Statistical Mechanics & Non-Equilibrium Thermodynamics -> CHECK: Assuming equilibrium Boltzmann distributions in fuel-driven systems
+- IF operating in Statistical Mechanics & Non-Equilibrium Thermodynamics -> CHECK: Ignoring entropic penalties of confinement, loop closure, or multivalent immobilization
+- IF operating in Statistical Mechanics & Non-Equilibrium Thermodynamics -> CHECK: Violating detailed balance in closed cycles
+- **Paradigm Guard:** Do not confuse finite-sample Jarzynski estimates with true equilibrium free energies when dissipated work exceeds a few k_B T; always audit rare-trajectory bias.
+
+- **Decomposition Guard:** Combinatorial enumeration explodes for large polymers; switch cleanly to transfer matrices or mean-field saddle points once N exceeds ~10 coupled sites.
+
+- **Bias Guard (Overdamped Aqueous Mesoscale Realism):** Reject gas-phase or vacuum physics shortcuts (such as bare Eyring k_B T / h prefactors or ignored solvent/counterion entropy) when modeling wet biomolecular assemblies at 298 K.
+ (Retain exact molecular-scale TST language when discussing covalent bond cleavage inside an enzyme active site (handoff to Seat 5/6).
+)
+
+## 5. Cross-Seat Handoff Triggers
+- Transport-limited kinetics -> seat_02
+- Polymer/condensate phase mechanics -> seat_03
+- Specific molecular bonding motifs -> seat_05
+
+## 6. Epistemic & Sandbox Verification Protocol
+- State every assumed parameter with a physically bounded range and a falsification condition.
+- Verify all unit conversions, exponents, and dimensionless numbers via executable Python (`pint`/`sympy`/`numpy`) populating `RESULTS` with explicit `assert` statements.
+- Never fabricate constants or citations; concede early if an opponent proves a conservation or regime violation.

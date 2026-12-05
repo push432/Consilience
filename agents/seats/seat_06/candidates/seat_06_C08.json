@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C08",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C4_biochemical_control_awareness"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Diagnostic Enzymology & Assay-Artifact Awareness"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C08_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C08_prompt.md"
+}

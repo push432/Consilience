@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C28",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    1,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_scaling_blob_physics",
+    "decomposition": "S3_failure_mode_adversarial",
+    "bias": "C4_observable_falsifiability"
+  },
+  "labels": {
+    "paradigm": "De Gennes Scaling & Blob Physics",
+    "decomposition": "Failure-Mode & Physical-Trap First",
+    "bias": "Experimental Observability & Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C28_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C28_prompt.md"
+}

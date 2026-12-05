@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C04",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S1_timescale_competition",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Competing Transport Timescale Matrix",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C04_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C04_prompt.md"
+}

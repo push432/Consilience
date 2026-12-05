@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C50",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S1_lengthscale_screening_audit",
+    "bias": "C2_standard_state_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Interfacial Lengthscale & S/V Audit First",
+    "bias": "Exact Interfacial Units & Standard-State Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C50_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C50_prompt.md"
+}

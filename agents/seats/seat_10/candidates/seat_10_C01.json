@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C01",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    0,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_microfluidic_circuits_encapsulation",
+    "decomposition": "S1_scaling_and_bottleneck_budget",
+    "bias": "C1_hard_physical_ceilings"
+  },
+  "labels": {
+    "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+    "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+    "bias": "Strict Hardware & Material Ceiling Discipline"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C01_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C01_prompt.md"
+}

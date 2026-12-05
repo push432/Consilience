@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C43",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    2,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_biophysical_ensemble_assays",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C3_benchtop_sample_realism"
+  },
+  "labels": {
+    "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C43_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C43_prompt.md"
+}

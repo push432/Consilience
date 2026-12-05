@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C13",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    0,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_photophysics_microscopy_metrology",
+    "decomposition": "S4_assay_inverse_design",
+    "bias": "C1_orthogonal_validation_discipline"
+  },
+  "labels": {
+    "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+    "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+    "bias": "Mandatory Orthogonal & Label-Free Validation"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C13_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C13_prompt.md"
+}

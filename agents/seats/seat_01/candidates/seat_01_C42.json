@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C42",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S3_adversarial_bound_testing",
+    "bias": "C2_finite_sample_skepticism"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Second-Law & Perpetuum-Mobile Refutation",
+    "bias": "Tail-Sampling & Convergence Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C42_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C42_prompt.md"
+}

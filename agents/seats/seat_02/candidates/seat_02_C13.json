@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C13",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S4_geometric_inverse_design",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Geometric & Flow-Rate Inverse Sizing",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C13_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C13_prompt.md"
+}

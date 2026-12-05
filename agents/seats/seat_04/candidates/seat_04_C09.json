@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C09",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    0,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dlvo_electrostatics",
+    "decomposition": "S3_fouling_and_collapse_adversarial",
+    "bias": "C1_multivalent_ionic_rigor"
+  },
+  "labels": {
+    "paradigm": "DLVO & Electrolyte Electrostatics",
+    "decomposition": "Aggregation, Fouling & Wetting-Trap First",
+    "bias": "Exact Ionic Strength & Multivalent Ion Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C09_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C09_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C21",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_scaling_blob_physics",
+    "decomposition": "S2_first_principles_variational",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "De Gennes Scaling & Blob Physics",
+    "decomposition": "Variational Free-Energy & Balance Derivation",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C21_prompt.md"
+}

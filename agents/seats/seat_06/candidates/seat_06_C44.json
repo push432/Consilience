@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C44",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    2,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bioenergetics_regeneration",
+    "decomposition": "S3_cellfree_poisoning_adversarial",
+    "bias": "C4_biochemical_control_awareness"
+  },
+  "labels": {
+    "paradigm": "Bioenergetics, Cofactor Recycling & Waste Poisoning",
+    "decomposition": "Cell-Free Poisoning, Burden & Dead-End Trap First",
+    "bias": "Diagnostic Enzymology & Assay-Artifact Awareness"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C44_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C44_prompt.md"
+}

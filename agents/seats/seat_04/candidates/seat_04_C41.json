@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C41",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    2,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_polymer_brush_adsorption",
+    "decomposition": "S3_fouling_and_collapse_adversarial",
+    "bias": "C1_multivalent_ionic_rigor"
+  },
+  "labels": {
+    "paradigm": "Polymer Brushes, Passivation & Adsorption Thermodynamics",
+    "decomposition": "Aggregation, Fouling & Wetting-Trap First",
+    "bias": "Exact Ionic Strength & Multivalent Ion Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C41_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C41_prompt.md"
+}

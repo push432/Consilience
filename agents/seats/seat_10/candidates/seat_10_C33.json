@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C33",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    2,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_external_field_actuation",
+    "decomposition": "S1_scaling_and_bottleneck_budget",
+    "bias": "C1_hard_physical_ceilings"
+  },
+  "labels": {
+    "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+    "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+    "bias": "Strict Hardware & Material Ceiling Discipline"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C33_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C33_prompt.md"
+}

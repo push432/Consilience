@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C41",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    2,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_supramolecular_multivalency",
+    "decomposition": "S3_chemical_trap_adversarial",
+    "bias": "C1_stoichiometry_and_molecularity"
+  },
+  "labels": {
+    "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+    "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+    "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C41_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C41_prompt.md"
+}

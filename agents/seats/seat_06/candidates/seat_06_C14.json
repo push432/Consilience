@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C14",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S4_biochemical_inverse_sizing",
+    "bias": "C2_closed_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "Inverse Enzyme, Fuel & Buffer Sizing",
+    "bias": "Closed-Compartment & Batch-Depletion Realism"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C14_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C14_prompt.md"
+}

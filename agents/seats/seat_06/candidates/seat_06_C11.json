@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C11",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S3_cellfree_poisoning_adversarial",
+    "bias": "C3_molecular_stoichiometry_precision"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "Cell-Free Poisoning, Burden & Dead-End Trap First",
+    "bias": "Exact Biochemical Unit & Stoichiometry Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C11_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C11_prompt.md"
+}

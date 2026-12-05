@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C21",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_micro_nanofabrication_scaling",
+    "decomposition": "S2_field_to_mechanics_coupling",
+    "bias": "C1_hard_physical_ceilings"
+  },
+  "labels": {
+    "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+    "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+    "bias": "Strict Hardware & Material Ceiling Discipline"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C21_prompt.md"
+}

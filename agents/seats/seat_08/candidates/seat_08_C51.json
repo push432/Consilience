@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C51",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    3,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_generative_and_sequence_ml",
+    "decomposition": "S1_timescale_and_convergence_audit",
+    "bias": "C3_paradigm_neutral_transferability"
+  },
+  "labels": {
+    "paradigm": "Generative Biomolecular ML, Structure Prediction & Coevolution",
+    "decomposition": "Timescale, Box-Size & Sampling Convergence Audit First",
+    "bias": "Model-Neutral Transferability & Domain-Shift Realism"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C51_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C51_prompt.md"
+}

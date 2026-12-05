@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C13",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    0,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mean_field_thermo",
+    "decomposition": "S4_inverse_design_bounding",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "Mean-Field Phase & Polymer Thermodynamics",
+    "decomposition": "Inverse Parameter-Space Bounding",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C13_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C13_prompt.md"
+}

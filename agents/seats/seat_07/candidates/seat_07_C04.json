@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C04",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S1_jacobian_and_eigenvalue_first",
+    "bias": "C4_speed_accuracy_energy_pareto"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+    "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C04_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C04_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C31",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    1,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_nucleic_acid_engineering",
+    "decomposition": "S4_molecular_inverse_tuning",
+    "bias": "C3_molecular_mechanism_fidelity"
+  },
+  "labels": {
+    "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+    "decomposition": "Molecular-Motif Inverse Tuning",
+    "bias": "Atomistic Interaction-Mechanism Fidelity"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C31_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C31_prompt.md"
+}

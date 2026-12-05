@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C05",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S2_noise_and_information_budget",
+    "bias": "C1_low_copy_discrete_realism"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+    "bias": "Discrete Low-Copy Molecule Realism"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C05_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C05_prompt.md"
+}

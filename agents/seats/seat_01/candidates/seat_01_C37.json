@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C37",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C37_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C37_prompt.md"
+}

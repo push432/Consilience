@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C46",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    2,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_biophysical_ensemble_assays",
+    "decomposition": "S4_assay_inverse_design",
+    "bias": "C2_exact_metrology_units_and_prefactors"
+  },
+  "labels": {
+    "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+    "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+    "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C46_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C46_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C29",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    1,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_asymptotics_perturbation",
+    "decomposition": "S4_optimal_experiment_inverse",
+    "bias": "C1_exact_asymptotic_discipline"
+  },
+  "labels": {
+    "paradigm": "Asymptotic Analysis & Singular Perturbation Theory",
+    "decomposition": "Inverse Experimental Sizing & Resource Allocation",
+    "bias": "Exact Exponent, Rank & Boundary-Layer Discipline"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C29_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C29_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C52",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    3,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_electrokinetic_phoretic",
+    "decomposition": "S1_timescale_competition",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Electrokinetics, Phoresis & Interfacial Coupling",
+    "decomposition": "Competing Transport Timescale Matrix",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C52_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C52_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C04",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S1_stoichiometric_ledger_first",
+    "bias": "C4_biochemical_control_awareness"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "Strict Stoichiometric & Conservation Ledger First",
+    "bias": "Diagnostic Enzymology & Assay-Artifact Awareness"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C04_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C04_prompt.md"
+}

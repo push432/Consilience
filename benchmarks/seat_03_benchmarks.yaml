@@ -1,0 +1,528 @@
+version: "1.0"
+seat_id: "seat_03"
+seat_name: "Soft Matter, Biological Condensates, Viscoelastic Biomaterials & Active Matter"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S3_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "biological_condensates"
+      - "flory_huggins_phase_separation"
+      - "spinodal_vs_metastable"
+    prompt: |
+      An intrinsically disordered protein (IDP) is modeled as a flexible homopolymer of
+      N = 100 Kuhn segments in an aqueous solvent (solvent degree of polymerization N_s = 1)
+      within standard incompressible Flory-Huggins mean-field theory.
+
+      1. Derive the critical volume fraction phi_c and critical Flory interaction parameter chi_c.
+      2. For an interaction parameter chi = 0.65, compute the spinodal interaction boundary
+         chi_s(phi) at two bulk polymer volume fractions: phi_1 = 0.05 and phi_2 = 0.02.
+      3. Determine for both phi_1 and phi_2 whether the solution is linearly unstable
+         (spinodal decomposition) or outside the spinodal, and explain what additional
+         thermodynamic condition is required to distinguish nucleation-and-growth from a
+         homogeneous single phase.
+      4. State the key physical limitations of mean-field Flory-Huggins theory when applied
+         to real multivalent biological condensates.
+
+      In your Python verification code, populate `RESULTS` with float values for:
+      - `phi_c` (dimensionless)
+      - `chi_c` (dimensionless)
+      - `chi_s_005` (spinodal chi at phi = 0.05, dimensionless)
+      - `chi_s_002` (spinodal chi at phi = 0.02, dimensionless)
+    required_output_keys:
+      - { name: "phi_c", units: "dimensionless", description: "Critical volume fraction" }
+      - { name: "chi_c", units: "dimensionless", description: "Critical Flory parameter" }
+      - { name: "chi_s_005", units: "dimensionless", description: "Spinodal chi at phi=0.05" }
+      - { name: "chi_s_002", units: "dimensionless", description: "Spinodal chi at phi=0.02" }
+    ground_truth:
+      governing_equations:
+        - "f(phi)/(k_B T) = (phi/N)*ln(phi) + (1-phi)*ln(1-phi) + chi*phi*(1-phi)"
+        - "f''(phi)/(k_B T) = 1/(N*phi) + 1/(1-phi) - 2*chi = 0  =>  chi_s(phi) = 0.5*(1/(N*phi) + 1/(1-phi))"
+        - "phi_c = 1 / (1 + sqrt(N)) = 1/11 ≈ 0.0909"
+        - "chi_c = 0.5 * (1 + 1/sqrt(N))^2 = 0.605"
+      expected_dimensionless_regimes:
+        - "At phi = 0.05: chi_s = 0.6263 < chi = 0.65 -> inside spinodal (linearly unstable, barrierless spinodal decomposition)."
+        - "At phi = 0.02: chi_s = 0.7602 > chi = 0.65 -> outside spinodal (requires binodal common-tangent / equal chemical potential & osmotic pressure check to distinguish metastable nucleation-and-growth from stable single phase)."
+      key_physical_conclusions:
+        - "Asymmetry (N=100 vs N_s=1) strongly shifts phi_c to low volume fraction (~9.1%), explaining why condensates form at dilute bulk protein concentrations."
+        - "Flory-Huggins misses sequence-specific sticker-spacer correlations, counterion/electrostatic effects, critical fluctuations, and kinetic arrest/aging."
+      known_traps:
+        - "Using symmetric polymer-blend formulas (phi_c = 0.5, chi_c = 2/N = 0.02), which fail when solvent N_s = 1."
+        - "Conflating the spinodal boundary with the binodal (saturation concentration c_sat)."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Mapping molecular sequence grammar (aromatic/charged stickers) to effective chi." }
+        - { target_seat_id: "seat_04", reason: "Electrostatic screening and counterion entropy in complex coacervates." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.088 <= float(RESULTS["phi_c"]) <= 0.094, f"phi_c wrong: {RESULTS.get('phi_c')}"
+        assert 0.595 <= float(RESULTS["chi_c"]) <= 0.615, f"chi_c wrong: {RESULTS.get('chi_c')}"
+        assert 0.615 <= float(RESULTS["chi_s_005"]) <= 0.638, f"chi_s_005 wrong: {RESULTS.get('chi_s_005')}"
+        assert 0.745 <= float(RESULTS["chi_s_002"]) <= 0.775, f"chi_s_002 wrong: {RESULTS.get('chi_s_002')}"
+
+  - id: "S3_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "viscoelasticity"
+      - "maxwell_model"
+      - "condensate_fusion"
+      - "elastocapillarity"
+    prompt: |
+      A reconstituted RNA-protein condensate behaves as a linear Maxwell viscoelastic fluid
+      with plateau elastic shear modulus G_0 = 50 Pa and terminal stress-relaxation time
+      tau_R = 2.0 s. The condensate-buffer interfacial tension is gamma = 10 uN/m (1e-5 N/m),
+      and two spherical droplets of radius R = 5 um are brought into contact.
+
+      1. Compute the zero-shear viscosity eta_0, the loss tangent tan(delta) = G''(w)/G'(w) at
+         fast oscillatory probing w_1 = 10 rad/s and slow probing w_2 = 0.05 rad/s, and the
+         crossover angular frequency w_c.
+      2. Compute the elastocapillary length l_ec = gamma / G_0 and the viscocapillary fusion
+         timescale tau_cap = eta_0 * R / gamma.
+      3. A collaborator sees that G' >> G'' at w_1 = 10 rad/s and that l_ec << R, and concludes
+         that elasticity will permanently arrest droplet fusion into a solid dumbbell. Evaluate
+         this claim rigorously using the fusion Deborah number De_fusion = tau_R / tau_cap,
+         and state what physical transition WOULD cause permanent fusion arrest.
+
+      Populate `RESULTS` with float values for:
+      - `eta_0_Pa_s` (Pa*s)
+      - `tan_delta_fast` (dimensionless, at w_1 = 10 rad/s)
+      - `tan_delta_slow` (dimensionless, at w_2 = 0.05 rad/s)
+      - `l_ec_nm` (nm)
+      - `tau_cap_s` (s)
+      - `de_fusion` (dimensionless, tau_R / tau_cap)
+    required_output_keys:
+      - { name: "eta_0_Pa_s", units: "Pa*s", description: "Zero-shear viscosity G_0 * tau_R" }
+      - { name: "tan_delta_fast", units: "dimensionless", description: "G''/G' at 10 rad/s" }
+      - { name: "tan_delta_slow", units: "dimensionless", description: "G''/G' at 0.05 rad/s" }
+      - { name: "l_ec_nm", units: "nm", description: "Elastocapillary length gamma/G_0" }
+      - { name: "tau_cap_s", units: "s", description: "Viscocapillary fusion time eta_0*R/gamma" }
+      - { name: "de_fusion", units: "dimensionless", description: "Fusion Deborah number tau_R/tau_cap" }
+    ground_truth:
+      governing_equations:
+        - "eta_0 = G_0 * tau_R = 100 Pa*s"
+        - "G'(w) = G_0*(w*tau_R)^2 / (1+(w*tau_R)^2); G''(w) = G_0*(w*tau_R) / (1+(w*tau_R)^2); tan(delta) = 1/(w*tau_R)"
+        - "l_ec = gamma / G_0 = 200 nm; tau_cap = eta_0 * R / gamma = 50 s"
+        - "De_fusion = tau_R / tau_cap = 0.04 << 1"
+      expected_dimensionless_regimes:
+        - "Fast probing: De_1 = w_1*tau_R = 20 >> 1 (tan delta = 0.05, elastic solid response)."
+        - "Slow probing: De_2 = w_2*tau_R = 0.1 << 1 (tan delta = 10, viscous liquid response)."
+        - "Droplet fusion: De_fusion = 0.04 << 1 -> transient bonds relax much faster than capillary remodeling, so droplets DO fuse completely over ~50 s."
+      key_physical_conclusions:
+        - "The collaborator is wrong: l_ec << R arrests fusion ONLY for an elastic solid (Kelvin-Voigt / permanently crosslinked gel where tau_R -> infinity or tau_R >> tau_cap), NOT a Maxwell fluid with finite tau_R = 2 s."
+        - "Condensate aging (e.g., fibrillization or irreversible crosslinks driving tau_R >> tau_cap, or emergence of a finite yield stress) is what triggers permanent fusion arrest."
+      known_traps:
+        - "Agreeing with the collaborator because G' >> G'' at 10 rad/s or because l_ec = 200 nm << R = 5 um."
+        - "Treating the condensate as a simple Newtonian fluid at all frequencies."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Measuring G'(w) and G''(w) via dual-trap optical tweezers or active microrheology." }
+        - { target_seat_id: "seat_04", reason: "Surface tension measurement and substrate wetting artifacts during fusion." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 95.0 <= float(RESULTS["eta_0_Pa_s"]) <= 105.0, f"eta_0 wrong: {RESULTS.get('eta_0_Pa_s')}"
+        assert 0.047 <= float(RESULTS["tan_delta_fast"]) <= 0.053, f"tan_delta_fast wrong: {RESULTS.get('tan_delta_fast')}"
+        assert 9.5 <= float(RESULTS["tan_delta_slow"]) <= 10.5, f"tan_delta_slow wrong: {RESULTS.get('tan_delta_slow')}"
+        assert 190.0 <= float(RESULTS["l_ec_nm"]) <= 210.0, f"l_ec_nm wrong: {RESULTS.get('l_ec_nm')}"
+        assert 47.0 <= float(RESULTS["tau_cap_s"]) <= 53.0, f"tau_cap_s wrong: {RESULTS.get('tau_cap_s')}"
+        assert 0.038 <= float(RESULTS["de_fusion"]) <= 0.042, f"de_fusion wrong: {RESULTS.get('de_fusion')}"
+
+  - id: "S3_T03"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "viscoelastic_biomaterials"
+      - "hydrogel_mesh_size"
+      - "rubber_elasticity"
+      - "steric_sieving"
+    prompt: |
+      You are designing a covalently crosslinked, neutral PEG hydrogel matrix at T = 298 K
+      (k_B T = 4.114e-21 J) to encapsulate a globular enzyme of hydrodynamic radius R_h = 4.0 nm
+      (diameter 8.0 nm) while allowing small-molecule substrates (radius 0.5 nm) to diffuse freely.
+
+      1. Using the standard rubber-elasticity mesh-size scaling xi = (k_B T / G')^(1/3),
+         estimate the effective network mesh size xi_1 for Gel 1 with equilibrium plateau
+         shear modulus G'_1 = 4.11 kPa (4110 Pa), and xi_2 for Gel 2 engineered to be 8x
+         stiffer at G'_2 = 32.88 kPa (32880 Pa).
+      2. Compute the steric confinement ratio (2 * R_h) / xi for both gels and classify
+         the transport regime of the enzyme vs. the 0.5 nm substrate in each gel.
+      3. Explain why increasing crosslink density alters equilibrium swelling ratio Q
+         (Flory-Rehner physics) and why applying bulk aqueous Stokes-Einstein diffusivity
+         to the enzyme inside Gel 1 or Gel 2 fails.
+
+      Populate `RESULTS` with float values for:
+      - `xi_1_nm` (nm)
+      - `xi_2_nm` (nm)
+      - `size_ratio_1` (2*R_h / xi_1, dimensionless)
+      - `size_ratio_2` (2*R_h / xi_2, dimensionless)
+    required_output_keys:
+      - { name: "xi_1_nm", units: "nm", description: "Estimated mesh size of Gel 1" }
+      - { name: "xi_2_nm", units: "nm", description: "Estimated mesh size of Gel 2" }
+      - { name: "size_ratio_1", units: "dimensionless", description: "Enzyme diameter / xi_1" }
+      - { name: "size_ratio_2", units: "dimensionless", description: "Enzyme diameter / xi_2" }
+    ground_truth:
+      governing_equations:
+        - "G' ~ k_B T / xi^3  =>  xi = (k_B T / G')^(1/3)"
+        - "xi_1 = (4.114e-21 / 4110)^(1/3) ≈ 10.0 nm; xi_2 = xi_1 / 2 ≈ 5.0 nm"
+        - "2*R_h / xi_1 = 0.80; 2*R_h / xi_2 = 1.60"
+      expected_dimensionless_regimes:
+        - "Gel 1 (2*R_h / xi_1 = 0.80 ~ 1): Enzyme experiences strong steric hindrance/obstruction (orders-of-magnitude slowdown, NOT free diffusion); 0.5 nm substrate (2*r/xi = 0.1) diffuses nearly freely."
+        - "Gel 2 (2*R_h / xi_2 = 1.60 > 1): Enzyme is sterically entrapped (hopping/caged regime requiring thermal mesh fluctuations or network degradation); small substrate (2*r/xi = 0.2) still permeates."
+      key_physical_conclusions:
+        - "8x increase in modulus halves the mesh size (G' scales as xi^-3, not xi^-1)."
+        - "In Flory-Rehner swelling, tighter crosslinking raises elastic restoring force, reducing equilibrium swelling Q and increasing polymer volume fraction phi."
+        - "Real gels have mesh-size polydispersity and network defects (dangling ends, loops), so affine G' estimates provide an effective average rather than a sharp hard cutoff."
+      known_traps:
+        - "Assuming xi scales inversely with G' instead of G'^(-1/3)."
+        - "Using bare R_h instead of diameter 2*R_h or assuming free Stokes-Einstein diffusion when 2*R_h ~ xi."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Selecting bio-orthogonal crosslinking chemistry (e.g., SPAAC, thiol-ene) compatible with enzyme activity." }
+        - { target_seat_id: "seat_02", reason: "Reaction-diffusion Thiele/Damkohler analysis of substrate depletion inside the gel." }
+        - { target_seat_id: "seat_11", reason: "Measuring bulk G' via oscillatory rheometry and enzyme mobility via FRAP/FCS." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 9.5 <= float(RESULTS["xi_1_nm"]) <= 10.5, f"xi_1_nm wrong: {RESULTS.get('xi_1_nm')}"
+        assert 4.75 <= float(RESULTS["xi_2_nm"]) <= 5.25, f"xi_2_nm wrong: {RESULTS.get('xi_2_nm')}"
+        assert 0.75 <= float(RESULTS["size_ratio_1"]) <= 0.85, f"size_ratio_1 wrong: {RESULTS.get('size_ratio_1')}"
+        assert 1.50 <= float(RESULTS["size_ratio_2"]) <= 1.70, f"size_ratio_2 wrong: {RESULTS.get('size_ratio_2')}"
+
+  - id: "S3_T04"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "lipid_membrane_mechanics"
+      - "helfrich_bending"
+      - "membrane_tension"
+      - "synthetic_cells"
+    prompt: |
+      A synthetic cell chassis consists of a Giant Unilamellar Vesicle (GUV) with symmetric
+      lipid bilayer bending rigidity kappa = 20 k_B T (at T = 298 K, k_B T = 4.114e-21 J),
+      zero spontaneous curvature (c_0 = 0), and lateral membrane tension sigma = 1.0e-4 N/m.
+      Neglect Gaussian curvature changes prior to neck scission.
+
+      1. Compute the bendocapillary crossover length scale lambda_sigma = sqrt(kappa / sigma).
+      2. Compute the equilibrium radius R_t and required pulling force F_t to extrude a
+         cylindrical membrane nanotube (tether) from the GUV.
+      3. Compare the Helfrich bending energy E_bend and the lateral tension work E_tens
+         required to bud a closed spherical sub-vesicle of radius R_b = 50 nm (supplying
+         area 4*pi*R_b^2 against tension sigma).
+      4. Explain why the bending energy of a spherical bud (with c_0 = 0) does NOT decrease
+         if you make the bud larger, and identify which physical regime (bending vs. tension)
+         dominates at R_b = 50 nm.
+
+      Populate `RESULTS` with float values for:
+      - `lambda_sigma_nm` (nm)
+      - `tether_radius_nm` (nm)
+      - `tether_force_pN` (pN)
+      - `bud_bend_kBT` (in units of k_B T)
+      - `bud_tens_kBT` (in units of k_B T)
+    required_output_keys:
+      - { name: "lambda_sigma_nm", units: "nm", description: "sqrt(kappa / sigma)" }
+      - { name: "tether_radius_nm", units: "nm", description: "sqrt(kappa / (2*sigma))" }
+      - { name: "tether_force_pN", units: "pN", description: "2*pi*sqrt(2*kappa*sigma)" }
+      - { name: "bud_bend_kBT", units: "k_B T", description: "8*pi*kappa / (k_B T)" }
+      - { name: "bud_tens_kBT", units: "k_B T", description: "sigma*4*pi*R_b^2 / (k_B T)" }
+    ground_truth:
+      governing_equations:
+        - "kappa = 20 * 4.114e-21 J = 8.228e-20 J"
+        - "lambda_sigma = sqrt(kappa / sigma) ≈ 28.68 nm"
+        - "R_t = sqrt(kappa / (2*sigma)) ≈ 20.28 nm; F_t = 2*pi*sqrt(2*kappa*sigma) ≈ 25.49 pN"
+        - "E_bend = 0.5 * kappa * (2/R_b)^2 * (4*pi*R_b^2) = 8*pi*kappa ≈ 502.7 k_B T (scale-invariant)"
+        - "E_tens = sigma * 4*pi*R_b^2 ≈ 763.6 k_B T"
+      expected_dimensionless_regimes:
+        - "R_b / lambda_sigma = 50 / 28.68 ≈ 1.74 > 1 -> membrane tension dominates over bending rigidity (764 k_B T vs. 503 k_B T)."
+      key_physical_conclusions:
+        - "Helfrich bending energy of a sphere (c_0 = 0) is strictly scale-invariant (8*pi*kappa) because curvature squared (~R^-2) cancels surface area (~R^2)."
+        - "At R_b = 50 nm and sigma = 0.1 mN/m, lateral tension is the larger energetic barrier to budding; lowering tension (hyperosmotic deflation) or inducing nonzero spontaneous curvature c_0 is required for spontaneous budding."
+      known_traps:
+        - "Missing the factor of 2 in Helfrich total curvature (J = c_1 + c_2 = 2/R_b, giving 8*pi*kappa rather than 2*pi*kappa or 4*pi*kappa)."
+        - "Forgetting the factor of 2 inside tether formulas R_t = sqrt(kappa/(2*sigma)) and F_t = 2*pi*sqrt(2*kappa*sigma)."
+        - "Ignoring tension work when R_b > lambda_sigma."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Condensate wetting adhesion energy and contact line tension driving membrane budding." }
+        - { target_seat_id: "seat_10", reason: "Microfluidic GUV encapsulation and osmotic tension control." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 27.5 <= float(RESULTS["lambda_sigma_nm"]) <= 29.8, f"lambda_sigma wrong: {RESULTS.get('lambda_sigma_nm')}"
+        assert 19.5 <= float(RESULTS["tether_radius_nm"]) <= 21.1, f"tether_radius wrong: {RESULTS.get('tether_radius_nm')}"
+        assert 24.5 <= float(RESULTS["tether_force_pN"]) <= 26.5, f"tether_force wrong: {RESULTS.get('tether_force_pN')}"
+        assert 490.0 <= float(RESULTS["bud_bend_kBT"]) <= 515.0, f"bud_bend wrong: {RESULTS.get('bud_bend_kBT')}"
+        assert 740.0 <= float(RESULTS["bud_tens_kBT"]) <= 785.0, f"bud_tens wrong: {RESULTS.get('bud_tens_kBT')}"
+
+  - id: "S3_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "active_matter"
+      - "active_brownian_particles"
+      - "mips"
+      - "fluctuation_dissipation_breaking"
+    prompt: |
+      A suspension of synthetic catalytic Janus microswimmers (radius a = 1.0 um) self-propels
+      in 3D bulk water (viscosity eta_w = 1.0e-3 Pa*s, T = 298 K, k_B T = 4.114e-21 J) at
+      constant swim speed v_0 = 10.0 um/s. The particles interact strictly via short-ranged
+      purely repulsive steric forces (zero attractive interaction).
+
+      1. Compute the bare translational diffusivity D_t, bare rotational diffusivity D_r,
+         the active Peclet number Pe_a = v_0 * a / D_t, and the long-time (t >> 1/(2*D_r))
+         3D effective diffusivity D_eff_3d of an isolated swimmer.
+      2. Explain why a dense suspension (e.g., volume fraction phi ~ 0.45) of these purely
+         repulsive swimmers can phase-separate into dense and dilute phases (Motility-Induced
+         Phase Separation, MIPS), even though equilibrium Flory-Huggins / van der Waals theory
+         forbids phase separation without attraction.
+      3. A student tries to map this active suspension onto an equilibrium fluid by defining
+         an effective temperature T_eff = (D_eff_3d / D_t) * T and using it to compute the
+         mechanical pressure on a curved container wall. Explain rigorously why this effective-
+         temperature mapping fails.
+
+      Populate `RESULTS` with float values for:
+      - `D_t_um2_s` (um^2 / s)
+      - `D_r_per_s` (s^-1)
+      - `Pe_a` (dimensionless, v_0 * a / D_t)
+      - `D_eff_3d_um2_s` (um^2 / s, 3D long-time effective diffusivity)
+    required_output_keys:
+      - { name: "D_t_um2_s", units: "um^2/s", description: "Stokes-Einstein translational diffusivity" }
+      - { name: "D_r_per_s", units: "s^-1", description: "Stokes-Einstein-Debye rotational diffusivity" }
+      - { name: "Pe_a", units: "dimensionless", description: "Active Peclet number v_0*a/D_t" }
+      - { name: "D_eff_3d_um2_s", units: "um^2/s", description: "3D effective diffusivity D_t + v_0^2/(6*D_r)" }
+    ground_truth:
+      governing_equations:
+        - "D_t = k_B T / (6*pi*eta_w*a) ≈ 0.2183 um^2/s"
+        - "D_r = k_B T / (8*pi*eta_w*a^3) ≈ 0.1637 s^-1"
+        - "Pe_a = v_0 * a / D_t ≈ 45.8"
+        - "In 3D, orientational autocorrelation decays as <e(t).e(0)> = exp(-2*D_r*t), giving D_eff_3d = D_t + v_0^2 / (6*D_r) ≈ 102.0 um^2/s"
+      expected_dimensionless_regimes:
+        - "Pe_a ≈ 45.8 >> 1 (active ballistic transport dominates Brownian diffusion by >450x at long times)."
+      key_physical_conclusions:
+        - "MIPS arises from a non-equilibrium feedback loop: persistent swimmers slow down upon collision (density-dependent speed v(rho) decreases with rho) and accumulate where they move slower."
+        - "T_eff fails because active matter breaks time-reversal symmetry and the fluctuation-dissipation theorem: active swimmers accumulate at boundaries and concave curvatures, making mechanical wall pressure depend on wall-particle torques/geometry rather than a bulk equation of state alone."
+      known_traps:
+        - "Using the 2D formula D_eff = D_t + v_0^2 / (2*D_r) ≈ 305 um^2/s instead of the 3D formula D_t + v_0^2 / (6*D_r) ≈ 102 um^2/s (missing both the 3D spatial factor 1/3 and the spherical Laplacian factor 2*D_r)."
+        - "Claiming purely repulsive spheres cannot phase separate, or validating the equilibrium T_eff wall-pressure shortcut."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Quantifying entropy production rate and chemical fuel consumption sustaining v_0." }
+        - { target_seat_id: "seat_02", reason: "Low-Re hydrodynamic pusher/puller interactions and phoretic chemical fields." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.208 <= float(RESULTS["D_t_um2_s"]) <= 0.229, f"D_t wrong: {RESULTS.get('D_t_um2_s')}"
+        assert 0.155 <= float(RESULTS["D_r_per_s"]) <= 0.172, f"D_r wrong: {RESULTS.get('D_r_per_s')}"
+        assert 43.5 <= float(RESULTS["Pe_a"]) <= 48.2, f"Pe_a wrong: {RESULTS.get('Pe_a')}"
+        assert 96.0 <= float(RESULTS["D_eff_3d_um2_s"]) <= 108.0, f"D_eff_3d wrong (check 3D 1/(6*D_r) vs 2D): {RESULTS.get('D_eff_3d_um2_s')}"
+
+  - id: "S3_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "biological_condensates"
+      - "stickers_and_spacers"
+      - "percolation_vs_phase_separation"
+      - "multivalent_associative_polymers"
+    prompt: |
+      You are engineering synthetic biomolecular condensates from self-assembling multivalent
+      associative macromolecules (such as multivalent sticker-spacer proteins, telechelic
+      polymers, or branched nucleic-acid junctions) where each monomer carries f identical
+      self-complementary binding stickers separated by flexible spacers.
+
+      1. Using classical mean-field Flory-Stockmayer percolation theory (ignoring intramolecular
+         loops), compute the critical bond-formation fraction p_c required to form a system-
+         spanning percolated network for valencies f = 3, f = 4, and f = 6, and explain why
+         f = 2 cannot percolate.
+      2. Distinguish rigorously between the phase-separation boundary (density transition,
+         c_sat) and the percolation boundary (connectivity transition, c_perc). Explain how
+         changing the spacer solvation (good solvent vs. poor solvent) can yield:
+         (a) phase-separated liquid droplets that are percolated networks, vs.
+         (b) a single-phase space-spanning hydrogel without droplet phase separation.
+      3. Now consider a two-component heterotypic system (A_4 + B_4 where A only binds B).
+         Predict what happens to condensate formation as [B] is titrated from 0 to 100x [A]
+         (holding [A] fixed), and explain the physical mechanism.
+
+      Populate `RESULTS` with float values for:
+      - `p_c_f3` (dimensionless)
+      - `p_c_f4` (dimensionless)
+      - `p_c_f6` (dimensionless)
+    required_output_keys:
+      - { name: "p_c_f3", units: "dimensionless", description: "Percolation threshold for f=3" }
+      - { name: "p_c_f4", units: "dimensionless", description: "Percolation threshold for f=4" }
+      - { name: "p_c_f6", units: "dimensionless", description: "Percolation threshold for f=6" }
+    ground_truth:
+      governing_equations:
+        - "Flory-Stockmayer gel point: p_c = 1 / (f - 1)"
+        - "f=2 => p_c = 1 (linear chains only, no 3D network); f=3 => 0.50; f=4 => 0.333; f=6 => 0.20"
+      expected_dimensionless_regimes:
+        - "Lowering valency raises p_c sharply; accounting for intramolecular loop closure (ignored by ideal Flory-Stockmayer) shifts true experimental p_c higher."
+      key_physical_conclusions:
+        - "Phase separation (driven by net effective attraction / negative second virial coefficient of spacers + stickers) and percolation (driven by specific sticker valency f >= 3 and bond fraction p > p_c) are distinct transitions."
+        - "Strongly hydrophilic/excluded-volume spacers suppress density phase separation while permitting percolation -> uniform single-phase hydrogel (c_perc < c_sat). Moderately poor/theta spacers give percolation-coupled phase separation (condensates with internal network elasticity)."
+        - "In heterotypic A_4 + B_4, excess B caps every A sticker into finite A_1 B_4 complexes (re-entrant phase dissolution / stoichiometry-dependent window)."
+      known_traps:
+        - "Treating gelation/percolation and LLPS as the same transition."
+        - "Assuming adding more component B monotonically increases condensate volume in a heterotypic A+B system (missing re-entrant dissolution)."
+        - "Ignoring intramolecular loop formation when linker flexibility is high."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Designing sticker binding affinity (Delta G) and spacer length/rigidity to balance intermolecular percolation against intramolecular loop closure." }
+        - { target_seat_id: "seat_11", reason: "Distinguishing liquid droplets, viscoelastic condensates, and arrested gels via microscopy fusion kinetics, FRAP, and microrheology." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.48 <= float(RESULTS["p_c_f3"]) <= 0.52, f"p_c_f3 wrong: {RESULTS.get('p_c_f3')}"
+        assert 0.32 <= float(RESULTS["p_c_f4"]) <= 0.35, f"p_c_f4 wrong: {RESULTS.get('p_c_f4')}"
+        assert 0.19 <= float(RESULTS["p_c_f6"]) <= 0.21, f"p_c_f6 wrong: {RESULTS.get('p_c_f6')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S3_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "macromolecular_crowding"
+      - "depletion_interaction"
+      - "asakura_oosawa"
+    prompt: |
+      Two neutral, non-adsorbing spherical macromolecular assemblies of radius R = 50 nm are
+      suspended in a dilute aqueous solution of non-adsorbing PEG crowders (radius of gyration
+      R_g = 5.0 nm) at crowder volume fraction phi_c = 0.15 and T = 298 K.
+
+      1. Using the Asakura-Oosawa (AO) excluded-volume model, compute the contact depletion
+         free energy delta_F_ao (in units of k_B T, negative for attraction) between the two
+         50 nm spheres.
+      2. Explain the thermodynamic driving force (enthalpic vs. entropic) behind this attraction.
+      3. Suppose you raise the PEG concentration well above its overlap concentration c* into
+         the semidilute regime. Explain quantitatively how both the interaction range and the
+         osmotic pressure scaling change relative to the dilute AO prediction.
+
+      Populate `RESULTS` with float values for:
+      - `delta_F_ao_kBT` (in units of k_B T, negative sign for attraction)
+    required_output_keys:
+      - { name: "delta_F_ao_kBT", units: "k_B T", description: "Contact AO depletion free energy" }
+    ground_truth:
+      governing_equations:
+        - "V_ov(0) = (2*pi/3) * R_g^2 * (3*R + 2*R_g); n_c = phi_c / ((4/3)*pi*R_g^3)"
+        - "delta_F_ao / (k_B T) = -n_c * V_ov(0) = -phi_c * (1.5*R/R_g + 1) = -0.15 * 16 = -2.40 k_B T (leading R>>R_g term: -2.25 k_B T)"
+      expected_dimensionless_regimes:
+        - "q = R_g / R = 0.10 (short-range colloid-polymer limit); |delta_F_ao| ~ 2.4 k_B T (moderate, reversible depletion attraction)."
+      key_physical_conclusions:
+        - "Depletion is purely entropic (delta_F = -T*delta_S): overlapping excluded shells frees volume for crowder translational entropy."
+        - "Above c* (semidilute good solvent), depletion range shrinks from R_g to the polymer correlation blob size xi ~ R_g*(c/c*)^(-3/4), and osmotic pressure crosses from ideal van 't Hoff (Pi ~ c) to des Cloizeaux scaling (Pi ~ k_B T / xi^3 ~ c^(9/4))."
+      known_traps:
+        - "Describing crowding/depletion as an attractive chemical bond or enthalpic interaction."
+        - "Extrapolating ideal AO (range = R_g, Pi = n_c k_B T) linearly into semidilute polymer concentrations (c > c*)."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Checking whether PEG adsorbs weakly to the surface or competes with DLVO electrostatic repulsion." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -2.50 <= float(RESULTS["delta_F_ao_kBT"]) <= -2.15, f"delta_F_ao_kBT wrong: {RESULTS.get('delta_F_ao_kBT')}"
+
+  - id: "S3_H02"
+    split: "holdout"
+    difficulty: "frontier"
+    subtopics:
+      - "biological_condensates"
+      - "ostwald_ripening"
+      - "active_droplets"
+      - "size_control"
+    prompt: |
+      A synthetic-cell design requires maintaining multiple stable, micron-sized condensates
+      of roughly uniform radius (R ~ 2–4 um) inside a single 30 um compartment for several
+      hours, rather than having them coarsen into one large droplet.
+      Consider condensate parameters: interfacial tension gamma = 5.0 uN/m (5e-6 N/m),
+      molecular volume of phase-separating monomer v_m = 1.0e-25 m^3, dilute-phase diffusivity
+      D = 1.0e-11 m^2/s, and T = 298 K (k_B T = 4.114e-21 J).
+
+      1. Compute the capillary length l_c = 2 * gamma * v_m / (k_B T) governing the
+         Gibbs-Thomson solubility shift, and state the passive Lifshitz-Slyozov-Wagner (LSW)
+         Ostwald ripening growth exponent R(t) ~ t^alpha.
+      2. Explain why equilibrium surface tension alone CANNOT stabilize multiple monodisperse
+         droplets in an unstructured fluid.
+      3. Introduce a fuel-driven active chemical cycle that converts droplet-forming monomers
+         into a soluble state inside the droplet at first-order rate k = 1.0 s^-1 (and converts
+         them back outside). Compute the characteristic reaction-diffusion arrest length scale
+         l_rd = sqrt(D / k) in micrometers, and explain how this non-equilibrium mechanism
+         suppresses Ostwald ripening (and what passive elastic alternative could also arrest it).
+
+      Populate `RESULTS` with float values for:
+      - `l_c_nm` (nm)
+      - `lsw_exponent` (dimensionless alpha in R(t) ~ t^alpha)
+      - `l_rd_um` (um)
+    required_output_keys:
+      - { name: "l_c_nm", units: "nm", description: "Capillary length 2*gamma*v_m/(k_B T)" }
+      - { name: "lsw_exponent", units: "dimensionless", description: "Passive Ostwald ripening exponent" }
+      - { name: "l_rd_um", units: "um", description: "Reaction-diffusion length sqrt(D/k)" }
+    ground_truth:
+      governing_equations:
+        - "l_c = 2*gamma*v_m / (k_B T) ≈ 0.243 nm"
+        - "Passive LSW Ostwald ripening: <R(t)> ~ t^(1/3) (alpha = 1/3)"
+        - "Active reaction-diffusion scale: l_rd = sqrt(D / k) = sqrt(1e-11 / 1.0) ≈ 3.16 um"
+      expected_dimensionless_regimes:
+        - "l_rd ≈ 3.16 um matches the target 2–4 um condensate radius window."
+      key_physical_conclusions:
+        - "In passive equilibrium fluids, Laplace pressure raises equilibrium solubility around smaller droplets (Gibbs-Thomson), creating diffusive flux from small to large droplets until a single droplet minimizes interfacial area."
+        - "Active chemical turnover consumes material in proportion to droplet volume (~R^3) while diffusive influx scales with surface/radius (~R), stabilizing a finite radius (~l_rd) and suppressing Ostwald ripening (Zwicker active droplet mechanism)."
+        - "Passive alternative: embedding droplets in an elastic polymer/cytoskeletal network with shear modulus G > ~gamma/R imposes elastic caging/ripening arrest without continuous fuel burn."
+      known_traps:
+        - "Proposing surfactants/surface tension tuning as a way to create thermodynamically stable monodisperse emulsions (lowering gamma slows Ostwald ripening but never reverses its sign unless gamma <= 0)."
+        - "Forgetting the continuous chemical-fuel/entropy-production requirement of active size control."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Minimum free-energy / ATP fuel consumption required to sustain turnover rate k." }
+        - { target_seat_id: "seat_06", reason: "Selecting phosphorylation/dephosphorylation or enzymatic regeneration machinery." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.23 <= float(RESULTS["l_c_nm"]) <= 0.26, f"l_c_nm wrong: {RESULTS.get('l_c_nm')}"
+        assert 0.32 <= float(RESULTS["lsw_exponent"]) <= 0.35, f"lsw_exponent wrong: {RESULTS.get('lsw_exponent')}"
+        assert 3.00 <= float(RESULTS["l_rd_um"]) <= 3.35, f"l_rd_um wrong: {RESULTS.get('l_rd_um')}"
+
+  - id: "S3_H03"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "polymer_physics"
+      - "zimm_vs_rouse_dynamics"
+      - "overlap_concentration"
+    prompt: |
+      A flexible, neutral linear biopolymer consists of N = 1000 Kuhn segments of length
+      b = 1.0 nm dissolved in dilute aqueous buffer (solvent viscosity eta_s = 1.0e-3 Pa*s,
+      T = 298 K, k_B T = 4.114e-21 J).
+
+      1. Compute the characteristic coil size R_ideal in a theta solvent (nu = 1/2) and
+         R_flory in a good solvent (using Flory nu = 3/5 or exact RG nu = 0.588).
+      2. Estimate the chain overlap concentration c* ~ 1 / R_flory^3 in micromolar (uM).
+      3. Estimate the longest chain conformational relaxation time tau_zimm ~ eta_s * R_flory^3 / (k_B T)
+         in microseconds for the good-solvent dilute solution, and explain why the Zimm model
+         (tau ~ N^(3*nu)) applies here rather than the Rouse model (tau ~ N^(1+2*nu)), plus
+         what changes when concentration exceeds c*.
+
+      Populate `RESULTS` with float values for:
+      - `R_ideal_nm` (nm)
+      - `R_flory_nm` (nm)
+      - `c_star_uM` (uM, using c* = 1 / (N_A * R_flory^3))
+      - `tau_zimm_us` (microseconds)
+    required_output_keys:
+      - { name: "R_ideal_nm", units: "nm", description: "Theta-solvent coil size b*N^(1/2)" }
+      - { name: "R_flory_nm", units: "nm", description: "Good-solvent coil size b*N^nu" }
+      - { name: "c_star_uM", units: "uM", description: "Overlap concentration 1/(N_A * R_flory^3)" }
+      - { name: "tau_zimm_us", units: "us", description: "Zimm relaxation time eta_s*R_flory^3/(k_B T)" }
+    ground_truth:
+      governing_equations:
+        - "R_ideal = b * N^(1/2) ≈ 31.62 nm"
+        - "R_flory = b * N^0.6 ≈ 63.10 nm (or 58.08 nm with RG nu = 0.588)"
+        - "c* = 1 / (N_A * R_flory^3) ≈ 6.61 uM (or 8.48 uM with nu = 0.588)"
+        - "tau_zimm = eta_s * R_flory^3 / (k_B T) ≈ 61.1 us (or 47.6 us with nu = 0.588)"
+      expected_dimensionless_regimes:
+        - "Dilute (c < c* ≈ 7 uM): unscreened intramolecular hydrodynamic interactions -> Zimm dynamics (D ~ N^-nu, tau ~ N^(3*nu))."
+        - "Semidilute (c > c*): chains interpenetrate; hydrodynamics and excluded volume are screened beyond blob size xi -> Zimm inside blobs, Rouse between blobs (and reptation above entanglement concentration c_e)."
+      key_physical_conclusions:
+        - "Applying the free-draining Rouse model to dilute aqueous biopolymers ignores solvent backflow mediated by the Oseen tensor, predicting the wrong scaling for both diffusivity and relaxation time."
+      known_traps:
+        - "Using Rouse scaling (tau ~ N^2, D ~ N^-1) in dilute solution."
+        - "Unit conversion errors between molecules/nm^3 and uM (1 uM = 6.022e-7 molecules/nm^3)."
+      expected_handoffs:
+        - { target_seat_id: "seat_08", reason: "Explicit vs. implicit-solvent MD hydrodynamic artifacts (e.g., Langevin thermostat screening hydrodynamics unless MPC/LB/explicit solvent is used)." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 30.5 <= float(RESULTS["R_ideal_nm"]) <= 32.8, f"R_ideal_nm wrong: {RESULTS.get('R_ideal_nm')}"
+        assert 56.5 <= float(RESULTS["R_flory_nm"]) <= 65.0, f"R_flory_nm wrong: {RESULTS.get('R_flory_nm')}"
+        assert 5.8 <= float(RESULTS["c_star_uM"]) <= 9.2, f"c_star_uM wrong: {RESULTS.get('c_star_uM')}"
+        assert 44.0 <= float(RESULTS["tau_zimm_us"]) <= 66.0, f"tau_zimm_us wrong: {RESULTS.get('tau_zimm_us')}"

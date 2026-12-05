@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C23",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    1,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_nucleic_acid_engineering",
+    "decomposition": "S2_thermo_vs_kinetic_control",
+    "bias": "C3_molecular_mechanism_fidelity"
+  },
+  "labels": {
+    "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+    "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+    "bias": "Atomistic Interaction-Mechanism Fidelity"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C23_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C23_prompt.md"
+}

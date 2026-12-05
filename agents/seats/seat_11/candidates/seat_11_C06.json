@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C06",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    0,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_photophysics_microscopy_metrology",
+    "decomposition": "S2_artifact_elimination_control_tree",
+    "bias": "C2_exact_metrology_units_and_prefactors"
+  },
+  "labels": {
+    "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+    "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+    "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C06_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C06_prompt.md"
+}

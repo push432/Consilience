@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C07",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    0,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dlvo_electrostatics",
+    "decomposition": "S2_force_and_mass_balance",
+    "bias": "C3_microscale_wall_realism"
+  },
+  "labels": {
+    "paradigm": "DLVO & Electrolyte Electrostatics",
+    "decomposition": "Exact Force, Chemical-Potential & Mass-Balance Closure",
+    "bias": "Microfluidic & Vesicle Surface-Dominance Realism"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C07_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C07_prompt.md"
+}

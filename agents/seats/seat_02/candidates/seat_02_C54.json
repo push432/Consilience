@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C54",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    3,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_electrokinetic_phoretic",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C2_long_range_hydrodynamic_awareness"
+  },
+  "labels": {
+    "paradigm": "Electrokinetics, Phoresis & Interfacial Coupling",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Long-Range Hydrodynamic & Wall-Coupling Vigilance"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C54_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C54_prompt.md"
+}

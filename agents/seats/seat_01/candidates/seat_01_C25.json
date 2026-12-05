@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C25",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    1,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_thermo",
+    "decomposition": "S3_adversarial_bound_testing",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Stochastic Thermodynamics & Fluctuation Theorems",
+    "decomposition": "Second-Law & Perpetuum-Mobile Refutation",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C25_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C25_prompt.md"
+}

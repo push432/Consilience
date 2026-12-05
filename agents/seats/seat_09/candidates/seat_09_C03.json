@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C03",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    0,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dimensional_buckingham",
+    "decomposition": "S1_nondimensionalize_first",
+    "bias": "C3_hierarchical_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Dimensional Analysis & Nanoscale Scaling Laws",
+    "decomposition": "Strict Nondimensionalization & Pi-Group Reduction First",
+    "bias": "Batch-Variance & Pseudoreplication Realism"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C03_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C03_prompt.md"
+}

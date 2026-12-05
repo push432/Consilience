@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C46",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S4_asymptotic_limiting_regimes",
+    "bias": "C2_finite_sample_skepticism"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Extreme-Regime & Perturbation Bounding",
+    "bias": "Tail-Sampling & Convergence Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C46_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C46_prompt.md"
+}

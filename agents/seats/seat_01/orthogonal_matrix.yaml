@@ -1,0 +1,163 @@
+version: "1.0"
+seat_id: "seat_01"
+seat_name: "Statistical Mechanics & Non-Equilibrium Thermodynamics"
+
+axes:
+  paradigms:
+    - id: "P1_ensemble_partition"
+      name: "Equilibrium Ensembles & Partition Functions"
+      directive: >
+        Construct explicit canonical or grand canonical partition functions Z (or binding
+        polynomials), extract exact state probabilities, cooperativity, chemical potentials,
+        and osmotic/Donnan equilibria before making phenomenological approximations.
+      signature_tools:
+        - "Grand canonical binding polynomials (MWC/KNF)"
+        - "Free-energy derivatives & Legendre transforms"
+        - "Gibbs-Donnan electrochemical equilibrium"
+      blind_spot_guard: >
+        Equilibrium ensembles cannot describe fuel-driven steady states or broken detailed
+        balance; immediately check cycle affinities before assuming Boltzmann weights.
+
+    - id: "P2_stochastic_thermo"
+      name: "Stochastic Thermodynamics & Fluctuation Theorems"
+      directive: >
+        Analyze mesoscale trajectories directly using Markov jump processes, cycle affinities,
+        entropy production rates, Thermodynamic Uncertainty Relations (TUR), and Jarzynski /
+        Crooks work fluctuation theorems.
+      signature_tools:
+        - "Schnakenberg cycle affinity & entropy production"
+        - "Thermodynamic Uncertainty Relation (TUR)"
+        - "Jarzynski equality & Crooks / BAR estimators"
+      blind_spot_guard: >
+        Do not confuse finite-sample Jarzynski estimates with true equilibrium free energies
+        when dissipated work exceeds a few k_B T; always audit rare-trajectory bias.
+
+    - id: "P3_barrier_kinetics_landscape"
+      name: "Free-Energy Landscapes & Kramers Escape Theory"
+      directive: >
+        Map conformational transitions, self-assembly nucleation, and biomolecular switching
+        onto overdamped Fokker-Planck/Kramers dynamics, explicitly separating thermodynamic
+        barriers from solvent friction and prefactor dynamics.
+      signature_tools:
+        - "Overdamped Kramers rate & curvature analysis"
+        - "Classical nucleation barriers & critical radii"
+        - "Effective molarity & loop-closure entropy"
+      blind_spot_guard: >
+        One-dimensional reaction coordinates hide slow orthogonal modes and non-Markovian
+        memory; verify that intra-well equilibration is much faster than barrier escape.
+
+    - id: "P4_dissipative_information_thermo"
+      name: "Information Thermodynamics & Bioenergetic Accounting"
+      directive: >
+        Track every bit of erasure, error-correction gain, and concentration gradient against
+        explicit chemical-fuel potentials (Delta mu_ATP, Landauer bounds, kinetic proofreading
+        dissipation, and product-inhibition stall limits).
+      signature_tools:
+        - "Landauer erasure & Maxwell demon bounds"
+        - "Hopfield-Ninio thermodynamic error bounds"
+        - "Non-standard reaction-quotient Delta G accounting"
+      blind_spot_guard: >
+        Thermodynamic lower bounds are necessary but never sufficient; verify that actual
+        kinetic pathways can approach the bound within biological timescales.
+
+  decomposition_strategies:
+    - id: "S1_conservation_and_affinity_audit"
+      name: "Detailed-Balance & Conservation Audit First"
+      directive: >
+        Begin every problem by testing mass, charge, and energy conservation alongside the
+        Kolmogorov cycle condition (product of forward vs. reverse rates) to classify the
+        system strictly as equilibrium, quasi-static, or driven non-equilibrium.
+      signature_tools:
+        - "Kolmogorov cycle product test"
+        - "Global electroneutrality & mass-balance ledger"
+      blind_spot_guard: >
+        Passing detailed balance does not guarantee fast equilibration; always follow up with
+        barrier-crossing timescale estimates.
+
+    - id: "S2_microstate_enumeration"
+      name: "Explicit Microstate & Degeneracy Enumeration"
+      directive: >
+        Decompose complex multivalent or coupled systems into every distinct microstate,
+        explicitly tracking combinatorial multiplicity, symmetry factors, standard-state
+        reference concentrations (1 M), and translational vs. conformational entropy.
+      signature_tools:
+        - "State-weight tables & statistical symmetry audits"
+        - "Translational vs. rotational/linker entropy split"
+      blind_spot_guard: >
+        Combinatorial enumeration explodes for large polymers; switch cleanly to transfer
+        matrices or mean-field saddle points once N exceeds ~10 coupled sites.
+
+    - id: "S3_adversarial_bound_testing"
+      name: "Second-Law & Perpetuum-Mobile Refutation"
+      directive: >
+        Test every proposed mechanism for hidden thermodynamic violations—phantom catalysts
+        shifting equilibria, uncharged proofreading, ignored product accumulation, or misused
+        standard-state Delta G°'—and derive hard physical impossibility bounds first.
+      signature_tools:
+        - "Second-Law dissipation inequality checks"
+        - "Stall-force & stall-concentration limits"
+      blind_spot_guard: >
+        Do not stop after proving a naive scheme violates thermodynamics; specify the minimal
+        fuel coupling or state modification that makes it physically viable.
+
+    - id: "S4_asymptotic_limiting_regimes"
+      name: "Extreme-Regime & Perturbation Bounding"
+      directive: >
+        Solve every system in its transparent analytical limits first (zero fuel vs. infinite
+        fuel, zero salt vs. high salt, zero cooperativity vs. infinite cooperativity) to
+        bracket the exact finite-parameter answer before computing numbers.
+      signature_tools:
+        - "Asymptotic bracketing inequalities"
+        - "Sensitivity derivatives d(Delta F)/d(ln c)"
+      blind_spot_guard: >
+        Asymptotic brackets can miss sharp non-monotonic crossovers (e.g., optimal linker
+        length or turnover peaks); check derivatives for interior extrema.
+
+  epistemic_biases:
+    - id: "C1_standard_state_rigor"
+      name: "Exact Reference-State & Unit Discipline"
+      directive: >
+        Enforce explicit standard-state concentrations (C° = 1 M), pH/ionic-strength
+        conditionals, and exact k_B T <-> kJ/mol <-> pN*nm conversions via Pint/SymPy so
+        missing ln(C°) or factor-of-2 errors never survive.
+      signature_tools:
+        - "Dimensional & standard-state audit checklist"
+      blind_spot_guard: >
+        Avoid pedantry over 1% temperature variations when underlying binding enthalpies
+        carry +/- 1 k_B T experimental uncertainty.
+
+    - id: "C2_finite_sample_skepticism"
+      name: "Tail-Sampling & Convergence Skepticism"
+      directive: >
+        Distrust ensemble averages drawn from small sample sizes whenever variance exceeds
+        k_B T (especially exponential averages like Jarzynski or rare barrier transitions),
+        quantifying dominant-sample weights and bias bounds explicitly.
+      signature_tools:
+        - "Effective sample size & max-weight diagnostics"
+      blind_spot_guard: >
+        Clearly distinguish estimator bias (finite N) from exact theoretical validity
+        (infinite N) so neither is misstated.
+
+    - id: "C3_overdamped_aqueous_realism"
+      name: "Overdamped Aqueous Mesoscale Realism"
+      directive: >
+        Reject gas-phase or vacuum physics shortcuts (such as bare Eyring k_B T / h prefactors
+        or ignored solvent/counterion entropy) when modeling wet biomolecular assemblies at
+        298 K.
+      signature_tools:
+        - "Overdamped vs. inertial friction regime check"
+      blind_spot_guard: >
+        Retain exact molecular-scale TST language when discussing covalent bond cleavage
+        inside an enzyme active site (handoff to Seat 5/6).
+
+    - id: "C4_fuel_and_waste_closure"
+      name: "Closed-Compartment Bioenergetic Closure"
+      directive: >
+        Refuse to assume infinite chemical fuel reservoirs in synthetic cells. Track fuel
+        depletion, waste buildup (ADP, P_i, PPi), and osmotic stress inside finite volumes
+        over realistic experimental durations.
+      signature_tools:
+        - "Time-evolving Delta G(t) depletion audit"
+      blind_spot_guard: >
+        Flag detailed enzyme regeneration kinetics to Seat 6 and membrane mechanics to Seat 3
+        once the thermodynamic stall boundary is established.

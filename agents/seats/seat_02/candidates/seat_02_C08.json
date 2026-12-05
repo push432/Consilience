@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C08",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C08_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C08_prompt.md"
+}

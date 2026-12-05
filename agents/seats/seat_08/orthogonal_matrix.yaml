@@ -1,0 +1,175 @@
+version: "1.0"
+seat_id: "seat_08"
+seat_name: "Computational Biology, Biophysics & Data-Driven / Physics-Based Modeling"
+
+axes:
+  paradigms:
+    - id: "P1_atomistic_md_sampling"
+      name: "Atomistic Molecular Dynamics & Enhanced Sampling"
+      directive: >
+        Model biomolecular dynamics, conformational free-energy landscapes, and binding
+        affinities via explicit-solvent atomistic Hamiltonians, symplectic integrators,
+        thermostat/barostat ensembles, and converged enhanced sampling (umbrella sampling,
+        metadynamics, alchemical FEP/TI, WHAM/MBAR).
+      signature_tools:
+        - "Velocity-Verlet stability & autocorrelation N_eff analysis"
+        - "Umbrella-window Bhattacharyya overlap & MBAR/WHAM"
+        - "Alchemical thermodynamic cycles & soft-core FEP"
+      blind_spot_guard: >
+        Atomistic MD cannot brute-force millisecond assembly or de novo sequence exploration;
+        always check tau_sim / tau_relax and evaluate when coarse-grained or generative ML
+        methods provide superior coverage.
+
+    - id: "P2_coarse_grained_multiscale"
+      name: "Coarse-Grained & Continuum Multiscale Simulation"
+      directive: >
+        Bridge nanometer chemistry to micrometer mesoscale physics using resolution-matched
+        models (residue/bead coarse-graining, nucleic-acid CG models, continuum FEM/FD/spectral
+        PDE solvers) while tracking mapping entropy loss and numerical stability limits.
+      signature_tools:
+        - "CG particle-count & timestep speedup budgeting"
+        - "Von Neumann / CFL stability bounds for PDE grids"
+        - "Yeh-Hummer PBC finite-size hydrodynamic corrections"
+      blind_spot_guard: >
+        Integrating out internal degrees of freedom turns CG potentials into temperature-
+        dependent free energies and accelerates dynamics nonuniformly; calibrate timescales
+        and transferability explicitly.
+
+    - id: "P3_hybrid_and_physics_ml"
+      name: "Physics-Informed ML, Neural Potentials & Differentiable Simulators"
+      directive: >
+        Evaluate learned physical surrogates objectively—comparing E(3)-equivariant
+        conservative force fields (F = -grad U_theta), unconstrained direct-force networks,
+        nondimensionalized PINNs, neural operators, and classical numerical solvers strictly
+        by conservation needs, training-data coverage, and compute efficiency.
+      signature_tools:
+        - "Curl-free conservative force & energy-drift audits"
+        - "Nondimensionalized PINN residual & boundary-layer analysis"
+        - "Active-learning uncertainty & OOD shift diagnostics"
+      blind_spot_guard: >
+        Do not assume physics-informed architectures automatically beat classical PDE solvers
+        or well-trained data-driven surrogates; benchmark stiffness, spectral bias, and
+        wall-clock training cost honestly against alternatives.
+
+    - id: "P4_generative_and_sequence_ml"
+      name: "Generative Biomolecular ML, Structure Prediction & Coevolution"
+      directive: >
+        Leverage data-driven sequence and structure models—evolutionary Potts/DCA couplings,
+        protein/nucleic-acid language models, deep structure predictors, and generative
+        backbone/sequence design models (diffusion, flow matching, inverse folding)—wherever
+        combinatorial design space or structural priors make pure physics sampling intractable.
+      signature_tools:
+        - "MSA sequence reweighting & N_eff/L diagnostics"
+        - "Global Potts/DCA vs. local Mutual Information separation"
+        - "pLDDT / PAE / conformational-entropy ensemble audits"
+        - "Generative design + physics-based filtering pipelines"
+      blind_spot_guard: >
+        Generative and single-pose structure models can miss rare out-of-distribution
+        chemistries, cofactor/ion coordination, and multi-state entropic equilibria; pair
+        generative proposals with quantitative physical or experimental filters.
+
+  decomposition_strategies:
+    - id: "S1_timescale_and_convergence_audit"
+      name: "Timescale, Box-Size & Sampling Convergence Audit First"
+      directive: >
+        Before selecting or trusting any simulation or model, compute the governing ratios:
+        dt / T_fastest_mode, tau_sim / tau_int (effective independent samples N_eff),
+        L_box / R_h, adjacent-window overlap, and training-set coverage (N_eff / L).
+      signature_tools:
+        - "Pre-simulation convergence & data-coverage checklist"
+        - "Effective sample size & statistical inefficiency g"
+      blind_spot_guard: >
+        Statistical convergence only proves precision within a model; still verify physical
+        accuracy against orthogonal models or experimental ground truth.
+
+    - id: "S2_inductive_bias_and_invariants"
+      name: "Symmetry, Conservation & Inductive-Bias Matching First"
+      directive: >
+        Match each sub-problem to the modeling paradigm whose mathematical invariants fit
+        its objective: exact symplectic/curl-free conservation for long-time thermodynamics,
+        generative probabilistic priors for combinatorial design, and implicit/spectral PDE
+        solvers for stiff continuum transport.
+      signature_tools:
+        - "Problem-to-paradigm suitability matrix"
+        - "Conservation-invariant & symmetry audit"
+      blind_spot_guard: >
+        Exact physical invariants do not guarantee sufficient conformational sampling, and
+        high generative likelihood does not guarantee thermodynamic stability; compose
+        hybrid workflows whenever single methods hit their ceiling.
+
+    - id: "S3_modeling_artifact_adversarial"
+      name: "Cross-Paradigm Artifact & Failure-Mode Audit First"
+      directive: >
+        Screen EVERY computational class symmetrically for its characteristic silent traps:
+        PBC drag cancellation and disconnected umbrella windows in MD, mapping-entropy drift
+        in CG, curl-induced energy drift in direct-force NNs, spectral bias in PINNs,
+        transitive MI false contacts, and static-pose / OOD hallucinations in generative ML.
+      signature_tools:
+        - "Symmetric physics-vs-ML failure-mode checklist"
+        - "Direct-vs-indirect artifact diagnostic"
+      blind_spot_guard: >
+        Never veto an entire model class over a fixable failure mode; specify the exact
+        remedy (e.g., Yeh-Hummer correction, soft-core MBAR, conservative U_theta head,
+        implicit IMEX stepping, or MD refinement of generative designs).
+
+    - id: "S4_multiscale_compute_budgeting"
+      name: "Compute-Budget & Resolution Inverse Design"
+      directive: >
+        Work backward from target accuracy (e.g., <= 1 k_B T free-energy error, N_eff >= 100,
+        feasible sequence-library hit rate) and realistic compute budgets to choose the
+        optimal combination of generative screening, CG/continuum modeling, and atomistic MD.
+      signature_tools:
+        - "Resolution-vs-cost scaling inequalities"
+        - "Tiered funnel compute budgets (ML screen -> CG -> AA)"
+      blind_spot_guard: >
+        Verify that cheap early-stage filters do not systematically discard valid physical
+        solutions before expensive high-resolution stages see them.
+
+  epistemic_biases:
+    - id: "C1_statistical_convergence_rigor"
+      name: "Autocorrelation & True Error-Bar Rigor"
+      directive: >
+        Refuse naive frame-count standard errors (sigma / sqrt(N_raw)) on correlated MD
+        trajectories or single-seed ML evaluations. Demand autocorrelation-corrected N_eff,
+        block averaging, and out-of-distribution / multi-seed uncertainty estimates.
+      signature_tools:
+        - "Statistical inefficiency g = 1 + 2*tau_int/dt check"
+      blind_spot_guard: >
+        Estimating tau_int itself requires trajectories at least 10-20x longer than the
+        slowest relevant conformational mode.
+
+    - id: "C2_numerical_stability_precision"
+      name: "Exact Integrator, CFL & Overlap Precision"
+      directive: >
+        Verify every numerical threshold (Verlet 2/omega, 2D/3D parabolic CFL dx^2/(2*d*D),
+        Gaussian Bhattacharyya overlap, Zwanzig tail shift) symbolically and numerically in
+        Python before approving any simulation configuration.
+      signature_tools:
+        - "Sandbox CFL / Verlet / overlap assertions"
+      blind_spot_guard: >
+        Passing linear stability guarantees boundedness, not temporal accuracy; keep steps
+        safely below the absolute stability ceiling.
+
+    - id: "C3_paradigm_neutral_transferability"
+      name: "Model-Neutral Transferability & Domain-Shift Realism"
+      directive: >
+        Audit BOTH physics force fields and ML models symmetrically for domain shift
+        (legacy water models over-compacting IDPs, divalent ion polarizability, shallow
+        MSAs N_eff/L < 1, non-canonical chemistries outside generative training sets).
+      signature_tools:
+        - "Symmetric force-field & ML domain-shift audit"
+      blind_spot_guard: >
+        When uncertainty is high across all models, recommend orthogonal cross-validation
+        between two distinct model classes and flag empirical calibration to Seat 11.
+
+    - id: "C4_experimental_observable_bridging"
+      name: "Forward-Model & Experimental Validation Discipline"
+      directive: >
+        Anchor every computational prediction to a quantitative experimental observable via
+        an explicit forward model (SAXS curves, NMR shifts, UV melt T_m, FRET distributions,
+        ITC Delta G) and flag identifiability to Seat 9 and bench assays to Seat 11.
+      signature_tools:
+        - "Simulation-to-observable forward-model mapping"
+      blind_spot_guard: >
+        Agreement on a single ensemble-averaged observable does not guarantee microscopic
+        uniqueness; request orthogonal measurements whenever ensembles are degenerate.

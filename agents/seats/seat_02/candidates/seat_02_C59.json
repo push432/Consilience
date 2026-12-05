@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C59",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    3,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_electrokinetic_phoretic",
+    "decomposition": "S3_adversarial_fluidics_traps",
+    "bias": "C3_asymptotic_validity_guard"
+  },
+  "labels": {
+    "paradigm": "Electrokinetics, Phoresis & Interfacial Coupling",
+    "decomposition": "Low-Re & Microfluidic-Trap First",
+    "bias": "Entry-Length & Regime-Validity Guard"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C59_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C59_prompt.md"
+}

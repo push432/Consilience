@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C38",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    2,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bioenergetics_regeneration",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C2_closed_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Bioenergetics, Cofactor Recycling & Waste Poisoning",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Closed-Compartment & Batch-Depletion Realism"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C38_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C38_prompt.md"
+}

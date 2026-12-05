@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C57",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    3,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_info_proofreading_evolution",
+    "decomposition": "S3_control_trap_adversarial",
+    "bias": "C1_low_copy_discrete_realism"
+  },
+  "labels": {
+    "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+    "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+    "bias": "Discrete Low-Copy Molecule Realism"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C57_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C57_prompt.md"
+}

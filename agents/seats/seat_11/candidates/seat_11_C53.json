@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C53",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    3,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_wetlab_execution_controls",
+    "decomposition": "S2_artifact_elimination_control_tree",
+    "bias": "C1_orthogonal_validation_discipline"
+  },
+  "labels": {
+    "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+    "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+    "bias": "Mandatory Orthogonal & Label-Free Validation"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C53_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C53_prompt.md"
+}

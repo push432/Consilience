@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C23",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    1,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_coarse_grained_multiscale",
+    "decomposition": "S2_inductive_bias_and_invariants",
+    "bias": "C3_paradigm_neutral_transferability"
+  },
+  "labels": {
+    "paradigm": "Coarse-Grained & Continuum Multiscale Simulation",
+    "decomposition": "Symmetry, Conservation & Inductive-Bias Matching First",
+    "bias": "Model-Neutral Transferability & Domain-Shift Realism"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C23_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C23_prompt.md"
+}

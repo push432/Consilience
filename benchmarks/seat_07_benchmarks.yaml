@@ -1,0 +1,532 @@
+version: "1.0"
+seat_id: "seat_07"
+seat_name: "CRNs, Control, Information & Evolutionary Dynamics"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S7_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "toggle_switch"
+      - "bistability"
+      - "pitchfork_bifurcation"
+      - "hill_cooperativity"
+    prompt: |
+      Consider the dimensionless symmetric genetic toggle switch:
+        du/dt = alpha / (1 + v^n) - u
+        dv/dt = alpha / (1 + u^n) - v
+      with dimensionless synthesis rate alpha = 10.0.
+
+      1. For monomeric repression (n = 1), prove via the Jacobian at the symmetric steady
+         state (u* = v*) why this circuit can NEVER exhibit bistability for any alpha > 0.
+      2. For dimeric cooperativity (n = 2), derive the exact critical pitchfork-bifurcation
+         threshold `alpha_crit_n2` above which bistability emerges.
+      3. At alpha = 10.0 and n = 2, compute the unstable symmetric fixed point `u_sym_n2`,
+         its positive unstable Jacobian eigenvalue `lambda1_sym`, and the exact asymmetric
+         stable steady-state coordinates `u_high_n2` and `v_low_n2` (u_high > v_low).
+      4. Explain what happens to the memory retention time of this bistable switch if the
+         physical scale of u = 1 corresponds to only ~2 molecules inside a micron synthetic
+         vesicle.
+
+      Populate `RESULTS` with float values for:
+      - `alpha_crit_n2` (dimensionless)
+      - `u_sym_n2` (dimensionless)
+      - `lambda1_sym` (dimensionless)
+      - `u_high_n2` (dimensionless)
+      - `v_low_n2` (dimensionless)
+    required_output_keys:
+      - { name: "alpha_crit_n2", units: "dimensionless", description: "Critical alpha for n=2 bistability" }
+      - { name: "u_sym_n2", units: "dimensionless", description: "Symmetric fixed point at alpha=10, n=2" }
+      - { name: "lambda1_sym", units: "dimensionless", description: "Unstable eigenvalue at (u_sym, u_sym)" }
+      - { name: "u_high_n2", units: "dimensionless", description: "High state coordinate at alpha=10, n=2" }
+      - { name: "v_low_n2", units: "dimensionless", description: "Low state coordinate at alpha=10, n=2" }
+    ground_truth:
+      governing_equations:
+        - "m = n * (u*)^n / (1 + (u*)^n); eigenvalues = -1 +/- m; bistable iff m > 1"
+        - "For n=1: m = u*/(1+u*) < 1 always -> strictly monostable"
+        - "For n=2: m=1 => u_c* = 1 => alpha_crit = 1*(1+1) = 2.0"
+        - "At alpha=10, n=2: u_sym^3 + u_sym = 10 => u_sym = 2.0; m = 8/5 = 1.6 => lambda_1 = +0.60"
+        - "Asymmetric: u*v = 1 and u + 1/u = 10 => u_high = 5 + sqrt(24) ≈ 9.899, v_low = 5 - sqrt(24) ≈ 0.101"
+      expected_dimensionless_regimes:
+        - "alpha = 10 >> alpha_c = 2 gives ~98x ON/OFF dynamic range, but low physical copy numbers (~20 ON vs. 0-1 OFF molecules) allow stochastic barrier-crossing flips."
+      key_physical_conclusions:
+        - "Cooperativity (n > 1, or equivalent ultrasensitive sequestration/molecular titration) is mathematically mandatory for bistability in mutual-repression switches."
+      known_traps:
+        - "Forgetting to subtract 1 from m when computing lambda_1 = -1 + m."
+        - "Missing the analytical u*v = 1 symmetry of the n=2 toggle switch."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Engineering dimeric DNA-binding repressors or toehold RNA switches to achieve effective n >= 2." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.94 <= float(RESULTS["alpha_crit_n2"]) <= 2.06, f"alpha_crit wrong: {RESULTS.get('alpha_crit_n2')}"
+        assert 1.94 <= float(RESULTS["u_sym_n2"]) <= 2.06, f"u_sym wrong: {RESULTS.get('u_sym_n2')}"
+        assert 0.57 <= float(RESULTS["lambda1_sym"]) <= 0.63, f"lambda1 wrong: {RESULTS.get('lambda1_sym')}"
+        assert 9.75 <= float(RESULTS["u_high_n2"]) <= 10.05, f"u_high wrong: {RESULTS.get('u_high_n2')}"
+        assert 0.095 <= float(RESULTS["v_low_n2"]) <= 0.108, f"v_low wrong: {RESULTS.get('v_low_n2')}"
+
+  - id: "S7_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "repressilator"
+      - "hopf_bifurcation"
+      - "molecular_oscillators"
+    prompt: |
+      Consider the canonical 3-node symmetric ring oscillator (1-stage Repressilator,
+      neglecting explicit mRNA delay):
+        dx_1/dt = alpha / (1 + x_3^n) - x_1
+        dx_2/dt = alpha / (1 + x_1^n) - x_2
+        dx_3/dt = alpha / (1 + x_2^n) - x_3
+
+      1. Linearize around the symmetric fixed point x*(1 + (x*)^n) = alpha, defining the
+         local repression slope magnitude m = n * (x*)^n / (1 + (x*)^n). Solve the circulant
+         characteristic equation (lambda + 1)^3 = -m^3 to derive the exact critical slope
+         `m_hopf_crit` at which the complex-conjugate eigenvalues cross the imaginary axis.
+      2. Prove why dimeric repression (n = 2) can NEVER produce sustained oscillations in
+         this 3-ODE model regardless of how large alpha is.
+      3. For trimeric cooperativity (n = 3), compute the exact Hopf bifurcation threshold
+         `alpha_crit_n3`, the angular oscillation frequency `omega_hopf`, and the
+         dimensionless oscillation period `period_hopf` = 2*pi / omega_hopf right at onset.
+      4. Explain physically why adding explicit intermediate mRNA dynamics (6 ODEs instead
+         of 3) enables sustained oscillations even at n = 2.
+
+      Populate `RESULTS` with float values for:
+      - `m_hopf_crit` (dimensionless)
+      - `alpha_crit_n3` (dimensionless)
+      - `omega_hopf` (dimensionless rad/time)
+      - `period_hopf` (dimensionless time)
+    required_output_keys:
+      - { name: "m_hopf_crit", units: "dimensionless", description: "Critical repression slope m for Hopf onset" }
+      - { name: "alpha_crit_n3", units: "dimensionless", description: "Critical synthesis rate alpha for n=3" }
+      - { name: "omega_hopf", units: "dimensionless", description: "Hopf angular frequency at onset" }
+      - { name: "period_hopf", units: "dimensionless", description: "Hopf period 2*pi/omega_hopf at onset" }
+    ground_truth:
+      governing_equations:
+        - "Eigenvalues: lambda_0 = -1 - m; lambda_{1,2} = (-1 + m/2) +/- i*(sqrt(3)/2)*m"
+        - "Hopf onset: Re(lambda) = 0 => m_hopf_crit = 2.0"
+        - "Since m = n*(x*)^n/(1+(x*)^n) < n strictly, n = 2 gives m < 2 always (damped spirals only)"
+        - "For n=3: 3*(x*)^3/(1+(x*)^3) = 2 => x_c* = 2^(1/3) ≈ 1.2599 => alpha_c = 3 * 2^(1/3) ≈ 3.7798"
+        - "At m = 2: omega_hopf = sqrt(3) ≈ 1.7321; period_hopf = 2*pi / sqrt(3) ≈ 3.6276"
+      expected_dimensionless_regimes:
+        - "3-stage negative feedback requires gain > sec(pi/3) = 2 per stage (so Hill n > 2); 6-stage (3 mRNA + 3 protein) adds phase lag so required slope drops to sec(pi/6)^2 = 4/3 < 2, making n = 2 oscillate."
+      key_physical_conclusions:
+        - "Sustained biochemical oscillation requires BOTH negative feedback AND sufficient total phase delay/nonlinearity (either n > 2 in 3 stages, explicit intermediate delay stages, or an activator-repressor positive+negative loop)."
+      known_traps:
+        - "Assuming n = 2 suffices for a 3-ODE repressilator."
+        - "Dropping the 2*pi when converting omega_hopf to period_hopf."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Matching mRNA and protein degradation rates via ClpXP tags in cell-free TX-TL." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.94 <= float(RESULTS["m_hopf_crit"]) <= 2.06, f"m_hopf wrong: {RESULTS.get('m_hopf_crit')}"
+        assert 3.68 <= float(RESULTS["alpha_crit_n3"]) <= 3.88, f"alpha_crit wrong: {RESULTS.get('alpha_crit_n3')}"
+        assert 1.68 <= float(RESULTS["omega_hopf"]) <= 1.78, f"omega_hopf wrong: {RESULTS.get('omega_hopf')}"
+        assert 3.52 <= float(RESULTS["period_hopf"]) <= 3.74, f"period_hopf wrong: {RESULTS.get('period_hopf')}"
+
+  - id: "S7_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "chemical_master_equation"
+      - "translational_bursting"
+      - "fano_factor"
+      - "copy_number_noise"
+    prompt: |
+      A constitutive gene inside a micron-sized synthetic cell follows the exact 2-stage
+      stochastic gene-expression Chemical Master Equation:
+      - Transcription: 0 -> m at rate k_m = 0.20 min^-1; mRNA decay: m -> 0 at gamma_m = 0.20 min^-1
+      - Translation: m -> m + p at rate k_p = 2.0 min^-1; protein decay: p -> 0 at gamma_p = 0.020 min^-1
+
+      1. Compute the mean steady-state protein copy number `mean_protein` and the mean
+         translational burst size `burst_size_b` = k_p / gamma_m.
+      2. Using the exact 2-stage CME variance result Fano_p = Var(p)/<p> = 1 + b / (1 + gamma_p / gamma_m),
+         compute `fano_protein` and the protein coefficient of variation `CV_protein` = sigma_p / <p>.
+      3. Contrast `CV_protein` against a naive 1-stage Poisson birth-death estimate (1/sqrt(<p>)).
+      4. To suppress noise while holding <p> = 100 proteins fixed, you raise transcription
+         10x (k_m = 2.0 min^-1) and weaken translation 10x (k_p = 0.20 min^-1). Compute the
+         new Fano factor `fano_high_tx` and explain the resulting precision-vs-energy trade-off.
+
+      Populate `RESULTS` with float values for:
+      - `mean_protein` (molecules)
+      - `burst_size_b` (proteins per mRNA)
+      - `fano_protein` (dimensionless)
+      - `CV_protein` (dimensionless)
+      - `fano_high_tx` (dimensionless)
+    required_output_keys:
+      - { name: "mean_protein", units: "molecules", description: "Steady-state mean protein count" }
+      - { name: "burst_size_b", units: "dimensionless", description: "Mean translational burst size k_p/gamma_m" }
+      - { name: "fano_protein", units: "dimensionless", description: "Exact 2-stage CME protein Fano factor" }
+      - { name: "CV_protein", units: "dimensionless", description: "Protein coefficient of variation" }
+      - { name: "fano_high_tx", units: "dimensionless", description: "Protein Fano factor under 10x higher k_m / 10x lower k_p" }
+    ground_truth:
+      governing_equations:
+        - "<m> = 1.0; b = 2.0 / 0.20 = 10.0; <p> = (0.20 * 2.0) / (0.20 * 0.020) = 100.0"
+        - "Fano_p = 1 + 10 / (1 + 0.1) = 1 + 9.0909 = 10.091 => CV_p = sqrt(10.091 / 100) ≈ 0.3177 (31.8%, >3x naive Poisson 10%)"
+        - "High-tx / low-tl (b = 1.0): Fano_high_tx = 1 + 1 / 1.1 ≈ 1.909 (CV ≈ 13.8%)"
+      expected_dimensionless_regimes:
+        - "Because <m> = 1 molecule and b = 10, every stochastic mRNA birth creates a burst of ~10 proteins, inflating variance >10x above Poisson."
+      key_physical_conclusions:
+        - "Same mean protein count can have radically different noise depending on k_m vs. k_p: high-transcription/weak-RBS minimizes CV but burns 10x more NTPs on mRNA turnover."
+      known_traps:
+        - "Assuming 100 proteins implies 10% Poisson noise (ignoring upstream mRNA bursting)."
+        - "Dropping the (1 + gamma_p/gamma_m) time-averaging denominator in Fano_p."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Evaluating NTP cost of 10x higher transcription and RBS engineering." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 97.0 <= float(RESULTS["mean_protein"]) <= 103.0, f"mean_protein wrong: {RESULTS.get('mean_protein')}"
+        assert 9.7 <= float(RESULTS["burst_size_b"]) <= 10.3, f"burst_size wrong: {RESULTS.get('burst_size_b')}"
+        assert 9.80 <= float(RESULTS["fano_protein"]) <= 10.40, f"fano_protein wrong: {RESULTS.get('fano_protein')}"
+        assert 0.308 <= float(RESULTS["CV_protein"]) <= 0.328, f"CV wrong: {RESULTS.get('CV_protein')}"
+        assert 1.85 <= float(RESULTS["fano_high_tx"]) <= 1.97, f"fano_high_tx wrong: {RESULTS.get('fano_high_tx')}"
+
+  - id: "S7_T04"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "molecular_control_theory"
+      - "antithetic_integral_feedback"
+      - "robust_perfect_adaptation"
+    prompt: |
+      An Antithetic Integral Feedback (AIF) molecular controller regulates target protein X
+      subject to external degradation/load disturbance d:
+        dZ_1/dt = mu - eta * Z_1 * Z_2 - delta * Z_1
+        dZ_2/dt = theta * X - eta * Z_1 * Z_2 - delta * Z_2
+        dX/dt   = k * Z_1 - (gamma_X + d) * X
+      Parameters: mu = 20.0 nM/min, theta = 0.40 min^-1, k = 2.0 min^-1,
+      gamma_X = 0.50 min^-1, sequestration rate eta = 1.0 nM^-1 min^-1.
+
+      1. In the ideal zero-dilution controller limit (delta = 0), derive the exact setpoint
+         `X_setpoint_nM` (in nM) and prove it achieves Robust Perfect Adaptation (RPA)
+         independent of k, gamma_X, and disturbance d.
+      2. Still at delta = 0, compute the steady-state controller level `Z1_baseline_nM` at
+         d = 0 and `Z1_disturbed_nM` after a heavy disturbance d = 1.0 min^-1 (tripling X decay).
+      3. Now include realistic controller dilution/decay delta = 0.10 min^-1 (the leaky-
+         integrator regime) under the same disturbance d = 1.0 min^-1. Solve the exact
+         nonlinear steady-state system numerically or analytically for `X_leaky_disturbed_nM`
+         (in nM).
+      4. Explain why nonzero controller decay delta breaks exact RPA and specify two design
+         levers that keep leaky steady-state tracking error below 2%.
+
+      Populate `RESULTS` with float values for:
+      - `X_setpoint_nM` (nM)
+      - `Z1_baseline_nM` (nM)
+      - `Z1_disturbed_nM` (nM)
+      - `X_leaky_disturbed_nM` (nM)
+    required_output_keys:
+      - { name: "X_setpoint_nM", units: "nM", description: "Ideal RPA setpoint mu/theta" }
+      - { name: "Z1_baseline_nM", units: "nM", description: "Ideal Z_1 at d=0" }
+      - { name: "Z1_disturbed_nM", units: "nM", description: "Ideal Z_1 at d=1.0 min^-1" }
+      - { name: "X_leaky_disturbed_nM", units: "nM", description: "Leaky steady-state X at delta=0.10, d=1.0" }
+    ground_truth:
+      governing_equations:
+        - "At delta=0: mu - theta*X* = 0 => X* = 20 / 0.40 = 50.0 nM"
+        - "Z_1* = (gamma_X + d)*X* / k => 12.5 nM (d=0), 37.5 nM (d=1.0)"
+        - "At delta=0.10, d=1.0: Z_1 = 0.75*X, Z_2 = (20 - 0.1*Z_1)/(1.0*Z_1), 0.4*X - 20 + 0.1*(Z_1 - Z_2) = 0 => X ≈ 42.22 nM"
+      expected_dimensionless_regimes:
+        - "Controller decay delta = 0.10 min^-1 causes a -15.6% steady-state droop under disturbance; exact RPA requires delta -> 0 or eta*Z_1*Z_2 >> delta*Z_1."
+      key_physical_conclusions:
+        - "Mitigating leaky-integrator droop requires (1) ultra-fast irreversible sequestration (high eta, e.g., sigma/anti-sigma or toehold RNA annihilation), (2) high actuation gain k (keeping required Z_1 small so delta*Z_1 << mu), or (3) high reference flux mu, theta."
+      known_traps:
+        - "Claiming AIF maintains exact RPA (X = 50 nM) even when Z_1 and Z_2 dilute or degrade."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Selecting high-affinity, fast-association protein/RNA sequestration pairs for high eta." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 48.5 <= float(RESULTS["X_setpoint_nM"]) <= 51.5, f"X_setpoint wrong: {RESULTS.get('X_setpoint_nM')}"
+        assert 12.0 <= float(RESULTS["Z1_baseline_nM"]) <= 13.0, f"Z1_base wrong: {RESULTS.get('Z1_baseline_nM')}"
+        assert 36.5 <= float(RESULTS["Z1_disturbed_nM"]) <= 38.5, f"Z1_dist wrong: {RESULTS.get('Z1_disturbed_nM')}"
+        assert 41.2 <= float(RESULTS["X_leaky_disturbed_nM"]) <= 43.2, f"X_leaky wrong: {RESULTS.get('X_leaky_disturbed_nM')}"
+
+  - id: "S7_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "kinetic_proofreading"
+      - "speed_accuracy_tradeoff"
+      - "dissipation_cost"
+    prompt: |
+      Consider a 1-stage Hopfield-Ninio kinetic proofreading enzyme discriminating cognate
+      substrate C from wrong substrate W (at equal concentrations [C] = [W], identical on-rate):
+      - Primary unbinding: k_{-1,C} = 1.0 s^-1, k_{-1,W} = 10.0 s^-1 (equilibrium error f_0 = 0.10).
+      - Irreversible fuel-driven activation (ES -> ES*): m = 1.0 s^-1 for both C and W.
+      - Activated discard (ES* -> E + S): l_C = 1.0 s^-1, l_W = 10.0 s^-1.
+      - Product formation (ES* -> E + P): v_p = 0.20 s^-1 for both C and W.
+
+      1. Compute the exact probability `P_prod_cognate` that an initial cognate complex EC
+         yields product before dissociating, and the exact finite-speed proofreading error
+         ratio `error_ratio` = P_prod(W) / P_prod(C).
+      2. Compute the average number of fuel molecules hydrolyzed per cognate product formed,
+         `fuel_per_cognate_product` (since every activation EC -> EC* burns 1 fuel molecule,
+         even when EC* is subsequently discarded).
+      3. Now an engineer tries to accelerate throughput 50x by increasing v_p from 0.20 s^-1
+         to 10.0 s^-1 (keeping all other rates fixed). Compute the new error ratio
+         `error_ratio_fast_vp` and explain the fundamental speed-accuracy-dissipation Pareto
+         trade-off exposed by this calculation.
+
+      Populate `RESULTS` with float values for:
+      - `P_prod_cognate` (dimensionless, 0 to 1)
+      - `error_ratio` (dimensionless)
+      - `fuel_per_cognate_product` (molecules of fuel per cognate product)
+      - `error_ratio_fast_vp` (dimensionless)
+    required_output_keys:
+      - { name: "P_prod_cognate", units: "dimensionless", description: "Cognate commitment probability" }
+      - { name: "error_ratio", units: "dimensionless", description: "Finite-speed error P_prod(W)/P_prod(C)" }
+      - { name: "fuel_per_cognate_product", units: "molecules", description: "Fuel cycles burned per cognate product" }
+      - { name: "error_ratio_fast_vp", units: "dimensionless", description: "Error ratio when v_p = 10.0 s^-1" }
+    ground_truth:
+      governing_equations:
+        - "P_prod(S) = [m / (k_{-1,S} + m)] * [v_p / (l_S + v_p)]"
+        - "P_prod(C) = (1/2) * (0.2/1.2) = 1/12 ≈ 0.08333; P_prod(W) = (1/11) * (0.2/10.2) = 1/561 ≈ 0.001783"
+        - "error_ratio = 12 / 561 ≈ 0.02139 (vs. theoretical zero-speed floor f_0^2 = 0.010)"
+        - "Fuel per cognate product = (l_C + v_p) / v_p = 1.2 / 0.2 = 6.0"
+        - "At v_p = 10.0: P_prod(C) = (1/2)*(10/11), P_prod(W) = (1/11)*(10/20) => error_ratio_fast = 0.100 (back to equilibrium f_0!)"
+      expected_dimensionless_regimes:
+        - "Proofreading accuracy requires slow commitment (v_p << l_C) so wrong complexes have time to unbind—which inevitably discards most cognate intermediates (83% discarded -> 6 fuels/product)."
+      key_physical_conclusions:
+        - "Pushing v_p >= l_W destroys the second discrimination stage completely, proving you cannot simultaneously maximize speed, accuracy, and energetic efficiency."
+      known_traps:
+        - "Reporting the ideal zero-speed bound f_0^2 = 0.010 instead of solving the finite-rate branching probabilities."
+        - "Assuming only 1 fuel is burned per cognate product."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Evaluating finite reverse rates when Delta mu_fuel is finite (not infinite)." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.080 <= float(RESULTS["P_prod_cognate"]) <= 0.087, f"P_prod_C wrong: {RESULTS.get('P_prod_cognate')}"
+        assert 0.0204 <= float(RESULTS["error_ratio"]) <= 0.0224, f"error_ratio wrong: {RESULTS.get('error_ratio')}"
+        assert 5.8 <= float(RESULTS["fuel_per_cognate_product"]) <= 6.2, f"fuel wrong: {RESULTS.get('fuel_per_cognate_product')}"
+        assert 0.095 <= float(RESULTS["error_ratio_fast_vp"]) <= 0.105, f"error_fast wrong: {RESULTS.get('error_ratio_fast_vp')}"
+
+  - id: "S7_T06"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "evolutionary_dynamics"
+      - "eigen_error_threshold"
+      - "quasispecies"
+    prompt: |
+      A bottom-up self-replicating RNA system copies a functional master genome of length L
+      nucleotides with per-base error rate mu (error-free copying probability Q = (1 - mu)^L).
+      The master sequence replicates at A_0 = 10.0 h^-1 while mutant sequences replicate at
+      average rate A_mut = 1.0 h^-1 (superiority sigma = A_0 / A_mut = 10.0). Neglect back-
+      mutations from mutants to the master sequence.
+
+      1. Compute the maximum sustainable genome length `L_max_at_1pct_nt` (in nucleotides)
+         at Eigen's error threshold (Q = 1 / sigma) for an error-prone synthetic ribozyme
+         replicase with mu = 0.010 (1% per base).
+      2. Compute the maximum tolerable per-base error rate `mu_max_for_2000nt` required to
+         sustain a 2000-nt genome at the same superiority sigma = 10.
+      3. For a short genome L = 100 nt with mu = 0.010 and sigma = 10, compute the steady-
+         state fraction of master sequences in the quasispecies,
+         `master_frac_L100` = (sigma * Q - 1) / (sigma - 1).
+      4. State Eigen's Paradox for the origin/engineering of synthetic life, and describe two
+         evolutionary architectures (e.g., transient compartmentalization in protocells,
+         segmented genomes, or error-correcting hypercycles) that circumvent it.
+
+      Populate `RESULTS` with float values for:
+      - `L_max_at_1pct_nt` (nucleotides)
+      - `mu_max_for_2000nt` (dimensionless error rate per base)
+      - `master_frac_L100` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "L_max_at_1pct_nt", units: "nt", description: "Max genome length at 1% error rate" }
+      - { name: "mu_max_for_2000nt", units: "dimensionless", description: "Max error rate for 2000-nt genome" }
+      - { name: "master_frac_L100", units: "dimensionless", description: "Equilibrium master sequence fraction at L=100" }
+    ground_truth:
+      governing_equations:
+        - "Q = (1 - mu)^L > 1/sigma => L_max = ln(10) / (-ln(0.99)) ≈ 229.1 nt (or ln(10)/0.01 ≈ 230.3 nt)"
+        - "mu_max = 1 - 10^(-1/2000) ≈ ln(10)/2000 ≈ 1.1513e-3"
+        - "At L=100, mu=0.01: Q = 0.99^100 ≈ 0.3660 => x_0* = (3.660 - 1)/9 ≈ 0.2956"
+      expected_dimensionless_regimes:
+        - "At 1% error rate, information melts completely above ~230 nt—shorter than most complex catalytic ribozymes—creating Eigen's Paradox."
+      key_physical_conclusions:
+        - "Eigen's Paradox: without proofreading enzymes you cannot maintain a long genome, but without a long genome you cannot encode proofreading enzymes. Transient compartmentalization in vesicles/droplets enforces group selection against fast-replicating parasitic mutants."
+      known_traps:
+        - "Using log10(sigma) = 1 instead of ln(sigma) = 2.303."
+        - "Assuming master fraction equals Q (0.366) instead of (sigma*Q - 1)/(sigma - 1) (0.296)."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Droplet/GUV microfluidic compartmentalization for in vitro evolution cycles." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 224.0 <= float(RESULTS["L_max_at_1pct_nt"]) <= 236.0, f"L_max wrong: {RESULTS.get('L_max_at_1pct_nt')}"
+        assert 1.11e-3 <= float(RESULTS["mu_max_for_2000nt"]) <= 1.20e-3, f"mu_max wrong: {RESULTS.get('mu_max_for_2000nt')}"
+        assert 0.285 <= float(RESULTS["master_frac_L100"]) <= 0.308, f"master_frac wrong: {RESULTS.get('master_frac_L100')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S7_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "molecular_information_theory"
+      - "shannon_channel_capacity"
+      - "receptor_noise"
+    prompt: |
+      A synthetic cell senses an external ligand concentration c via N independent equilibrium
+      surface receptors, each bound with probability p(c) = c / (c + K_d). The readout is the
+      bound receptor count n ~ Binomial(N, p) with mean mu(p) = N*p and standard deviation
+      sigma(p) = sqrt(N * p * (1 - p)).
+
+      1. Using the small-noise Gaussian/Fisher-information channel capacity formula:
+           C = log2( (1 / sqrt(2 * pi * e)) * integral_0^1 (|d(mu)/dp| / sigma(p)) dp )
+         evaluate the integral analytically and compute the channel capacity (in bits) for
+         N = 100 receptors (`capacity_N100_bits`) and for N = 10,000 receptors
+         (`capacity_N10000_bits`), plus the effective number of distinguishable states 2^C
+         at N = 100 (`distinguishable_states_100`).
+      2. Separately, a downstream 1-bit threshold switch converts the receptor state into a
+         binary ON/OFF output with symmetric bit-flip error probability eps = 0.10 (Binary
+         Symmetric Channel). Compute its exact Shannon channel capacity `C_bsc_bits` (in bits).
+      3. Explain why spending 100x more protein mass on receptors (100 -> 10,000) only adds
+         ~3.32 bits of capacity, and how temporal integration (averaging over M correlation
+         times) improves sensing without building more receptors.
+
+      Populate `RESULTS` with float values for:
+      - `capacity_N100_bits` (bits)
+      - `capacity_N10000_bits` (bits)
+      - `distinguishable_states_100` (dimensionless)
+      - `C_bsc_bits` (bits)
+    required_output_keys:
+      - { name: "capacity_N100_bits", units: "bits", description: "Channel capacity for N=100 receptors" }
+      - { name: "capacity_N10000_bits", units: "bits", description: "Channel capacity for N=10000 receptors" }
+      - { name: "distinguishable_states_100", units: "dimensionless", description: "2^C distinguishable states for N=100" }
+      - { name: "C_bsc_bits", units: "bits", description: "Binary symmetric channel capacity at eps=0.10" }
+    ground_truth:
+      governing_equations:
+        - "integral_0^1 dp / sqrt(p*(1-p)) = pi => Z = pi * sqrt(N)"
+        - "C = 0.5 * log2(pi * N / (2 * e))"
+        - "N=100: C ≈ 2.9263 bits (2^C ≈ 7.60 states); N=10000: C ≈ 6.2483 bits"
+        - "BSC(0.10): C_bsc = 1 + 0.1*log2(0.1) + 0.9*log2(0.9) ≈ 0.5310 bits"
+      expected_dimensionless_regimes:
+        - "Channel capacity grows only logarithmically with receptor count (0.5 bits per doubling of N); a 10% binary error rate cuts 1-bit capacity nearly in half (0.53 bits)."
+      key_physical_conclusions:
+        - "Logarithmic scaling explains why biological signaling cascades often transmit only 1-3 bits instantaneously and rely on dynamic/temporal integration or multiplexing to encode richer information."
+      known_traps:
+        - "Using natural log (nats) instead of log2 (bits)."
+        - "Missing the sqrt(2*pi*e) Gaussian differential-entropy denominator."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Comparing intrinsic receptor-occupancy noise against external Berg-Purcell ligand-diffusion noise." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.84 <= float(RESULTS["capacity_N100_bits"]) <= 3.01, f"C_100 wrong: {RESULTS.get('capacity_N100_bits')}"
+        assert 6.12 <= float(RESULTS["capacity_N10000_bits"]) <= 6.38, f"C_10000 wrong: {RESULTS.get('capacity_N10000_bits')}"
+        assert 7.35 <= float(RESULTS["distinguishable_states_100"]) <= 7.85, f"states wrong: {RESULTS.get('distinguishable_states_100')}"
+        assert 0.515 <= float(RESULTS["C_bsc_bits"]) <= 0.548, f"C_bsc wrong: {RESULTS.get('C_bsc_bits')}"
+
+  - id: "S7_H02"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "retroactivity"
+      - "modularity_breakdown"
+      - "bandwidth_attenuation"
+    prompt: |
+      An upstream signaling protein X is synthesized at time-varying rate k(t) and degraded
+      at rate delta = 0.10 min^-1 (unloaded response time tau_0 = 1 / delta = 10.0 min).
+      When X is connected to a downstream gene module containing p_T = 200.0 nM of DNA
+      binding sites D with rapid-equilibrium dissociation constant K_d = 10.0 nM
+      (C = p_T * X / (K_d + X), assuming bound complex C is protected from degradation),
+      total conservation gives (1 + R(X)) * dX/dt = k(t) - delta * X, where retroactivity
+      is R(X) = dC/dX = p_T * K_d / (K_d + X)^2.
+
+      1. Evaluate the retroactivity `retroactivity_R` and the loaded linearized response
+         time `tau_eff_min` = tau_0 * (1 + R) (in min) around operating point X = 10.0 nM.
+      2. Suppose k(t) oscillates sinusoidally at angular frequency omega = 0.20 rad/min.
+         Using the linearized first-order transfer function |H(i*omega)| = 1 / sqrt(1 + (omega*tau)^2),
+         compute the loaded-to-unloaded amplitude transmission ratio `amp_ratio_loaded` =
+         |H_loaded(omega)| / |H_unloaded(omega)|.
+      3. Explain why this downstream load causes an >80% collapse in dynamic oscillation
+         amplitude even though the DC steady-state level X_ss = k_0 / delta is completely
+         unchanged, and describe the standard molecular "insulator" architecture (fast
+         covalent modification cycle) that restores modularity.
+
+      Populate `RESULTS` with float values for:
+      - `retroactivity_R` (dimensionless)
+      - `tau_eff_min` (min)
+      - `amp_ratio_loaded` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "retroactivity_R", units: "dimensionless", description: "Downstream retroactivity dC/dX at X=10 nM" }
+      - { name: "tau_eff_min", units: "min", description: "Loaded linearized response time" }
+      - { name: "amp_ratio_loaded", units: "dimensionless", description: "Loaded/unloaded oscillation amplitude ratio" }
+    ground_truth:
+      governing_equations:
+        - "R(10) = (200 * 10) / (10 + 10)^2 = 5.0"
+        - "tau_eff = 10.0 * (1 + 5.0) = 60.0 min (6x slower)"
+        - "Unloaded |H| = 1/sqrt(1 + 4) = 1/sqrt(5); Loaded |H| = 1/sqrt(1 + 144) = 1/sqrt(145) => ratio = sqrt(5/145) ≈ 0.1857"
+      expected_dimensionless_regimes:
+        - "p_T / K_d = 20 >> 1: downstream promoter sites act as a massive molecular capacitor, low-pass filtering fast upstream signals by >5x."
+      key_physical_conclusions:
+        - "DC steady-state tests hide retroactivity when bound complexes don't degrade; dynamic/oscillatory signals reveal severe loading. Inserting a fast, high-flux enzymatic phosphorylation/dephosphorylation cycle (insulator) buffers upstream X from downstream load."
+      known_traps:
+        - "Forgetting the +1 in (1 + R(X)) when computing tau_eff."
+        - "Assuming unchanged DC steady state implies unchanged dynamic bandwidth."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Evaluating ATP cost of running a fast phosphorylation insulator cycle." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 4.85 <= float(RESULTS["retroactivity_R"]) <= 5.15, f"R wrong: {RESULTS.get('retroactivity_R')}"
+        assert 58.0 <= float(RESULTS["tau_eff_min"]) <= 62.0, f"tau_eff wrong: {RESULTS.get('tau_eff_min')}"
+        assert 0.178 <= float(RESULTS["amp_ratio_loaded"]) <= 0.194, f"amp_ratio wrong: {RESULTS.get('amp_ratio_loaded')}"
+
+  - id: "S7_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "in_vitro_evolution"
+      - "selex_enrichment"
+      - "background_retention_limit"
+    prompt: |
+      You are running in vitro selection (SELEX) to isolate a rare RNA aptamer
+      (initial frequency f_0 = 1.0e-9, target K_d_apt = 10.0 nM) from a random background
+      library (average nonspecific K_d_bg = 100.0 uM = 1.0e5 nM). Each round incubates the
+      library with excess immobilized target at effective concentration [T] = 100.0 nM.
+      Due to imperfect washing, a fixed fraction b_stick = 0.010 (1.0%) of all unbound
+      molecules sticks nonspecifically to the beads/filter each round, so total per-round
+      survival probability for species i is:
+        p_i = f_bound_i + (1 - f_bound_i) * b_stick,   where f_bound_i = [T] / (K_d_i + [T]).
+
+      1. Compute the per-round survival probabilities `p_apt` and `p_bg`, and the true
+         per-round enrichment factor `enrichment_factor` = p_apt / p_bg.
+      2. Assuming unbiased PCR amplification between rounds, compute the continuous number
+         of rounds `rounds_to_50pct` needed for the aptamer to reach 50% of the library
+         (odds ratio f_r / (1 - f_r) = 1).
+      3. Explain why 1% nonspecific bead sticking slashes enrichment by >10x relative to
+         specific binding alone (~910x -> ~83x), and diagnose what happens if a short
+         non-binding PCR parasite amplifies just 1.5x faster per round than the aptamer
+         (or if [T] is set too high, e.g., 10 uM).
+
+      Populate `RESULTS` with float values for:
+      - `p_apt` (dimensionless, 0 to 1)
+      - `p_bg` (dimensionless, 0 to 1)
+      - `enrichment_factor` (dimensionless)
+      - `rounds_to_50pct` (rounds)
+    required_output_keys:
+      - { name: "p_apt", units: "dimensionless", description: "Aptamer per-round survival probability" }
+      - { name: "p_bg", units: "dimensionless", description: "Background per-round survival probability" }
+      - { name: "enrichment_factor", units: "dimensionless", description: "True per-round enrichment p_apt / p_bg" }
+      - { name: "rounds_to_50pct", units: "rounds", description: "Rounds needed to reach 50% aptamer frequency" }
+    ground_truth:
+      governing_equations:
+        - "f_bound_apt = 100/110 ≈ 0.9091 => p_apt = 0.9091 + 0.0909*0.01 = 0.9100"
+        - "f_bound_bg = 100/100100 ≈ 0.000999 => p_bg ≈ 0.010989"
+        - "E = 0.9100 / 0.010989 ≈ 82.81"
+        - "r = ln(10^9) / ln(82.81) ≈ 4.692 rounds (5 full rounds)"
+      expected_dimensionless_regimes:
+        - "Because b_stick = 0.01 >> f_bound_bg = 0.001, nonspecific bead sticking—NOT background K_d—completely sets the selection enrichment ceiling."
+      key_physical_conclusions:
+        - "Counter-selection against bare beads, stringent passivation (Seat 4), and lowering [T] across rounds are essential; if [T] is too high, weak binders saturate too and enrichment collapses; if PCR bias favors a sticky parasite across too many cycles, the parasite sweeps the pool."
+      known_traps:
+        - "Computing enrichment as K_d_bg / K_d_apt = 10,000 or ignoring b_stick."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Passivating beads/surfaces to reduce b_stick by 10-100x." }
+        - { target_seat_id: "seat_11", reason: "Monitoring library convergence via qPCR/HTS and avoiding PCR over-amplification." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.895 <= float(RESULTS["p_apt"]) <= 0.925, f"p_apt wrong: {RESULTS.get('p_apt')}"
+        assert 0.0105 <= float(RESULTS["p_bg"]) <= 0.0115, f"p_bg wrong: {RESULTS.get('p_bg')}"
+        assert 80.0 <= float(RESULTS["enrichment_factor"]) <= 85.5, f"E wrong: {RESULTS.get('enrichment_factor')}"
+        assert 4.55 <= float(RESULTS["rounds_to_50pct"]) <= 4.85, f"rounds wrong: {RESULTS.get('rounds_to_50pct')}"

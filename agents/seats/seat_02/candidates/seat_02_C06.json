@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C06",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C2_long_range_hydrodynamic_awareness"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Long-Range Hydrodynamic & Wall-Coupling Vigilance"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C06_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C06_prompt.md"
+}

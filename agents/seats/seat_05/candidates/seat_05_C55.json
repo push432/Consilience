@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C55",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    3,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_protein_and_biomaterial_grammar",
+    "decomposition": "S2_thermo_vs_kinetic_control",
+    "bias": "C3_molecular_mechanism_fidelity"
+  },
+  "labels": {
+    "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+    "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+    "bias": "Atomistic Interaction-Mechanism Fidelity"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C55_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C55_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C10",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    0,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_photophysics_microscopy_metrology",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C2_exact_metrology_units_and_prefactors"
+  },
+  "labels": {
+    "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C10_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C10_prompt.md"
+}

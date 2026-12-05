@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C33",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    2,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_polymer_brush_adsorption",
+    "decomposition": "S1_lengthscale_screening_audit",
+    "bias": "C1_multivalent_ionic_rigor"
+  },
+  "labels": {
+    "paradigm": "Polymer Brushes, Passivation & Adsorption Thermodynamics",
+    "decomposition": "Interfacial Lengthscale & S/V Audit First",
+    "bias": "Exact Ionic Strength & Multivalent Ion Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C33_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C33_prompt.md"
+}

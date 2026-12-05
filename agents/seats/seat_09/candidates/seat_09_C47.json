@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C47",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    2,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bayesian_uq_identifiability",
+    "decomposition": "S4_optimal_experiment_inverse",
+    "bias": "C3_hierarchical_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Bayesian Inference, Fisher Information & Identifiability",
+    "decomposition": "Inverse Experimental Sizing & Resource Allocation",
+    "bias": "Batch-Variance & Pseudoreplication Realism"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C47_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C47_prompt.md"
+}

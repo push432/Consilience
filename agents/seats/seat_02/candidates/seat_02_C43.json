@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C43",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S3_adversarial_fluidics_traps",
+    "bias": "C3_asymptotic_validity_guard"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Low-Re & Microfluidic-Trap First",
+    "bias": "Entry-Length & Regime-Validity Guard"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C43_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C43_prompt.md"
+}

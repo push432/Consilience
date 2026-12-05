@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C60",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    3,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_protein_and_biomaterial_grammar",
+    "decomposition": "S3_chemical_trap_adversarial",
+    "bias": "C4_analytical_verification_link"
+  },
+  "labels": {
+    "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+    "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+    "bias": "Chemical Identity & Yield Verification Awareness"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C60_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C60_prompt.md"
+}

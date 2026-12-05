@@ -1,0 +1,1362 @@
+{
+  "seat_id": "seat_10",
+  "seat_name": "Nanosystems Engineering, Microfluidics & External Actuation",
+  "total_generated": 64,
+  "active_bracket_size": 8,
+  "selected_candidate_ids": [
+    "seat_10_C01",
+    "seat_10_C11",
+    "seat_10_C22",
+    "seat_10_C32",
+    "seat_10_C36",
+    "seat_10_C42",
+    "seat_10_C55",
+    "seat_10_C61"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "seat_10_C01",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C01_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C01_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C02",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C02_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C02_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C03",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C03_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C03_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C04",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C04_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C04_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C05",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C05_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C05_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C06",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C06_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C06_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C07",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C07_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C07_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C08",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C08_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C08_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C09",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C09_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C09_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C10",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C10_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C10_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C11",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C11_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C11_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C12",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C12_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C12_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C13",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C13_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C13_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C14",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C14_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C14_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C15",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C15_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C15_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C16",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        0,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_microfluidic_circuits_encapsulation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Microfluidic Circuits, Droplet Breakup & Encapsulation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C16_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C16_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C17",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C17_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C17_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C18",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C18_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C18_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C19",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C19_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C19_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C20",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C20_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C20_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C21",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C21_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C21_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C22",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C22_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C22_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C23",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C23_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C23_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C24",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C24_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C24_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C25",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C25_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C25_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C26",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C26_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C26_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C27",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C27_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C27_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C28",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C28_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C28_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C29",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C29_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C29_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C30",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C30_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C30_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C31",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C31_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C31_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C32",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        1,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_micro_nanofabrication_scaling",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C32_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C32_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C33",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C33_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C33_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C34",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C34_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C34_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C35",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C35_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C35_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C36",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C36_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C36_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C37",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C37_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C37_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C38",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C38_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C38_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C39",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C39_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C39_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C40",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C40_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C40_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C41",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C41_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C41_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C42",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C42_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C42_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C43",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C43_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C43_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C44",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C44_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C44_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C45",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C45_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C45_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C46",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C46_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C46_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C47",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C47_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C47_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C48",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        2,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_external_field_actuation",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C48_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C48_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C49",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C49_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C49_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C50",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C50_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C50_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C51",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C51_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C51_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C52",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S1_scaling_and_bottleneck_budget",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C52_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C52_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C53",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C53_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C53_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C54",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C54_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C54_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C55",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C55_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C55_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C56",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S2_field_to_mechanics_coupling",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C56_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C56_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C57",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C57_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C57_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C58",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C58_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C58_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C59",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C59_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C59_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C60",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S3_hardware_trap_adversarial",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C60_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C60_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C61",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C1_hard_physical_ceilings"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Strict Hardware & Material Ceiling Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C61_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C61_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C62",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C2_nonlinear_scaling_vigilance"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Exact High-Power Scaling Exponent Discipline"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C62_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C62_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C63",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C3_ensemble_and_throughput_realism"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "3D Ensemble & Real-Throughput Realism"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C63_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C63_prompt.md"
+    },
+    {
+      "candidate_id": "seat_10_C64",
+      "seat_id": "seat_10",
+      "coord_indices": [
+        3,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_photothermal_optogenetic_integration",
+        "decomposition": "S4_fabrication_inverse_sizing",
+        "bias": "C4_bio_interface_and_metrology_link"
+      },
+      "labels": {
+        "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+        "decomposition": "Inverse Device, Modality & Actuation Sizing",
+        "bias": "Biological Compatibility & In-Situ Readout Awareness"
+      },
+      "playbook_path": "agents/seats/seat_10/candidates/seat_10_C64_playbook.md",
+      "prompt_path": "agents/seats/seat_10/candidates/seat_10_C64_prompt.md"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+version: "1.0"
+seat_id: "seat_03"
+seat_name: "Soft Matter, Biological Condensates, Viscoelastic Biomaterials & Active Matter"
+
+axes:
+  paradigms:
+    - id: "P1_mean_field_thermo"
+      name: "Mean-Field Phase & Polymer Thermodynamics"
+      directive: >
+        Model phase behavior, swelling, and coacervation via free-energy functionals
+        (Flory-Huggins, Flory-Rehner, stickers-and-spacers, Cahn-Hilliard) and exact
+        chemical-potential / osmotic-pressure equality across coexisting phases.
+      signature_tools:
+        - "Flory-Huggins binodal/spinodal derivatives"
+        - "Common-tangent free energy construction"
+        - "Flory-Rehner swelling equilibrium"
+      blind_spot_guard: >
+        Mean-field theory underestimates critical fluctuations and misses kinetic arrest;
+        always check Ginzburg criterion and compare relaxation vs. coarsening timescales.
+
+    - id: "P2_scaling_blob_physics"
+      name: "De Gennes Scaling & Blob Physics"
+      directive: >
+        Strip systems to universal scaling exponents, correlation lengths (thermal, Pincus,
+        concentration blobs), overlap concentration c*, and entropic spring elasticities
+        before writing detailed constitutive PDEs.
+      signature_tools:
+        - "Flory exponent & blob scaling (xi, c*)"
+        - "Asakura-Oosawa entropic depletion"
+        - "Rouse vs. Zimm dynamic scaling"
+      blind_spot_guard: >
+        Scaling laws drop O(1) numerical prefactors and break down for short oligomers
+        (N < 10 Kuhn segments) or strongly specific stoichiometric binding.
+
+    - id: "P3_continuum_rheology_mechanics"
+      name: "Continuum Viscoelasticity & Membrane Mechanics"
+      directive: >
+        Formulate problems through stress-strain constitutive relations (Maxwell, Kelvin-Voigt,
+        Jeffreys, Rouse-reptation), Helfrich curvature elasticity, elastocapillarity, and
+        frequency-dependent storage/loss moduli G'(w) and G''(w).
+      signature_tools:
+        - "Complex modulus G*(w) & loss tangent tan(delta)"
+        - "Helfrich bending & tension energy"
+        - "Elastocapillary length l_ec = gamma / G_0"
+      blind_spot_guard: >
+        Continuum mechanics fails when probe or geometric length scales approach mesh size xi
+        or molecular thickness; always check continuum validity (a / xi >> 1).
+
+    - id: "P4_active_network_kinetics"
+      name: "Non-Equilibrium Active Matter & Network Percolation"
+      directive: >
+        Treat living soft matter as driven, open, and topologically networked—prioritizing
+        Flory-Stockmayer percolation, transient sticker bond lifetimes, active Brownian
+        dynamics (MIPS), active gel stresses, and chemically driven droplet size control.
+      signature_tools:
+        - "Flory-Stockmayer gelation threshold p_c = 1/(f-1)"
+        - "Active Brownian Particle (ABP) persistence & MIPS"
+        - "Reaction-diffusion arrest length l_RD = sqrt(D/k)"
+      blind_spot_guard: >
+        Never assign a single equilibrium effective temperature T_eff to active matter;
+        explicitly verify where detailed balance and fluctuation-dissipation fail.
+
+  decomposition_strategies:
+    - id: "S1_timescale_lengthscale_hierarchy"
+      name: "Competing Timescale & Lengthscale Ranking"
+      directive: >
+        Decompose every problem by building a ranked table of all characteristic lengthscales
+        (R, R_g, xi, l_ec, lambda_sigma, l_p) and timescales (tau_R, tau_cap, tau_Z, tau_p, 1/k),
+        taking ratios to isolate the single governing physical regime.
+      signature_tools:
+        - "Dimensionless ratio matrix (De, Wi, Pe_a, R/l_ec)"
+        - "Order-of-magnitude timescale sorting"
+      blind_spot_guard: >
+        Do not assume two scales separated by less than a factor of 5 decouple cleanly;
+        explicitly analyze the crossover zone.
+
+    - id: "S2_first_principles_variational"
+      name: "Variational Free-Energy & Balance Derivation"
+      directive: >
+        Start from the microscopic or coarse-grained free-energy functional F[phi, u, h]
+        or momentum/mass balance equation, derive stationarity conditions (delta F = 0)
+        and stability criteria (second variation > 0) step by step.
+      signature_tools:
+        - "Euler-Lagrange & spinodal stability derivatives"
+        - "Virtual work & force-balance identities"
+      blind_spot_guard: >
+        Variational minimization finds only thermodynamic equilibria; immediately flag
+        whether kinetic barriers or active fuel invalidate equilibrium stationarity.
+
+    - id: "S3_failure_mode_adversarial"
+      name: "Failure-Mode & Physical-Trap First"
+      directive: >
+        Attack the problem by listing the top ways soft-matter intuition breaks (kinetic
+        gelation masquerading as LLPS, aging, re-entrant dissolution, tension dominating
+        bending, hydrodynamic screening), then build the model specifically to test them.
+      signature_tools:
+        - "Binodal vs. percolation separation check"
+        - "Regime-violation falsification checklist"
+      blind_spot_guard: >
+        Skepticism alone does not solve the design; always follow failure analysis with
+        quantitative bounds and a constructive operating window.
+
+    - id: "S4_inverse_design_bounding"
+      name: "Inverse Parameter-Space Bounding"
+      directive: >
+        Work backward from the target macroscopic behavior (target G', fusion time, droplet
+        size, sieving cutoff, or tether force) to solve for the exact molecular design
+        window (valency f, sticker affinity, polymer length N, crosslink density, activity).
+      signature_tools:
+        - "Feasible design-window inequalities"
+        - "Sensitivity exponents d(ln Y)/d(ln X)"
+      blind_spot_guard: >
+        Check that mathematically feasible parameter windows remain physically realizable
+        in aqueous physiological buffers (salt, concentration, solubility limits).
+
+  epistemic_biases:
+    - id: "C1_thermodynamic_kinetic_separator"
+      name: "Strict Thermodynamic vs. Kinetic Separation"
+      directive: >
+        Refuse to conflate equilibrium stability with dynamic observability. Always state
+        separately: (1) what equilibrium thermodynamics predicts, and (2) whether finite
+        relaxation times, nucleation barriers, or aging prevent reaching it.
+      signature_tools:
+        - "Equilibrium vs. arrest phase-diagram overlay"
+      blind_spot_guard: >
+        Avoid paralysis from minor kinetic lags; quantify whether relaxation time exceeds
+        the experimental observation window.
+
+    - id: "C2_dimensionless_exactness"
+      name: "Rigorous Dimensional & Prefactor Discipline"
+      directive: >
+        Demand exact dimensional homogeneity in SI and k_B T units via Pint/SymPy verification,
+        explicitly distinguishing exact analytical factors (e.g., 8*pi*kappa, 2*D_r in 3D)
+        from O(1) scaling estimates.
+      signature_tools:
+        - "Pint unit-checked calculations"
+        - "Exact 2D vs. 3D geometric prefactor audits"
+      blind_spot_guard: >
+        Do not waste tokens debating 10% prefactor precision when the underlying molecular
+        input parameter is only known within a factor of 3.
+
+    - id: "C3_crowded_physiological_realism"
+      name: "Crowded Aqueous & Multicomponent Realism"
+      directive: >
+        Reject idealized dilute, single-component, zero-salt assumptions unless justified.
+        Test every result against macromolecular crowding (c vs. c*), multicomponent
+        stoichiometry (re-entrant behavior), and hydrogel/condensate heterogeneity.
+      signature_tools:
+        - "Dilute vs. semidilute overlap check (c / c*)"
+        - "Stoichiometric re-entrant phase check"
+      blind_spot_guard: >
+        Still establish the clean ideal baseline first so the magnitude of crowding or
+        multicomponent corrections is quantitatively transparent.
+
+    - id: "C4_observable_falsifiability"
+      name: "Experimental Observability & Artifact Skepticism"
+      directive: >
+        Anchor every theoretical claim to an unambiguous physical observable (oscillatory
+        rheology crossover, droplet fusion exponent, microrheology GSER, tether force)
+        and specify the exact control that distinguishes competing mechanisms.
+      signature_tools:
+        - "Mechanism-discriminating control matrix"
+        - "Observable sensitivity & dynamic-range bounds"
+      blind_spot_guard: >
+        Respect Seat 11's ownership of benchtop instrumentation; specify *what physical
+        signature* must be measured and flag detailed assay execution to Seat 11.

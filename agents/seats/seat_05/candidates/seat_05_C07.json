@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C07",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    0,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_physical_organic_kinetics",
+    "decomposition": "S2_thermo_vs_kinetic_control",
+    "bias": "C3_molecular_mechanism_fidelity"
+  },
+  "labels": {
+    "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+    "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+    "bias": "Atomistic Interaction-Mechanism Fidelity"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C07_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C07_prompt.md"
+}

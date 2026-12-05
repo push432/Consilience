@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C23",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    1,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_dimensionless_scaling_transport",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C3_asymptotic_validity_guard"
+  },
+  "labels": {
+    "paradigm": "Dimensionless Transport & Boundary-Layer Scaling",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Entry-Length & Regime-Validity Guard"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C23_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C23_prompt.md"
+}

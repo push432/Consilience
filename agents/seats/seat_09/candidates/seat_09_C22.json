@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C22",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    1,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_asymptotics_perturbation",
+    "decomposition": "S2_identifiability_and_fim_audit",
+    "bias": "C2_effect_size_over_pvalues"
+  },
+  "labels": {
+    "paradigm": "Asymptotic Analysis & Singular Perturbation Theory",
+    "decomposition": "Parameter Identifiability & Information-Matrix Audit First",
+    "bias": "Effect-Size, Uncertainty Interval & Base-Rate Calibration"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C22_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C22_prompt.md"
+}

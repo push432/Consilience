@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C12",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S3_control_trap_adversarial",
+    "bias": "C4_speed_accuracy_energy_pareto"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+    "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C12_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C12_prompt.md"
+}

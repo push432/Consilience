@@ -1,0 +1,562 @@
+version: "1.0"
+seat_id: "seat_11"
+seat_name: "Wet-Lab Execution, Photophysics & Analytical Metrology"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S11_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "uv_vis_spectroscopy"
+      - "beer_lambert"
+      - "inner_filter_effect"
+      - "spectrophotometer_qc"
+    prompt: |
+      Part A (UV-Vis RNA Quantification & Spectrometer Saturation):
+      You purify a 100-nt single-stranded RNA construct (MW = 33.0 kDa, molar extinction
+      coefficient at 260 nm eps_260 = 1.00e6 M^-1 cm^-1). A 10-fold diluted aliquot measured
+      in a standard l = 1.00 cm quartz cuvette reads A_260 = 0.800.
+      1. Compute the undiluted stock molar concentration `stock_conc_uM` (in uM) and stock
+         mass concentration `stock_conc_ng_uL` (in ng/uL).
+      2. Compute the fraction of incident light transmitted through the cuvette at A = 0.800
+         (`trans_at_A08`) vs. if you attempted to read an undiluted high-concentration sample
+         at A = 3.00 (0.1% transmission), explaining why standard cuvette spectrometers fail
+         above A ~ 1.5-2.0 (stray-light floor) and how a microvolume spectrophotometer avoids this by dynamically
+         shortening optical pathlength.
+
+      Part B (Fluorescence Primary Inner-Filter Trap):
+      In a plate-reader / cuvette fluorometry assay (l = 1.0 cm, center-of-cuvette readout),
+      an overly concentrated fluorophore produces absorbance A_ex = 1.00 at the excitation
+      wavelength (neglect emission self-absorption).
+      3. Using the standard primary inner-filter correction factor F_obs / F_true = 10^(-A_ex / 2),
+         compute the fractional fluorescence signal surviving attenuation (`inner_filter_atten`).
+      4. State the practical absorbance ceiling (A_ex < 0.05-0.10) needed for linear
+         fluorescence calibration, and explain what A260/A280 (~2.0) and A260/A230 (~2.0-2.2)
+         ratios diagnose after RNA column purification.
+
+      Populate `RESULTS` with float values for:
+      - `stock_conc_uM` (uM)
+      - `stock_conc_ng_uL` (ng/uL)
+      - `trans_at_A08` (dimensionless, 0 to 1)
+      - `inner_filter_atten` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "stock_conc_uM", units: "uM", description: "Undiluted RNA stock molar concentration" }
+      - { name: "stock_conc_ng_uL", units: "ng/uL", description: "Undiluted RNA stock mass concentration" }
+      - { name: "trans_at_A08", units: "dimensionless", description: "Optical transmittance 10^(-0.8)" }
+      - { name: "inner_filter_atten", units: "dimensionless", description: "Primary inner-filter survival 10^(-0.5)" }
+    ground_truth:
+      governing_equations:
+        - "c_dil = 0.800 / 1.0e6 = 0.80 uM => c_stock = 8.00 uM"
+        - "Mass conc = 8.0e-6 mol/L * 33000 g/mol = 0.264 g/L = 264.0 ng/uL"
+        - "T(0.8) = 10^(-0.8) ≈ 0.1585; F_obs / F_true = 10^(-0.5) ≈ 0.3162 (68.4% signal lost!)"
+      expected_dimensionless_regimes:
+        - "At A_ex = 1.0, excitation light decays strongly before reaching the cuvette center, making fluorescence bend downward nonlinearly (faking quenching or saturation)."
+      key_physical_conclusions:
+        - "Low A260/A280 (<1.8) signals protein or phenol contamination; low A260/A230 (<1.8) signals guanidinium salt, EDTA, or carbohydrate carryover from silica spin-column or solid-phase purification."
+      known_traps:
+        - "Using e^(-A) instead of 10^(-A) for optical absorbance transmittance."
+        - "Forgetting the 10-fold dilution factor when reporting stock concentration."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Accounting for hypochromicity differences between folded dsRNA/origami and denatured ssRNA when using eps_260." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 7.75 <= float(RESULTS["stock_conc_uM"]) <= 8.25, f"stock_uM wrong: {RESULTS.get('stock_conc_uM')}"
+        assert 256.0 <= float(RESULTS["stock_conc_ng_uL"]) <= 272.0, f"stock_ng wrong: {RESULTS.get('stock_conc_ng_uL')}"
+        assert 0.153 <= float(RESULTS["trans_at_A08"]) <= 0.164, f"trans wrong: {RESULTS.get('trans_at_A08')}"
+        assert 0.306 <= float(RESULTS["inner_filter_atten"]) <= 0.326, f"inner_filter wrong: {RESULTS.get('inner_filter_atten')}"
+
+  - id: "S11_T02"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "fret_spectroscopy"
+      - "photophysics"
+      - "dipole_orientation_kappa2"
+    prompt: |
+      A single-molecule FRET conformational biosensor uses a Cy3/Cy5 donor-acceptor pair with
+      Forster radius R_0 = 5.40 nm (computed under dynamic isotropic dipole averaging
+      kappa^2 = 2/3) and unquenched donor fluorescence lifetime tau_D0 = 2.50 ns.
+
+      1. Compute the FRET efficiency E = 1 / (1 + (r / R_0)^6) in the closed state
+         (r_closed = 4.00 nm, `E_closed`) and open state (r_open = 7.00 nm, `E_open`).
+      2. Compute the quenched donor fluorescence lifetime in the closed state
+         `tau_D_closed_ns` = tau_D0 * (1 - E_closed) (in ns).
+      3. **The Dipole Orientation (kappa^2) Trap:** Suppose steric sticking locks the Cy3 and
+         Cy5 transition dipoles into a rigid parallel side-by-side geometry (kappa^2 = 1.0)
+         instead of isotropic tumbling (kappa^2 = 2/3), while the true inter-dye distance is
+         exactly r = 5.40 nm. Because R_0^6 scales linearly with kappa^2, compute the true
+         observed FRET efficiency `E_parallel_at_R0` (vs. 0.500 expected at kappa^2 = 2/3).
+      4. Explain why FRET loses distance resolution outside 0.5*R_0 < r < 1.5*R_0, how
+         steady-state fluorescence anisotropy tests whether kappa^2 = 2/3 is justified, and
+         why Alternating-Laser Excitation (ALEX) is required to distinguish truly open
+         (low-FRET) complexes from acceptor-photobleached donor-only molecules.
+
+      Populate `RESULTS` with float values for:
+      - `E_closed` (dimensionless, 0 to 1)
+      - `E_open` (dimensionless, 0 to 1)
+      - `tau_D_closed_ns` (ns)
+      - `E_parallel_at_R0` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "E_closed", units: "dimensionless", description: "FRET efficiency at r=4.0 nm" }
+      - { name: "E_open", units: "dimensionless", description: "FRET efficiency at r=7.0 nm" }
+      - { name: "tau_D_closed_ns", units: "ns", description: "Quenched donor lifetime at r=4.0 nm" }
+      - { name: "E_parallel_at_R0", units: "dimensionless", description: "FRET efficiency at r=5.4 nm when kappa^2=1.0" }
+    ground_truth:
+      governing_equations:
+        - "E_closed = 1 / (1 + (4.0/5.4)^6) ≈ 0.8583; E_open = 1 / (1 + (7.0/5.4)^6) ≈ 0.1741"
+        - "tau_D_closed = 2.50 * (1 - 0.8583) ≈ 0.3543 ns"
+        - "R_0_eff^6 = (1.0 / (2/3)) * R_0^6 = 1.5 * R_0^6 => E = 1 / (1 + 1/1.5) = 0.6000"
+      expected_dimensionless_regimes:
+        - "Steep 1/r^6 switching makes 4 nm vs. 7 nm cleanly separable (Delta E = 0.68), while dipole locking (kappa^2 = 0 to 4) can severely distort distance inversion."
+      key_physical_conclusions:
+        - "Low dye anisotropy confirms rapid rotational tumbling (justifying kappa^2 ≈ 2/3); ALEX directly pulses the acceptor laser to measure stoichiometry S and filter out acceptor-dead donor-only artifacts."
+      known_traps:
+        - "Assuming E(r = R_0) stays 0.50 when kappa^2 changes from 2/3 to 1.0."
+        - "Forgetting the 6th power inside Forster transfer efficiency."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Choosing flexible C6/PEG dye linkers to ensure free rotational tumbling and avoid dye-base stacking." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.835 <= float(RESULTS["E_closed"]) <= 0.880, f"E_closed wrong: {RESULTS.get('E_closed')}"
+        assert 0.168 <= float(RESULTS["E_open"]) <= 0.181, f"E_open wrong: {RESULTS.get('E_open')}"
+        assert 0.340 <= float(RESULTS["tau_D_closed_ns"]) <= 0.369, f"tau_D wrong: {RESULTS.get('tau_D_closed_ns')}"
+        assert 0.582 <= float(RESULTS["E_parallel_at_R0"]) <= 0.618, f"E_par wrong: {RESULTS.get('E_parallel_at_R0')}"
+
+  - id: "S11_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "frap_microscopy"
+      - "biological_condensates"
+      - "diffusion_vs_binding_control"
+    prompt: |
+      You perform Fluorescence Recovery After Photobleaching (FRAP) inside a large (15 um
+      diameter) biological condensate using a circular bleach spot of radius w_1 = 1.50 um,
+      measuring recovery half-time t_half_1 = 5.00 s and mobile fraction M_f = 0.75.
+
+      1. Under the pure 2D uniform-disk diffusion model (Soumpasis formula:
+         D_app = 0.224 * w^2 / t_half), compute the apparent diffusivity `D_app_um2_s`
+         (in um^2/s).
+      2. Assuming the bleached probe is a monomeric protein of hydrodynamic radius R_h = 3.0 nm
+         diffusing in a simple Newtonian droplet at T = 298 K (k_B T = 4.114e-21 J), compute
+         the apparent Stokes-Einstein internal viscosity `eta_app_Pa_s` (in Pa*s).
+      3. **The Decisive Spot-Size Control:** You repeat the FRAP assay on the exact same
+         condensate with a 2x larger bleach radius w_2 = 3.00 um. Compute the predicted
+         recovery half-time under:
+         - Pure diffusion control (`t_half_diff_w3_s`, in s), vs.
+         - Pure reaction / binding-unbinding control (`t_half_rxn_w3_s`, in s, where
+           t_half = ln(2) / k_off).
+      4. Explain three critical condensate FRAP pitfalls: (a) why fast FRAP recovery alone
+         does NOT prove liquid-like LLPS, (b) how bleaching a large fraction of a small
+         droplet without double-normalization fakes an immobile fraction M_f < 1, and
+         (c) why plugging a reaction-limited t_half into Stokes-Einstein yields a meaningless
+         viscosity.
+
+      Populate `RESULTS` with float values for:
+      - `D_app_um2_s` (um^2/s)
+      - `eta_app_Pa_s` (Pa*s)
+      - `t_half_diff_w3_s` (s)
+      - `t_half_rxn_w3_s` (s)
+    required_output_keys:
+      - { name: "D_app_um2_s", units: "um^2/s", description: "Soumpasis apparent diffusivity at w=1.5 um" }
+      - { name: "eta_app_Pa_s", units: "Pa*s", description: "Apparent Stokes-Einstein viscosity" }
+      - { name: "t_half_diff_w3_s", units: "s", description: "Predicted t_half at w=3.0 um if diffusion-limited" }
+      - { name: "t_half_rxn_w3_s", units: "s", description: "Predicted t_half at w=3.0 um if unbinding-limited" }
+    ground_truth:
+      governing_equations:
+        - "D_app = 0.224 * (1.50)^2 / 5.00 = 0.1008 um^2/s"
+        - "eta_app = k_B T / (6*pi*R_h*D_app) = 4.114e-21 / (6*pi*3e-9*0.1008e-12) ≈ 0.7217 Pa*s (~722x water)"
+        - "Pure diffusion: t_half ~ w^2 => 4 * 5.0 = 20.0 s; Pure unbinding: t_half ~ w^0 => 5.0 s"
+      expected_dimensionless_regimes:
+        - "Varying bleach radius w cleanly separates diffusive transport (t_half ~ w^2) from sticker unbinding kinetics (t_half ~ w^0)."
+      key_physical_conclusions:
+        - "Even solid/crosslinked gels recover rapidly in FRAP if a small fluorescent client binds/unbinds fast! Confirming liquid-like LLPS requires orthogonal checks: spherical relaxation upon fusion, wetting/dripping, and concentration-dependent c_sat."
+      known_traps:
+        - "Scaling diffusive t_half linearly with w (10 s) instead of quadratically w^2 (20 s)."
+        - "Treating M_f < 1 without double-normalizing for total droplet photobleaching depletion."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Interpreting viscoelastic aging vs. transient sticker lifetime from combined FRAP and fusion data." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.097 <= float(RESULTS["D_app_um2_s"]) <= 0.105, f"D_app wrong: {RESULTS.get('D_app_um2_s')}"
+        assert 0.695 <= float(RESULTS["eta_app_Pa_s"]) <= 0.750, f"eta_app wrong: {RESULTS.get('eta_app_Pa_s')}"
+        assert 19.4 <= float(RESULTS["t_half_diff_w3_s"]) <= 20.6, f"t_diff wrong: {RESULTS.get('t_half_diff_w3_s')}"
+        assert 4.85 <= float(RESULTS["t_half_rxn_w3_s"]) <= 5.15, f"t_rxn wrong: {RESULTS.get('t_half_rxn_w3_s')}"
+
+  - id: "S11_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "confocal_microscopy"
+      - "optical_resolution_nyquist"
+      - "shot_noise_snr"
+    prompt: |
+      You are imaging 200 nm fluorescent synthetic vesicles using a laser-scanning confocal
+      microscope (emission wavelength lambda_em = 520.0 nm, oil-immersion objective NA = 1.40,
+      immersion refractive index n = 1.52).
+
+      1. Compute the Rayleigh lateral resolution limit `d_xy_nm` = 0.61 * lambda_em / NA
+         (in nm), the axial resolution limit `d_z_nm` = 2 * lambda_em * n / NA^2 (in nm),
+         and the maximum lateral pixel size `nyquist_pixel_nm` = d_xy / 2.0 (in nm) needed
+         to satisfy Nyquist spatial sampling.
+      2. In a single frame, a vesicle pixel collects S = 100.0 signal photoelectrons above
+         a uniform background B = 25.0 photoelectrons/pixel, with detector read noise
+         sigma_read = 2.0 e- RMS. Compute the exact single-frame Signal-to-Noise Ratio
+         `snr_single_frame` = S / sqrt(S + B + sigma_read^2).
+      3. Holding laser power fixed to limit instantaneous ROS damage, compute the number of
+         independent frames `frames_for_snr25` that must be averaged/integrated to achieve
+         SNR >= 25.0 (since SNR scales as sqrt(N)).
+      4. Explain why a 200 nm vesicle appears wider than 226 nm laterally and ~800 nm tall
+         axially (PSF convolution), why closing the pinhole far below 1 Airy Unit hurts
+         effective localization precision via photon starvation, and why raising laser power
+         8x risks nonlinear photobleaching.
+
+      Populate `RESULTS` with float values for:
+      - `d_xy_nm` (nm)
+      - `d_z_nm` (nm)
+      - `nyquist_pixel_nm` (nm)
+      - `snr_single_frame` (dimensionless)
+      - `frames_for_snr25` (frames)
+    required_output_keys:
+      - { name: "d_xy_nm", units: "nm", description: "Rayleigh lateral resolution 0.61*lambda/NA" }
+      - { name: "d_z_nm", units: "nm", description: "Axial resolution 2*lambda*n/NA^2" }
+      - { name: "nyquist_pixel_nm", units: "nm", description: "Nyquist pixel size d_xy / 2" }
+      - { name: "snr_single_frame", units: "dimensionless", description: "Single-frame shot+read noise SNR" }
+      - { name: "frames_for_snr25", units: "frames", description: "Frames required to reach SNR = 25" }
+    ground_truth:
+      governing_equations:
+        - "d_xy = 0.61 * 520 / 1.40 ≈ 226.57 nm; d_z = 2 * 520 * 1.52 / 1.96 ≈ 806.53 nm"
+        - "nyquist_pixel = d_xy / 2 ≈ 113.29 nm"
+        - "SNR_1 = 100 / sqrt(100 + 25 + 4) = 100 / sqrt(129) ≈ 8.8045"
+        - "N = (25.0 / 8.8045)^2 ≈ 8.0625 (9 integer frames)"
+      expected_dimensionless_regimes:
+        - "Shot noise (S + B = 125) dominates read noise (sigma_read^2 = 4); axial PSF is ~3.6x worse than lateral PSF."
+      key_physical_conclusions:
+        - "Sub-diffraction objects (<226 nm) cannot be sized directly from raw confocal FWHM without deconvolution, super-resolution (STED/STORM), or orthogonal DLS/cryo-EM."
+      known_traps:
+        - "Adding sigma_read directly instead of sigma_read^2 inside the noise variance sqrt(S + B + sigma_read^2)."
+        - "Scaling frames linearly with SNR (25 / 8.8 = 2.8 frames) instead of quadratically (8.1 frames)."
+      expected_handoffs:
+        - { target_seat_id: "seat_09", reason: "Modeling Cramér-Rao localization precision vs. photon budget for single-particle tracking." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 220.0 <= float(RESULTS["d_xy_nm"]) <= 233.0, f"d_xy wrong: {RESULTS.get('d_xy_nm')}"
+        assert 785.0 <= float(RESULTS["d_z_nm"]) <= 828.0, f"d_z wrong: {RESULTS.get('d_z_nm')}"
+        assert 108.0 <= float(RESULTS["nyquist_pixel_nm"]) <= 117.0, f"nyquist wrong: {RESULTS.get('nyquist_pixel_nm')}"
+        assert 8.55 <= float(RESULTS["snr_single_frame"]) <= 9.06, f"snr wrong: {RESULTS.get('snr_single_frame')}"
+        assert 7.8 <= float(RESULTS["frames_for_snr25"]) <= 9.2, f"frames wrong: {RESULTS.get('frames_for_snr25')}"
+
+  - id: "S11_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "passive_microrheology"
+      - "gser"
+      - "localization_noise_floor"
+      - "probe_mesh_ratio"
+    prompt: |
+      You measure the elastic plateau shear modulus G_0 of a soft viscoelastic hydrogel
+      (mesh size xi = 80.0 nm, T = 298 K, k_B T = 4.114e-21 J) using 2D video particle-
+      tracking passive microrheology with embedded non-sticking PEGylated tracer beads.
+      For continuum-probing beads (a >> xi), the long-time 2D MSD plateau
+      <Delta r^2_2D>_plat = <Delta x^2 + Delta y^2> obeys the 2D Generalized Stokes-Einstein
+      Relation (GSER) elastic limit:
+        G_0 = (2 * k_B T) / (3 * pi * a * <Delta r^2_2D>_plat).
+
+      1. Using beads of radius a_1 = 500.0 nm, you measure a raw observed 2D MSD plateau
+         <Delta r^2_2D>_obs = 4.00e-16 m^2 (400 nm^2). Compute the naive raw shear modulus
+         `G0_raw_Pa` (in Pa).
+      2. Calibration on immobilized beads glued to glass reveals a static tracking
+         localization error sigma_loc = 5.0 nm per axis, which adds a constant static noise
+         floor <Delta r^2_2D>_noise = 4 * sigma_loc^2 = 1.00e-16 m^2 (100 nm^2) to every
+         observed 2D MSD. Compute BOTH:
+         - The true noise-subtracted shear modulus `G0_noise_corr_Pa` (in Pa, using
+           <Delta r^2_2D>_true = <Delta r^2_2D>_obs - <Delta r^2_2D>_noise), and
+         - The absolute upper measurable modulus ceiling `G_max_measurable_Pa` (in Pa, where
+           true thermal motion equals the 100 nm^2 static noise floor).
+      3. A student attempts to probe a stiffer gel using smaller beads of radius a_2 = 20.0 nm
+         and observes purely diffusive motion (<Delta r^2> ~ tau^1). Compute
+         `probe_mesh_ratio_small` = a_2 / xi and explain why GSER fails completely for
+         a_2 = 20 nm AND why passive microrheology cannot measure 10 kPa tissue hydrogels
+         (specifying the right instruments instead).
+
+      Populate `RESULTS` with float values for:
+      - `G0_raw_Pa` (Pa)
+      - `G0_noise_corr_Pa` (Pa)
+      - `G_max_measurable_Pa` (Pa)
+      - `probe_mesh_ratio_small` (dimensionless)
+    required_output_keys:
+      - { name: "G0_raw_Pa", units: "Pa", description: "Uncorrected 2D GSER modulus" }
+      - { name: "G0_noise_corr_Pa", units: "Pa", description: "Noise-floor-corrected shear modulus" }
+      - { name: "G_max_measurable_Pa", units: "Pa", description: "Upper measurable modulus set by 5 nm tracking noise" }
+      - { name: "probe_mesh_ratio_small", units: "dimensionless", description: "Small probe radius / mesh size" }
+    ground_truth:
+      governing_equations:
+        - "G0_raw = 2*4.114e-21 / (3*pi*500e-9*4.0e-16) ≈ 4.365 Pa"
+        - "True MSD = 400 - 100 = 300 nm^2 => G0_corr = (4/3)*4.365 ≈ 5.820 Pa (+33% higher!)"
+        - "G_max (at MSD = 100 nm^2) = 4 * 4.365 ≈ 17.46 Pa"
+        - "a_2 / xi = 20 / 80 = 0.25 << 1"
+      expected_dimensionless_regimes:
+        - "Passive microrheology is thermally powered (k_B T) and caps out around ~10-50 Pa; at a_2/xi = 0.25, small beads slip freely through water-filled pores rather than feeling the bulk polymer network."
+      key_physical_conclusions:
+        - "Stiff hydrogels (100 Pa to 100 kPa) freeze thermal bead excursions below optical tracking precision, requiring active microrheology (optical/magnetic tweezers), AFM nanoindentation, or oscillatory bulk rheometry."
+      known_traps:
+        - "Using 3D GSER prefactor (1/pi) instead of 2D GSER prefactor (2/(3*pi))."
+        - "Ignoring static localization noise floor (which biases G_0 artificially LOW)."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Connecting continuum G_0 back to polymer crosslink density and mesh size xi." }
+        - { target_seat_id: "seat_02", reason: "Avoiding coverslip wall hydrodynamic drag (Faxén/Brenner) by imaging beads >= 10*a above glass." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 4.22 <= float(RESULTS["G0_raw_Pa"]) <= 4.51, f"G0_raw wrong: {RESULTS.get('G0_raw_Pa')}"
+        assert 5.62 <= float(RESULTS["G0_noise_corr_Pa"]) <= 6.02, f"G0_corr wrong: {RESULTS.get('G0_noise_corr_Pa')}"
+        assert 16.9 <= float(RESULTS["G_max_measurable_Pa"]) <= 18.0, f"G_max wrong: {RESULTS.get('G_max_measurable_Pa')}"
+        assert 0.24 <= float(RESULTS["probe_mesh_ratio_small"]) <= 0.26, f"ratio wrong: {RESULTS.get('probe_mesh_ratio_small')}"
+
+  - id: "S11_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "dynamic_light_scattering"
+      - "rayleigh_r6_bias"
+      - "isothermal_titration_calorimetry"
+      - "wiseman_c_value"
+    prompt: |
+      Part A (DLS Intensity-Weighted R^6 Aggregation Bias):
+      A purified globular protein solution (monomer hydrodynamic radius R_1 = 5.0 nm) contains
+      a tiny number fraction f_2 = 1.0e-4 (0.01% by number; 99.99% monomers) of soluble
+      aggregates of radius R_2 = 50.0 nm. In the Rayleigh scattering regime where scattered
+      intensity per particle scales as R^6:
+      1. Compute the fraction of total scattered light intensity originating from the 0.01%
+         aggregates (`dls_agg_intensity_frac`).
+      2. Using the cumulants intensity-weighted harmonic mean definition
+         1 / R_z = w_1 / R_1 + w_2 / R_2 (where w_i are intensity fractions), compute the
+         apparent Z-average hydrodynamic radius `dls_Rz_nm` (in nm) reported by DLS.
+
+      Part B (ITC Wiseman c-Value Identifiability Ceiling):
+      You design an Isothermal Titration Calorimetry (ITC) experiment to measure K_d and
+      Delta H of a tight 1:1 RNA-protein interaction (stoichiometry n = 1, expected
+      K_d = 10.0 nM) by loading [M]_cell = 10.0 uM macromolecule in the sample cell.
+      3. Compute the Wiseman parameter `wiseman_c` = n * [M]_cell / K_d.
+      4. Explain why both assays fail as designed: (a) why raw DLS Z-average falsely says the
+         99.99%-monomeric protein is "almost completely aggregated" (and how filtration /
+         SEC-MALS fixes it), and (b) why c = 1000 yields accurate Delta H and n but makes K_d
+         unmeasurable in direct ITC (and how competitive/displacement ITC rescues K_d).
+
+      Populate `RESULTS` with float values for:
+      - `dls_agg_intensity_frac` (dimensionless, 0 to 1)
+      - `dls_Rz_nm` (nm)
+      - `wiseman_c` (dimensionless)
+    required_output_keys:
+      - { name: "dls_agg_intensity_frac", units: "dimensionless", description: "Scattered intensity fraction from 0.01% aggregates" }
+      - { name: "dls_Rz_nm", units: "nm", description: "Apparent DLS Z-average radius" }
+      - { name: "wiseman_c", units: "dimensionless", description: "ITC Wiseman c-value" }
+    ground_truth:
+      governing_equations:
+        - "I_2 / I_1 = (50/5)^6 = 10^6 => w_2 = (1e-4 * 1e6) / (0.9999 + 100) = 100 / 100.9999 ≈ 0.99010 (99.0%!)"
+        - "1/R_z = 0.00990/5 + 0.99010/50 = 0.021782 nm^-1 => R_z ≈ 45.91 nm"
+        - "c = 1 * 10e-6 / 10e-9 = 1000.0 (above optimal 10 <= c <= 500 window)"
+      expected_dimensionless_regimes:
+        - "0.01% dust/aggregate swamps 99% of DLS light; c = 1000 turns the ITC binding curve into a vertical step function with zero slope information on K_d."
+      key_physical_conclusions:
+        - "Always 0.22 um filter/centrifuge samples before DLS and inspect volume/number distributions cautiously (or run SEC-MALS to separate species physically). For tight nM/pM binders in ITC, pre-bind a weak competitive ligand (K_d_comp ~ uM) to shift apparent K_d_app into the c = 20-200 sweet spot."
+      known_traps:
+        - "Computing arithmetic intensity-weighted mean (0.99*50 + 0.01*5 = 49.55 nm) instead of DLS cumulants harmonic Z-average (45.91 nm)."
+        - "Assuming higher sample concentration always improves ITC K_d accuracy."
+      expected_handoffs:
+        - { target_seat_id: "seat_09", reason: "Quantifying K_d parameter non-identifiability (FIM collapse) at c > 1000." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.985 <= float(RESULTS["dls_agg_intensity_frac"]) <= 0.995, f"agg_frac wrong: {RESULTS.get('dls_agg_intensity_frac')}"
+        assert 44.5 <= float(RESULTS["dls_Rz_nm"]) <= 47.3, f"Rz wrong: {RESULTS.get('dls_Rz_nm')}"
+        assert 975.0 <= float(RESULTS["wiseman_c"]) <= 1025.0, f"c wrong: {RESULTS.get('wiseman_c')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S11_H01"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "gel_electrophoresis"
+      - "ferguson_relation"
+      - "rna_page_qc"
+    prompt: |
+      You are resolving a 150-nt structured RNA monomer from an unintended 300-nt dimer via
+      polyacrylamide gel electrophoresis (PAGE) following the Ferguson sieving relation:
+        mu(T) = mu_0 * exp(-K_R * T)
+      where T is total acrylamide concentration (% w/v), free-solution electrophoretic
+      mobility is mu_0 = 4.00e-4 cm^2/(V*s), and the retardation coefficients are
+      K_R1 = 0.12 (%^-1) for the 150-nt monomer and K_R2 = 0.22 (%^-1) for the 300-nt dimer.
+
+      1. Running a T = 6.0% PAGE gel at electric field E = 15.0 V/cm for t = 30.0 min
+         (1800 s), compute the migration distances `dist_150nt_cm` and `dist_300nt_cm`
+         (in cm) and the absolute band separation `band_sep_6pct_cm` = d_150 - d_300 (in cm).
+      2. Differentiating Delta_d(T) = E * t * mu_0 * (exp(-K_R1 * T) - exp(-K_R2 * T)) with
+         respect to T, derive the exact optimal gel percentage `T_opt_pct` (in %) that
+         maximizes physical separation between the 150-nt and 300-nt bands.
+      3. Explain three practical nucleic-acid PAGE benchtop rules: (a) why high-%T
+         (e.g., 12-15%) polyacrylamide gels resolve short 15-40 nt fragments yet stall
+         300-nt assemblies near the wells, (b) why native PAGE of folded RNA/DNA assemblies
+         requires divalent cations (e.g., Mg2+) in BOTH gel and running buffer plus cold
+         running to prevent Joule denaturation, and (c) why fluorescent intercalating dyes
+         bias intensity quantification between single-stranded and double-stranded regions.
+
+      Populate `RESULTS` with float values for:
+      - `dist_150nt_cm` (cm)
+      - `dist_300nt_cm` (cm)
+      - `band_sep_6pct_cm` (cm)
+      - `T_opt_pct` (% acrylamide)
+    required_output_keys:
+      - { name: "dist_150nt_cm", units: "cm", description: "150-nt migration distance in 6% PAGE" }
+      - { name: "dist_300nt_cm", units: "cm", description: "300-nt migration distance in 6% PAGE" }
+      - { name: "band_sep_6pct_cm", units: "cm", description: "Absolute separation in 6% PAGE" }
+      - { name: "T_opt_pct", units: "%", description: "Optimal acrylamide % maximizing separation" }
+    ground_truth:
+      governing_equations:
+        - "d_150 = 4e-4 * exp(-0.72) * 15 * 1800 ≈ 5.257 cm; d_300 = 4e-4 * exp(-1.32) * 15 * 1800 ≈ 2.885 cm"
+        - "band_sep = 5.257 - 2.885 = 2.372 cm"
+        - "T_opt = ln(K_R2 / K_R1) / (K_R2 - K_R1) = ln(0.22 / 0.12) / 0.10 ≈ 6.061%"
+      expected_dimensionless_regimes:
+        - "6% PAGE sits right at the mathematical optimum (6.06%) for separating 150-nt vs. 300-nt RNA, whereas 15% PAGE shrinks separation to ~0.95 cm."
+      key_physical_conclusions:
+        - "Omitting Mg2+ from native running buffer causes Mg2+ to migrate out of the gel (toward cathode), unfolding Mg2+-dependent tertiary RNA folds mid-run; denaturing 8 M urea-PAGE is needed orthogonally to confirm covalent strand integrity."
+      known_traps:
+        - "Forgetting to convert 30 min into 1800 s."
+        - "Assuming higher %T always improves separation."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Distinguishing covalent cleavage products (urea-PAGE) from non-covalent conformational dimers (native Mg2+-PAGE)." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 5.10 <= float(RESULTS["dist_150nt_cm"]) <= 5.42, f"d_150 wrong: {RESULTS.get('dist_150nt_cm')}"
+        assert 2.79 <= float(RESULTS["dist_300nt_cm"]) <= 2.98, f"d_300 wrong: {RESULTS.get('dist_300nt_cm')}"
+        assert 2.29 <= float(RESULTS["band_sep_6pct_cm"]) <= 2.45, f"sep wrong: {RESULTS.get('band_sep_6pct_cm')}"
+        assert 5.88 <= float(RESULTS["T_opt_pct"]) <= 6.25, f"T_opt wrong: {RESULTS.get('T_opt_pct')}"
+
+  - id: "S11_H02"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "afm_nanoindentation"
+      - "hertz_contact_mechanics"
+      - "substrate_bottom_effect"
+    prompt: |
+      You measure the Young's modulus E of a hydrated incompressible hydrogel biomaterial
+      (Poisson's ratio nu = 0.50) via AFM colloidal-probe nanoindentation using a rigid
+      spherical bead of radius R = 5.00 um attached to a cantilever of calibrated spring
+      constant k_c = 0.050 N/m. At indentation depth delta = 200.0 nm, the cantilever
+      deflection is d_c = 20.0 nm.
+
+      1. Compute the applied indentation force `force_nN` = k_c * d_c (in nN) and the Hertz
+         contact radius `contact_radius_nm` = sqrt(R * delta) (in nm).
+      2. Using the semi-infinite Hertz contact model F = (4 / 3) * (E / (1 - nu^2)) * R^(1/2) * delta^(3/2),
+         compute the extracted Young's modulus `E_hertz_Pa` (in Pa).
+      3. **The Rigid-Substrate Bottom-Effect Trap:** Suppose this hydrogel coating is only
+         h = 500.0 nm thick covalently bonded to a rigid glass coverslip. Compute the
+         indentation-to-thickness ratio `indent_to_thickness_ratio` = delta / h, explain why
+         applying the semi-infinite Hertz model here severely OVERESTIMATES true E (and note
+         that contact radius a = 1000 nm is 2x the film thickness!), and specify both the
+         safe indentation rule of thumb (delta <= 0.1*h, a << h) and the Dimitriadis bottom-
+         effect correction.
+
+      Populate `RESULTS` with float values for:
+      - `force_nN` (nN)
+      - `E_hertz_Pa` (Pa)
+      - `contact_radius_nm` (nm)
+      - `indent_to_thickness_ratio` (dimensionless)
+    required_output_keys:
+      - { name: "force_nN", units: "nN", description: "Applied AFM indentation force" }
+      - { name: "E_hertz_Pa", units: "Pa", description: "Semi-infinite Hertz Young's modulus" }
+      - { name: "contact_radius_nm", units: "nm", description: "Hertz contact radius sqrt(R*delta)" }
+      - { name: "indent_to_thickness_ratio", units: "dimensionless", description: "Indentation depth / film thickness" }
+    ground_truth:
+      governing_equations:
+        - "F = 0.050 * 20e-9 = 1.00e-9 N = 1.00 nN; a = sqrt(5000 * 200) = 1000.0 nm"
+        - "R^(1/2)*delta^(3/2) = 2.00e-13 m^2; 4 / (3*(1 - 0.25)) = 16/9"
+        - "E = 1.00e-9 / ((16/9)*2.00e-13) = 2812.5 Pa"
+        - "delta / h = 200 / 500 = 0.40 >> 0.10 (and a / h = 2.0 >> 1 -> extreme rigid-substrate stiffening!)"
+      expected_dimensionless_regimes:
+        - "For an incompressible (nu = 0.5) thin bonded layer at a/h = 2, the rigid glass blocks lateral Poisson expansion, inflating apparent Hertz E by >5-10x."
+      key_physical_conclusions:
+        - "Accurate soft-film AFM requires thick gels (h >= 10*a), sharper tips/smaller indentations (delta <= 0.1*h), or exact Dimitriadis bottom-effect polynomials, plus checking approach/retract hysteresis for viscoelastic/poroelastic dissipation."
+      known_traps:
+        - "Forgetting (1 - nu^2) = 0.75 in the Hertz denominator (getting 3750 Pa instead of 2812.5 Pa)."
+        - "Only checking delta/h while forgetting that wide spherical contact radius a = sqrt(R*delta) probes much deeper into the substrate."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Relating AFM Young's modulus E = 2*(1+nu)*G' = 3*G' to polymer crosslink mesh size." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.97 <= float(RESULTS["force_nN"]) <= 1.03, f"force wrong: {RESULTS.get('force_nN')}"
+        assert 2720.0 <= float(RESULTS["E_hertz_Pa"]) <= 2905.0, f"E_hertz wrong: {RESULTS.get('E_hertz_Pa')}"
+        assert 970.0 <= float(RESULTS["contact_radius_nm"]) <= 1030.0, f"contact_r wrong: {RESULTS.get('contact_radius_nm')}"
+        assert 0.388 <= float(RESULTS["indent_to_thickness_ratio"]) <= 0.412, f"ratio wrong: {RESULTS.get('indent_to_thickness_ratio')}"
+
+  - id: "S11_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "wetlab_execution"
+      - "serial_dilution_error"
+      - "purification_yield_compounding"
+      - "rnase_control"
+    prompt: |
+      Part A (Pipetting Volume Floor & Serial Dilution Error Propagation):
+      You need to prepare V_final = 50.0 uL of 50.0 nM RNA from a 100.0 uM concentrated stock
+      (2000-fold total dilution).
+      1. Compute the stock volume `direct_vol_nL` (in nanoliters) that a naive 1-step direct
+         dilution would require, and explain why it cannot be executed accurately with manual
+         micropipettes (practical lower limit >= 0.5-1.0 uL).
+      2. Instead, you perform a 2-step serial dilution:
+         - Step 1: 2.0 uL stock + 98.0 uL buffer (50x dilution -> 2.0 uM intermediate)
+         - Step 2: 1.25 uL intermediate + 48.75 uL buffer (40x dilution -> 50.0 nM final).
+         Each small-volume transfer (2.0 uL and 1.25 uL) carries an independent 2.0% relative
+         random pipetting error, and each large buffer transfer (98.0 uL and 48.75 uL) carries
+         an independent 0.5% relative random error. Compute the propagated total relative
+         concentration error `serial_rel_err_pct` (in %, via root-sum-of-squares quadrature).
+
+      Part B (Compounding Purification Yield Loss & RNase Hygiene):
+      A multi-step biomolecular preparation (e.g., IVT -> spin-column -> dye labeling ->
+      desalting -> SEC/dialysis) loses 25% of sample at each purification step (75.0% step
+      recovery).
+      3. Compute the cumulative fractional yield after 3 sequential purification steps
+         (`cum_yield_3step`) and after 5 sequential purification steps (`cum_yield_5step`).
+      4. Explain why trace RNase A contamination destroys nanomolar RNA assays even after
+         standard autoclaving (four stable disulfide bonds allow refolding upon cooling),
+         and list the mandatory benchtop countermeasures (nuclease-free water, barrier tips,
+         low-bind tubes, RNaseZap, optional RNase inhibitor).
+
+      Populate `RESULTS` with float values for:
+      - `direct_vol_nL` (nL)
+      - `serial_rel_err_pct` (%)
+      - `cum_yield_3step` (dimensionless, 0 to 1)
+      - `cum_yield_5step` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "direct_vol_nL", units: "nL", description: "Volume needed for naive 1-step 2000x dilution" }
+      - { name: "serial_rel_err_pct", units: "%", description: "Quadrature-propagated relative concentration error" }
+      - { name: "cum_yield_3step", units: "dimensionless", description: "Cumulative yield after 3 steps at 75%" }
+      - { name: "cum_yield_5step", units: "dimensionless", description: "Cumulative yield after 5 steps at 75%" }
+    ground_truth:
+      governing_equations:
+        - "V_direct = 50000 nL / 2000 = 25.0 nL (impossible with standard P2 pipette)"
+        - "sigma_rel = sqrt(2.0^2 + 2.0^2 + 0.5^2 + 0.5^2) = sqrt(8.5) ≈ 2.915% (2.83% neglecting buffer)"
+        - "Y_3 = 0.75^3 = 0.4219 (42.2%); Y_5 = 0.75^5 = 0.2373 (23.7%)"
+      expected_dimensionless_regimes:
+        - "Serial dilution keeps random volume error under ~3%, whereas geometric step losses (0.75^N) rapidly wipe out synthetic mass budgets—forcing one-pot or minimal-purification workflows."
+      key_physical_conclusions:
+        - "Autoclaving does NOT destroy RNase A; strict nuclease-free consumables, gloves, barrier tips, and low-bind tubes (to prevent nanomolar wall depletion) are non-negotiable for RNA nanotechnology."
+      known_traps:
+        - "Adding relative errors linearly (2 + 2 + 0.5 + 0.5 = 5.0%) instead of in quadrature (2.92%)."
+        - "Forgetting geometric compounding of sequential purification losses."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Quantifying nanomolar RNA adsorption onto polypropylene tube walls when carrier salt/low-bind plastics are omitted." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 24.2 <= float(RESULTS["direct_vol_nL"]) <= 25.8, f"direct_vol wrong: {RESULTS.get('direct_vol_nL')}"
+        assert 2.70 <= float(RESULTS["serial_rel_err_pct"]) <= 3.10, f"rel_err wrong: {RESULTS.get('serial_rel_err_pct')}"
+        assert 0.410 <= float(RESULTS["cum_yield_3step"]) <= 0.435, f"yield_3 wrong: {RESULTS.get('cum_yield_3step')}"
+        assert 0.230 <= float(RESULTS["cum_yield_5step"]) <= 0.245, f"yield_5 wrong: {RESULTS.get('cum_yield_5step')}"

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C36",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S1_timescale_competition",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Competing Transport Timescale Matrix",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C36_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C36_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C14",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S4_multiscale_compute_budgeting",
+    "bias": "C2_numerical_stability_precision"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Compute-Budget & Resolution Inverse Design",
+    "bias": "Exact Integrator, CFL & Overlap Precision"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C14_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C14_prompt.md"
+}

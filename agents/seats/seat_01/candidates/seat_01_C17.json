@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C17",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    1,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_thermo",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Stochastic Thermodynamics & Fluctuation Theorems",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C17_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C17_prompt.md"
+}

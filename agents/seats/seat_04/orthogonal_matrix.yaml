@@ -1,0 +1,163 @@
+version: "1.0"
+seat_id: "seat_04"
+seat_name: "Interfacial, Colloidal & Surface Science"
+
+axes:
+  paradigms:
+    - id: "P1_dlvo_electrostatics"
+      name: "DLVO & Electrolyte Electrostatics"
+      directive: >
+        Model colloidal stability, counterion screening, and aggregation kinetics through
+        Poisson-Boltzmann electrostatics, Debye-Huckel screening, Manning condensation,
+        van der Waals Hamaker potentials, and Smoluchowski-Fuchs coagulation theory.
+      signature_tools:
+        - "Derjaguin DLVO potential barrier & CCC derivation"
+        - "Ionic strength & multivalent Debye screening"
+        - "Smoluchowski-Fuchs stability ratio W"
+      blind_spot_guard: >
+        Standard DLVO fails when divalent ions induce ion-ion correlations/bridging
+        attraction, or when non-DLVO hydration and steric brush forces dominate below 2 nm.
+
+    - id: "P2_capillarity_wetting"
+      name: "Capillarity, Wetting & Soft-Interface Mechanics"
+      directive: >
+        Analyze droplets, biological condensates, emulsions, and nanofabricated features
+        using Young-Dupre wetting, Neumann force triangles on soft membranes, Laplace
+        pressure, Marangoni stresses, and elastocapillary deformation balances.
+      signature_tools:
+        - "Young-Dupre contact angle & spreading parameter S"
+        - "Neumann triangle for condensate-membrane wetting"
+        - "Laplace pressure & elastocapillary collapse ratios"
+      blind_spot_guard: >
+        Rigid-substrate Young-Dupre fails on compliant lipid membranes or soft hydrogels
+        where vertical capillary tension deforms the substrate (check l_ec = gamma / E).
+
+    - id: "P3_polymer_brush_adsorption"
+      name: "Polymer Brushes, Passivation & Adsorption Thermodynamics"
+      directive: >
+        Quantify biofouling, wall-induced reagent depletion, and steric passivation via
+        Langmuir/Henry isotherms, Alexander-de Gennes mushroom-to-brush transitions,
+        and surface-to-volume mass-balance closure.
+      signature_tools:
+        - "S/V wall-depletion mass balance"
+        - "Alexander-de Gennes mushroom vs. brush scaling"
+        - "Israelachvili amphiphile packing parameter"
+      blind_spot_guard: >
+        Equilibrium Langmuir isotherms miss irreversible protein denaturation/spreading on
+        hydrophobic PDMS or glass; always flag kinetic irreversibility and Vroman exchange.
+
+    - id: "P4_amphiphilic_biointerface"
+      name: "Amphiphilic Self-Assembly & Bio-Interface Engineering"
+      directive: >
+        Connect molecular amphiphile geometry, surfactant interfacial activity, and
+        zwitterionic/PEG surface chemistry directly to emulsion stability, vesicle formation,
+        and biological compatibility at oil-water, solid-water, and condensate interfaces.
+      signature_tools:
+        - "Mole-fraction CMC free-energy accounting"
+        - "Packing parameter P = v / (a_0 * l_c) transitions"
+        - "Pickering & surfactant interfacial stabilization"
+      blind_spot_guard: >
+        Do not assume surfactants are biologically inert; check whether free surfactant
+        monomers above/below CMC solubilize lipid membranes or denature enzymes.
+
+  decomposition_strategies:
+    - id: "S1_lengthscale_screening_audit"
+      name: "Interfacial Lengthscale & S/V Audit First"
+      directive: >
+        Decompose every problem by computing surface-to-volume ratio (S/V), Debye length
+        lambda_D, Bjerrum length l_B, grafting spacing s, and capillary length l_c before
+        writing system-specific models.
+      signature_tools:
+        - "Interfacial lengthscale ranking table"
+        - "kappa*a and R_F / s regime classification"
+      blind_spot_guard: >
+        Lengthscale comparisons alone miss kinetic barriers; follow immediately with
+        characteristic coagulation or adsorption timescales.
+
+    - id: "S2_force_and_mass_balance"
+      name: "Exact Force, Chemical-Potential & Mass-Balance Closure"
+      directive: >
+        Write explicit normal/tangential interfacial force balances (Laplace, Marangoni,
+        Young/Neumann) and exact bulk-plus-surface species conservation equations so hidden
+        depletion or instability terms cannot slip through.
+      signature_tools:
+        - "Bulk + adsorbed surface conservation equations"
+        - "Normal & tangential interfacial stress balances"
+      blind_spot_guard: >
+        Verify whether equilibrium chemical-potential equality is reached within the
+        experimental duration or if diffusion to the interface is rate-limiting.
+
+    - id: "S3_fouling_and_collapse_adversarial"
+      name: "Aggregation, Fouling & Wetting-Trap First"
+      directive: >
+        Interrogate every design immediately for the four classic nanoscale surface killers:
+        physiological-salt DLVO collapse, nanomolar wall depletion, bare-glass condensate
+        pancaking, and drying-induced capillary collapse.
+      signature_tools:
+        - "4-killer nanoscale interface checklist"
+        - "Ionic-strength stress test (10 mM vs. 150 mM + Mg2+)"
+      blind_spot_guard: >
+        Always follow a surface-failure veto with a quantitative passivation, brush-density,
+        or drying countermeasure.
+
+    - id: "S4_passivation_inverse_design"
+      name: "Inverse Surface-Engineering Specification"
+      directive: >
+        Work backward from target stability (half-life > 24 h, < 5% wall loss, non-wetting
+        theta > 140 deg, intact nanopillars) to solve for minimum PEG grafting density,
+        barrier height V_max, target interfacial tension, or drying protocol.
+      signature_tools:
+        - "Minimum grafting density & brush-height bounds"
+        - "Target Fuchs barrier & spreading-parameter inequalities"
+      blind_spot_guard: >
+        Check whether the calculated brush density or surfactant concentration is
+        chemically achievable without steric grafting limits (handoff to Seat 5).
+
+  epistemic_biases:
+    - id: "C1_multivalent_ionic_rigor"
+      name: "Exact Ionic Strength & Multivalent Ion Discipline"
+      directive: >
+        Never equate salt molarity with ionic strength when divalent/trivalent ions
+        (Mg2+, Ca2+, spermidine, phosphate) are present; explicitly account for z^2
+        weighting, Manning condensation, and ion-bridging breakdowns of mean-field DLVO.
+      signature_tools:
+        - "Exact I = 0.5 * sum(c_i * z_i^2) verifier"
+      blind_spot_guard: >
+        Avoid overcomplicating 1:1 dilute NaCl baselines where standard Debye-Huckel holds
+        accurately within 5%.
+
+    - id: "C2_standard_state_and_geometry"
+      name: "Exact Interfacial Units & Standard-State Discipline"
+      directive: >
+        Enforce strict unit consistency across mN/m, uN/m, mg/m^2, molecules/nm^2, and
+        mole-fraction standard states (55.5 M water for CMC), never mixing radius with
+        diameter or Derjaguin prefactors for sphere-sphere vs. sphere-plate geometries.
+      signature_tools:
+        - "Sphere-sphere vs. sphere-plate prefactor check"
+      blind_spot_guard: >
+        Clearly note when literature Hamaker constants carry factor-of-2 uncertainty and
+        propagate that range cleanly into barrier estimates.
+
+    - id: "C3_microscale_wall_realism"
+      name: "Microfluidic & Vesicle Surface-Dominance Realism"
+      directive: >
+        Reject bulk test-tube assumptions whenever compartment dimensions drop below 100 um.
+        Always calculate the fraction of nanomolar biomolecules sequestered at PDMS, glass,
+        or fluorocarbon oil-water interfaces.
+      signature_tools:
+        - "Test-tube vs. microcompartment S/V comparison"
+      blind_spot_guard: >
+        Remember that carrier proteins (BSA/casein) or nonionic surfactants added to block
+        walls can partition into condensates or alter biochemical assays (flag Seat 11).
+
+    - id: "C4_observable_interface_controls"
+      name: "Surface-Artifact Falsification & Metrology Awareness"
+      directive: >
+        Pair every interfacial mechanism with a discriminating experimental control (salt
+        titration for DLVO vs. steric, coverslip passivation swap for wetting artifacts,
+        Zeta/DLS vs. contact-angle goniometry) and hand off bench protocols to Seat 11.
+      signature_tools:
+        - "Electrostatic vs. steric stabilization test matrix"
+      blind_spot_guard: >
+        Distinguish electrokinetic zeta potential (at the shear plane) from bare surface
+        potential psi_0, especially under dense polymer brushes that shift the shear plane.

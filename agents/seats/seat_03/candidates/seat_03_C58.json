@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C58",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    3,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_active_network_kinetics",
+    "decomposition": "S3_failure_mode_adversarial",
+    "bias": "C2_dimensionless_exactness"
+  },
+  "labels": {
+    "paradigm": "Non-Equilibrium Active Matter & Network Percolation",
+    "decomposition": "Failure-Mode & Physical-Trap First",
+    "bias": "Rigorous Dimensional & Prefactor Discipline"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C58_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C58_prompt.md"
+}

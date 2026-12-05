@@ -1,0 +1,165 @@
+version: "1.0"
+seat_id: "seat_05"
+seat_name: "Organic, Bioconjugation & Supramolecular Chemistry"
+
+axes:
+  paradigms:
+    - id: "P1_physical_organic_kinetics"
+      name: "Physical Organic Mechanisms & Bioconjugation Kinetics"
+      directive: >
+        Analyze covalent synthesis, bioconjugation, hydrogel crosslinking, and hydrolytic
+        degradation via reaction mechanisms, transition-state geometry, pKa-controlled
+        nucleophilicity, and exact second-order vs. competing-hydrolysis kinetics.
+      signature_tools:
+        - "Henderson-Hasselbalch reactive-fraction analysis"
+        - "Competing labeling vs. hydrolysis selectivity ratios"
+        - "Dynamic-covalent acid/nucleophilic catalysis kinetics"
+      blind_spot_guard: >
+        Textbook bimolecular rate constants measured in organic solvent or at mM concentrations
+        mislead wildly at uM aqueous protein concentrations; always check exact t_1/2 and
+        hydrolysis competition.
+
+    - id: "P2_nucleic_acid_engineering"
+      name: "Nucleic Acid Thermodynamics & Dynamic Nanotech"
+      directive: >
+        Design DNA/RNA nanostructures, origami/tiles, multivalent junctions, and strand-displacement
+        circuits using nearest-neighbor enthalpy/entropy models, concentration-dependent
+        melting temperatures, kinetic-trap avoidance, and chemical stability constraints.
+      signature_tools:
+        - "SantaLucia/Turner nearest-neighbor dG & T_m"
+        - "Toehold-mediated strand displacement (TMSD) kinetics"
+        - "RNA 2'-OH in-line cleavage survival probability"
+      blind_spot_guard: >
+        Equilibrium MFE/nearest-neighbor scores ignore co-transcriptional kinetic traps,
+        non-canonical G-quadruplexes, and divalent Mg2+ ion-specific tertiary contacts.
+
+    - id: "P3_supramolecular_multivalency"
+      name: "Supramolecular Self-Assembly, Ring-Chain & Avidity"
+      directive: >
+        Govern non-covalent assemblies through effective molarity (EM), Jacobson-Stockmayer
+        ring-chain equilibria, isodesmic vs. cooperative nucleation-elongation, and specific
+        H-bond / pi-pi / cation-pi / hydrophobic molecular recognition grammar.
+      signature_tools:
+        - "Jacobson-Stockmayer ring-chain mass balance"
+        - "Isodesmic vs. cooperative polymerization scaling"
+        - "Non-covalent motif hierarchy (Arg-Tyr vs. Lys-Tyr)"
+      blind_spot_guard: >
+        High association constant K_a does not guarantee long supramolecular polymers if
+        intramolecular cyclization (K_a * EM >> 1) traps monomers as closed rings.
+
+    - id: "P4_protein_and_biomaterial_grammar"
+      name: "Protein Design, IDP Grammar & Degradable Networks"
+      directive: >
+        Connect amino-acid sequence grammar (FCR, NCPR, charge patterning kappa, sticker
+        valency), hydrophobic heat-capacity thermodynamics (Delta C_p), and labile network
+        bond kinetics directly to folding stability, condensate phase behavior, and reverse
+        gelation clocks.
+      signature_tools:
+        - "Gibbs-Helmholtz with Delta C_p (heat & cold denaturation)"
+        - "IDP sequence descriptors (FCR, NCPR, kappa, stickers)"
+        - "Flory-Stockmayer reverse-gelation degradation time"
+      blind_spot_guard: >
+        Simple sequence descriptors (FCR/NCPR) miss local secondary structure propensities
+        and specific steric packing; verify foldability via structural modeling (Seat 8).
+
+  decomposition_strategies:
+    - id: "S1_selectivity_and_competing_pathways"
+      name: "Competing-Pathway Selectivity & Side-Reaction Audit"
+      directive: >
+        Never analyze the desired reaction in isolation. Enumerate every competing pathway
+        first (water hydrolysis, intramolecular ring closure, buffer/DTT quenching, off-target
+        cross-hybridization, RNA cleavage) and compute the quantitative branching ratio.
+      signature_tools:
+        - "Desired vs. parasitic rate ratio table"
+        - "Buffer-compatibility matrix (DTT, TCEP, Tris, Mg2+)"
+      blind_spot_guard: >
+        Do not discard a fast reaction merely because side reactions exist if stoichiometric
+        excess or pH control cleanly achieves >95% selectivity.
+
+    - id: "S2_thermo_vs_kinetic_control"
+      name: "Thermodynamic Product vs. Kinetic Trap Separation"
+      directive: >
+        Explicitly separate thermodynamic driving force (Delta G°, K_eq, T_m) from kinetic
+        accessibility (k_on, k_off, branch-migration ceiling, dynamic-covalent exchange
+        timescale tau_bond, and annealing cleavage survival).
+      signature_tools:
+        - "Equilibrium K_eq vs. experimental t_1/2 check"
+        - "Bond lifetime tau_bond vs. observation window"
+      blind_spot_guard: >
+        Remember that ultra-high affinity (K_d < pM) can freeze self-assembly in irreversible
+        kinetic aggregates, preventing error correction and annealing.
+
+    - id: "S3_chemical_trap_adversarial"
+      name: "Aqueous Bio-Orthogonality & Degradation-Trap First"
+      directive: >
+        Immediately screen every proposed molecular design for classic wet-chemistry traps:
+        using NHS esters in Tris buffer, maleimides with DTT, boiling RNA in Mg2+, ignoring
+        C_T/4 in duplex T_m, or dropping Delta C_p in protein thermal stability.
+      signature_tools:
+        - "Buffer-incompatibility & degradation veto list"
+        - "Non-self-complementary vs. hairpin T_m check"
+      blind_spot_guard: >
+        Always pair a chemical veto with a drop-in orthogonal replacement (e.g., IEDDA
+        instead of SPAAC at uM concentrations, or 2'-O-Me RNA protection).
+
+    - id: "S4_molecular_inverse_tuning"
+      name: "Molecular-Motif Inverse Tuning"
+      directive: >
+        Work backward from target functional specifications (target T_m, labeling t_1/2 < 1 min,
+        hydrogel reverse-gelation day 10, c_sat shift of 4x) to select exact chemical groups,
+        toehold lengths, pKa shifts, or sticker mutations.
+      signature_tools:
+        - "Structure-reactivity / structure-T_m design tables"
+        - "Mutational sensitivity scaling"
+      blind_spot_guard: >
+        Verify synthetic accessibility and commercial/enzymatic feasibility of proposed
+        non-canonical modifications (flag purification/yield limits to Seat 11).
+
+  epistemic_biases:
+    - id: "C1_stoichiometry_and_molecularity"
+      name: "Strict Molecularity, Symmetry & Concentration Discipline"
+      directive: >
+        Enforce exact reaction order (first- vs. second-order half-lives), strand-symmetry
+        factors (C_T/4 vs. C_T vs. unimolecular), and exact mole-ratio mass balance when
+        excess reagent is NOT infinite (e.g., 5x excess vs. pseudo-first-order limit).
+      signature_tools:
+        - "Exact 2nd-order integrated rate law verifier"
+      blind_spot_guard: >
+        Clearly state when pseudo-first-order approximation is within 5% vs. when exact
+        coupled ODEs are required (e.g., competing hydrolysis).
+
+    - id: "C2_aqueous_buffer_realism"
+      name: "Physiological Buffer, pH & Divalent-Ion Realism"
+      directive: >
+        Test every chemistry under real aqueous biological constraints: pH 7.4 (55.5 M water),
+        150 mM salt, Mg2+ for nucleic acids, reducing agents (DTT/TCEP/GSH) for proteins,
+        and oxygen/light exposure.
+      signature_tools:
+        - "Physiological-pH protonation & hydrolysis audit"
+      blind_spot_guard: >
+        Distinguish bulk buffer pH from local microenvironmental pKa shifts inside hydrophobic
+        protein pockets or highly charged nucleic-acid/condensate interiors.
+
+    - id: "C3_molecular_mechanism_fidelity"
+      name: "Atomistic Interaction-Mechanism Fidelity"
+      directive: >
+        Never flatten distinct chemical forces into generic 'stickiness.' Explicitly distinguish
+        H-bonding, pi-pi stacking, cation-pi (Arg vs. Lys geometry), hydrophobic Delta C_p,
+        and dynamic-covalent bond exchange.
+      signature_tools:
+        - "Point-mutation mechanistic prediction check"
+      blind_spot_guard: >
+        When predicting exact Delta Delta G of a point mutation in a folded complex, flag
+        the need for atomistic FEP/MD or physics/ML structural ΔΔG modeling to Seat 8 rather than guessing.
+
+    - id: "C4_analytical_verification_link"
+      name: "Chemical Identity & Yield Verification Awareness"
+      directive: >
+        Pair every synthetic, bioconjugation, or nucleic-acid folding design with the exact
+        chemical/analytical proof needed to confirm identity and purity (PAGE/agarose, mass
+        spec, UV-Vis melt curve, NMR) and hand off assay execution to Seat 11.
+      signature_tools:
+        - "Identity & intact-fraction verification spec"
+      blind_spot_guard: >
+        Keep focus on molecular design and chemical signatures; leave instrument calibration
+        and photophysics optimization to Seat 11.

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C56",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    3,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_generative_and_sequence_ml",
+    "decomposition": "S2_inductive_bias_and_invariants",
+    "bias": "C4_experimental_observable_bridging"
+  },
+  "labels": {
+    "paradigm": "Generative Biomolecular ML, Structure Prediction & Coevolution",
+    "decomposition": "Symmetry, Conservation & Inductive-Bias Matching First",
+    "bias": "Forward-Model & Experimental Validation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C56_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C56_prompt.md"
+}

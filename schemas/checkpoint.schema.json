@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consilience.local/schemas/checkpoint.schema.json",
+  "title": "TournamentCheckpoint",
+  "type": "object",
+  "required": [
+    "run_id",
+    "seat_id",
+    "status",
+    "timestamp_utc",
+    "rng_seed",
+    "bracket_size",
+    "format",
+    "current_round",
+    "total_rounds",
+    "candidates",
+    "completed_matches",
+    "sanity_reports",
+    "cost_summary"
+  ],
+  "properties": {
+    "run_id": { "type": "string" },
+    "seat_id": { "type": "string", "pattern": "^seat_[0-1][0-9]$" },
+    "status": {
+      "type": "string",
+      "enum": ["initialized", "in_progress", "paused_sanity_flag", "paused_budget_cap", "completed"]
+    },
+    "timestamp_utc": { "type": "string", "format": "date-time" },
+    "rng_seed": { "type": "integer" },
+    "bracket_size": { "type": "integer", "enum": [8, 16, 64] },
+    "format": { "type": "string", "enum": ["swiss_elo", "single_elimination"] },
+    "current_round": { "type": "integer", "minimum": 0 },
+    "total_rounds": { "type": "integer", "minimum": 1 },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "matrix_coords",
+          "status",
+          "elo",
+          "wins",
+          "losses",
+          "playbook_path",
+          "playbook_tokens",
+          "absorbed_deltas_count"
+        ],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "matrix_coords": {
+            "type": "object",
+            "required": ["paradigm", "decomposition", "bias"],
+            "properties": {
+              "paradigm": { "type": "string" },
+              "decomposition": { "type": "string" },
+              "bias": { "type": "string" }
+            }
+          },
+          "status": { "type": "string", "enum": ["active", "eliminated", "champion"] },
+          "elo": { "type": "number" },
+          "wins": { "type": "integer", "minimum": 0 },
+          "losses": { "type": "integer", "minimum": 0 },
+          "playbook_path": { "type": "string" },
+          "playbook_tokens": { "type": "integer", "minimum": 0 },
+          "absorbed_deltas_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "completed_matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["match_id", "round", "candidate_a", "candidate_b", "winner_id", "transcript_path", "verdict_path"],
+        "properties": {
+          "match_id": { "type": "string" },
+          "round": { "type": "integer" },
+          "candidate_a": { "type": "string" },
+          "candidate_b": { "type": "string" },
+          "winner_id": { "type": "string" },
+          "transcript_path": { "type": "string" },
+          "verdict_path": { "type": "string" }
+        }
+      }
+    },
+    "sanity_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["round", "passed", "position_a_win_rate", "max_playbook_tokens", "flags"],
+        "properties": {
+          "round": { "type": "integer" },
+          "passed": { "type": "boolean" },
+          "position_a_win_rate": { "type": "number" },
+          "max_playbook_tokens": { "type": "integer" },
+          "flags": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "cost_summary": {
+      "type": "object",
+      "required": ["total_input_tokens", "total_output_tokens", "estimated_usd"],
+      "properties": {
+        "total_input_tokens": { "type": "integer", "minimum": 0 },
+        "total_output_tokens": { "type": "integer", "minimum": 0 },
+        "estimated_usd": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": false
+}

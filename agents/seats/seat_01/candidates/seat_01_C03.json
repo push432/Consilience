@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C03",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C03_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C03_prompt.md"
+}

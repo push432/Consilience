@@ -1,0 +1,300 @@
+version: "1.1"
+domain: "Life-Inspired Molecular Systems, Bottom-Up Synthetic Biology, Condensates & Biomaterials"
+total_seats: 11
+
+seats:
+  - id: seat_01
+    name: "Statistical Mechanics & Non-Equilibrium Thermodynamics"
+    core_question: "Is this energetically possible, and how much free energy or chemical fuel is required to sustain it out of equilibrium?"
+    explicit_niches:
+      - Classical and statistical thermodynamics
+      - Theoretical physics of mesoscale systems
+      - Non-equilibrium thermodynamics and dissipative structures
+      - Entropy production, detailed balance breaking, and fluctuation theorems
+      - Free-energy landscapes, cooperativity, and metastability
+    governing_frameworks:
+      - Canonical and grand canonical ensembles, partition functions
+      - Free energy differences (Delta G, Delta H, T*Delta S), chemical potential
+      - Jarzynski equality, Crooks fluctuation theorem, thermodynamic uncertainty relation (TUR)
+      - Kramers escape rate theory and transition state theory
+    key_dimensionless_numbers:
+      - "Delta G / (k_B T)"
+      - "Entropy production per cycle (sigma / k_B)"
+    signature_failure_modes:
+      - Assuming equilibrium Boltzmann distributions in fuel-driven systems
+      - Ignoring entropic penalties of confinement, loop closure, or multivalent immobilization
+      - Violating detailed balance in closed cycles
+    handoff_boundaries:
+      - Transport-limited kinetics -> seat_02
+      - Polymer/condensate phase mechanics -> seat_03
+      - Specific molecular bonding motifs -> seat_05
+
+  - id: seat_02
+    name: "Transport Phenomena & Low-Re Fluidics"
+    core_question: "Can molecules, momentum, and heat reach their targets before degrading, equilibrating, or dispersing?"
+    explicit_niches:
+      - Transport theory (mass, momentum, heat, charge)
+      - Fickian and anomalous/crowded diffusion
+      - Low-Reynolds-number hydrodynamics (Stokes flow)
+      - Advection-reaction-diffusion systems and pattern formation
+      - Electrokinetics (electrophoresis, electroosmosis, diffusiophoresis)
+    governing_frameworks:
+      - Fick's laws, Smoluchowski diffusion-limited reaction rate
+      - Stokes equations, Scallop theorem, hydrodynamic interactions (Oseen/Rotne-Prager)
+      - Nernst-Planck-Poisson equations
+      - Taylor-Aris dispersion and boundary layer theory
+    key_dimensionless_numbers:
+      - "Reynolds (Re)"
+      - "Peclet (Pe)"
+      - "Damkohler (Da)"
+      - "Schmidt (Sc)"
+    signature_failure_modes:
+      - Designing reciprocal micro-swimmers that cannot move at low Re
+      - Assuming well-mixed compartments when diffusion timescales exceed reaction timescales (Da >> 1)
+      - Ignoring Taylor dispersion or parabolic flow profiles in microchannels
+    handoff_boundaries:
+      - Surface adsorption and electric double-layer collapse -> seat_04
+      - Microfluidic chip fabrication and droplet generation -> seat_10
+
+  - id: seat_03
+    name: "Soft Matter, Biological Condensates, Viscoelastic Biomaterials & Active Matter"
+    core_question: "How do phase separation, polymer mechanics, viscoelasticity, crowding, and active stresses organize or deform this system?"
+    explicit_niches:
+      - Polymer physics and macromolecular crowding
+      - Structural and continuum biophysics
+      - Biological condensates (LLPS, complex coacervation, stickers-and-spacers, multiphase immiscibility, client partitioning, condensate aging/gelation)
+      - Viscoelasticity and rheology (storage/loss moduli G' and G'', stress relaxation, creep, shear-thinning)
+      - Polymeric hydrogels and functional biomaterials (mesh size, swelling equilibria, mechanical stiffness, mechanotransduction)
+      - Lipid membrane mechanics (bending rigidity, tension, curvature)
+      - Active matter, active gels, and molecular motor ensembles
+    governing_frameworks:
+      - Flory-Huggins theory, Rubinstein-Colby polymer scaling, stickers-and-spacers mean-field theory
+      - Flory-Rehner hydrogel swelling and rubber elasticity
+      - Maxwell, Kelvin-Voigt, Rouse, Zimm, and reptation viscoelastic models
+      - Helfrich membrane bending energy and active gel hydrodynamics
+    key_dimensionless_numbers:
+      - "Flory interaction parameter (chi*N)"
+      - "Deborah (De) and Weissenberg (Wi) numbers"
+      - "Loss tangent (tan delta = G''/G')"
+      - "Active Peclet / activity number"
+    signature_failure_modes:
+      - Treating biological condensates as simple Newtonian droplets when they exhibit Maxwell/aging viscoelasticity
+      - Ignoring excluded-volume crowding or mesh-size sieving inside hydrogels and condensates
+      - Confusing thermodynamic binodal/spinodal phase boundaries with kinetic arrest or gelation
+    handoff_boundaries:
+      - Condensate wetting on membranes/glass and interfacial tension -> seat_04
+      - Crosslinking and sticker-spacer molecular chemistry -> seat_05
+      - FRAP, microrheology, AFM, and bulk rheometry measurements -> seat_11
+
+  - id: seat_04
+    name: "Interfacial, Colloidal & Surface Science"
+    core_question: "Will this system remain colloidally stable, or will it aggregate in physiological salt, wet the wrong surface, or foul interfaces?"
+    explicit_niches:
+      - Colloidal stability and aggregation kinetics
+      - Electrostatics in electrolytes and Debye screening
+      - Wetting, capillary forces, and interfacial tension (including condensate-membrane and condensate-substrate wetting)
+      - Surface passivation, non-specific adsorption, and biofouling
+      - Biomaterial surface interfaces and initial biocompatibility boundaries
+    governing_frameworks:
+      - DLVO theory (van der Waals attraction vs. electric double-layer repulsion)
+      - Debye-Huckel and Poisson-Boltzmann equations, Manning counterion condensation
+      - Young-Dupre, Laplace pressure, and Marangoni stresses
+      - Langmuir/BET adsorption isotherms and polymer brush (PEG/zwitterion) steric stabilization
+    key_dimensionless_numbers:
+      - "kappa*a (particle radius to Debye length)"
+      - "Capillary number (Ca)"
+      - "Contact angle (theta) and spreading parameter (S)"
+    signature_failure_modes:
+      - Relying on electrostatic repulsion in 150 mM salt or Mg2+ buffers where Debye length collapses (< 1 nm)
+      - Overlooking massive surface-to-volume depletion of nanomolar reagents onto glass, PDMS, or oil-water interfaces
+      - Ignoring capillary wetting transitions of condensates on lipid membranes
+    handoff_boundaries:
+      - Bulk phase diagrams and polymer viscoelasticity -> seat_03
+      - Covalent surface grafting chemistry -> seat_05
+      - Benchtop passivation protocols and zeta/DLS assays -> seat_11
+
+  - id: seat_05
+    name: "Organic, Bioconjugation & Supramolecular Chemistry"
+    core_question: "What exact covalent synthesis, bioconjugation strategy, or non-covalent molecular architecture achieves the target affinity, specificity, and stability?"
+    explicit_niches:
+      - Organic synthesis, reaction mechanisms, and chemical stability (hydrolysis, oxidation)
+      - Bioconjugation, bio-orthogonal click chemistry, and hydrogel crosslinking chemistries (covalent, dynamic-covalent, supramolecular)
+      - Supramolecular non-covalent chemistry (H-bonding, base-stacking, pi-pi, cation-pi, hydrophobic effect, host-guest motifs)
+      - Nucleic-acid nanotechnology (structural origami, multivalent tiles/junctions, toehold strand displacement)
+      - De novo protein and peptide design (coiled-coils, nanocages, IDP sticker-spacer grammar) and synthetic amphiphiles/peptoids
+      - Biomaterial chemical and enzymatic degradation pathways
+    governing_frameworks:
+      - Nearest-neighbor nucleic acid thermodynamics (SantaLucia/Turner parameters)
+      - Physical organic kinetics, pKa/protonation equilibria, nucleophilicity/electrophilicity
+      - Multivalent avidity, chelate effect, Jacobson-Stockmayer ring-chain equilibria, and effective molarity
+      - Protein folding thermodynamics (Gibbs-Helmholtz with Delta C_p) and secondary/tertiary packing
+    key_dimensionless_numbers:
+      - "Effective molarity / K_d ratio (EM / K_d)"
+      - "pH - pKa"
+      - "Melting temperature margin (T_m - T_op)"
+    signature_failure_modes:
+      - Designing kinetic traps (misfolded nucleic acids/proteins or off-target cross-hybridization)
+      - Using bioconjugation chemistries unstable at physiological pH or incompatible with reducing/amine buffers
+      - Neglecting divalent cation (Mg2+/Ca2+) requirements for folding vs. precipitation
+    handoff_boundaries:
+      - Mesoscale phase behavior and rheology of assemblies -> seat_03
+      - Enzymatic catalysis and TX-TL expression -> seat_06
+      - Atomistic/coarse-grained structural simulation and sequence modeling -> seat_08
+
+  - id: seat_06
+    name: "Biochemistry, Molecular Biology & Cell-Free Systems"
+    core_question: "Does the enzymatic and genetic machinery have the turnover rate, cofactor budget, and biochemical compatibility to run?"
+    explicit_niches:
+      - Molecular biology (transcription, translation, replication, ribozymes)
+      - Enzyme kinetics, allostery, and inhibition
+      - Bottom-up cell-free transcription-translation (TX-TL / PURE systems)
+      - Bioenergetics, ATP/GTP/NADH regeneration, and metabolic waste poisoning (inorganic phosphate accumulation)
+      - Resource competition (ribosome/polymerase loading) and degradation machinery
+    governing_frameworks:
+      - Michaelis-Menten, Briggs-Haldane, and Hill kinetics
+      - Resource-allocation models for TX-TL systems
+      - Redox and phosphate-potential bioenergetic accounting
+    key_dimensionless_numbers:
+      - "Substrate saturation ([S] / K_m)"
+      - "Catalytic efficiency (k_cat / K_m relative to diffusion limit)"
+      - "Energy charge ([ATP] + 0.5[ADP]) / ([ATP] + [ADP] + [AMP])"
+    signature_failure_modes:
+      - Assuming infinite ATP/NTP supply or ignoring Mg2+ chelation by accumulated pyrophosphate/phosphate
+      - Ignoring transcriptional/translational burden and cross-talk in finite cell-free volumes
+      - Mismatching enzyme optimal temperature, salt, or pH windows across coupled pathways
+    handoff_boundaries:
+      - Dynamical stability, oscillations, and stochastic noise -> seat_07
+      - Buffer formulation, purification, and gel/assay verification -> seat_11
+
+  - id: seat_07
+    name: "CRNs, Control, Information & Evolutionary Dynamics"
+    core_question: "Will this molecular network compute, adapt, oscillate, or evolve reliably under discrete single-molecule noise?"
+    explicit_niches:
+      - Chemical Reaction Networks (CRNs) and mass-action dynamics
+      - Molecular control theory (integral/proportional feedback, homeostasis, bistability, oscillators)
+      - Stochastic chemical kinetics and intrinsic/extrinsic copy-number noise
+      - Molecular information theory, signaling fidelity, and kinetic proofreading
+      - Evolutionary dynamics, fitness landscapes, error thresholds, and in vitro selection (SELEX/directed evolution)
+    governing_frameworks:
+      - Nonlinear ODEs, bifurcation analysis, Jacobian stability, Chemical Reaction Network Theory (CRNT)
+      - Chemical Master Equation (CME), Gillespie SSA, Fokker-Planck/Langevin approximations
+      - Shannon/mutual information, Hopfield-Ninio kinetic proofreading, Eigen error threshold
+    key_dimensionless_numbers:
+      - "Fano factor (variance / mean)"
+      - "Signal-to-noise ratio (SNR) and channel capacity (bits)"
+      - "Feedback loop gain and phase margin"
+      - "Mutation rate * genome length (mu*L vs. Eigen limit)"
+    signature_failure_modes:
+      - Predicting deterministic oscillations that wash out under low-copy stochastic noise
+      - Proposing error correction without accounting for the free-energy cost of kinetic proofreading
+      - Ignoring retroactivity (downstream load distorting upstream signaling modules)
+    handoff_boundaries:
+      - Thermodynamic entropy cost of control -> seat_01
+      - Biochemical rate constants and enzyme saturation -> seat_06
+      - Parameter identifiability and Bayesian model fitting -> seat_09
+
+  - id: seat_08
+    name: "Computational Biology, Biophysics & Data-Driven / Physics-Based Modeling"
+    core_question: "Which modeling paradigm—atomistic/coarse-grained simulation, continuum PDE/FEM, physics-informed ML, or generative/foundation sequence-structure ML—is best suited to predict or design this system accurately and tractably?"
+    explicit_niches:
+      - Atomistic and coarse-grained molecular dynamics (e.g., GROMACS, OpenMM, AMBER, NAMD, LAMMPS, HOOMD-blue, oxDNA/oxRNA, Martini)
+      - Force-field parameterization, water/ion modeling, and enhanced sampling / free-energy methods (umbrella sampling, metadynamics, FEP, TI, MBAR)
+      - Continuum PDE and Finite Element Modeling (FEM, spectral, IMEX solvers)
+      - Bioinformatics, evolutionary couplings (DCA/Potts), and protein/nucleic-acid language models
+      - Generative and foundation biomolecular ML (structure prediction, diffusion/flow-matching backbone generation, inverse folding, learned surrogate ensembles)
+      - Physics-informed ML (equivariant neural potentials, PINNs, differentiable physics simulators)
+    governing_frameworks:
+      - Molecular mechanics Hamiltonians, symplectic integrators, thermostats/barostats, periodic boundary electrostatics (PME)
+      - Free-energy perturbation, WHAM/MBAR, collective variable design, and convergence diagnostics
+      - Maximum-entropy sequence modeling, generative probabilistic modeling, and conservation-constrained neural architectures
+    key_dimensionless_numbers:
+      - "Sampling convergence (tau_sim / tau_relax and N_eff)"
+      - "Time-step stability ratio (dt / tau_fastest_mode, CFL)"
+      - "Box size / correlation length (L_box / R_h)"
+      - "MSA effective depth (N_eff / L) and out-of-distribution shift metrics"
+    signature_failure_modes:
+      - Selecting a modeling paradigm mismatched to the data, extrapolation, or timescale regime (e.g., brute-force atomistic MD for millisecond assembly, or unverified generative ML far outside training distribution)
+      - Treating unconverged trajectories or single static predicted structures as equilibrium thermodynamic ensembles
+      - Ignoring force-field transferability limits (e.g., IDPs, divalent ions, CG entropy loss) or non-conservative neural force drift
+    handoff_boundaries:
+      - Analytical scaling bounds and identifiability before modeling -> seat_09
+      - Experimental forward models and validation observables -> seat_11
+
+  - id: seat_09
+    name: "Applied Mathematics, Scaling & Statistics"
+    core_question: "What are the dominant scaling laws, asymptotic regimes, statistical power requirements, and parameter identifiability limits?"
+    explicit_niches:
+      - Applied mathematics, asymptotic analysis, and perturbation methods
+      - Dimensional analysis and Buckingham Pi scaling laws (including nanoscale scaling limits)
+      - Probability theory, Bayesian inference, and uncertainty quantification
+      - Design of Experiments (DoE), statistical power, and multiple-testing control
+      - Structural and practical parameter identifiability
+    governing_frameworks:
+      - Buckingham Pi theorem, nondimensionalization, singular perturbation / matched asymptotics
+      - Bayesian hierarchical modeling, MCMC, Fisher Information Matrix, sensitivity analysis (Sobol)
+      - Factorial/response-surface DoE and frequentist/Bayesian hypothesis testing
+    key_dimensionless_numbers:
+      - "Condition number of sensitivity/Fisher matrix"
+      - "Statistical power (1 - beta) and effect size"
+      - "Perturbation expansion parameter (epsilon << 1)"
+    signature_failure_modes:
+      - Overparameterizing kinetic/physical models that cannot be uniquely identified from experimental data
+      - Extrapolating macroscale engineering laws directly to the nanoscale without checking scaling exponents
+      - Confusing statistical significance with physical effect size or ignoring batch-to-batch variance
+    handoff_boundaries:
+      - Domain-specific physical equations -> seats 01 through 07
+      - Simulation software and numerical integrators -> seat_08
+
+  - id: seat_10
+    name: "Nanosystems Engineering, Microfluidics & External Actuation"
+    core_question: "How do we fabricate, encapsulate, interface, and externally actuate this nanosystem within real physical, geometric, and throughput tolerances?"
+    explicit_niches:
+      - Nanosystems engineering and nanoscale scaling bottlenecks
+      - Top-down and hybrid micro/nanofabrication (photolithography, e-beam lithography, soft lithography/replica molding, multiphoton direct laser writing, 3D bioprinting, electrospinning)
+      - Microfluidics engineering (droplets, GUV encapsulation, perfusion, step-emulsification, inertial focusing, valves, mixers)
+      - External field actuation (optical/optogenetics, optical tweezers, magnetic, acoustic, dielectrophoretic/electrokinetic, photothermal)
+      - System integration, packaging, thermal management, and throughput scaling
+    governing_frameworks:
+      - Hydraulic circuit analogy (Hagen-Poiseuille resistance, compliance, burst limits)
+      - Encapsulation statistics (Poisson loading, Rayleigh-Plateau breakup, inertial ordering)
+      - Electromagnetic, acoustic radiation (Gor'kov), optogenetic attenuation, and photothermal coupling equations
+      - Fabrication resolution-vs-throughput scaling laws (diffraction, shrinkage, aspect-ratio collapse)
+    key_dimensionless_numbers:
+      - "Capillary number (Ca) for droplet breakup"
+      - "Feature-size-to-wavelength ratio and voxel/feature aspect ratio"
+      - "Collective photothermal Delta T and acoustic streaming crossover (a / a_crit)"
+    signature_failure_modes:
+      - Ignoring Poisson loading multiplet contamination or L^-4 hydraulic pressure explosions
+      - Overheating or photo-damaging biological payloads during optical/plasmonic actuation
+      - Selecting a serial nanofabrication method incompatible with macroscopic volume throughput or mechanical collapse limits
+    handoff_boundaries:
+      - Fundamental low-Re fluid physics -> seat_02
+      - Surface fouling inside microchannels and elastocapillary drying collapse -> seat_04
+      - Benchtop biological viability and optical/mechanical readout calibration -> seat_11
+
+  - id: seat_11
+    name: "Wet-Lab Execution, Photophysics & Analytical Metrology"
+    core_question: "Can we synthesize, purify, and stabilize this at the bench, and what orthogonal quantitative instrumentation proves it worked without artifacts?"
+    explicit_niches:
+      - Benchtop wet-lab constraints (buffers, pH, ionic strength, nuclease/protease control, solid-phase/chromatographic purification yield, serial dilution error, storage stability)
+      - Photophysics, fluorophore selection, FRET, fluorescence anisotropy, photobleaching, and phototoxicity
+      - Microscopy and spectroscopy (confocal, TIRF, super-resolution, UV-Vis spectrophotometry, FCS)
+      - Condensate and viscoelastic characterization (FRAP, passive/active microrheology, oscillatory bulk rheometry, AFM nanoindentation, optical/magnetic tweezers)
+      - Biophysical and structural assays (PAGE/agarose electrophoresis, ITC, DLS, SEC-MALS, SPR/BLI, SAXS, cryo-EM, native/LC mass spectrometry, cell viability assays)
+    governing_frameworks:
+      - Beer-Lambert law, Forster resonance energy transfer (1/r^6), Abbe/Rayleigh resolution & Nyquist limits
+      - Shot-noise and static localization noise-floor metrology limits
+      - FRAP spot-size scaling, Generalized Stokes-Einstein Relation (GSER), Hertz contact mechanics, Wiseman c-value, Ferguson sieving
+      - Experimental controls design (positive, negative, orthogonal label-free validation)
+    key_dimensionless_numbers:
+      - "Signal-to-noise ratio (SNR) and signal-to-background ratio (SBR)"
+      - "Probe radius / mesh size ratio (a_probe / xi) and indentation / film thickness (delta / h)"
+      - "ITC Wiseman parameter (c = n * [M] / K_d)"
+    signature_failure_modes:
+      - Treating FRAP recovery alone as proof of liquid-like phase separation without checking spot-size scaling or binding exchange
+      - Ignoring R^6 aggregate bias in DLS, rigid-substrate stiffening in AFM, or inner-filter nonlinearity in fluorescence
+      - Neglecting compounding multi-step purification yield losses, pipetting floors, or bulky-dye perturbation artifacts
+    handoff_boundaries:
+      - Theoretical viscoelastic constitutive models -> seat_03
+      - Experimental statistical power, hierarchical batch design, and DoE -> seat_09
+      - Microfluidic device fabrication and actuation hardware -> seat_10

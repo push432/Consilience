@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C07",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    0,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mean_field_thermo",
+    "decomposition": "S2_first_principles_variational",
+    "bias": "C3_crowded_physiological_realism"
+  },
+  "labels": {
+    "paradigm": "Mean-Field Phase & Polymer Thermodynamics",
+    "decomposition": "Variational Free-Energy & Balance Derivation",
+    "bias": "Crowded Aqueous & Multicomponent Realism"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C07_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C07_prompt.md"
+}

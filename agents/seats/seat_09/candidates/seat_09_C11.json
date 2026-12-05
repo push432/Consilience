@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C11",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    0,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dimensional_buckingham",
+    "decomposition": "S3_statistical_fallacy_adversarial",
+    "bias": "C3_hierarchical_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Dimensional Analysis & Nanoscale Scaling Laws",
+    "decomposition": "Statistical Fallacy, Pseudoreplication & Scaling-Trap First",
+    "bias": "Batch-Variance & Pseudoreplication Realism"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C11_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C11_prompt.md"
+}

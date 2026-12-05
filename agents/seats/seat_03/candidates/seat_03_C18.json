@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C18",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    1,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_scaling_blob_physics",
+    "decomposition": "S1_timescale_lengthscale_hierarchy",
+    "bias": "C2_dimensionless_exactness"
+  },
+  "labels": {
+    "paradigm": "De Gennes Scaling & Blob Physics",
+    "decomposition": "Competing Timescale & Lengthscale Ranking",
+    "bias": "Rigorous Dimensional & Prefactor Discipline"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C18_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C18_prompt.md"
+}

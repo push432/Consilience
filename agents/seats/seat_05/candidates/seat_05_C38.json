@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C38",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    2,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_supramolecular_multivalency",
+    "decomposition": "S2_thermo_vs_kinetic_control",
+    "bias": "C2_aqueous_buffer_realism"
+  },
+  "labels": {
+    "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+    "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+    "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C38_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C38_prompt.md"
+}

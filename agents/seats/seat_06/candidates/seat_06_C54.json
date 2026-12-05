@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C54",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    3,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_molecular_bio_cotranscriptional",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C2_closed_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Molecular Biology, Polymerase Kinetics & Nucleic Catalysis",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Closed-Compartment & Batch-Depletion Realism"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C54_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C54_prompt.md"
+}

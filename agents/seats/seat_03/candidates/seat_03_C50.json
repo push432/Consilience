@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C50",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    3,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_active_network_kinetics",
+    "decomposition": "S1_timescale_lengthscale_hierarchy",
+    "bias": "C2_dimensionless_exactness"
+  },
+  "labels": {
+    "paradigm": "Non-Equilibrium Active Matter & Network Percolation",
+    "decomposition": "Competing Timescale & Lengthscale Ranking",
+    "bias": "Rigorous Dimensional & Prefactor Discipline"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C50_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C50_prompt.md"
+}

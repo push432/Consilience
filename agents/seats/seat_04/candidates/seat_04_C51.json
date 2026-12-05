@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C51",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S1_lengthscale_screening_audit",
+    "bias": "C3_microscale_wall_realism"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Interfacial Lengthscale & S/V Audit First",
+    "bias": "Microfluidic & Vesicle Surface-Dominance Realism"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C51_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C51_prompt.md"
+}

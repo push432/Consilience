@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C02",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    0,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dimensional_buckingham",
+    "decomposition": "S1_nondimensionalize_first",
+    "bias": "C2_effect_size_over_pvalues"
+  },
+  "labels": {
+    "paradigm": "Dimensional Analysis & Nanoscale Scaling Laws",
+    "decomposition": "Strict Nondimensionalization & Pi-Group Reduction First",
+    "bias": "Effect-Size, Uncertainty Interval & Base-Rate Calibration"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C02_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C02_prompt.md"
+}

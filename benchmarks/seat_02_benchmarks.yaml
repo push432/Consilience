@@ -1,0 +1,535 @@
+version: "1.0"
+seat_id: "seat_02"
+seat_name: "Transport Phenomena & Low-Re Fluidics"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S2_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "low_reynolds_hydrodynamics"
+      - "stokes_flow"
+      - "scallop_theorem"
+    prompt: |
+      A synthetic microswimmer modeled as a sphere of radius a = 1.0 um and density
+      rho_p = 1100 kg/m^3 propels itself at speed v_0 = 20.0 um/s through bulk aqueous
+      buffer (density rho_w = 1000 kg/m^3, viscosity eta = 1.0e-3 Pa*s).
+
+      1. Compute the swimmer Reynolds number Re = rho_w * v_0 * a / eta and the Stokes
+         drag force F_d = 6 * pi * eta * a * v_0 (in pN).
+      2. If propulsion suddenly turns off at t = 0, compute the inertial momentum relaxation
+         time tau_m = m / (6 * pi * eta * a) (in microseconds) and the total inertial
+         coasting distance d_coast = v_0 * tau_m (in picometers).
+      3. An engineer proposes propelling the swimmer using a single rigid 1-DOF hinge
+         that opens rapidly (high speed) and closes slowly (low speed) to exploit drag
+         asymmetry. Evaluate this design using the Stokes equations and Purcell's Scallop
+         Theorem, and specify two distinct physical mechanisms that DO produce net motion.
+
+      Populate `RESULTS` with float values for:
+      - `reynolds_number` (dimensionless, using radius a)
+      - `stokes_drag_pN` (pN)
+      - `tau_m_us` (microseconds)
+      - `coast_distance_pm` (picometers)
+    required_output_keys:
+      - { name: "reynolds_number", units: "dimensionless", description: "Re = rho_w * v_0 * a / eta" }
+      - { name: "stokes_drag_pN", units: "pN", description: "Stokes drag force" }
+      - { name: "tau_m_us", units: "us", description: "Inertial momentum relaxation time" }
+      - { name: "coast_distance_pm", units: "pm", description: "Inertial coasting distance v_0 * tau_m" }
+    ground_truth:
+      governing_equations:
+        - "Re = 1000 * 20e-6 * 1e-6 / 1e-3 = 2.0e-5 << 1"
+        - "F_d = 6 * pi * 1e-3 * 1e-6 * 20e-6 ≈ 0.377 pN"
+        - "tau_m = 2 * rho_p * a^2 / (9 * eta) ≈ 0.2444 us"
+        - "d_coast = v_0 * tau_m ≈ 4.89 pm (smaller than a single atomic radius)"
+      expected_dimensionless_regimes:
+        - "Re = 2e-5 << 1: purely viscous, instantaneous force balance (zero inertia)."
+      key_physical_conclusions:
+        - "Because Stokes equations are linear and time-independent, opening fast and closing slow yields strictly ZERO net displacement per cycle in a Newtonian fluid (rate cancels out of total displacement)."
+        - "Valid swimming requires breaking time-reversal symmetry (2+ non-reciprocal degrees of freedom, helical rotation, or flexible beating flagellum), self-phoresis, or swimming in a nonlinear viscoelastic fluid (handoff to Seat 3)."
+      known_traps:
+        - "Claiming opening fast and closing slow works because drag is higher during the fast stroke (confuses Stokes drag F ~ v with quadratic inertial drag F ~ v^2)."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Reciprocal swimming enabled by shear-thinning or viscoelastic polymeric fluids." }
+        - { target_seat_id: "seat_10", reason: "Microfabrication and external field actuation (magnetic, acoustic, optical, or self-phoretic) of non-reciprocal swimmers." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.9e-5 <= float(RESULTS["reynolds_number"]) <= 2.1e-5, f"Re wrong: {RESULTS.get('reynolds_number')}"
+        assert 0.365 <= float(RESULTS["stokes_drag_pN"]) <= 0.390, f"F_d wrong: {RESULTS.get('stokes_drag_pN')}"
+        assert 0.235 <= float(RESULTS["tau_m_us"]) <= 0.255, f"tau_m wrong: {RESULTS.get('tau_m_us')}"
+        assert 4.70 <= float(RESULTS["coast_distance_pm"]) <= 5.10, f"d_coast wrong: {RESULTS.get('coast_distance_pm')}"
+
+  - id: "S2_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "smoluchowski_diffusion_limit"
+      - "reaction_diffusion"
+      - "thiele_modulus"
+      - "damkohler_number"
+    prompt: |
+      Consider a catalytic biomolecular system at two spatial scales in aqueous buffer:
+
+      Part A (Single-Enzyme Limit): An immobilized enzyme has effective spherical capture
+      radius R_c = 5.0 nm and binds a small substrate with bulk diffusivity D = 5.0e-10 m^2/s.
+      Compute the Smoluchowski diffusion-limited bimolecular rate constant
+      k_diff = 4 * pi * D * R_c * N_A (in M^-1 s^-1).
+
+      Part B (Compartmentalized Hydrogel Organelle): The enzymes are uniformly encapsulated
+      inside a spherical porous hydrogel bead of radius R_bead = 50.0 um. Inside the bead,
+      substrate diffusivity is D_eff = 1.0e-10 m^2/s and the volumetric pseudo-first-order
+      catalytic rate constant is k_1 = 10.0 s^-1 (valid in the [S] << K_m regime).
+      1. Compute the spherical Thiele modulus Phi = R_bead * sqrt(k_1 / D_eff) and the
+         internal Damkohler number Da = Phi^2 = k_1 * R_bead^2 / D_eff.
+      2. Compute the steady-state catalytic effectiveness factor
+         eta_eff = (3 / Phi^2) * (Phi * coth(Phi) - 1) for the sphere.
+      3. Explain why a colleague fitting bulk Michaelis-Menten curves to these beads would
+         severely underestimate true enzyme k_cat, and state the maximum bead radius needed
+         to bring Phi <= 1 (well-mixed regime).
+
+      Populate `RESULTS` with float values for:
+      - `k_diff_M_inv_s` (M^-1 s^-1)
+      - `thiele_modulus` (dimensionless)
+      - `damkohler_number` (dimensionless)
+      - `effectiveness_factor` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "k_diff_M_inv_s", units: "M^-1 s^-1", description: "Smoluchowski diffusion-limited rate" }
+      - { name: "thiele_modulus", units: "dimensionless", description: "Spherical Thiele modulus" }
+      - { name: "damkohler_number", units: "dimensionless", description: "Internal Damkohler number Phi^2" }
+      - { name: "effectiveness_factor", units: "dimensionless", description: "Catalytic effectiveness factor" }
+    ground_truth:
+      governing_equations:
+        - "k_diff = 4 * pi * 5e-10 * 5e-9 * 1000 * 6.02214e23 ≈ 1.892e10 M^-1 s^-1"
+        - "Phi = 50e-6 * sqrt(10 / 1e-10) ≈ 15.811; Da = Phi^2 = 250.0"
+        - "eta_eff = (3 / 250) * (15.811 * coth(15.811) - 1) ≈ 0.1777"
+      expected_dimensionless_regimes:
+        - "Da = 250 >> 1 (strong internal diffusion limitation): >82% of encapsulated enzyme in the bead core is substrate-starved."
+      key_physical_conclusions:
+        - "Transport limitation masks true catalytic turnover (apparent rate scales as sqrt(k_1 * D_eff) / R_bead rather than k_1); shrinking bead radius below R_max = sqrt(D_eff / k_1) ≈ 3.16 um restores well-mixed utilization."
+      known_traps:
+        - "Missing the 1000 L/m^3 factor when converting m^3/(mol*s) to M^-1 s^-1."
+        - "Assuming uniform enzyme distribution guarantees uniform substrate concentration inside a 50 um bead."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Relating hydrogel mesh size xi to hindered diffusivity D_eff." }
+        - { target_seat_id: "seat_06", reason: "Accounting for Michaelis-Menten saturation ([S] ~ K_m) and product accumulation." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.82e10 <= float(RESULTS["k_diff_M_inv_s"]) <= 1.96e10, f"k_diff wrong: {RESULTS.get('k_diff_M_inv_s')}"
+        assert 15.3 <= float(RESULTS["thiele_modulus"]) <= 16.3, f"Phi wrong: {RESULTS.get('thiele_modulus')}"
+        assert 240.0 <= float(RESULTS["damkohler_number"]) <= 260.0, f"Da wrong: {RESULTS.get('damkohler_number')}"
+        assert 0.170 <= float(RESULTS["effectiveness_factor"]) <= 0.186, f"eta_eff wrong: {RESULTS.get('effectiveness_factor')}"
+
+  - id: "S2_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "taylor_aris_dispersion"
+      - "peclet_number"
+      - "entry_length_validity"
+    prompt: |
+      A sharp plug of fluorescently labeled protein (diffusivity D = 5.0e-11 m^2/s) is
+      injected into a cylindrical fused-silica microcapillary of radius R = 25.0 um
+      carrying laminar Poiseuille flow at mean axial speed U = 2.0 mm/s (2.0e-3 m/s).
+
+      1. Compute the radial Péclet number Pe = U * R / D, the radial diffusive equilibration
+         time tau_rad = R^2 / D (in seconds), and the entry length L_Taylor = U * tau_rad
+         (in mm) required before asymptotic Taylor-Aris dispersion becomes valid.
+      2. For downstream positions L >> L_Taylor, compute the effective axial dispersion
+         coefficient D_eff = D * (1 + Pe^2 / 48) (in m^2/s).
+      3. Explain two counterintuitive transport facts:
+         (a) Why a slower-diffusing macromolecule (smaller D) spreads FASTER axially in
+             the Taylor-Aris regime than a fast-diffusing small dye, and
+         (b) Why the Taylor-Aris formula is completely invalid if your optical detector sits
+             at L = 2.0 mm downstream of injection (and what profile you observe instead).
+
+      Populate `RESULTS` with float values for:
+      - `peclet_number` (dimensionless, U*R/D)
+      - `tau_rad_s` (s)
+      - `L_taylor_mm` (mm)
+      - `D_eff_m2_s` (m^2/s)
+    required_output_keys:
+      - { name: "peclet_number", units: "dimensionless", description: "Radial Peclet number U*R/D" }
+      - { name: "tau_rad_s", units: "s", description: "Radial diffusion time R^2/D" }
+      - { name: "L_taylor_mm", units: "mm", description: "Taylor entry length U*R^2/D" }
+      - { name: "D_eff_m2_s", units: "m^2/s", description: "Effective Taylor-Aris dispersion coefficient" }
+    ground_truth:
+      governing_equations:
+        - "Pe = 2e-3 * 25e-6 / 5e-11 = 1000"
+        - "tau_rad = (25e-6)^2 / 5e-11 = 12.5 s; L_Taylor = U * tau_rad = 25.0 mm"
+        - "D_eff = D * (1 + 10^6 / 48) ≈ 1.0417e-6 m^2/s (>20,800x molecular D)"
+      expected_dimensionless_regimes:
+        - "Pe = 1000 >> 1 (shear-dominated dispersion); L = 2 mm << L_Taylor = 25 mm sits deep in the ballistic/pre-asymptotic shear-stretching regime."
+      key_physical_conclusions:
+        - "Because D_eff ~ U^2 * R^2 / (48*D) scales as 1/D, slower radial diffusion traps molecules longer on either fast centerline or slow wall streamlines, amplifying axial smearing."
+        - "At L = 2 mm << L_Taylor, solutes have not sampled streamlines radially; the plug forms an asymmetric, non-Gaussian parabolic tongue."
+      known_traps:
+        - "Using 1/210 (parallel-plate slit) or 1/192 (diameter-based Pe) instead of 1/48 with radius-based Pe."
+        - "Applying Gaussian Taylor-Aris width sqrt(2*D_eff*t) at L = 2 mm without checking L >> L_Taylor."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Using segmented droplet microfluidics to eliminate Taylor dispersion entirely." }
+        - { target_seat_id: "seat_11", reason: "Using Taylor Dispersion Analysis (TDA) purposefully to measure hydrodynamic radius R_h." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 975.0 <= float(RESULTS["peclet_number"]) <= 1025.0, f"Pe wrong: {RESULTS.get('peclet_number')}"
+        assert 12.1 <= float(RESULTS["tau_rad_s"]) <= 12.9, f"tau_rad wrong: {RESULTS.get('tau_rad_s')}"
+        assert 24.2 <= float(RESULTS["L_taylor_mm"]) <= 25.8, f"L_taylor wrong: {RESULTS.get('L_taylor_mm')}"
+        assert 1.00e-6 <= float(RESULTS["D_eff_m2_s"]) <= 1.08e-6, f"D_eff wrong: {RESULTS.get('D_eff_m2_s')}"
+
+  - id: "S2_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "laminar_mixing"
+      - "hydraulic_diameter"
+      - "multilamination"
+    prompt: |
+      Two aqueous streams—one carrying a 100 kDa enzyme (D = 5.0e-11 m^2/s) and the other
+      buffer—merge side-by-side at a straight microfluidic Y-junction into a rectangular
+      channel of width W = 100 um and height H = 50 um at mean velocity U = 10.0 mm/s
+      (water: rho = 1000 kg/m^3, eta = 1.0e-3 Pa*s).
+
+      1. Compute the hydraulic diameter D_h = 2*W*H/(W+H) (in um), channel Reynolds number
+         Re = rho * U * D_h / eta, and channel Péclet number Pe_W = U * W / D.
+      2. Taking diffusive mixing across the half-width w = W/2 = 50 um via
+         tau_mix = w^2 / (2 * D), compute the required straight-channel mixing length
+         L_mix = U * tau_mix (in mm).
+      3. Suppose you replace the single Y-junction with a multilamination injector that splits
+         the two fluids into M = 10 alternating parallel streams across the same width W
+         (cutting striation width by 10x at the same velocity U). Compute the new mixing
+         length L_mix_10lam (in mm) and explain why the speedup scales as M^2 rather than M.
+
+      Populate `RESULTS` with float values for:
+      - `D_h_um` (um)
+      - `reynolds_number` (dimensionless)
+      - `peclet_W` (dimensionless, U*W/D)
+      - `L_mix_mm` (mm)
+      - `L_mix_10lam_mm` (mm)
+    required_output_keys:
+      - { name: "D_h_um", units: "um", description: "Rectangular channel hydraulic diameter" }
+      - { name: "reynolds_number", units: "dimensionless", description: "Re using D_h" }
+      - { name: "peclet_W", units: "dimensionless", description: "Channel Peclet number U*W/D" }
+      - { name: "L_mix_mm", units: "mm", description: "Straight-channel diffusive mixing length" }
+      - { name: "L_mix_10lam_mm", units: "mm", description: "Mixing length with 10-stream multilamination" }
+    ground_truth:
+      governing_equations:
+        - "D_h = 2*100*50 / 150 = 66.67 um; Re = 1000 * 0.01 * 66.67e-6 / 1e-3 = 0.667 << 2000 (strictly laminar)"
+        - "Pe_W = 0.01 * 100e-6 / 5e-11 = 20000"
+        - "tau_mix = (50e-6)^2 / (2 * 5e-11) = 25.0 s => L_mix = 0.01 * 25.0 = 250 mm (25 cm)"
+        - "L_mix_10lam = L_mix / 10^2 = 2.5 mm"
+      expected_dimensionless_regimes:
+        - "Re = 0.67 (zero turbulence) and Pe_W = 20,000 >> 1 (advection outruns diffusion; a 2 cm straight chip leaves streams completely unmixed)."
+      key_physical_conclusions:
+        - "Diffusive time scales quadratically with striation thickness (tau ~ w^2 / D), so M-fold lamination compresses mixing length by M^2 (100x), making chaotic advection (staggered herringbone) or lamination mandatory for proteins."
+      known_traps:
+        - "Assuming M = 10 streams reduces mixing length by 10x instead of 100x."
+        - "Expecting 10 mm/s flow in a 100 um channel to induce turbulent mixing."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Fabricating staggered herringbone mixers or 3D multilamination nozzles within pressure-drop bounds." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 65.0 <= float(RESULTS["D_h_um"]) <= 68.5, f"D_h wrong: {RESULTS.get('D_h_um')}"
+        assert 0.64 <= float(RESULTS["reynolds_number"]) <= 0.69, f"Re wrong: {RESULTS.get('reynolds_number')}"
+        assert 19500.0 <= float(RESULTS["peclet_W"]) <= 20500.0, f"Pe_W wrong: {RESULTS.get('peclet_W')}"
+        assert 240.0 <= float(RESULTS["L_mix_mm"]) <= 260.0, f"L_mix wrong: {RESULTS.get('L_mix_mm')}"
+        assert 2.4 <= float(RESULTS["L_mix_10lam_mm"]) <= 2.6, f"L_mix_10lam wrong: {RESULTS.get('L_mix_10lam_mm')}"
+
+  - id: "S2_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "electrokinetics"
+      - "electrophoresis"
+      - "electroosmotic_flow"
+      - "debye_screening"
+    prompt: |
+      A negatively charged DNA origami nanoparticle (hydrodynamic radius a = 25.0 nm,
+      zeta potential zeta_p = -35.0 mV) is transported in an unpassivated glass microchannel
+      (wall zeta potential zeta_w = -60.0 mV) filled with 150 mM monovalent aqueous NaCl at
+      T = 298 K (epsilon_r = 78.5, epsilon_0 = 8.854e-12 F/m, eta = 1.0e-3 Pa*s,
+      k_B T = 4.114e-21 J, e = 1.602e-19 C). A uniform electric field E = 2.0e4 V/m
+      (200 V/cm) is applied in the +x direction (anode at -x, cathode at +x).
+
+      1. Compute the Debye screening length lambda_D = kappa^-1 (in nm) and dimensionless
+         kappa * a to justify whether the Helmholtz-Smoluchowski (kappa*a >> 1) or Hückel
+         (kappa*a << 1) regime governs particle electrophoresis.
+      2. Compute the signed electrophoretic velocity v_ep (relative to fluid), the signed
+         electroosmotic bulk fluid velocity v_eof, and the net lab-frame velocity
+         v_net = v_ep + v_eof (all in um/s, positive along +x toward the cathode).
+      3. Explain the direction of net motion (why a negatively charged DNA nanostructure
+         moves toward the NEGATIVE cathode here!) and flag the severe thermal hazard of
+         applying 200 V/cm in 150 mM NaCl.
+
+      Populate `RESULTS` with float values for:
+      - `debye_length_nm` (nm)
+      - `kappa_a` (dimensionless)
+      - `v_ep_um_s` (um/s, signed along +x)
+      - `v_eof_um_s` (um/s, signed along +x)
+      - `v_net_um_s` (um/s, signed along +x)
+    required_output_keys:
+      - { name: "debye_length_nm", units: "nm", description: "Debye length in 150 mM NaCl" }
+      - { name: "kappa_a", units: "dimensionless", description: "Particle radius / Debye length" }
+      - { name: "v_ep_um_s", units: "um/s", description: "Signed electrophoretic velocity" }
+      - { name: "v_eof_um_s", units: "um/s", description: "Signed electroosmotic velocity" }
+      - { name: "v_net_um_s", units: "um/s", description: "Signed net lab-frame velocity" }
+    ground_truth:
+      governing_equations:
+        - "lambda_D = sqrt(eps_r*eps_0*k_B*T / (2*N_A*e^2*I)) ≈ 0.785 nm; kappa*a ≈ 31.84 >> 1 (Smoluchowski limit)"
+        - "v_ep = (eps * zeta_p / eta) * E ≈ -486.5 um/s (toward anode, -x)"
+        - "v_eof = -(eps * zeta_w / eta) * E ≈ +834.1 um/s (toward cathode, +x)"
+        - "v_net = v_ep + v_eof ≈ +347.5 um/s (swept toward cathode!)"
+      expected_dimensionless_regimes:
+        - "kappa*a = 31.8 >> 1 (thin double layer -> Helmholtz-Smoluchowski applies without 2/3 Hückel factor); |zeta_w| > |zeta_p| -> EOF reverses net DNA migration."
+      key_physical_conclusions:
+        - "Negatively charged glass walls accumulate a mobile layer of Na+ counterions that drag bulk water toward the cathode (+x) faster than DNA migrates electrophoretically toward the anode (-x)."
+        - "In 150 mM NaCl (conductivity ~1.5 S/m), E = 2e4 V/m generates Joule heating ~6e8 W/m^3, causing rapid temperature rise, convection, or boiling unless channel cross-section is tiny or buffer conductivity is lowered."
+      known_traps:
+        - "Using the wrong sign on v_eof (forgetting counterions carry opposite sign to zeta_w)."
+        - "Multiplying by 2/3 (Hückel limit) when kappa*a = 31.8 >> 1."
+        - "Overlooking Joule heating at physiological salt + 200 V/cm."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Neutral PEG/polymer wall coating to suppress zeta_w and eliminate EOF." }
+        - { target_seat_id: "seat_10", reason: "Thermal dissipation design and microchannel geometry to manage Joule heating." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.76 <= float(RESULTS["debye_length_nm"]) <= 0.81, f"lambda_D wrong: {RESULTS.get('debye_length_nm')}"
+        assert 30.5 <= float(RESULTS["kappa_a"]) <= 33.2, f"kappa_a wrong: {RESULTS.get('kappa_a')}"
+        assert -505.0 <= float(RESULTS["v_ep_um_s"]) <= -468.0, f"v_ep wrong: {RESULTS.get('v_ep_um_s')}"
+        assert 805.0 <= float(RESULTS["v_eof_um_s"]) <= 865.0, f"v_eof wrong: {RESULTS.get('v_eof_um_s')}"
+        assert 330.0 <= float(RESULTS["v_net_um_s"]) <= 365.0, f"v_net wrong: {RESULTS.get('v_net_um_s')}"
+
+  - id: "S2_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "first_passage_time"
+      - "narrow_escape_problem"
+      - "confined_diffusion"
+    prompt: |
+      A single transcription factor protein (diffusivity D = 10.0 um^2/s) is released inside
+      a spherical synthetic cell of radius R = 5.0 um (impermeable reflecting membrane) and
+      must locate a single target binding operator modeled as a small absorbing circular patch
+      of radius a = 5.0 nm (0.005 um) on the inner membrane surface.
+
+      1. Compute the characteristic radius-crossing diffusion time tau_cross = R^2 / D (in s).
+      2. Using the leading-order 3D Narrow Escape Problem (NEP) formula for an absorbing
+         circular window on a reflecting sphere of volume V = (4/3)*pi*R^3,
+         tau_NEP = V / (4 * D * a), compute the mean first-passage time tau_NEP (in s) and
+         the dimensionless ratio tau_NEP / tau_cross.
+      3. If you instead encapsulate N_TF = 100 independent copies of the transcription factor,
+         compute the approximate mean arrival time tau_first_100 (in s) for the FIRST
+         molecule to hit the target.
+      4. Explain why target search takes ~1000x longer than crossing the vesicle, and name
+         two biophysical strategies cells or synthetic systems use to accelerate target search.
+
+      Populate `RESULTS` with float values for:
+      - `tau_cross_s` (s)
+      - `tau_nep_s` (s)
+      - `search_ratio` (dimensionless, tau_nep / tau_cross)
+      - `tau_first_100_s` (s)
+    required_output_keys:
+      - { name: "tau_cross_s", units: "s", description: "Radius-crossing time R^2/D" }
+      - { name: "tau_nep_s", units: "s", description: "3D Narrow Escape MFPT V/(4*D*a)" }
+      - { name: "search_ratio", units: "dimensionless", description: "tau_nep / tau_cross" }
+      - { name: "tau_first_100_s", units: "s", description: "Mean first arrival time for 100 copies" }
+    ground_truth:
+      governing_equations:
+        - "tau_cross = R^2 / D = 25 / 10 = 2.50 s"
+        - "V = (4/3)*pi*125 = 523.60 um^3; 4*D*a = 0.20 um^3/s => tau_NEP = 2618.0 s (~43.6 min)"
+        - "tau_NEP / tau_cross = pi * R / (3 * a) ≈ 1047.2"
+        - "tau_first_100 ≈ tau_NEP / 100 ≈ 26.18 s (valid since 100 copies have independent exponential survival tails)"
+      expected_dimensionless_regimes:
+        - "a / R = 1e-3 << 1: non-compact 3D Brownian search dominates (~44 min for 1 molecule despite a 2.5 s crossing time)."
+      key_physical_conclusions:
+        - "3D Brownian trajectories are transient/non-compact (fractal dimension 2 < 3), so a molecule crosses the compartment hundreds of times without hitting a 5 nm patch."
+        - "Acceleration mechanisms: (1) facilitated diffusion (1D sliding along DNA / 2D membrane recruitment), (2) phase-separated condensate hubs concentrating TFs locally, or (3) raising copy number N_TF."
+      known_traps:
+        - "Estimating transcriptional activation lag as R^2/D ≈ 2.5 s while ignoring target size a."
+        - "Using 4*pi*D*a (sphere in bulk) instead of 4*D*a (circular patch on reflecting boundary)."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Incorporating 44-minute single-copy search noise into stochastic gene-expression CRNs." }
+        - { target_seat_id: "seat_03", reason: "Using transcriptional condensates to locally boost effective TF concentration." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.40 <= float(RESULTS["tau_cross_s"]) <= 2.60, f"tau_cross wrong: {RESULTS.get('tau_cross_s')}"
+        assert 2520.0 <= float(RESULTS["tau_nep_s"]) <= 2720.0, f"tau_nep wrong: {RESULTS.get('tau_nep_s')}"
+        assert 1010.0 <= float(RESULTS["search_ratio"]) <= 1085.0, f"search_ratio wrong: {RESULTS.get('search_ratio')}"
+        assert 25.2 <= float(RESULTS["tau_first_100_s"]) <= 27.2, f"tau_first_100 wrong: {RESULTS.get('tau_first_100_s')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S2_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "berg_purcell_limit"
+      - "receptor_capture_efficiency"
+      - "chemosensing"
+    prompt: |
+      A spherical synthetic cell of radius R = 5.0 um detects a small-molecule signaling
+      ligand (diffusivity D = 100.0 um^2/s) at bulk concentration c_0 = 10.0 nM
+      (1 nM = 0.6022 molecules/um^3) using N identical circular surface receptors, each of
+      capture radius s = 5.0 nm (0.005 um).
+
+      1. Compute the maximum steady-state diffusion-limited capture rate J_max = 4*pi*D*R*c_0
+         (in molecules/s) if the entire cell surface were a perfect absorber.
+      2. Using the Berg-Purcell receptor efficiency formula J(N) = J_max * (N*s)/(N*s + pi*R),
+         compute the number of receptors N_half required to capture 50% of J_max, and the
+         tiny fraction of total cell surface area (`area_fraction_half`) that those N_half
+         receptors occupy.
+      3. Using the Berg-Purcell absorbing-sphere sensing bound
+         (delta_c / c_0)^2 >= 1 / (J_max * T), compute the minimum integration time T_min
+         (in milliseconds) needed to measure c_0 = 10 nM to 5% relative precision.
+      4. Explain physically why covering <0.1% of the cell membrane captures 50% of arriving
+         ligands (and what this enables for multifunctional synthetic-cell membranes).
+
+      Populate `RESULTS` with float values for:
+      - `J_max_per_s` (molecules / s)
+      - `N_half` (receptors)
+      - `area_fraction_half` (dimensionless fraction of 4*pi*R^2)
+      - `T_min_ms` (ms)
+    required_output_keys:
+      - { name: "J_max_per_s", units: "s^-1", description: "Perfectly absorbing sphere flux" }
+      - { name: "N_half", units: "receptors", description: "Receptor count for 50% capture" }
+      - { name: "area_fraction_half", units: "dimensionless", description: "Membrane area fraction at N_half" }
+      - { name: "T_min_ms", units: "ms", description: "Minimum sensing time for 5% precision" }
+    ground_truth:
+      governing_equations:
+        - "c_0 = 6.02214 molecules/um^3; J_max = 4*pi*100*5*6.02214 ≈ 37838 molecules/s"
+        - "N_half = pi * R / s = 1000*pi ≈ 3141.6 receptors"
+        - "f_area = (N_half * pi * s^2) / (4 * pi * R^2) = pi * s / (4 * R) ≈ 7.854e-4 (0.0785%)"
+        - "T_min = 1 / (J_max * 0.05^2) ≈ 0.01057 s = 10.57 ms"
+      expected_dimensionless_regimes:
+        - "s / R = 1e-3 << 1: diffusive re-collisions make sparse receptors capture with near-maximal efficiency, leaving >99% of membrane area free for other pathways."
+      key_physical_conclusions:
+        - "A Brownian particle that hits the cell membrane without hitting a receptor performs many local re-collisions before escaping to infinity, sampling a large patch of membrane and finding a nearby receptor."
+      known_traps:
+        - "Forgetting to convert 10 nM into molecules/um^3."
+        - "Intuiting that 50% capture efficiency requires ~50% membrane area coverage."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Comparing Berg-Purcell physical sensing limit against downstream biochemical receptor-binding noise." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 36800.0 <= float(RESULTS["J_max_per_s"]) <= 38900.0, f"J_max wrong: {RESULTS.get('J_max_per_s')}"
+        assert 3050.0 <= float(RESULTS["N_half"]) <= 3230.0, f"N_half wrong: {RESULTS.get('N_half')}"
+        assert 7.6e-4 <= float(RESULTS["area_fraction_half"]) <= 8.1e-4, f"area_fraction wrong: {RESULTS.get('area_fraction_half')}"
+        assert 10.2 <= float(RESULTS["T_min_ms"]) <= 11.0, f"T_min_ms wrong: {RESULTS.get('T_min_ms')}"
+
+  - id: "S2_H02"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "hydrodynamic_interactions"
+      - "wall_hindered_diffusion"
+      - "faxen_brenner"
+    prompt: |
+      A spherical tracer bead of radius a = 0.50 um undergoes Brownian motion in bulk water
+      (eta = 1.0e-3 Pa*s, T = 298 K, k_B T = 4.114e-21 J) near a flat, no-slip glass
+      coverslip. The bead center sits at height h = 1.00 um above the coverslip
+      (so a / h = 0.50, surface-to-wall gap delta = h - a = 0.50 um).
+
+      1. Compute the bare bulk Stokes-Einstein diffusivity D_0 (in um^2/s).
+      2. Compute the hindered lateral (parallel-to-wall) diffusivity ratio D_par / D_0 using
+         Faxén's law, and the hindered normal (perpendicular-to-wall) diffusivity ratio
+         D_perp / D_0 using Brenner's wall-hindrance relation (either first-order far-field
+         1 - (9/8)*(a/h) or Bevan-Prieve rational approximation (6*delta^2 + 2*a*delta)/
+         (6*delta^2 + 9*a*delta + 2*a^2)).
+      3. A student tracks these beads in TIRF microscopy near the glass coverslip, fits
+         <Delta x^2> = 2 * D_par * t, and concludes the buffer has a 39% higher viscosity
+         than pure water. Diagnose this artifact and state what happens to D_perp as the
+         gap delta -> 0 (lubrication limit).
+
+      Populate `RESULTS` with float values for:
+      - `D_0_um2_s` (um^2/s)
+      - `D_par_ratio` (dimensionless, D_par / D_0)
+      - `D_perp_ratio` (dimensionless, D_perp / D_0)
+    required_output_keys:
+      - { name: "D_0_um2_s", units: "um^2/s", description: "Bulk Stokes-Einstein diffusivity" }
+      - { name: "D_par_ratio", units: "dimensionless", description: "Faxen parallel diffusivity ratio" }
+      - { name: "D_perp_ratio", units: "dimensionless", description: "Brenner normal diffusivity ratio" }
+    ground_truth:
+      governing_equations:
+        - "D_0 = k_B T / (6*pi*eta*a) ≈ 0.4365 um^2/s"
+        - "Faxen parallel: D_par / D_0 = 1 - (9/16)*(a/h) + (1/8)*(a/h)^3 - (45/256)*(a/h)^4 - (1/16)*(a/h)^5 ≈ 0.7214 (1st order: 0.7188)"
+        - "Brenner normal: exact/rational ≈ 8/17 ≈ 0.4706 (1st order 1 - 9/16 = 0.4375)"
+      expected_dimensionless_regimes:
+        - "a/h = 0.50: strong, anisotropic hydrodynamic wall hindrance (D_perp < D_par < D_0) decaying slowly as 1/h."
+      key_physical_conclusions:
+        - "Hydrodynamic reflection from the no-slip coverslip slows lateral diffusion by ~28% (mimicking a 1/0.721 ≈ 1.39x viscosity increase) even with zero chemical interaction with glass."
+        - "As delta -> 0, squeeze-film lubrication drives D_perp / D_0 ~ delta / a -> 0 linearly, while D_par / D_0 vanishes only logarithmically."
+      known_traps:
+        - "Assuming hydrodynamic wall effects are short-ranged like Debye screening (~1 nm) rather than long-ranged (~10*a)."
+        - "Treating wall hindrance as isotropic (D_par = D_perp)."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Correcting TIRF/passive microrheology bead-tracking protocols for coverslip height h." }
+        - { target_seat_id: "seat_04", reason: "Separating hydrodynamic drag from electrostatic/steric wall repulsion at small delta." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.42 <= float(RESULTS["D_0_um2_s"]) <= 0.45, f"D_0 wrong: {RESULTS.get('D_0_um2_s')}"
+        assert 0.70 <= float(RESULTS["D_par_ratio"]) <= 0.74, f"D_par_ratio wrong: {RESULTS.get('D_par_ratio')}"
+        assert 0.41 <= float(RESULTS["D_perp_ratio"]) <= 0.50, f"D_perp_ratio wrong: {RESULTS.get('D_perp_ratio')}"
+
+  - id: "S2_H03"
+    split: "holdout"
+    difficulty: "frontier"
+    subtopics:
+      - "reaction_diffusion_patterning"
+      - "turing_instability"
+      - "linear_stability_analysis"
+    prompt: |
+      A synthetic two-species activator-inhibitor reaction-diffusion circuit (activator u,
+      inhibitor v) operates in a 1D sealed microfluidic channel of length L with no-flux
+      (Neumann) boundary conditions. Around its homogeneous steady state, the linearized
+      reaction Jacobian is:
+        f_u = +1.0 s^-1,  f_v = -2.0 s^-1
+        g_u = +1.5 s^-1,  g_v = -2.0 s^-1
+
+      1. Verify that the homogeneous steady state (k = 0) is linearly stable (Tr(J) < 0,
+         det(J) > 0), and derive the exact critical diffusivity ratio d_c = (D_v / D_u)_c
+         above which a diffusion-driven Turing instability becomes possible.
+      2. Now set D_u = 10.0 um^2/s and D_v = 100.0 um^2/s (d = 10 > d_c). Compute the exact
+         lower and upper unstable wavenumbers k_lower and k_upper (in um^-1) bounding the
+         unstable band where det(J - k^2 * D_mat) < 0.
+      3. Compute the minimum channel length L_min_neumann = pi / k_upper (in um) required to
+         support at least the fundamental non-uniform Neumann mode (k_1 = pi / L).
+      4. Explain why two soluble proteins of similar molecular weight (D_v ≈ D_u) CANNOT form
+         this classical Turing pattern in bulk water, and state a physically realizable
+         molecular strategy to engineer an effective diffusivity ratio d > 7.5.
+
+      Populate `RESULTS` with float values for:
+      - `d_critical` (dimensionless, critical D_v / D_u)
+      - `k_lower_per_um` (um^-1)
+      - `k_upper_per_um` (um^-1)
+      - `L_min_neumann_um` (um)
+    required_output_keys:
+      - { name: "d_critical", units: "dimensionless", description: "Critical diffusivity ratio (D_v/D_u)_c" }
+      - { name: "k_lower_per_um", units: "um^-1", description: "Lower bound of unstable wavenumber band" }
+      - { name: "k_upper_per_um", units: "um^-1", description: "Upper bound of unstable wavenumber band" }
+      - { name: "L_min_neumann_um", units: "um", description: "Minimum Neumann channel length pi/k_upper" }
+    ground_truth:
+      governing_equations:
+        - "Tr(J) = -1 < 0; det(J) = +1 > 0 (homogeneously stable)"
+        - "Turing condition: d*f_u + g_v > 2*sqrt(d*det(J)) => d - 2 > 2*sqrt(d) => d_c = (1 + sqrt(3))^2 = 4 + 2*sqrt(3) ≈ 7.464"
+        - "At D_u=10, D_v=100: 1000*k^4 - 80*k^2 + 1 < 0 => k_lower ≈ 0.1245 um^-1, k_upper ≈ 0.2540 um^-1"
+        - "L_min_neumann = pi / k_upper ≈ 12.37 um"
+      expected_dimensionless_regimes:
+        - "d = 10 > d_c = 7.464: finite band of spatial wavelengths (24.7 um to 50.5 um) grows spontaneously; below L = 12.4 um, diffusion smooths out all non-uniform modes."
+      key_physical_conclusions:
+        - "Because Stokes-Einstein diffusivity scales only weakly with molecular weight (D ~ MW^(-1/3)), achieving d > 7.5 via protein size alone would require >420x mass difference."
+        - "Practical engineering solution: reversible binding/tethering of the activator u to an immobile hydrogel matrix, DNA scaffold, or lipid membrane lowers its effective diffusivity D_u,eff = D_u / (1 + K_bind) without altering soluble inhibitor diffusion."
+      known_traps:
+        - "Assuming any D_v > D_u (d > 1) produces Turing patterns."
+        - "Using 2*pi / k_upper (periodic BCs) instead of pi / k_upper (Neumann no-flux BCs)."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Analyzing nonlinear saturation terms and stochastic noise stabilization of Turing stripes." }
+        - { target_seat_id: "seat_05", reason: "Designing reversible activator-scaffold binding affinity to tune D_u,eff." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 7.30 <= float(RESULTS["d_critical"]) <= 7.65, f"d_critical wrong: {RESULTS.get('d_critical')}"
+        assert 0.120 <= float(RESULTS["k_lower_per_um"]) <= 0.129, f"k_lower wrong: {RESULTS.get('k_lower_per_um')}"
+        assert 0.246 <= float(RESULTS["k_upper_per_um"]) <= 0.262, f"k_upper wrong: {RESULTS.get('k_upper_per_um')}"
+        assert 12.0 <= float(RESULTS["L_min_neumann_um"]) <= 12.8, f"L_min wrong: {RESULTS.get('L_min_neumann_um')}"

@@ -1,0 +1,1362 @@
+{
+  "seat_id": "seat_07",
+  "seat_name": "CRNs, Control, Information & Evolutionary Dynamics",
+  "total_generated": 64,
+  "active_bracket_size": 8,
+  "selected_candidate_ids": [
+    "seat_07_C01",
+    "seat_07_C11",
+    "seat_07_C22",
+    "seat_07_C32",
+    "seat_07_C36",
+    "seat_07_C42",
+    "seat_07_C55",
+    "seat_07_C61"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "seat_07_C01",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C01_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C01_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C02",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C02_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C02_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C03",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C03_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C03_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C04",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C04_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C04_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C05",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C05_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C05_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C06",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C06_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C06_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C07",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C07_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C07_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C08",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C08_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C08_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C09",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C09_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C09_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C10",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C10_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C10_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C11",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C11_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C11_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C12",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C12_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C12_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C13",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C13_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C13_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C14",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C14_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C14_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C15",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C15_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C15_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C16",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        0,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_nonlinear_crnt_bifurcations",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C16_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C16_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C17",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C17_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C17_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C18",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C18_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C18_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C19",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C19_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C19_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C20",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C20_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C20_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C21",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C21_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C21_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C22",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C22_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C22_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C23",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C23_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C23_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C24",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C24_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C24_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C25",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C25_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C25_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C26",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C26_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C26_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C27",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C27_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C27_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C28",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C28_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C28_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C29",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C29_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C29_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C30",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C30_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C30_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C31",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C31_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C31_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C32",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        1,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_stochastic_cme_noise",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C32_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C32_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C33",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C33_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C33_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C34",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C34_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C34_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C35",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C35_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C35_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C36",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C36_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C36_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C37",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C37_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C37_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C38",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C38_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C38_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C39",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C39_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C39_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C40",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C40_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C40_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C41",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C41_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C41_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C42",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C42_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C42_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C43",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C43_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C43_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C44",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C44_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C44_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C45",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C45_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C45_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C46",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C46_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C46_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C47",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C47_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C47_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C48",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        2,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_molecular_control_cybernetics",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C48_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C48_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C49",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C49_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C49_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C50",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C50_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C50_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C51",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C51_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C51_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C52",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S1_jacobian_and_eigenvalue_first",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C52_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C52_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C53",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C53_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C53_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C54",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C54_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C54_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C55",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C55_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C55_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C56",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S2_noise_and_information_budget",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C56_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C56_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C57",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C57_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C57_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C58",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C58_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C58_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C59",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C59_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C59_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C60",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S3_control_trap_adversarial",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C60_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C60_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C61",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C1_low_copy_discrete_realism"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Discrete Low-Copy Molecule Realism"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C61_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C61_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C62",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C2_exact_bifurcation_rigor"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C62_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C62_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C63",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C3_retroactivity_and_context_guard"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Anti-Modularity & Context-Coupling Guard"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C63_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C63_prompt.md"
+    },
+    {
+      "candidate_id": "seat_07_C64",
+      "seat_id": "seat_07",
+      "coord_indices": [
+        3,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_info_proofreading_evolution",
+        "decomposition": "S4_circuit_inverse_synthesis",
+        "bias": "C4_speed_accuracy_energy_pareto"
+      },
+      "labels": {
+        "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+        "decomposition": "Inverse Parameter & Topology Synthesis",
+        "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      },
+      "playbook_path": "agents/seats/seat_07/candidates/seat_07_C64_playbook.md",
+      "prompt_path": "agents/seats/seat_07/candidates/seat_07_C64_prompt.md"
+    }
+  ]
+}

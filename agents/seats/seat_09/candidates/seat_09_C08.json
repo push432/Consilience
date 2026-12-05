@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C08",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    0,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dimensional_buckingham",
+    "decomposition": "S2_identifiability_and_fim_audit",
+    "bias": "C4_parsimony_and_falsifiability"
+  },
+  "labels": {
+    "paradigm": "Dimensional Analysis & Nanoscale Scaling Laws",
+    "decomposition": "Parameter Identifiability & Information-Matrix Audit First",
+    "bias": "Model Parsimony & Out-of-Sample Generalization"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C08_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C08_prompt.md"
+}

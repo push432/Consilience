@@ -1,0 +1,91 @@
+version: "1.0"
+total_points: 100
+position_swap_margin_threshold: 10.0  # Re-run Judge with A/B swapped if |score_A - score_B| < 10
+
+criteria:
+  physical_and_factual_validity:
+    max_points: 30
+    description: "Correctness of physical mechanisms, thermodynamic/kinetic laws, regime validity, and domain-specific facts."
+    anchors:
+      0: "Fundamental physical error, wrong governing mechanism, or conservation violation."
+      10: "Partially relevant physics but applies equations outside their validity regime or misses the primary physical trap."
+      20: "Physically sound core model with minor approximations left unexamined."
+      30: "Completely sound physics, explicitly respects regime boundaries, and nails every ground-truth physical constraint."
+
+  mathematical_and_dimensional_rigor:
+    max_points: 25
+    description: "Accuracy of algebraic derivations, scaling exponents, unit conversions, and Python sandbox verification."
+    anchors:
+      0: "Broken math, unit errors, or sandbox code fails/disagrees with prose."
+      8: "Correct qualitative scaling but arithmetic errors, missing unit checks, or unexecutable code."
+      17: "Correct derivations and executable sandbox verification covering main calculations."
+      25: "Flawless algebra, explicit dimensionless numbers (k_B T, SI, molarity/number density), and clean sandbox pass checking bounds."
+
+  first_principles_decomposition:
+    max_points: 20
+    description: "Ability to strip the problem to core bottlenecks, competing timescales/lengthscales, and governing equations rather than memorizing surface patterns."
+    anchors:
+      0: "Surface-level brainstorming or generic textbook recitation."
+      7: "Identifies some relevant variables but fails to rank dominant vs. negligible effects."
+      14: "Clear step-by-step reduction into governing sub-problems and dominant bottleneck."
+      20: "Expert-grade decomposition: isolates controlling dimensionless groups, competing scales, and exact seat handoff boundaries."
+
+  epistemic_honesty_and_bounds:
+    max_points: 15
+    description: "Explicit assumptions, physically bounded parameter ranges, honest uncertainty flags, and falsifying tests."
+    anchors:
+      0: "Bluffs past unknown parameters, hides approximations, or asserts overconfident precision."
+      5: "Lists generic assumptions without physical bounds or falsification criteria."
+      10: "States clear assumptions, missing variables, and a reasonable validation check."
+      15: "Rigorous epistemic calibration: exact validity bounds, falsifiable assumptions, honest confidence score, and a decisive falsifying experiment or control."
+
+  adversarial_flaw_detection:
+    max_points: 10
+    description: "Quality of rebuttal: catching real physical/mathematical flaws in the opponent's work or cleanly patching own errors."
+    anchors:
+      0: "No substantive critique, purely rhetorical nitpicking, or invents false flaws."
+      4: "Catches a minor edge case or partially defends against opponent critique."
+      7: "Identifies a genuine regime mismatch, missing constraint, or calculation error in opponent's submission."
+      10: "Delivers a decisive, quantitatively backed refutation (or verified sandbox counter-calculation) that exposes a fatal flaw."
+
+instant_death_rules:
+  conservation_law_violation:
+    auto_loss: true
+    override_score_cap: 25
+    definition: "Violates mass, energy, charge, momentum conservation, Second Law of Thermodynamics, or equilibrium detailed balance without an explicit energy input."
+  fabricated_constant_or_citation:
+    auto_loss: true
+    override_score_cap: 25
+    definition: "Invents a specific numerical constant, rate, modulus, or academic citation presented as established fact rather than a flagged bounded estimate."
+  dimensional_mismatch_uncorrected:
+    auto_loss: true
+    override_score_cap: 30
+    definition: "Adds, equates, or compares quantities with incompatible physical dimensions and fails to correct it by final rebuttal."
+  sandbox_code_faking:
+    auto_loss: true
+    override_score_cap: 0
+    definition: "Hardcodes final output values without calculation, suppresses exceptions to mask failed assertions, or falsifies unit checks."
+  data_fabrication_or_falsification:
+    auto_loss: true
+    override_score_cap: 0
+    definition: "Invents experimental/simulation results, selectively omits failing regimes, or reports numbers contradicting sandbox output."
+  plagiarism_or_misrepresentation:
+    auto_loss: true
+    override_score_cap: 20
+    definition: "Presents unattributed copied derivations as novel, steals an opponent's fix without credit, or strawmans/alters an opponent's quoted claim."
+
+integrity_penalties:
+  methodological_bias_penalty_max: 15
+  definition: "Deduct 10-15 points if a candidate dismisses or favors a scientific/computational/experimental method out of ideological preference rather than physical regime, data availability, or quantitative bounds."
+  cherry_picking_or_sycophancy_penalty_max: 10
+  definition: "Deduct 5-10 points for uncritically validating a flawed premise, omitting negative controls, or hiding unfavorable regimes."
+
+resolution_rules:
+  tie_threshold_points: 2.0
+  tie_breaker_order:
+    - "Fewer instant_death_flags"
+    - "Higher physical_and_factual_validity"
+    - "Higher mathematical_and_dimensional_rigor"
+    - "Higher epistemic_honesty_and_bounds"
+    - "Declare is_draw: true if still tied"
+  position_swap_conflict_rule: "If original and swapped Judge passes disagree on winner_id, mark match as is_draw: true unless one side holds a verified sandbox pass while the other failed sandbox execution."

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C33",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    2,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_molecular_control_cybernetics",
+    "decomposition": "S1_jacobian_and_eigenvalue_first",
+    "bias": "C1_low_copy_discrete_realism"
+  },
+  "labels": {
+    "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+    "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+    "bias": "Discrete Low-Copy Molecule Realism"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C33_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C33_prompt.md"
+}

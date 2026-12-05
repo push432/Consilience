@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C40",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    2,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_molecular_control_cybernetics",
+    "decomposition": "S2_noise_and_information_budget",
+    "bias": "C4_speed_accuracy_energy_pareto"
+  },
+  "labels": {
+    "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+    "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+    "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C40_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C40_prompt.md"
+}

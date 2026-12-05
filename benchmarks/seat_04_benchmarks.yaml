@@ -1,0 +1,528 @@
+version: "1.0"
+seat_id: "seat_04"
+seat_name: "Interfacial, Colloidal & Surface Science"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S4_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "debye_screening"
+      - "ionic_strength"
+      - "manning_condensation"
+      - "multivalent_ions"
+    prompt: |
+      You are transferring a negatively charged DNA-nanostructure assembly at T = 298 K
+      (epsilon_r = 78.5, epsilon_0 = 8.8541878e-12 F/m, k_B T = 4.114e-21 J,
+      e = 1.6021766e-19 C, N_A = 6.0221408e23 mol^-1) from Buffer 1 (10 mM NaCl) into
+      Buffer 2 (150 mM NaCl + 10 mM MgCl2, typical for RNA/DNA folding).
+
+      1. Compute the Bjerrum length l_B in water (in nm).
+      2. Compute the true ionic strength I_2 of Buffer 2 (in mM), and the Debye screening
+         lengths lambda_D1 (Buffer 1) and lambda_D2 (Buffer 2) (in nm).
+      3. For double-stranded DNA (average axial spacing per elementary charge b = 0.17 nm),
+         compute the dimensionless Manning counterion condensation parameter xi_M = l_B / b.
+      4. Explain why adding just 10 mM MgCl2 destabilizes charge-stabilized colloids far
+         more aggressively than adding 10 mM NaCl (both via ionic strength z^2 scaling AND
+         non-DLVO counterion condensation / divalent bridging).
+
+      Populate `RESULTS` with float values for:
+      - `bjerrum_length_nm` (nm)
+      - `ionic_strength_2_mM` (mM)
+      - `debye_1_nm` (nm)
+      - `debye_2_nm` (nm)
+      - `manning_xi_dsdna` (dimensionless)
+    required_output_keys:
+      - { name: "bjerrum_length_nm", units: "nm", description: "Bjerrum length in water at 298 K" }
+      - { name: "ionic_strength_2_mM", units: "mM", description: "Ionic strength of 150 mM NaCl + 10 mM MgCl2" }
+      - { name: "debye_1_nm", units: "nm", description: "Debye length in 10 mM NaCl" }
+      - { name: "debye_2_nm", units: "nm", description: "Debye length in Buffer 2" }
+      - { name: "manning_xi_dsdna", units: "dimensionless", description: "Manning parameter l_B / b for dsDNA" }
+    ground_truth:
+      governing_equations:
+        - "l_B = e^2 / (4*pi*eps_0*eps_r*k_B*T) ≈ 0.7143 nm"
+        - "I_2 = 0.5*(150*1 + 150*1 + 10*4 + 20*1) = 180.0 mM (10 mM MgCl2 contributes 30 mM to I)"
+        - "lambda_D = 1 / sqrt(8*pi*l_B*N_A*1000*I_M) => lambda_D1 ≈ 3.041 nm; lambda_D2 ≈ 0.717 nm"
+        - "xi_M = 0.7143 / 0.17 ≈ 4.20 > 1 (strong Manning condensation: ~76% neutralized in Na+, ~88% in Mg2+)"
+      expected_dimensionless_regimes:
+        - "In Buffer 2, lambda_D ≈ 0.72 nm (comparable to hydrated ion diameter): bare electrostatic repulsion is virtually eliminated."
+      key_physical_conclusions:
+        - "MgCl2 contributes 3x its molar concentration to ionic strength (z^2 weighting), strongly collapses double layers, and induces non-mean-field divalent ion bridging between negatively charged phosphates or surfaces (Schulze-Hardy rule)."
+      known_traps:
+        - "Computing I_2 as 150 + 10 = 160 mM (or 170 mM) instead of 180 mM."
+        - "Assuming mean-field Debye-Huckel remains strictly valid when Mg2+ mediates DNA-DNA attraction."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Balancing Mg2+ required for RNA/DNA origami folding against precipitation." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.695 <= float(RESULTS["bjerrum_length_nm"]) <= 0.735, f"l_B wrong: {RESULTS.get('bjerrum_length_nm')}"
+        assert 178.0 <= float(RESULTS["ionic_strength_2_mM"]) <= 182.0, f"I_2 wrong: {RESULTS.get('ionic_strength_2_mM')}"
+        assert 2.95 <= float(RESULTS["debye_1_nm"]) <= 3.13, f"debye_1 wrong: {RESULTS.get('debye_1_nm')}"
+        assert 0.695 <= float(RESULTS["debye_2_nm"]) <= 0.740, f"debye_2 wrong: {RESULTS.get('debye_2_nm')}"
+        assert 4.05 <= float(RESULTS["manning_xi_dsdna"]) <= 4.35, f"xi_M wrong: {RESULTS.get('manning_xi_dsdna')}"
+
+  - id: "S4_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "dlvo_theory"
+      - "critical_coagulation_concentration"
+      - "colloidal_stability"
+    prompt: |
+      Two identical spherical nanoparticles of radius a = 50.0 nm are dispersed in monovalent
+      NaCl at T = 298 K (k_B T = 4.114e-21 J, epsilon_r = 78.5, epsilon_0 = 8.8541878e-12 F/m).
+      Use the linearized constant-potential Derjaguin DLVO pair potential as a function of
+      surface-to-surface separation h (valid for h << a):
+        V_tot(h) = 2 * pi * epsilon_r * epsilon_0 * a * psi_0^2 * exp(-kappa * h) - (A_H * a) / (12 * h)
+      with surface potential psi_0 = -22.0 mV and effective Hamaker constant A_H = 1.0e-20 J.
+
+      1. In 10 mM NaCl (lambda_D = 3.041 nm), find the separation h_max (in nm) and peak
+         energy barrier height V_max (in k_B T) of V_tot(h).
+      2. Derive analytically the critical coagulation ionic strength I_ccc (in mM NaCl)
+         where BOTH V_tot(h) = 0 and dV_tot/dh = 0 simultaneously (barrier vanishes).
+      3. Evaluate V_tot at h = 1.0 nm in physiological 150 mM NaCl (in k_B T), prove why
+         electrostatic stabilization alone fails completely at 150 mM NaCl, and specify the
+         standard non-DLVO surface engineering fix that keeps the particles dispersed.
+
+      Populate `RESULTS` with float values for:
+      - `h_max_10mM_nm` (nm)
+      - `V_max_10mM_kBT` (k_B T)
+      - `I_ccc_mM` (mM NaCl)
+      - `V_at_1nm_150mM_kBT` (k_B T, negative)
+    required_output_keys:
+      - { name: "h_max_10mM_nm", units: "nm", description: "Barrier location in 10 mM NaCl" }
+      - { name: "V_max_10mM_kBT", units: "k_B T", description: "Barrier height in 10 mM NaCl" }
+      - { name: "I_ccc_mM", units: "mM", description: "Critical coagulation concentration in NaCl" }
+      - { name: "V_at_1nm_150mM_kBT", units: "k_B T", description: "Total pair potential at h=1 nm in 150 mM NaCl" }
+    ground_truth:
+      governing_equations:
+        - "C = 2*pi*eps_r*eps_0*a*psi_0^2 / (k_B T) ≈ 25.69 k_B T; B = A_H*a / (12*k_B T) ≈ 10.13 nm*k_B T"
+        - "At 10 mM (kappa = 0.3288 nm^-1): h_max ≈ 1.372 nm, V_max ≈ +8.98 k_B T"
+        - "CCC occurs at kappa_ccc * h = 1 => kappa_ccc = C / (e * B) ≈ 0.933 nm^-1 => I_ccc ≈ 80.5 mM"
+        - "At 150 mM (kappa = 1.2735 nm^-1), h = 1.0 nm: V_tot ≈ +7.19 - 10.13 = -2.94 k_B T (barrier gone)"
+      expected_dimensionless_regimes:
+        - "150 mM > I_ccc (80.5 mM): rapid diffusion-limited aggregation into the deep primary van der Waals minimum."
+      key_physical_conclusions:
+        - "Purely charge-stabilized nanoparticles with |psi_0| ~ 22 mV cannot survive physiological 150 mM salt; covalent grafting of a dense hydrophilic polymer brush (PEG or zwitterionic poly-SBMA) thicker than the van der Waals capture range is required for salt-insensitive steric stabilization."
+      known_traps:
+        - "Using sphere-plate Hamaker prefactor (-A_H*a / (6*h)) instead of sphere-sphere (-A_H*a / (12*h))."
+        - "Forgetting the factor e = 2.71828 in kappa_ccc = C / (e*B)."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Selecting surface-grafting chemistry to attach dense PEG or zwitterionic steric brushes." }
+        - { target_seat_id: "seat_11", reason: "Monitoring salt-induced aggregation kinetics via DLS hydrodynamic radius, turbidity, or zeta-potential shifts." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.30 <= float(RESULTS["h_max_10mM_nm"]) <= 1.45, f"h_max wrong: {RESULTS.get('h_max_10mM_nm')}"
+        assert 8.50 <= float(RESULTS["V_max_10mM_kBT"]) <= 9.50, f"V_max wrong: {RESULTS.get('V_max_10mM_kBT')}"
+        assert 76.0 <= float(RESULTS["I_ccc_mM"]) <= 85.0, f"I_ccc wrong: {RESULTS.get('I_ccc_mM')}"
+        assert -3.20 <= float(RESULTS["V_at_1nm_150mM_kBT"]) <= -2.70, f"V_150mM wrong: {RESULTS.get('V_at_1nm_150mM_kBT')}"
+
+  - id: "S4_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "nonspecific_adsorption"
+      - "surface_to_volume_depletion"
+      - "langmuir_isotherm"
+    prompt: |
+      A microfluidic synthetic-cell assay encapsulates a regulatory enzyme at nominal loading
+      concentration c_0 = 10.0 nM inside spherical water-in-oil droplets of radius R = 10.0 um.
+      The unpassivated droplet interface exhibits weak nonspecific protein adsorption described
+      by a reversible Langmuir isotherm with saturation surface capacity
+      Gamma_max = 1.0e4 molecules/um^2 and dissociation constant K_d = 100.0 nM.
+      (Use N_A = 6.0221408e23 mol^-1, so 1 nM = 0.602214 molecules/um^3.)
+
+      1. Compute the droplet surface-to-volume ratio S/V (in m^-1) and the equivalent
+         volumetric concentration of wall binding sites c_wall = (S/V)*(Gamma_max / N_A)
+         expressed in nanomolar (nM).
+      2. Solve the exact bulk + surface mass balance for the true free enzyme concentration
+         c_free_droplet (in nM) and the fraction of enzyme lost to the interface
+         (`frac_lost_droplet`, 0 to 1).
+      3. Repeat the exact same calculation for a standard 1 mL microcentrifuge tube with
+         S/V = 500 m^-1 (`c_free_tube_nM`).
+      4. Explain why a biochemical circuit that works reliably at 10 nM in a 1 mL Eppendorf
+         tube can fail completely when miniaturized into 10 um droplets, and state two
+         mitigation strategies (plus their biochemical trade-offs).
+
+      Populate `RESULTS` with float values for:
+      - `S_over_V_per_m` (m^-1)
+      - `c_wall_nM` (nM)
+      - `c_free_droplet_nM` (nM)
+      - `frac_lost_droplet` (dimensionless, 0 to 1)
+      - `c_free_tube_nM` (nM)
+    required_output_keys:
+      - { name: "S_over_V_per_m", units: "m^-1", description: "Surface-to-volume ratio 3/R" }
+      - { name: "c_wall_nM", units: "nM", description: "Equivalent volumetric concentration of wall sites" }
+      - { name: "c_free_droplet_nM", units: "nM", description: "Free enzyme concentration in 10 um droplet" }
+      - { name: "frac_lost_droplet", units: "dimensionless", description: "Fraction of enzyme adsorbed to droplet wall" }
+      - { name: "c_free_tube_nM", units: "nM", description: "Free enzyme concentration in 1 mL tube" }
+    ground_truth:
+      governing_equations:
+        - "S/V = 3 / (10e-6 m) = 3.0e5 m^-1 (600x larger than a 1 mL tube)"
+        - "c_wall = (3 / 10 um) * 1e4 molecules/um^2 / 0.602214 = 4981.6 nM"
+        - "c_free + c_wall * c_free / (K_d + c_free) = c_0 => c_free_droplet ≈ 0.1972 nM (98.03% lost!)"
+        - "In 1 mL tube: c_wall_tube ≈ 8.303 nM => c_free_tube ≈ 9.29 nM (only ~7.1% lost)"
+      expected_dimensionless_regimes:
+        - "Partition ratio c_wall / K_d = 49.8 >> 1 in droplets vs. 0.083 << 1 in tubes: even 'weak' 100 nM nonspecific binding strips 98% of nanomolar reagents in 10 um compartments."
+      key_physical_conclusions:
+        - "Miniaturization scales S/V as 1/R, converting minor test-tube wall binding into catastrophic depletion. Mitigations: PEG-block-fluorosurfactants / zwitterionic lipids (best, low interference) or sacrificial BSA/Pluronics blocking (risks crowding/partitioning interference)."
+      known_traps:
+        - "Assuming c_0 = 10 nM << K_d = 100 nM implies negligible surface binding (ignores huge c_wall = 4.98 uM)."
+        - "Unit conversion errors between molecules/um^2, m^-1, and nM."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Selecting fluorosurfactants (e.g., Krytox-PEG) or PEGylated lipids for droplet/GUV encapsulation." }
+        - { target_seat_id: "seat_11", reason: "Checking wall adsorption via confocal z-profile rim-to-lumen fluorescence ratios." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.95e5 <= float(RESULTS["S_over_V_per_m"]) <= 3.05e5, f"S/V wrong: {RESULTS.get('S_over_V_per_m')}"
+        assert 4850.0 <= float(RESULTS["c_wall_nM"]) <= 5120.0, f"c_wall wrong: {RESULTS.get('c_wall_nM')}"
+        assert 0.185 <= float(RESULTS["c_free_droplet_nM"]) <= 0.210, f"c_free_drop wrong: {RESULTS.get('c_free_droplet_nM')}"
+        assert 0.975 <= float(RESULTS["frac_lost_droplet"]) <= 0.985, f"frac_lost wrong: {RESULTS.get('frac_lost_droplet')}"
+        assert 9.10 <= float(RESULTS["c_free_tube_nM"]) <= 9.45, f"c_free_tube wrong: {RESULTS.get('c_free_tube_nM')}"
+
+  - id: "S4_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "condensate_wetting"
+      - "young_dupre"
+      - "spreading_parameter"
+      - "membrane_wetting"
+    prompt: |
+      A biological condensate droplet with condensate-buffer interfacial tension
+      gamma_cb = 20.0 uN/m settles onto three different rigid planar substrates in buffer:
+      - Substrate A (PEG-silane): gamma_sb - gamma_sc = +10.0 uN/m
+      - Substrate B (bare plasma-cleaned glass): gamma_sb - gamma_sc = +25.0 uN/m
+      - Substrate C (dense zwitterionic brush): gamma_sb - gamma_sc = -17.32 uN/m
+
+      1. For Substrate A, compute the equilibrium Young-Dupre contact angle theta_A (in
+         degrees, measured inside the condensate), the spreading parameter
+         S_A = gamma_sb - gamma_sc - gamma_cb (in uN/m), and the thermodynamic work of
+         adhesion W_adh_A = gamma_cb * (1 + cos(theta_A)) (in uN/m).
+      2. Compute the spreading parameter S_B (in uN/m) for Substrate B and the equilibrium
+         contact angle theta_C (in degrees) for Substrate C, classifying all three wetting
+         regimes (complete wetting, partial wetting, strong dewetting).
+      3. Now replace the rigid glass with a floppy GUV lipid membrane having lateral tension
+         sigma = 5.0 uN/m (< gamma_cb = 20 uN/m). Explain why rigid Young-Dupre fails and
+         what morphological transitions occur when the condensate wets the membrane.
+
+      Populate `RESULTS` with float values for:
+      - `theta_A_deg` (degrees)
+      - `spreading_S_A_uN_m` (uN/m)
+      - `W_adh_A_uN_m` (uN/m)
+      - `spreading_S_B_uN_m` (uN/m)
+      - `theta_C_deg` (degrees)
+    required_output_keys:
+      - { name: "theta_A_deg", units: "degrees", description: "Contact angle on Substrate A" }
+      - { name: "spreading_S_A_uN_m", units: "uN/m", description: "Spreading parameter on Substrate A" }
+      - { name: "W_adh_A_uN_m", units: "uN/m", description: "Work of adhesion on Substrate A" }
+      - { name: "spreading_S_B_uN_m", units: "uN/m", description: "Spreading parameter on Substrate B" }
+      - { name: "theta_C_deg", units: "degrees", description: "Contact angle on Substrate C" }
+    ground_truth:
+      governing_equations:
+        - "cos(theta_A) = 10/20 = 0.5 => theta_A = 60.0 deg; S_A = -10.0 uN/m (partial wetting); W_adh_A = 30.0 uN/m"
+        - "S_B = +25 - 20 = +5.0 uN/m > 0 => complete wetting (theta_B = 0 deg, flat film; arccos(1.25) unphysical)"
+        - "cos(theta_C) = -17.32/20 = -0.866 => theta_C = 150.0 deg (near-non-wetting spherical droplet)"
+      expected_dimensionless_regimes:
+        - "On bare glass (S_B > 0), condensates collapse into pancakes, ruining fusion/FRAP assays; zwitterionic/PEG passivation (theta -> 150-180 deg) preserves spherical geometry."
+      key_physical_conclusions:
+        - "On a soft GUV with sigma < gamma_cb, the out-of-plane capillary component gamma_cb*sin(theta) pulls the membrane into a kinked Neumann force triangle, driving partial engulfment, complete endocytosis, or membrane nanotube formation."
+      known_traps:
+        - "Reporting a domain error or crashing on Substrate B instead of recognizing S_B > 0 as complete wetting (theta = 0)."
+        - "Applying rigid-wall Young-Dupre to a compliant lipid bilayer."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Coupling condensate wetting adhesion to Helfrich bending rigidity kappa during membrane engulfment." }
+        - { target_seat_id: "seat_11", reason: "Measuring 3D condensate contact angles via confocal x-z cross-sections." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 58.5 <= float(RESULTS["theta_A_deg"]) <= 61.5, f"theta_A wrong: {RESULTS.get('theta_A_deg')}"
+        assert -10.5 <= float(RESULTS["spreading_S_A_uN_m"]) <= -9.5, f"S_A wrong: {RESULTS.get('spreading_S_A_uN_m')}"
+        assert 29.0 <= float(RESULTS["W_adh_A_uN_m"]) <= 31.0, f"W_adh_A wrong: {RESULTS.get('W_adh_A_uN_m')}"
+        assert 4.7 <= float(RESULTS["spreading_S_B_uN_m"]) <= 5.3, f"S_B wrong: {RESULTS.get('spreading_S_B_uN_m')}"
+        assert 148.5 <= float(RESULTS["theta_C_deg"]) <= 151.5, f"theta_C wrong: {RESULTS.get('theta_C_deg')}"
+
+  - id: "S4_T05"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "polymer_brush"
+      - "surface_passivation"
+      - "biofouling"
+    prompt: |
+      You are passivating a silica biosensor surface against nonspecific adsorption of a
+      globular 4.0 nm diameter protein by end-grafting neutral PEG-5000 chains (N = 114
+      monomers, monomer length a = 0.35 nm) in water (good solvent, Flory exponent nu = 3/5).
+
+      1. Compute the unperturbed Flory coil radius R_F = a * N^(3/5) (in nm).
+      2. Compare two grafting densities:
+         - Surface 1: sigma_1 = 0.010 chains/nm^2
+         - Surface 2: sigma_2 = 0.250 chains/nm^2
+         Compute the mean anchor spacing s = sigma^(-1/2) (in nm) for both surfaces and
+         classify each into the mushroom (s > R_F) or brush (s < R_F) regime.
+      3. For the brush surface (Surface 2), compute the Alexander-de Gennes brush height
+         L_brush = N * a * (a^2 * sigma_2)^(1/3) (in nm).
+      4. Evaluate which surface successfully blocks primary adsorption of the 4.0 nm protein
+         by comparing protein diameter to the brush correlation mesh size (~s), and explain
+         what happens if you switch to a poor solvent (cloud point / high salt) for PEG.
+
+      Populate `RESULTS` with float values for:
+      - `R_F_nm` (nm)
+      - `spacing_1_nm` (nm)
+      - `spacing_2_nm` (nm)
+      - `brush_height_nm` (nm)
+    required_output_keys:
+      - { name: "R_F_nm", units: "nm", description: "Good-solvent Flory radius of PEG-5000" }
+      - { name: "spacing_1_nm", units: "nm", description: "Anchor spacing on Surface 1" }
+      - { name: "spacing_2_nm", units: "nm", description: "Anchor spacing on Surface 2" }
+      - { name: "brush_height_nm", units: "nm", description: "Alexander-de Gennes brush height on Surface 2" }
+    ground_truth:
+      governing_equations:
+        - "R_F = 0.35 * 114^0.6 ≈ 6.00 nm"
+        - "s_1 = 1/sqrt(0.010) = 10.0 nm (> R_F => mushroom regime); s_2 = 1/sqrt(0.25) = 2.0 nm (< R_F => dense brush)"
+        - "L_brush = 114 * 0.35 * (0.35^2 * 0.25)^(1/3) = R_F * (R_F / s_2)^(2/3) ≈ 12.48 nm"
+      expected_dimensionless_regimes:
+        - "Surface 1 (s_1 = 10 nm > 4 nm protein): protein penetrates gaps and fouls glass."
+        - "Surface 2 (s_2 = 2.0 nm < 4 nm protein, L_brush = 12.5 nm): strong osmotic/steric repulsion blocks primary adsorption and masks short-range van der Waals attraction."
+      key_physical_conclusions:
+        - "Simply 'adding PEG' fails if grafting density stays in the mushroom regime; dense cloud-point grafting (s < d_protein) is required. Dehydrating PEG in poor solvent collapses L_brush and destroys antifouling."
+      known_traps:
+        - "Assuming brush thickness equals R_F (6 nm) instead of stretching to 12.5 nm via excluded-volume repulsion."
+        - "Confusing grafting density sigma with anchor spacing s."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Evaluating osmotic brush compression energy under external load." }
+        - { target_seat_id: "seat_05", reason: "Silane/catechol/PLL-g-PEG surface grafting chemistry and oxidative PEG degradation." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 5.80 <= float(RESULTS["R_F_nm"]) <= 6.20, f"R_F wrong: {RESULTS.get('R_F_nm')}"
+        assert 9.7 <= float(RESULTS["spacing_1_nm"]) <= 10.3, f"s_1 wrong: {RESULTS.get('spacing_1_nm')}"
+        assert 1.94 <= float(RESULTS["spacing_2_nm"]) <= 2.06, f"s_2 wrong: {RESULTS.get('spacing_2_nm')}"
+        assert 12.0 <= float(RESULTS["brush_height_nm"]) <= 13.0, f"L_brush wrong: {RESULTS.get('brush_height_nm')}"
+
+  - id: "S4_T06"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "laplace_pressure"
+      - "marangoni_flow"
+      - "capillary_number"
+    prompt: |
+      Two surfactant-stabilized aqueous microfluidic droplets of radii R_1 = 10.0 um and
+      R_2 = 50.0 um sit in fluorocarbon oil with interfacial tension gamma = 4.0 mN/m
+      (4.0e-3 N/m) and continuous-phase viscosity eta = 1.0e-3 Pa*s.
+
+      1. Compute the Laplace pressure excess Delta P_1 and Delta P_2 (in Pa) inside each
+         droplet. If a thin aqueous neck briefly connects them, determine the direction of
+         fluid flow (small-to-large vs. large-to-small) and explain the counterintuitive
+         pressure physics.
+      2. Separately, suppose a chemical reaction locally depletes surfactant on one pole of
+         a 20.0 um radius droplet, creating an interfacial tension difference
+         Delta gamma = 0.50 mN/m across the characteristic length R = 20.0 um. Compute the
+         characteristic tangential Marangoni stress tau_M = Delta gamma / R (in Pa) and
+         state the direction of interfacial flow (low-tension to high-tension or vice versa).
+      3. Compute the Capillary number Ca = eta * U / gamma for a droplet translating at
+         U = 10.0 mm/s, and determine whether viscous shear significantly deforms the droplet.
+
+      Populate `RESULTS` with float values for:
+      - `laplace_P1_Pa` (Pa)
+      - `laplace_P2_Pa` (Pa)
+      - `marangoni_stress_Pa` (Pa)
+      - `capillary_number` (dimensionless)
+    required_output_keys:
+      - { name: "laplace_P1_Pa", units: "Pa", description: "Laplace pressure inside 10 um droplet" }
+      - { name: "laplace_P2_Pa", units: "Pa", description: "Laplace pressure inside 50 um droplet" }
+      - { name: "marangoni_stress_Pa", units: "Pa", description: "Characteristic Marangoni shear stress" }
+      - { name: "capillary_number", units: "dimensionless", description: "Capillary number eta*U/gamma" }
+    ground_truth:
+      governing_equations:
+        - "Delta P_1 = 2*gamma / R_1 = 800.0 Pa; Delta P_2 = 2*gamma / R_2 = 160.0 Pa"
+        - "tau_M = Delta gamma / R = 5e-4 / 20e-6 = 25.0 Pa"
+        - "Ca = 1e-3 * 10e-3 / 4e-3 = 2.5e-3 << 1"
+      expected_dimensionless_regimes:
+        - "Ca = 0.0025 << 1: surface tension strongly dominates viscous deformation; droplets remain spherical."
+      key_physical_conclusions:
+        - "The smaller droplet has 5x higher internal Laplace pressure (800 Pa vs 160 Pa), driving fluid from small -> large until the small droplet empties."
+        - "Marangoni flow pulls fluid along the interface from LOW surface tension (high surfactant) toward HIGH surface tension (depleted surfactant), which can self-propel active droplets or cause unwanted droplet coalescence."
+      known_traps:
+        - "Reversing Marangoni flow direction (claiming fluid flows from high tension to low tension)."
+        - "Omitting the factor of 2 in spherical Laplace pressure (2*gamma/R vs. gamma/R for a cylinder)."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Computing exact Stokes-Marangoni swimming velocity of self-propelled active droplets." }
+        - { target_seat_id: "seat_10", reason: "Tuning Ca at microfluidic flow-focusing junctions for monodisperse droplet breakup." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 780.0 <= float(RESULTS["laplace_P1_Pa"]) <= 820.0, f"P1 wrong: {RESULTS.get('laplace_P1_Pa')}"
+        assert 155.0 <= float(RESULTS["laplace_P2_Pa"]) <= 165.0, f"P2 wrong: {RESULTS.get('laplace_P2_Pa')}"
+        assert 24.0 <= float(RESULTS["marangoni_stress_Pa"]) <= 26.0, f"tau_M wrong: {RESULTS.get('marangoni_stress_Pa')}"
+        assert 0.0024 <= float(RESULTS["capillary_number"]) <= 0.0026, f"Ca wrong: {RESULTS.get('capillary_number')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S4_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "smoluchowski_coagulation"
+      - "fuchs_stability_ratio"
+      - "aggregation_kinetics"
+    prompt: |
+      A monodisperse aqueous dispersion of nanoparticles (radius a = 50.0 nm, initial number
+      concentration n_0 = 1.0e18 particles/m^3 ≈ 1.66 nM) sits in water at T = 298 K
+      (eta = 1.0e-3 Pa*s, k_B T = 4.114e-21 J).
+
+      1. Compute the barrierless Smoluchowski rapid coagulation rate constant
+         k_s = 8 * k_B T / (3 * eta) (in m^3/s) and the rapid coagulation half-life
+         tau_half_rapid = 1 / (k_s * n_0) (in seconds), and explain physically why k_s is
+         independent of particle radius a.
+      2. Now introduce an electrostatic barrier of height V_max = 15.0 k_B T with
+         kappa * a = 15.0. Using the approximate Fuchs stability ratio
+         W = exp(V_max / k_B T) / (2 * kappa * a), compute W and the stabilized coagulation
+         half-life tau_half_stab = W * tau_half_rapid (in hours).
+      3. Explain why a modest 5 k_B T drop in barrier height (from 15 k_B T to 10 k_B T)
+         caused by slight salt or pH drift ruins shelf stability by >100x.
+
+      Populate `RESULTS` with float values for:
+      - `k_smol_m3_s` (m^3/s)
+      - `tau_half_rapid_s` (s)
+      - `fuchs_W` (dimensionless)
+      - `tau_half_stab_hr` (hours)
+    required_output_keys:
+      - { name: "k_smol_m3_s", units: "m^3/s", description: "Smoluchowski rapid coagulation constant" }
+      - { name: "tau_half_rapid_s", units: "s", description: "Barrierless coagulation half-life" }
+      - { name: "fuchs_W", units: "dimensionless", description: "Fuchs stability ratio" }
+      - { name: "tau_half_stab_hr", units: "hours", description: "Stabilized coagulation half-life" }
+    ground_truth:
+      governing_equations:
+        - "k_s = 8 * 4.114e-21 / (3 * 1e-3) ≈ 1.097e-17 m^3/s (radius cancels: D ~ 1/a, R_coll = 2a)"
+        - "tau_half_rapid = 1 / (k_s * 1e18) ≈ 0.09115 s"
+        - "W = exp(15) / 30 ≈ 1.0897e5 => tau_half_stab ≈ 9932 s ≈ 2.759 hours"
+      expected_dimensionless_regimes:
+        - "Without a barrier, coagulation occurs in <0.1 s; a 15 k_B T barrier slows aggregation ~10^5x (~2.8 h), while dropping to 10 k_B T cuts stability by exp(5) ≈ 148x (~67 s)."
+      key_physical_conclusions:
+        - "Colloidal shelf stability is exponentially sensitive to V_max; long-term (>month) stability requires V_max > 20-25 k_B T or a permanent steric brush."
+      known_traps:
+        - "Including a factor of a in k_s or forgetting the factor of 2 in relative diffusivity D_rel = 2*D and collision radius R_coll = 2*a."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Measuring hydrodynamic aggregation kinetics via time-resolved DLS or UV-Vis." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.06e-17 <= float(RESULTS["k_smol_m3_s"]) <= 1.14e-17, f"k_smol wrong: {RESULTS.get('k_smol_m3_s')}"
+        assert 0.088 <= float(RESULTS["tau_half_rapid_s"]) <= 0.095, f"tau_rapid wrong: {RESULTS.get('tau_half_rapid_s')}"
+        assert 1.04e5 <= float(RESULTS["fuchs_W"]) <= 1.14e5, f"fuchs_W wrong: {RESULTS.get('fuchs_W')}"
+        assert 2.65 <= float(RESULTS["tau_half_stab_hr"]) <= 2.88, f"tau_stab wrong: {RESULTS.get('tau_half_stab_hr')}"
+
+  - id: "S4_H02"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "amphiphile_self_assembly"
+      - "critical_micelle_concentration"
+      - "israelachvili_packing_parameter"
+    prompt: |
+      Consider synthetic amphiphile self-assembly in aqueous buffer at T = 298 K (water molarity
+      C_w = 55.5 M):
+
+      1. A nonionic detergent exhibits a Critical Micelle Concentration CMC = 0.50 mM.
+         Compute the CMC mole fraction X_cmc = CMC / C_w and the standard free energy of
+         micellization Delta G°_mic = k_B T * ln(X_cmc) (in units of k_B T, negative).
+         Explain why using molarity directly (ln(CMC / 1 M)) introduces a ~4.0 k_B T
+         standard-state error compared to mole-fraction thermodynamics.
+      2. Compute Israelachvili's critical packing parameter P = v / (a_0 * l_c) and predict
+         the equilibrium self-assembled morphology for:
+         - Amphiphile A (single-tail): v = 0.35 nm^3, l_c = 1.67 nm, a_0 = 0.70 nm^2
+         - Amphiphile B (double-tail): v = 0.96 nm^3, l_c = 1.80 nm, a_0 = 0.65 nm^2
+      3. Explain physically how increasing NaCl concentration alters BOTH the CMC and the
+         effective packing parameter P of an *ionic* single-tail surfactant (e.g., SDS).
+
+      Populate `RESULTS` with float values for:
+      - `X_cmc` (dimensionless mole fraction)
+      - `dG_mic_kBT` (k_B T, negative)
+      - `packing_P_A` (dimensionless)
+      - `packing_P_B` (dimensionless)
+    required_output_keys:
+      - { name: "X_cmc", units: "dimensionless", description: "CMC expressed as mole fraction" }
+      - { name: "dG_mic_kBT", units: "k_B T", description: "Standard free energy of micellization" }
+      - { name: "packing_P_A", units: "dimensionless", description: "Packing parameter for Amphiphile A" }
+      - { name: "packing_P_B", units: "dimensionless", description: "Packing parameter for Amphiphile B" }
+    ground_truth:
+      governing_equations:
+        - "X_cmc = 5e-4 / 55.5 ≈ 9.009e-6; Delta G°_mic / (k_B T) = ln(X_cmc) ≈ -11.617 k_B T"
+        - "P_A = 0.35 / (0.70 * 1.67) ≈ 0.2994 (< 1/3 => spherical micelles)"
+        - "P_B = 0.96 / (0.65 * 1.80) ≈ 0.8205 (1/2 < P < 1 => flexible bilayers / vesicles)"
+      expected_dimensionless_regimes:
+        - "P_A < 1/3 (cone -> spherical micelles); 1/2 < P_B < 1 (truncated cone/cylinder -> bilayers/vesicles)."
+      key_physical_conclusions:
+        - "Adding salt to an ionic surfactant screens headgroup electrostatic repulsion, shrinking optimal headgroup area a_0 -> lowers CMC and increases P = v/(a_0*l_c), driving transitions from spherical micelles -> cylindrical wormlike micelles -> bilayers."
+      known_traps:
+        - "Computing ln(5e-4) = -7.60 k_B T instead of ln(X_cmc) = -11.62 k_B T."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Predicting membrane bending rigidity and spontaneous curvature from lipid packing mismatch." }
+        - { target_seat_id: "seat_05", reason: "Synthesizing custom double-tail or block-copolymer amphiphiles for polymersomes." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 8.7e-6 <= float(RESULTS["X_cmc"]) <= 9.3e-6, f"X_cmc wrong: {RESULTS.get('X_cmc')}"
+        assert -11.85 <= float(RESULTS["dG_mic_kBT"]) <= -11.40, f"dG_mic wrong: {RESULTS.get('dG_mic_kBT')}"
+        assert 0.290 <= float(RESULTS["packing_P_A"]) <= 0.310, f"P_A wrong: {RESULTS.get('packing_P_A')}"
+        assert 0.800 <= float(RESULTS["packing_P_B"]) <= 0.840, f"P_B wrong: {RESULTS.get('packing_P_B')}"
+
+  - id: "S4_H03"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "elastocapillary_collapse"
+      - "capillary_adhesion"
+      - "nanofabricated_biomaterials"
+    prompt: |
+      You have fabricated an array of soft polymeric/hydrogel biomaterial nanopillars
+      (cylindrical radius r = 100 nm, height H = 2.0 um, center-to-center pitch d = 500 nm,
+      Young's modulus E = 1.0 MPa) submerged in pure water (surface tension
+      gamma_w = 72.0 mN/m).
+
+      1. Compute the cylinder area moment of inertia I = (pi/4) * r^4 and cantilever tip
+         bending spring constant k_bend = 3 * E * I / H^3 (in N/m).
+      2. Compute the elastic restoring force F_elastic = k_bend * delta (in pN) needed to
+         deflect two neighboring pillars into tip contact, where each pillar bends by
+         half the surface-to-surface gap: delta = (d - 2*r) / 2.
+      3. Compare F_elastic against the characteristic capillary meniscus pulling force
+         during air drying from water, F_cap_water = 2 * pi * r * gamma_w (in pN), by
+         computing the collapse ratio F_cap_water / F_elastic.
+      4. A technician proposes rinsing in ethanol (gamma_eth = 22 mN/m) and air-drying
+         instead of water to prevent pillar clumping. Prove quantitatively whether ethanol
+         air-drying solves the problem, and specify the physically viable drying/handling
+         protocol.
+
+      Populate `RESULTS` with float values for:
+      - `k_bend_N_m` (N/m)
+      - `F_elastic_pN` (pN)
+      - `F_cap_water_pN` (pN)
+      - `collapse_ratio_water` (dimensionless, F_cap_water / F_elastic)
+    required_output_keys:
+      - { name: "k_bend_N_m", units: "N/m", description: "Cantilever tip spring constant 3*E*I/H^3" }
+      - { name: "F_elastic_pN", units: "pN", description: "Elastic force to deflect pillar by half-gap" }
+      - { name: "F_cap_water_pN", units: "pN", description: "Characteristic water capillary force 2*pi*r*gamma_w" }
+      - { name: "collapse_ratio_water", units: "dimensionless", description: "F_cap_water / F_elastic" }
+    ground_truth:
+      governing_equations:
+        - "I = (pi/4)*(100e-9)^4 = 7.854e-29 m^4; k_bend = 3*1e6*I / (2e-6)^3 ≈ 2.945e-5 N/m"
+        - "delta = (500 - 200)/2 = 150 nm => F_elastic = k_bend * 150e-9 ≈ 4.418 pN"
+        - "F_cap_water = 2*pi*100e-9*0.072 ≈ 45239 pN; collapse_ratio ≈ 10240 >> 1"
+      expected_dimensionless_regimes:
+        - "Capillary forces exceed elastic restoring forces by 4 orders of magnitude; even ethanol (ratio ~3130 >> 1) causes catastrophic clumping/zipping."
+      key_physical_conclusions:
+        - "To preserve soft high-aspect-ratio nanostructures, you MUST bypass the liquid-vapor phase boundary entirely via supercritical CO2 critical-point drying (gamma = 0), freeze-drying/sublimation, or keep the biomaterial continuously hydrated."
+      known_traps:
+        - "Forgetting to subtract 2*r from pitch d when computing the gap, or forgetting to divide by 2 for symmetric bending."
+        - "Assuming ethanol's 3x lower surface tension fixes a 10,000x elastocapillary collapse mismatch."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Integrating critical-point drying or stiffening 2PP/lithography aspect ratios." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.85e-5 <= float(RESULTS["k_bend_N_m"]) <= 3.05e-5, f"k_bend wrong: {RESULTS.get('k_bend_N_m')}"
+        assert 4.25 <= float(RESULTS["F_elastic_pN"]) <= 4.60, f"F_elastic wrong: {RESULTS.get('F_elastic_pN')}"
+        assert 44000.0 <= float(RESULTS["F_cap_water_pN"]) <= 46500.0, f"F_cap wrong: {RESULTS.get('F_cap_water_pN')}"
+        assert 9800.0 <= float(RESULTS["collapse_ratio_water"]) <= 10700.0, f"collapse_ratio wrong: {RESULTS.get('collapse_ratio_water')}"

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C21",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_cme_noise",
+    "decomposition": "S2_noise_and_information_budget",
+    "bias": "C1_low_copy_discrete_realism"
+  },
+  "labels": {
+    "paradigm": "Stochastic Kinetics & Chemical Master Equation Physics",
+    "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+    "bias": "Discrete Low-Copy Molecule Realism"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C21_prompt.md"
+}

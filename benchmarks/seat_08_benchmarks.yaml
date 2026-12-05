@@ -1,0 +1,571 @@
+version: "1.0"
+seat_id: "seat_08"
+seat_name: "Computational Biology, Biophysics & Physics-Informed Modeling"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S8_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "molecular_dynamics"
+      - "verlet_stability"
+      - "autocorrelation_sampling"
+      - "effective_sample_size"
+    prompt: |
+      Part A (MD Integrator Stability Limit):
+      An unconstrained covalent C-H/O-H bond stretch in an atomistic molecular dynamics
+      simulation oscillates harmonically at spectroscopic wavenumber nu_bar = 3000.0 cm^-1
+      (speed of light c = 2.99792458e10 cm/s).
+      1. Compute the bond vibrational period `vib_period_fs` (in femtoseconds) and the exact
+         Velocity-Verlet linear stability ceiling `verlet_dt_max_fs` = 2 / omega = T_vib / pi
+         (in femtoseconds). Explain why standard atomistic MD uses dt = 1 fs unconstrained,
+         2 fs with LINCS/SHAKE H-bond constraints, and 4 fs with Hydrogen Mass Repartitioning
+         (HMR).
+
+      Part B (Trajectory Autocorrelation & Error-Bar Trap):
+      You run a 100.0 ns MD simulation of a disordered peptide saving frames every
+      delta_t = 10.0 ps (N_raw = 10,000 frames). The end-to-end distance R_ee exhibits an
+      integrated autocorrelation time tau_int = 5.0 ns (5000 ps).
+      2. Compute the statistical inefficiency `stat_ineff_g` = 1 + 2 * tau_int / delta_t,
+         the effective number of independent samples `N_eff_samples` = N_raw / g, and the
+         factor `se_underestimate_factor` = sqrt(g) by which a naive error bar
+         (sigma / sqrt(N_raw)) underestimates the true standard error of the mean.
+      3. Explain why saving frames 10x more frequently (every 1 ps -> 100,000 frames) does
+         NOT improve the true statistical uncertainty of <R_ee>.
+
+      Populate `RESULTS` with float values for:
+      - `vib_period_fs` (fs)
+      - `verlet_dt_max_fs` (fs)
+      - `stat_ineff_g` (dimensionless)
+      - `N_eff_samples` (dimensionless)
+      - `se_underestimate_factor` (dimensionless)
+    required_output_keys:
+      - { name: "vib_period_fs", units: "fs", description: "Harmonic period of 3000 cm^-1 bond" }
+      - { name: "verlet_dt_max_fs", units: "fs", description: "Velocity-Verlet stability bound 2/omega" }
+      - { name: "stat_ineff_g", units: "dimensionless", description: "Statistical inefficiency 1 + 2*tau_int/delta_t" }
+      - { name: "N_eff_samples", units: "dimensionless", description: "Effective independent sample count" }
+      - { name: "se_underestimate_factor", units: "dimensionless", description: "sqrt(g) error-bar underestimate factor" }
+    ground_truth:
+      governing_equations:
+        - "nu = c * nu_bar ≈ 8.9938e13 Hz => T_vib = 1/nu ≈ 11.119 fs"
+        - "dt_max = 2 / (2*pi*nu) = T_vib / pi ≈ 3.539 fs"
+        - "g = 1 + 2 * 5000 / 10 = 1001; N_eff = 10000 / 1001 ≈ 9.990"
+        - "sqrt(g) = sqrt(1001) ≈ 31.64"
+      expected_dimensionless_regimes:
+        - "tau_sim / tau_int = 20 -> only ~10 independent conformational states sampled; naive error bars are 31.6x too small."
+      key_physical_conclusions:
+        - "Oversampling frames shrinks delta_t and inflates N_raw and g identically, leaving N_eff ≈ T_sim / (2*tau_int) completely unchanged. Only longer trajectories, multiple independent replicas, or enhanced sampling increase N_eff."
+      known_traps:
+        - "Reporting Verlet stability as T_vib / 2 instead of T_vib / pi."
+        - "Using N_raw = 10,000 to compute standard errors on correlated MD time series."
+      expected_handoffs:
+        - { target_seat_id: "seat_09", reason: "Applying block averaging and Flyvbjerg-Petersen variance plateaus to estimate tau_int rigorously." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 10.8 <= float(RESULTS["vib_period_fs"]) <= 11.4, f"vib_period wrong: {RESULTS.get('vib_period_fs')}"
+        assert 3.42 <= float(RESULTS["verlet_dt_max_fs"]) <= 3.66, f"dt_max wrong: {RESULTS.get('verlet_dt_max_fs')}"
+        assert 980.0 <= float(RESULTS["stat_ineff_g"]) <= 1020.0, f"g wrong: {RESULTS.get('stat_ineff_g')}"
+        assert 9.7 <= float(RESULTS["N_eff_samples"]) <= 10.3, f"N_eff wrong: {RESULTS.get('N_eff_samples')}"
+        assert 30.8 <= float(RESULTS["se_underestimate_factor"]) <= 32.5, f"se_factor wrong: {RESULTS.get('se_underestimate_factor')}"
+
+  - id: "S8_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "periodic_boundary_conditions"
+      - "yeh_hummer_correction"
+      - "finite_size_hydrodynamics"
+    prompt: |
+      You simulate a globular protein of hydrodynamic radius R_h = 1.50 nm in an explicit-
+      solvent cubic periodic water box of side length L = 8.00 nm at T = 298 K
+      (k_B T = 4.114e-21 J, solvent shear viscosity eta = 1.00e-3 Pa*s). Due to long-range
+      hydrodynamic self-interaction across periodic images, the simulated PBC self-diffusion
+      coefficient D_PBC is systematically suppressed according to the Yeh-Hummer relation:
+        D_PBC = D_inf - (k_B T * xi) / (6 * pi * eta * L)
+      where the cubic-lattice Wigner self-interaction constant is xi = 2.837297.
+
+      1. Compute the true infinite-box Stokes-Einstein diffusivity `D_inf_um2_s` (in um^2/s)
+         and the apparent simulated diffusivity `D_pbc_um2_s` (in um^2/s) inside the 8.0 nm box.
+      2. Compute the fractional underestimation error `pbc_frac_error` = (D_inf - D_PBC) / D_inf.
+      3. Compute the minimum cubic box length `L_min_10pct_nm` (in nm) required to keep
+         uncorrected PBC diffusivity error at or below 10.0%.
+      4. Explain why brute-force box enlargement is computationally prohibitive (~150x more
+         water molecules!) and diagnose the classic "right answer for the wrong reason" trap
+         when pairing a small 8 nm box with the TIP3P water model (whose viscosity is ~3x
+         lower than real water).
+
+      Populate `RESULTS` with float values for:
+      - `D_inf_um2_s` (um^2/s)
+      - `D_pbc_um2_s` (um^2/s)
+      - `pbc_frac_error` (dimensionless, 0 to 1)
+      - `L_min_10pct_nm` (nm)
+    required_output_keys:
+      - { name: "D_inf_um2_s", units: "um^2/s", description: "True infinite-box diffusivity" }
+      - { name: "D_pbc_um2_s", units: "um^2/s", description: "Simulated PBC diffusivity in 8 nm box" }
+      - { name: "pbc_frac_error", units: "dimensionless", description: "Fractional PBC underestimation error" }
+      - { name: "L_min_10pct_nm", units: "nm", description: "Box length needed for <= 10% error" }
+    ground_truth:
+      governing_equations:
+        - "D_inf = k_B T / (6*pi*eta*R_h) ≈ 145.50 um^2/s"
+        - "Delta D / D_inf = xi * R_h / L = 2.837297 * 1.5 / 8.0 ≈ 0.5320 (53.2% too slow!)"
+        - "D_PBC = 145.50 * (1 - 0.5320) ≈ 68.10 um^2/s"
+        - "L_min_10pct = xi * R_h / 0.10 ≈ 42.56 nm"
+      expected_dimensionless_regimes:
+        - "R_h / L = 0.1875 looks safe for short-range LJ cutoffs, yet long-range 1/L hydrodynamic drag cuts apparent diffusion in half."
+      key_physical_conclusions:
+        - "Because TIP3P water is ~3x too fluid (low eta), a 2-3x PBC hydrodynamic slowdown accidentally cancels the TIP3P viscosity error, fooling naive validations; rigorous MD requires computing box-specific eta and applying the Yeh-Hummer correction."
+      known_traps:
+        - "Assuming a 1.5-2.0 nm buffer margin around the protein eliminates PBC artifacts for transport properties."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Deriving Oseen-tensor periodic hydrodynamic mobility corrections." }
+        - { target_seat_id: "seat_11", reason: "Comparing Yeh-Hummer-corrected D_inf against experimental DLS or FCS measurements." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 141.0 <= float(RESULTS["D_inf_um2_s"]) <= 150.0, f"D_inf wrong: {RESULTS.get('D_inf_um2_s')}"
+        assert 65.5 <= float(RESULTS["D_pbc_um2_s"]) <= 70.5, f"D_pbc wrong: {RESULTS.get('D_pbc_um2_s')}"
+        assert 0.515 <= float(RESULTS["pbc_frac_error"]) <= 0.550, f"frac_error wrong: {RESULTS.get('pbc_frac_error')}"
+        assert 41.2 <= float(RESULTS["L_min_10pct_nm"]) <= 44.0, f"L_min wrong: {RESULTS.get('L_min_10pct_nm')}"
+
+  - id: "S8_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "enhanced_sampling"
+      - "umbrella_sampling"
+      - "wham_mbar"
+      - "window_overlap"
+    prompt: |
+      You are setting up 1D umbrella sampling in an explicit-solvent atomistic MD engine to compute the potential of mean
+      force (PMF) of unbinding two biomolecular domains across a distance span of
+      Delta_z = 4.00 nm (z = 0 to 4.00 nm) at T = 298 K (k_B T = 2.479 kJ/mol). Each window
+      uses a harmonic bias potential V_i(z) = 0.5 * k_u * (z - z_i)^2 with force constant
+      k_u = 1000.0 kJ/(mol*nm^2).
+
+      1. In a flat region of the PMF, compute the Gaussian histogram standard deviation
+         `sigma_z_nm` = sqrt(k_B T / k_u) (in nm).
+      2. Compare two uniform window-spacing schedules using the exact Gaussian Bhattacharyya
+         overlap coefficient BC = exp(-Delta_z_step^2 / (8 * sigma_z^2)):
+         - Scheme A (coarse): spacing Delta_z_step = 0.40 nm. Compute `spacing_ratio_A` =
+           Delta_z_step / sigma_z and `overlap_BC_A`.
+         - Scheme B (dense): spacing Delta_z_step = 0.10 nm. Compute `overlap_BC_B` and the
+           total number of windows `min_windows_B` = (4.00 / 0.10) + 1 needed across 4.0 nm.
+      3. Explain why WHAM/MBAR fails silently or diverges under Scheme A, and diagnose what
+         happens at a sharp free-energy barrier peak where the underlying PMF curvature is
+         d^2 W / dz^2 = -1500 kJ/(mol*nm^2) while k_u = 1000 kJ/(mol*nm^2).
+
+      Populate `RESULTS` with float values for:
+      - `sigma_z_nm` (nm)
+      - `spacing_ratio_A` (dimensionless)
+      - `overlap_BC_A` (dimensionless, 0 to 1)
+      - `overlap_BC_B` (dimensionless, 0 to 1)
+      - `min_windows_B` (number of windows)
+    required_output_keys:
+      - { name: "sigma_z_nm", units: "nm", description: "Harmonic umbrella Gaussian width" }
+      - { name: "spacing_ratio_A", units: "dimensionless", description: "Coarse spacing / sigma_z" }
+      - { name: "overlap_BC_A", units: "dimensionless", description: "Bhattacharyya overlap for 0.40 nm spacing" }
+      - { name: "overlap_BC_B", units: "dimensionless", description: "Bhattacharyya overlap for 0.10 nm spacing" }
+      - { name: "min_windows_B", units: "windows", description: "Number of windows for 0.10 nm spacing across 4 nm" }
+    ground_truth:
+      governing_equations:
+        - "sigma_z = sqrt(2.479 / 1000) ≈ 0.04979 nm"
+        - "Scheme A: ratio = 0.40 / 0.04979 ≈ 8.034 => BC_A = exp(-8.034^2 / 8) ≈ 3.135e-4 (disconnected!)"
+        - "Scheme B: BC_B = exp(-0.10^2 / (8 * 0.002479)) ≈ 0.6040 (healthy overlap); windows = 41"
+      expected_dimensionless_regimes:
+        - "Scheme A leaves 8-sigma gaps between histograms (zero overlap -> unanchored PMF offsets); Scheme B (~2 sigma spacing) achieves 60% overlap."
+      key_physical_conclusions:
+        - "Where W''(z) = -1500 and k_u = 1000, the total effective potential curvature is k_u + W'' = -500 < 0, creating a double-well instability that pushes trajectories off the barrier top and introduces severe hysteresis unless k_u > |W''_max|."
+      known_traps:
+        - "Forgetting the factor of 8 inside Gaussian Bhattacharyya overlap exp(-d^2 / (8*sigma^2))."
+        - "Picking k_u = 1000 kJ/(mol*nm^2) with 0.4 nm spacing by habit without computing sigma_z."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Connecting 1D radial PMF W(r) to standard-state K_d via the 4*pi*r^2 volume-entropy Jacobian correction." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.048 <= float(RESULTS["sigma_z_nm"]) <= 0.052, f"sigma_z wrong: {RESULTS.get('sigma_z_nm')}"
+        assert 7.80 <= float(RESULTS["spacing_ratio_A"]) <= 8.28, f"ratio_A wrong: {RESULTS.get('spacing_ratio_A')}"
+        assert 2.5e-4 <= float(RESULTS["overlap_BC_A"]) <= 4.0e-4, f"BC_A wrong: {RESULTS.get('overlap_BC_A')}"
+        assert 0.585 <= float(RESULTS["overlap_BC_B"]) <= 0.625, f"BC_B wrong: {RESULTS.get('overlap_BC_B')}"
+        assert 40.0 <= float(RESULTS["min_windows_B"]) <= 42.0, f"windows_B wrong: {RESULTS.get('min_windows_B')}"
+
+  - id: "S8_T04"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "physics_informed_ml"
+      - "conservative_force_fields"
+      - "pinn_nondimensionalization"
+    prompt: |
+      Part A (Inductive Bias in Neural Force Fields — Direct Force vs. Energy-Based Heads):
+      When building a machine-learned interatomic potential for long-time molecular dynamics,
+      one architectural choice is predicting force vectors directly vs. predicting a scalar
+      potential energy U_theta(r) and differentiating F = -grad U_theta. Suppose a direct-
+      force neural predictor achieves low training MSE yet retains a small residual
+      non-conservative cross-coupling in 2D: F(x, y) = (-k_0 * x + alpha * y, -k_0 * y)
+      with alpha = 2.0 pN/nm (at T = 298 K, k_B T = 4.114 pN*nm).
+      1. Compute the z-component of the curl `curl_pN_per_nm` = dF_y/dx - dF_x/dy (in pN/nm).
+      2. Compute the net mechanical work `loop_work_kBT` (in units of k_B T, signed) done by
+         this force field around a closed counterclockwise circular loop of radius R = 1.0 nm.
+         Explain objectively when direct-force networks are still useful (e.g., fast single-
+         shot force screening or geometry relaxation) vs. why conservative F = -grad U_theta
+         is strictly required for energy-conserving NVE/NVT thermodynamic sampling.
+
+      Part B (PINN Nondimensionalization & Solver Selection):
+      You are solving 1D intracellular reaction-diffusion dc/dt = D * d^2c/dx^2 - k * c on
+      x in [0, L] with L = 100.0 um, D = 100.0 um^2/s, k = 1.0 s^-1, and characteristic time
+      scale t_0 = 1.0 s using a Physics-Informed Neural Network (PINN) vs. a classical
+      implicit finite-difference solver.
+      3. Nondimensionalize x_tilde = x / L and t_tilde = t / t_0 to obtain
+         dc_tilde/dt_tilde = eps_D * d^2c_tilde/dx_tilde^2 - (k*t_0)*c_tilde.
+         Compute the dimensionless diffusion coefficient `dimless_diff_eps` = D * t_0 / L^2,
+         the Damkohler number `damkohler_Da` = k * L^2 / D, and the steady-state boundary-
+         layer thickness fraction `boundary_layer_frac` = 1 / sqrt(Da).
+      4. Explain both why training a PINN on raw SI units fails and objectively compare when
+         a classical implicit PDE solver outperforms a PINN (forward single-geometry solve at
+         Da = 100) vs. when a PINN/neural operator earns its cost (noisy inverse parameter
+         inference or amortized multi-query surrogate).
+
+      Populate `RESULTS` with float values for:
+      - `curl_pN_per_nm` (pN/nm, signed)
+      - `loop_work_kBT` (k_B T, signed for CCW loop)
+      - `dimless_diff_eps` (dimensionless)
+      - `damkohler_Da` (dimensionless)
+      - `boundary_layer_frac` (dimensionless)
+    required_output_keys:
+      - { name: "curl_pN_per_nm", units: "pN/nm", description: "z-curl dF_y/dx - dF_x/dy" }
+      - { name: "loop_work_kBT", units: "k_B T", description: "Closed CCW loop work in k_B T" }
+      - { name: "dimless_diff_eps", units: "dimensionless", description: "Nondimensional diffusion group D*t_0/L^2" }
+      - { name: "damkohler_Da", units: "dimensionless", description: "Damkohler number k*L^2/D" }
+      - { name: "boundary_layer_frac", units: "dimensionless", description: "Boundary layer fraction 1/sqrt(Da)" }
+    ground_truth:
+      governing_equations:
+        - "curl_z = 0 - alpha = -2.0 pN/nm"
+        - "W_loop = curl_z * pi * R^2 = -2*pi pN*nm ≈ -6.2832 pN*nm => -1.5273 k_B T"
+        - "eps_D = 100 * 1 / 100^2 = 0.010; Da = 1.0 * 100^2 / 100 = 100.0; delta/L = 1/sqrt(100) = 0.10"
+      expected_dimensionless_regimes:
+        - "Non-zero curl injects/extracts 1.53 k_B T per 1 nm closed cycle (perpetual motion machine); high Da = 100 localizes steep gradients inside 10% of the domain."
+      key_physical_conclusions:
+        - "Direct-force models can be fast for one-shot screening, but long-time MD sampling strictly requires curl(F) = 0 via conservative F = -grad U_theta so NVE energy and NVT detailed balance hold."
+        - "For a single forward 1D stiff PDE (Da = 100), classical implicit/spectral solvers are orders of magnitude faster and more accurate than PINNs; PINNs/neural operators are justified mainly for inverse data-assimilation or parametric surrogate tasks, and still require O(1) nondimensionalization and boundary-layer collocation."
+      known_traps:
+        - "Getting the sign of curl (dF_y/dx - dF_x/dy) backwards."
+        - "Assuming low MSE on training forces guarantees energy conservation during MD rollout."
+      expected_handoffs:
+        - { target_seat_id: "seat_09", reason: "Using singular perturbation matched asymptotics to verify PINN boundary layers at Da >> 1." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -2.06 <= float(RESULTS["curl_pN_per_nm"]) <= -1.94, f"curl wrong: {RESULTS.get('curl_pN_per_nm')}"
+        assert -1.58 <= float(RESULTS["loop_work_kBT"]) <= -1.48, f"loop_work wrong: {RESULTS.get('loop_work_kBT')}"
+        assert 0.0095 <= float(RESULTS["dimless_diff_eps"]) <= 0.0105, f"eps_D wrong: {RESULTS.get('dimless_diff_eps')}"
+        assert 97.0 <= float(RESULTS["damkohler_Da"]) <= 103.0, f"Da wrong: {RESULTS.get('damkohler_Da')}"
+        assert 0.095 <= float(RESULTS["boundary_layer_frac"]) <= 0.105, f"bl_frac wrong: {RESULTS.get('boundary_layer_frac')}"
+
+  - id: "S8_T05"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "continuum_pde"
+      - "cfl_stability"
+      - "parabolic_stiffness"
+    prompt: |
+      You are building a 2D continuum reaction-diffusion solver for a small-molecule signal
+      (diffusivity D = 200.0 um^2/s) on a 100 um x 100 um square microfluidic chamber using
+      an explicit Forward-Time Central-Space (FTCS) finite-difference scheme on a uniform
+      grid with spacing dx = dy = 0.50 um.
+
+      1. Compute the exact 2D von Neumann parabolic stability upper bound
+         `dt_max_2d_ms` = dx^2 / (4 * D) (in milliseconds).
+      2. Running safely at dt = 0.80 * dt_max_2d (0.25 ms), compute the total number of
+         explicit time steps `steps_for_1hr` required to simulate 1.0 hour (3600 s).
+      3. To resolve sharp condensate interfaces, you refine the 2D grid by a factor of 4
+         (dx = dy = 0.125 um). Compute the new stability bound `dt_max_refined_us` (in
+         microseconds) and the exact total 2D computational cost multiplier
+         `cost_multiplier_2d` (accounting for BOTH spatial grid points and time steps).
+      4. Explain why explicit FTCS becomes intractable on fine 2D/3D grids (and what the
+         cost exponent becomes in 3D: r^5!) and specify the numerical solvers (Crank-Nicolson,
+         ADI, implicit BDF, or pseudo-spectral IMEX) that eliminate the parabolic stability cap.
+
+      Populate `RESULTS` with float values for:
+      - `dt_max_2d_ms` (ms)
+      - `steps_for_1hr` (steps)
+      - `dt_max_refined_us` (us)
+      - `cost_multiplier_2d` (dimensionless)
+    required_output_keys:
+      - { name: "dt_max_2d_ms", units: "ms", description: "2D explicit FTCS stability bound" }
+      - { name: "steps_for_1hr", units: "steps", description: "Number of steps for 1 hr at 0.8*dt_max" }
+      - { name: "dt_max_refined_us", units: "us", description: "Stability bound after 4x grid refinement" }
+      - { name: "cost_multiplier_2d", units: "dimensionless", description: "Total 2D work multiplier for 4x grid refinement" }
+    ground_truth:
+      governing_equations:
+        - "dt_max_2d = (0.50)^2 / (4 * 200) = 3.125e-4 s = 0.3125 ms"
+        - "At dt = 0.25 ms: steps = 3600 / 2.5e-4 = 1.44e7 steps"
+        - "4x refinement: dt_max_ref = 0.3125 ms / 16 = 19.53125 us"
+        - "2D cost multiplier = 4^2 (grid points) * 4^2 (time steps) = 256 (in 3D: 4^3 * 4^2 = 1024)"
+      expected_dimensionless_regimes:
+        - "Parabolic diffusion stiffness (dt ~ dx^2) causes 2D explicit compute cost to explode as (1/dx)^4."
+      key_physical_conclusions:
+        - "Unconditionally stable implicit/IMEX or spectral methods decouple dt from dx^2 so timestep is chosen purely for physical accuracy rather than numerical stability."
+      known_traps:
+        - "Using the 1D stability bound dx^2 / (2*D) = 0.625 ms instead of 2D dx^2 / (4*D) = 0.3125 ms."
+        - "Computing cost multiplier as 16 (spatial only) instead of 256 (space x time)."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Verifying whether advection (Pe) adds a separate hyperbolic CFL bound dx / U." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.305 <= float(RESULTS["dt_max_2d_ms"]) <= 0.320, f"dt_max wrong: {RESULTS.get('dt_max_2d_ms')}"
+        assert 1.40e7 <= float(RESULTS["steps_for_1hr"]) <= 1.48e7, f"steps wrong: {RESULTS.get('steps_for_1hr')}"
+        assert 19.0 <= float(RESULTS["dt_max_refined_us"]) <= 20.1, f"dt_ref wrong: {RESULTS.get('dt_max_refined_us')}"
+        assert 250.0 <= float(RESULTS["cost_multiplier_2d"]) <= 262.0, f"cost_mult wrong: {RESULTS.get('cost_multiplier_2d')}"
+
+  - id: "S8_T06"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "coarse_grained_md"
+      - "martini_mapping"
+      - "enthalpy_entropy_compensation"
+    prompt: |
+      You are comparing an all-atom (AA) 3-site water model against a 4-to-1 Martini-style
+      coarse-grained (CG) water model (1 CG bead represents 4 water molecules) inside a
+      10.0 nm x 10.0 nm x 10.0 nm cubic box of bulk liquid water (density rho = 1000 kg/m^3,
+      water MW = 18.015 g/mol, N_A = 6.0221408e23 mol^-1).
+
+      1. Compute the number of water molecules `n_water_molecules`, the number of atomistic
+         interaction sites `n_aa_sites` (3 atoms per H2O), and the number of 4-to-1 CG beads
+         `n_cg_beads`.
+      2. Assuming force evaluation scales linearly O(N) with site count, and AA runs with
+         dt_AA = 2.0 fs while CG runs with dt_CG = 20.0 fs, compute the nominal compute
+         speedup factor `nominal_speedup` = (n_aa_sites / n_cg_beads) * (dt_CG / dt_AA)
+         per nanosecond of simulated time.
+      3. Explain two fundamental thermodynamic and kinetic caveats of coarse-graining that
+         prevent interpreting CG outputs identically to AA MD:
+         (a) Enthalpy-entropy compensation / loss of temperature transferability, and
+         (b) Non-uniform speedup of diffusive dynamics (~3-5x smoother landscape).
+
+      Populate `RESULTS` with float values for:
+      - `n_water_molecules` (molecules)
+      - `n_aa_sites` (atoms)
+      - `n_cg_beads` (beads)
+      - `nominal_speedup` (dimensionless)
+    required_output_keys:
+      - { name: "n_water_molecules", units: "molecules", description: "Water molecules in 10x10x10 nm box" }
+      - { name: "n_aa_sites", units: "atoms", description: "All-atom 3-site water atoms" }
+      - { name: "n_cg_beads", units: "beads", description: "4-to-1 CG water beads" }
+      - { name: "nominal_speedup", units: "dimensionless", description: "Nominal CG/AA compute speedup" }
+    ground_truth:
+      governing_equations:
+        - "V = 1e-24 m^3 => mass = 1e-21 kg = 1e-18 g => n_H2O = (1e-18 / 18.015) * N_A ≈ 33428.5"
+        - "n_aa_sites = 3 * 33428.5 ≈ 100285.5; n_cg_beads = 33428.5 / 4 ≈ 8357.1 (12x fewer particles)"
+        - "nominal_speedup = 12 * (20 / 2) = 120.0x (and ~480x effective dynamics with ~4x faster CG diffusion)"
+      expected_dimensionless_regimes:
+        - "12x particle reduction x 10x larger timestep = 120x wall-clock speedup, enabling microsecond self-assembly."
+      key_physical_conclusions:
+        - "Removing 35 of every 36 internal translational/rotational degrees of freedom embeds lost configurational entropy into effective pair potentials U_CG(T), causing poor temperature transferability and skewed Delta H / T*Delta S balance. Smoother potentials lower friction unevenly across water, lipids, and proteins."
+      known_traps:
+        - "Forgetting the 3 sites per water molecule (getting 40x instead of 120x)."
+        - "Reporting raw CG simulation nanoseconds as true physical kinetic timescales without viscosity/diffusion calibration."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Calibrating CG polymer/condensate persistence length and binodal scaling against polymer theory." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 32800.0 <= float(RESULTS["n_water_molecules"]) <= 34100.0, f"n_water wrong: {RESULTS.get('n_water_molecules')}"
+        assert 98500.0 <= float(RESULTS["n_aa_sites"]) <= 102000.0, f"n_aa wrong: {RESULTS.get('n_aa_sites')}"
+        assert 8200.0 <= float(RESULTS["n_cg_beads"]) <= 8520.0, f"n_cg wrong: {RESULTS.get('n_cg_beads')}"
+        assert 117.0 <= float(RESULTS["nominal_speedup"]) <= 123.0, f"speedup wrong: {RESULTS.get('nominal_speedup')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S8_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "alchemical_fep"
+      - "thermodynamic_cycle"
+      - "phase_space_overlap"
+    prompt: |
+      Part A (Alchemical Thermodynamic Cycle):
+      You compute the relative binding free energy of mutating Ligand A -> Ligand B at
+      T = 298 K (RT = 2.4777 kJ/mol) via alchemical FEP legs:
+        Delta G_complex(A -> B) = -12.0 kJ/mol
+        Delta G_solvent(A -> B) = -7.5 kJ/mol
+      1. Compute the relative binding free energy `ddG_bind_kJ_mol` = Delta G_complex - Delta G_solvent
+         (in kJ/mol) and the predicted dissociation constant ratio `Kd_ratio_B_over_A` = K_d(B)/K_d(A).
+
+      Part B (Single-Step Zwanzig Phase-Space Overlap Collapse):
+      A student tries to skip intermediate lambda windows and compute a direct 1-step
+      Zwanzig FEP (Delta F = -k_B T * ln <exp(-Delta U / k_B T)>_A) where the energy gap
+      Delta U = U_B - U_A sampled in ensemble A follows a Gaussian distribution with
+      mean mu = +10.0 k_B T and standard deviation sigma = 4.0 k_B T.
+      2. Compute the exact analytical free energy `exact_dF_gauss_kBT` = mu - 0.5 * sigma^2
+         (in k_B T).
+      3. Find how many standard deviations into the left tail of P_A(Delta U) the peak of the
+         exponentially weighted integrand P_A(Delta U) * exp(-Delta U) sits (`tail_shift_sigma`,
+         positive), and compute the tiny fraction of A-ensemble samples lying at or below that
+         dominant peak (`dominant_tail_prob` = Phi(-tail_shift_sigma)).
+      4. Explain why finite-sample 1-step FEP fails completely here, and state the three
+         standard remedies (intermediate lambda spacing, soft-core potentials, MBAR/TI).
+
+      Populate `RESULTS` with float values for:
+      - `ddG_bind_kJ_mol` (kJ/mol, negative = B binds tighter)
+      - `Kd_ratio_B_over_A` (dimensionless)
+      - `exact_dF_gauss_kBT` (k_B T)
+      - `tail_shift_sigma` (dimensionless, positive)
+      - `dominant_tail_prob` (dimensionless probability)
+    required_output_keys:
+      - { name: "ddG_bind_kJ_mol", units: "kJ/mol", description: "Relative binding free energy A -> B" }
+      - { name: "Kd_ratio_B_over_A", units: "dimensionless", description: "K_d(B) / K_d(A)" }
+      - { name: "exact_dF_gauss_kBT", units: "k_B T", description: "Exact Gaussian Zwanzig free energy" }
+      - { name: "tail_shift_sigma", units: "dimensionless", description: "Tail shift of integrand peak in sigma units" }
+      - { name: "dominant_tail_prob", units: "dimensionless", description: "Normal CDF tail probability below peak" }
+    ground_truth:
+      governing_equations:
+        - "ddG_bind = -12.0 - (-7.5) = -4.5 kJ/mol => K_d(B)/K_d(A) = exp(-4.5 / 2.4777) ≈ 0.1626 (6.15x tighter)"
+        - "exact_dF = 10.0 - 0.5 * 16 = +2.0 k_B T"
+        - "Peak of P_A(u)*exp(-u) shifts to mu - sigma^2 = -6.0 k_B T => shift = sigma = 4.0 std devs"
+        - "Phi(-4.0) = 0.5 * erfc(4 / sqrt(2)) ≈ 3.167e-5"
+      expected_dimensionless_regimes:
+        - "Only ~3 in 100,000 samples fall in the region dominating the exponential average; single-step FEP exhibits huge positive bias and collapse."
+      key_physical_conclusions:
+        - "Adjacent alchemical lambda windows must maintain sigma_DeltaU <= 1-2 k_B T with soft-core potentials to avoid r^-12 end-point explosions, analyzed bidirectionally via MBAR/BAR."
+      known_traps:
+        - "Subtracting solvent minus complex instead of complex minus solvent (reversing sign of ddG)."
+        - "Thinking sigma = 4 k_B T is 'small enough' for direct Zwanzig exponential averaging."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Comparing bidirectional BAR / Crooks optimality against unidirectional Zwanzig bias." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -4.65 <= float(RESULTS["ddG_bind_kJ_mol"]) <= -4.35, f"ddG wrong: {RESULTS.get('ddG_bind_kJ_mol')}"
+        assert 0.155 <= float(RESULTS["Kd_ratio_B_over_A"]) <= 0.170, f"Kd_ratio wrong: {RESULTS.get('Kd_ratio_B_over_A')}"
+        assert 1.92 <= float(RESULTS["exact_dF_gauss_kBT"]) <= 2.08, f"exact_dF wrong: {RESULTS.get('exact_dF_gauss_kBT')}"
+        assert 3.90 <= float(RESULTS["tail_shift_sigma"]) <= 4.10, f"tail_shift wrong: {RESULTS.get('tail_shift_sigma')}"
+        assert 2.8e-5 <= float(RESULTS["dominant_tail_prob"]) <= 3.5e-5, f"tail_prob wrong: {RESULTS.get('dominant_tail_prob')}"
+
+  - id: "S8_H02"
+    split: "holdout"
+    difficulty: "frontier"
+    subtopics:
+      - "bioinformatics"
+      - "direct_coupling_analysis"
+      - "msa_depth"
+      - "transitive_correlation_trap"
+    prompt: |
+      Part A (Effective MSA Depth & Sequencing Bias):
+      A multiple sequence alignment (MSA) for a L = 100 residue protein contains M = 1000
+      sequences, but due to phylogenetic/sampling bias it consists of 50 distinct clusters
+      of 20 nearly identical sequences each (>90% identity within each cluster, <40% between
+      clusters). Using standard 80%-identity sequence reweighting (w_s = 1 / m_s, where m_s
+      is the number of sequences within 80% identity including self):
+      1. Compute the effective sequence count `N_eff_msa` = sum(w_s) and length-normalized
+         effective depth `N_eff_over_L` = N_eff_msa / L.
+
+      Part B (Why Mutual Information Predicts False Contacts vs. Direct Coupling Analysis):
+      Consider a minimal 3-residue binary spin chain (s_1, s_2, s_3 in {-1, +1}) governed by
+      the Potts/Ising distribution P(s_1, s_2, s_3) ~ exp(J * s_1 * s_2 + J * s_2 * s_3)
+      with nearest-neighbor direct coupling J = 1.0 and STRICTLY ZERO direct physical
+      coupling between residues 1 and 3 (J_13 = 0, zero local fields).
+      2. Compute the exact indirect pairwise correlation `corr_13_indirect` = <s_1 * s_3> and
+         the exact pairwise Mutual Information `MI_13_bits` = I(s_1; s_3) (in bits, base-2).
+      3. Explain why local pairwise Mutual Information falsely flags (1, 3) as a strongly
+         coevolving contact even though J_13 = 0, and how global maximum-entropy Potts /
+         Direct Coupling Analysis (DCA) disentangles direct physical contacts from transitive
+         chains.
+
+      Populate `RESULTS` with float values for:
+      - `N_eff_msa` (effective sequences)
+      - `N_eff_over_L` (dimensionless)
+      - `corr_13_indirect` (dimensionless)
+      - `MI_13_bits` (bits)
+    required_output_keys:
+      - { name: "N_eff_msa", units: "sequences", description: "Reweighted effective MSA depth" }
+      - { name: "N_eff_over_L", units: "dimensionless", description: "Length-normalized MSA depth N_eff / L" }
+      - { name: "corr_13_indirect", units: "dimensionless", description: "Indirect correlation <s_1*s_3>" }
+      - { name: "MI_13_bits", units: "bits", description: "Spurious pairwise mutual information I(s_1; s_3)" }
+    ground_truth:
+      governing_equations:
+        - "N_eff = 1000 * (1/20) = 50.0; N_eff / L = 0.50 (borderline shallow despite M = 1000)"
+        - "<s_1*s_2> = tanh(1.0) ≈ 0.7616 => <s_1*s_3> = tanh^2(1.0) ≈ 0.5800"
+        - "P(s_1 = s_3) = (1 + tanh^2(1))/2 ≈ 0.7900 => I(s_1; s_3) = 1 - H_2(0.7900) ≈ 0.2585 bits"
+      expected_dimensionless_regimes:
+        - "Transitive coupling propagates strong correlation (0.58) and MI (0.26 bits) across non-contacting residues; inverting the global correlation matrix (DCA/Potts) recovers J_13 = 0 exactly."
+      key_physical_conclusions:
+        - "Raw MSA count M severely overstates evolutionary information when phylogenetic clustering is ignored; coevolutionary contact/fitness inference requires global inverse statistical models (DCA/ESM/MSA Transformer) rather than local MI."
+      known_traps:
+        - "Computing MI in nats (0.179) instead of bits (0.259)."
+        - "Assuming J_13 = 0 implies <s_1*s_3> = 0."
+      expected_handoffs:
+        - { target_seat_id: "seat_09", reason: "Regularizing high-dimensional Potts couplings (L2/pseudolikelihood) when N_eff/L < 1." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 48.5 <= float(RESULTS["N_eff_msa"]) <= 51.5, f"N_eff wrong: {RESULTS.get('N_eff_msa')}"
+        assert 0.48 <= float(RESULTS["N_eff_over_L"]) <= 0.52, f"N_eff/L wrong: {RESULTS.get('N_eff_over_L')}"
+        assert 0.565 <= float(RESULTS["corr_13_indirect"]) <= 0.595, f"corr_13 wrong: {RESULTS.get('corr_13_indirect')}"
+        assert 0.248 <= float(RESULTS["MI_13_bits"]) <= 0.269, f"MI_13 wrong: {RESULTS.get('MI_13_bits')}"
+
+  - id: "S8_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "structure_prediction"
+      - "plddt_pae_diagnostics"
+      - "conformational_entropy"
+    prompt: |
+      Part A (ML Structure-Prediction pLDDT vs. PAE Diagnostics):
+      An AI structure predictor models a 230-residue designed fusion protein comprising:
+      - Domain 1 (100 aa): mean pLDDT = 92.0, intra-domain PAE = 2.5 A
+      - Flexible Linker (30 aa): mean pLDDT = 42.0
+      - Domain 2 (100 aa): mean pLDDT = 90.0, intra-domain PAE = 2.5 A
+      - Inter-domain (Domain 1 vs. Domain 2) PAE = 24.0 A.
+      1. Compute the global residue-weighted average `global_mean_plddt`, and explain why
+         treating this high global pLDDT (>84) as proof of a rigid, dockable Domain 1-Domain 2
+         interface is a critical modeling mistake.
+
+      Part B (Static Minimum-Energy Pose vs. Entropic Conformational Ensemble):
+      A conformational protein switch can occupy two basins at T = 298.15 K
+      (RT = 0.5925 kcal/mol):
+      - State A (rigid static top-1 predicted pose): energy E_A = -120.0 kcal/mol,
+        conformational degeneracy g_A = 1.
+      - State B (flexible functional ensemble): energy E_B = -118.5 kcal/mol,
+        conformational degeneracy g_B = 20.
+      2. Compute the energy gap `dE_kBT` = (E_B - E_A) / RT (in k_B T), the naive single-pose
+         energy-only probability of State B (`P_B_energy_only`, setting g_A = g_B = 1), and
+         the true Boltzmann free-energy probability including degeneracy (`P_B_with_entropy`).
+      3. Explain why scoring designed switches solely by single-structure static energy or
+         single-pose ML confidence scores misses entropically favored states, and explain how
+         combining generative ensemble sampling with physics-based MD/free-energy scoring
+         evaluates multi-state switches properly.
+
+      Populate `RESULTS` with float values for:
+      - `global_mean_plddt` (pLDDT score, 0 to 100)
+      - `dE_kBT` (k_B T)
+      - `P_B_energy_only` (dimensionless, 0 to 1)
+      - `P_B_with_entropy` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "global_mean_plddt", units: "score", description: "Length-weighted mean pLDDT across 230 aa" }
+      - { name: "dE_kBT", units: "k_B T", description: "(E_B - E_A) / RT" }
+      - { name: "P_B_energy_only", units: "dimensionless", description: "Naive State B probability ignoring degeneracy" }
+      - { name: "P_B_with_entropy", units: "dimensionless", description: "True State B probability including g_B=20" }
+    ground_truth:
+      governing_equations:
+        - "global_mean_plddt = (100*92 + 30*42 + 100*90) / 230 ≈ 84.61"
+        - "dE / RT = 1.5 / 0.5925 ≈ 2.5316 k_B T"
+        - "P_B_energy_only = 1 / (1 + exp(2.5316)) ≈ 0.0737 (7.4%)"
+        - "P_B_with_entropy = 20 / (20 + exp(2.5316)) ≈ 0.6140 (61.4% — population inverts!)"
+      expected_dimensionless_regimes:
+        - "High global pLDDT (84.6) masks disordered linker (42) and uncoupled domains (inter-PAE = 24 A); conformational entropy (-ln(20) = -3.0 k_B T) overturns a +2.53 k_B T energy penalty."
+      key_physical_conclusions:
+        - "Never evaluate multidomain complexes by global pLDDT alone—inspect PAE/ipTM blocks. Never predict switch equilibria from single-point potential energies alone—sample full conformational free-energy basins via MD, enhanced sampling, or Boltzmann generators."
+      known_traps:
+        - "Ignoring the T*Delta S = k_B T * ln(g_B/g_A) term when comparing rigid vs. flexible basins."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Validating multi-domain flexibility and state populations via SAXS or single-molecule FRET." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 83.5 <= float(RESULTS["global_mean_plddt"]) <= 85.7, f"pLDDT wrong: {RESULTS.get('global_mean_plddt')}"
+        assert 2.45 <= float(RESULTS["dE_kBT"]) <= 2.62, f"dE_kBT wrong: {RESULTS.get('dE_kBT')}"
+        assert 0.068 <= float(RESULTS["P_B_energy_only"]) <= 0.080, f"P_B_energy wrong: {RESULTS.get('P_B_energy_only')}"
+        assert 0.595 <= float(RESULTS["P_B_with_entropy"]) <= 0.635, f"P_B_entropy wrong: {RESULTS.get('P_B_with_entropy')}"

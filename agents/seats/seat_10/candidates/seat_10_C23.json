@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C23",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    1,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_micro_nanofabrication_scaling",
+    "decomposition": "S2_field_to_mechanics_coupling",
+    "bias": "C3_ensemble_and_throughput_realism"
+  },
+  "labels": {
+    "paradigm": "Micro/Nanofabrication Selection & Resolution-Throughput Scaling",
+    "decomposition": "Exact Field-to-Force & Energy-Transfer Coupling",
+    "bias": "3D Ensemble & Real-Throughput Realism"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C23_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C23_prompt.md"
+}

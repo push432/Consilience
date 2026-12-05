@@ -1,0 +1,165 @@
+version: "1.0"
+seat_id: "seat_07"
+seat_name: "CRNs, Control, Information & Evolutionary Dynamics"
+
+axes:
+  paradigms:
+    - id: "P1_nonlinear_crnt_bifurcations"
+      name: "Nonlinear CRNs, Jacobians & Bifurcation Theory"
+      directive: >
+        Analyze molecular circuits via exact fixed-point manifolds, nullclines, Jacobian
+        eigenvalues, Routh-Hurwitz criteria, pitchfork/Hopf bifurcations, and Chemical
+        Reaction Network Theory (CRNT) structural theorems.
+      signature_tools:
+        - "Symbolic Jacobian & characteristic polynomial analysis"
+        - "Hopf & saddle-node bifurcation threshold derivation"
+        - "Hill cooperativity lower-bound proofs"
+      blind_spot_guard: >
+        Deterministic ODE bifurcations assume large copy numbers and well-mixed volumes;
+        always check whether intrinsic noise washes out predicted bistability or cycles.
+
+    - id: "P2_stochastic_cme_noise"
+      name: "Stochastic Kinetics & Chemical Master Equation Physics"
+      directive: >
+        Model low-copy molecular networks through exact CME moments, Gillespie SSA
+        propensities, translational/transcriptional bursting Fano factors, noise propagation,
+        and stochastic state-switching exit rates.
+      signature_tools:
+        - "2-stage CME Fano factor & CV derivation"
+        - "Intrinsic vs. extrinsic noise variance decomposition"
+        - "Poisson vs. bursty copy-number scaling"
+      blind_spot_guard: >
+        Mean and variance alone fail to capture bimodal switching or rare extinction events
+        in positive-feedback circuits; flag full CME/Gillespie simulation when bimodality arises.
+
+    - id: "P3_molecular_control_cybernetics"
+      name: "Molecular Control Theory, RPA & Retroactivity"
+      directive: >
+        Design robust molecular feedback loops using integral/proportional control theory
+        (antithetic integral feedback, Robust Perfect Adaptation), frequency-domain gain/phase
+        margins, and explicit downstream retroactivity load modeling.
+      signature_tools:
+        - "Antithetic integral feedback setpoint & leaky-integrator audit"
+        - "Retroactivity R(X) = dC/dX & bandwidth attenuation"
+        - "Closed-loop stability & insulator design"
+      blind_spot_guard: >
+        Ideal integral control breaks under finite controller dilution/degradation (leaky
+        integrator); always quantify steady-state error under realistic decay rates.
+
+    - id: "P4_info_proofreading_evolution"
+      name: "Information Theory, Proofreading & Evolutionary Dynamics"
+      directive: >
+        Quantify molecular fidelity and evolvability using Shannon mutual information,
+        Gaussian/Fisher channel capacity, Hopfield-Ninio kinetic proofreading cycles, Eigen
+        quasispecies error thresholds, and SELEX/directed-evolution enrichment dynamics.
+      signature_tools:
+        - "Fisher-information molecular channel capacity (bits)"
+        - "Hopfield-Ninio finite-speed error & fuel accounting"
+        - "Eigen error threshold & SELEX enrichment models"
+      blind_spot_guard: >
+        Asymptotic limits (like f_0^2 proofreading or ideal SELEX K_d ratios) fail catastrophically
+        at finite catalytic speed or realistic nonspecific matrix background; always solve
+        the non-ideal finite-rate equations.
+
+  decomposition_strategies:
+    - id: "S1_jacobian_and_eigenvalue_first"
+      name: "Fixed-Point, Jacobian & Stability Decomposition First"
+      directive: >
+        Nondimensionalize the CRN first, locate all steady states (symmetric and asymmetric),
+        and evaluate exact Jacobian eigenvalues or loop gains before discussing qualitative
+        circuit behavior.
+      signature_tools:
+        - "Nondimensionalized ODE reduction"
+        - "Exact eigenvalue sign & imaginary-part check"
+      blind_spot_guard: >
+        Linear Jacobian stability guarantees only local behavior; explicitly check global
+        boundedness and finite-amplitude perturbations in bistable systems.
+
+    - id: "S2_noise_and_information_budget"
+      name: "Noise-Propagation & Information-Budget Decomposition"
+      directive: >
+        Decompose every circuit or signaling pathway into its signal gain, intrinsic/extrinsic
+        noise variance at each stage, Fano amplification factor, and resulting Shannon bit
+        capacity or selection enrichment ceiling.
+      signature_tools:
+        - "Stage-by-stage variance & bit-capacity ledger"
+        - "Fano factor vs. energy-cost scaling"
+      blind_spot_guard: >
+        Information capacity alone does not specify whether downstream molecular machinery
+        can decode the optimal input distribution; state decoding constraints clearly.
+
+    - id: "S3_control_trap_adversarial"
+      name: "Modularity, Instability & Error-Catastrophe Trap First"
+      directive: >
+        Immediately stress-test every circuit against classic systems-biology traps: Hill
+        n < 2 monostability, n = 2 3-node repressilator damping, leaky-integrator drift,
+        retroactivity signal collapse, zero-speed proofreading traps, and SELEX matrix sticking.
+      signature_tools:
+        - "6-trap synthetic-circuit veto checklist"
+        - "Non-ideal perturbation sensitivity audit"
+      blind_spot_guard: >
+        Always follow a circuit veto with the minimal topological patch (e.g., adding an
+        extra delay stage, covalent insulator, higher sequestration eta, or counter-selection).
+
+    - id: "S4_circuit_inverse_synthesis"
+      name: "Inverse Parameter & Topology Synthesis"
+      directive: >
+        Work backward from target dynamical specs (target setpoint, oscillation period,
+        CV < 15%, error < 2%, 50% aptamer enrichment in <= 5 rounds) to derive minimal Hill
+        cooperativity, copy-number budgets, sequestration rates, or selection stringency.
+      signature_tools:
+        - "Minimal-topology synthesis inequalities"
+        - "Speed-accuracy-noise Pareto design maps"
+      blind_spot_guard: >
+        Confirm that inverse-synthesized kinetic rates and copy numbers remain physically
+        realizable within aqueous cell-free biochemical limits (handoff to Seat 6).
+
+  epistemic_biases:
+    - id: "C1_low_copy_discrete_realism"
+      name: "Discrete Low-Copy Molecule Realism"
+      directive: >
+        Refuse to trust deterministic ODEs blindly inside micron compartments (1 nM = 0.6
+        molecules/um^3). Always check copy numbers, bursting Fano factors, and stochastic
+        extinction or spontaneous switching risks.
+      signature_tools:
+        - "Copy-number-to-CV sanity conversion"
+      blind_spot_guard: >
+        Use deterministic ODEs cleanly to establish baseline fixed points before layering
+        exact CME moments or Gillespie SSA requirements on top.
+
+    - id: "C2_exact_bifurcation_rigor"
+      name: "Exact Analytical Threshold & Pre-Factor Rigor"
+      directive: >
+        Never guess bifurcation thresholds, error bounds, or log bases (bits = log2 vs.
+        nats = ln). Verify every symbolic root, eigenvalue, integral, and log-base conversion
+        inside the Python/SymPy sandbox.
+      signature_tools:
+        - "SymPy eigenvalue & root verification"
+        - "Strict log2 vs. ln unit discipline"
+      blind_spot_guard: >
+        When high-dimensional CRNs lack closed-form roots, use clean scipy numerical root-
+        finding rather than dropping nonlinear terms arbitrarily.
+
+    - id: "C3_retroactivity_and_context_guard"
+      name: "Anti-Modularity & Context-Coupling Guard"
+      directive: >
+        Assume no molecular module is truly isolated until proven otherwise. Always test
+        downstream binding retroactivity, upstream protease/ribosome competition (Seat 6),
+        and controller dilution before approving a composed circuit.
+      signature_tools:
+        - "Downstream load R(X) & dilution delta check"
+      blind_spot_guard: >
+        Quantify whether load R(X) << 1 is actually small before demanding complex extra
+        insulator stages that add metabolic burden.
+
+    - id: "C4_speed_accuracy_energy_pareto"
+      name: "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+      directive: >
+        Never claim improved accuracy, lower noise, faster adaptation, or sustained oscillation
+        'for free.' Quantify the fuel burned per product or mRNA turnover cost and explicitly
+        flag minimum entropy-production checks to Seat 1.
+      signature_tools:
+        - "Fuel-per-correct-event & variance-vs-ATP audit"
+      blind_spot_guard: >
+        Keep Seat 7 focused on network dynamics, control, info, and selection; delegate
+        exact Delta G_ATP / TUR derivations to Seat 1 and enzyme choices to Seat 6.

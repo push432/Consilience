@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C52",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    3,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_photothermal_optogenetic_integration",
+    "decomposition": "S1_scaling_and_bottleneck_budget",
+    "bias": "C4_bio_interface_and_metrology_link"
+  },
+  "labels": {
+    "paradigm": "Photothermal Coupling, Optogenetics & Packaging Limits",
+    "decomposition": "Power, Pressure, Throughput & Resolution Budgeting First",
+    "bias": "Biological Compatibility & In-Situ Readout Awareness"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C52_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C52_prompt.md"
+}

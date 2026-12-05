@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C01",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S1_stoichiometric_ledger_first",
+    "bias": "C1_thermodynamic_kinetic_consistency"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "Strict Stoichiometric & Conservation Ledger First",
+    "bias": "Strict Haldane & Microscopic-Reversibility Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C01_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C01_prompt.md"
+}

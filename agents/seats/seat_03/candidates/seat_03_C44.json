@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C44",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S3_failure_mode_adversarial",
+    "bias": "C4_observable_falsifiability"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Failure-Mode & Physical-Trap First",
+    "bias": "Experimental Observability & Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C44_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C44_prompt.md"
+}

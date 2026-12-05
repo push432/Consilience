@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C25",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    1,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_dimensionless_scaling_transport",
+    "decomposition": "S3_adversarial_fluidics_traps",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Dimensionless Transport & Boundary-Layer Scaling",
+    "decomposition": "Low-Re & Microfluidic-Trap First",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C25_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C25_prompt.md"
+}

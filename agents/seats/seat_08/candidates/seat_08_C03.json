@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C03",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S1_timescale_and_convergence_audit",
+    "bias": "C3_paradigm_neutral_transferability"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Timescale, Box-Size & Sampling Convergence Audit First",
+    "bias": "Model-Neutral Transferability & Domain-Shift Realism"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C03_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C03_prompt.md"
+}

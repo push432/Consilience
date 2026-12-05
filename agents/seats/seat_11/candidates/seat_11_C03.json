@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C03",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    0,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_photophysics_microscopy_metrology",
+    "decomposition": "S1_dynamic_range_and_noise_floor_first",
+    "bias": "C3_benchtop_sample_realism"
+  },
+  "labels": {
+    "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+    "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+    "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C03_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C03_prompt.md"
+}

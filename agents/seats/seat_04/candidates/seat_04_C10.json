@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C10",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    0,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dlvo_electrostatics",
+    "decomposition": "S3_fouling_and_collapse_adversarial",
+    "bias": "C2_standard_state_and_geometry"
+  },
+  "labels": {
+    "paradigm": "DLVO & Electrolyte Electrostatics",
+    "decomposition": "Aggregation, Fouling & Wetting-Trap First",
+    "bias": "Exact Interfacial Units & Standard-State Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C10_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C10_prompt.md"
+}

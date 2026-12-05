@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C28",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    1,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_asymptotics_perturbation",
+    "decomposition": "S3_statistical_fallacy_adversarial",
+    "bias": "C4_parsimony_and_falsifiability"
+  },
+  "labels": {
+    "paradigm": "Asymptotic Analysis & Singular Perturbation Theory",
+    "decomposition": "Statistical Fallacy, Pseudoreplication & Scaling-Trap First",
+    "bias": "Model Parsimony & Out-of-Sample Generalization"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C28_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C28_prompt.md"
+}

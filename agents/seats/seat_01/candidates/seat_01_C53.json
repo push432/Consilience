@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C53",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    3,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_dissipative_information_thermo",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Information Thermodynamics & Bioenergetic Accounting",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C53_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C53_prompt.md"
+}

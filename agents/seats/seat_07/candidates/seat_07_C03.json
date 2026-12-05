@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C03",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S1_jacobian_and_eigenvalue_first",
+    "bias": "C3_retroactivity_and_context_guard"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+    "bias": "Anti-Modularity & Context-Coupling Guard"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C03_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C03_prompt.md"
+}

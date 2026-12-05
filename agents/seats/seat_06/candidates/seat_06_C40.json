@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C40",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    2,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bioenergetics_regeneration",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C4_biochemical_control_awareness"
+  },
+  "labels": {
+    "paradigm": "Bioenergetics, Cofactor Recycling & Waste Poisoning",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Diagnostic Enzymology & Assay-Artifact Awareness"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C40_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C40_prompt.md"
+}

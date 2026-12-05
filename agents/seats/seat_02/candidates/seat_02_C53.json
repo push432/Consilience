@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C53",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    3,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_electrokinetic_phoretic",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Electrokinetics, Phoresis & Interfacial Coupling",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C53_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C53_prompt.md"
+}

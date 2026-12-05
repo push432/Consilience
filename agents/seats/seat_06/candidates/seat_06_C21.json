@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C21",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_txtl_resource_allocation",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C1_thermodynamic_kinetic_consistency"
+  },
+  "labels": {
+    "paradigm": "Cell-Free TX-TL & Shared-Resource Kinetics",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Strict Haldane & Microscopic-Reversibility Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C21_prompt.md"
+}

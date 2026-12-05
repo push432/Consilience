@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C43",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    2,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bayesian_uq_identifiability",
+    "decomposition": "S3_statistical_fallacy_adversarial",
+    "bias": "C3_hierarchical_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Bayesian Inference, Fisher Information & Identifiability",
+    "decomposition": "Statistical Fallacy, Pseudoreplication & Scaling-Trap First",
+    "bias": "Batch-Variance & Pseudoreplication Realism"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C43_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C43_prompt.md"
+}

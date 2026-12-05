@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C42",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S3_adversarial_fluidics_traps",
+    "bias": "C2_long_range_hydrodynamic_awareness"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Low-Re & Microfluidic-Trap First",
+    "bias": "Long-Range Hydrodynamic & Wall-Coupling Vigilance"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C42_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C42_prompt.md"
+}

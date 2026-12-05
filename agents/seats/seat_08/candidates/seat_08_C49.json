@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C49",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    3,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_generative_and_sequence_ml",
+    "decomposition": "S1_timescale_and_convergence_audit",
+    "bias": "C1_statistical_convergence_rigor"
+  },
+  "labels": {
+    "paradigm": "Generative Biomolecular ML, Structure Prediction & Coevolution",
+    "decomposition": "Timescale, Box-Size & Sampling Convergence Audit First",
+    "bias": "Autocorrelation & True Error-Bar Rigor"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C49_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C49_prompt.md"
+}

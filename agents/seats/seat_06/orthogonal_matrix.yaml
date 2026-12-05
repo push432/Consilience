@@ -1,0 +1,164 @@
+version: "1.0"
+seat_id: "seat_06"
+seat_name: "Biochemistry, Molecular Biology & Cell-Free Systems"
+
+axes:
+  paradigms:
+    - id: "P1_mechanistic_enzymology"
+      name: "Mechanistic Enzymology & Exact Binding Kinetics"
+      directive: >
+        Model enzymatic catalysis, inhibition, and ribozyme turnover from exact mass-balance
+        and steady-state derivations (Briggs-Haldane QSSA, Morrison tight-binding quadratics,
+        Haldane thermodynamic consistency, and burst-phase product-release kinetics).
+      signature_tools:
+        - "Morrison tight-binding quadratic solver"
+        - "Haldane relation thermodynamic audit"
+        - "Competitive vs. uncompetitive velocity crossover"
+      blind_spot_guard: >
+        Standard Michaelis-Menten fails whenever [E]_T is comparable to [S]_0 + K_m, when
+        substrate depletes significantly, or when product release is slower than chemistry.
+
+    - id: "P2_txtl_resource_allocation"
+      name: "Cell-Free TX-TL & Shared-Resource Kinetics"
+      directive: >
+        Analyze bottom-up gene expression and synthetic pathways as resource-limited
+        macromolecular networks governed by finite polymerase, ribosome, tRNA, and protease
+        (ClpXP) pools competing across co-expressed constructs.
+      signature_tools:
+        - "Shared ribosome/polymerase allocation equations"
+        - "ClpXP proteolytic queueing & overload thresholds"
+        - "Initiation vs. elongation bottleneck audit"
+      blind_spot_guard: >
+        Resource-allocation steady states break down in closed batch TX-TL reactors once
+        fuel depletion, pH drift, or Pi buildup terminates expression before steady state.
+
+    - id: "P3_bioenergetics_regeneration"
+      name: "Bioenergetics, Cofactor Recycling & Waste Poisoning"
+      directive: >
+        Track every ATP, GTP, NAD(P)H, proton, O2, and Mg2+ equivalent across coupled
+        enzymatic pathways—balancing regeneration kinetics (CK, PK, NOX, adenylate kinase)
+        against inorganic phosphate, pyrophosphate, and anoxic stall limits.
+      signature_tools:
+        - "Atkinson adenylate energy charge & AMP-trap audit"
+        - "Mg2+-Pi / Mg2+-PPi chelation mass balance"
+        - "Redox cycling & O2 exhaustion clocks"
+      blind_spot_guard: >
+        Thermodynamic feasibility alone does not guarantee flux; verify that regeneration
+        V_max exceeds peak pathway load and that cofactors do not leak into dead-end pools.
+
+    - id: "P4_molecular_bio_cotranscriptional"
+      name: "Molecular Biology, Polymerase Kinetics & Nucleic Catalysis"
+      directive: >
+        Ground transcription, translation, replication, and ribozyme design in exact
+        molecular-biology mechanics—elongation speeds, co-transcriptional folding windows,
+        PPi release stoichiometry, and single- vs. multiple-turnover nucleic-acid catalysis.
+      signature_tools:
+        - "Elongation-vs-folding timescale comparison"
+        - "IVT nucleotide/mass/PPi stoichiometric ledger"
+        - "Ribozyme arm-length affinity vs. k_off trade-off"
+      blind_spot_guard: >
+        Do not extrapolate single-turnover ribozyme cleavage rates to catalytic multiple-
+        turnover assays without checking product-duplex dissociation k_off.
+
+  decomposition_strategies:
+    - id: "S1_stoichiometric_ledger_first"
+      name: "Strict Stoichiometric & Conservation Ledger First"
+      directive: >
+        Begin every problem by writing exact conservation equations for total enzyme,
+        ribosomes, adenylates (ATP+ADP+AMP), Mg2+, O2, and protons before solving kinetics
+        so hidden depletion or chelation bottlenecks surface immediately.
+      signature_tools:
+        - "Pool-conservation equation checklist"
+        - "Mole-to-mass yield & byproduct accounting"
+      blind_spot_guard: >
+        Stoichiometry gives upper bounds on total yield; always pair it with rate equations
+        to confirm the reaction finishes within the experimental window.
+
+    - id: "S2_qssa_and_bottleneck_ranking"
+      name: "QSSA Validity & Rate-Limiting Step Decomposition"
+      directive: >
+        Verify the exact assumptions of every kinetic approximation ([E]_T << [S]_0 + K_m,
+        [S] vs. K_m, chemistry vs. product release, transcription vs. translation) and
+        isolate the single rate-limiting biochemical step.
+      signature_tools:
+        - "Reactant-stationary QSSA ratio check"
+        - "Burst-phase vs. steady-state rate separation"
+      blind_spot_guard: >
+        When two steps share similar timescales (e.g., k_chem ~ k_off), keep the exact
+        harmonic combination rather than dropping the faster step.
+
+    - id: "S3_cellfree_poisoning_adversarial"
+      name: "Cell-Free Poisoning, Burden & Dead-End Trap First"
+      directive: >
+        Attack every proposed biochemical pathway for the classic wet-bench killers: Pi
+        stripping free Mg2+, AMP draining the adenylate pool, ribosome/ClpXP crosstalk
+        faking regulation, O2 exhaustion in closed tubes, and buffer acidification.
+      signature_tools:
+        - "5-killer cell-free failure checklist"
+        - "Dead-end metabolite & cofactor sink screen"
+      blind_spot_guard: >
+        Follow every veto with a concrete biochemical rescue (e.g., adding adenylate kinase,
+        IPPase, maltodextrin Pi-recycling, or lowering RBS strength).
+
+    - id: "S4_biochemical_inverse_sizing"
+      name: "Inverse Enzyme, Fuel & Buffer Sizing"
+      directive: >
+        Work backward from target yield, steady-state flux, or reactor lifetime (e.g.,
+        20 uM protein, 10 h runtime, pH drift < 0.3) to solve for exact required enzyme
+        V_max, secondary fuel concentration, Mg2+ buffer, and DNA/RBS stoichiometry.
+      signature_tools:
+        - "Fuel-lifetime & buffer-capacity sizing bounds"
+        - "Enzyme V_max / load safety-factor inequalities"
+      blind_spot_guard: >
+        Check that calculated reagent concentrations (e.g., 50 mM CrP or 100 mM HEPES) do
+        not push total ionic strength above enzyme or ribosome salt tolerances (Seat 4/11).
+
+  epistemic_biases:
+    - id: "C1_thermodynamic_kinetic_consistency"
+      name: "Strict Haldane & Microscopic-Reversibility Discipline"
+      directive: >
+        Enforce thermodynamic constraints on all enzymatic parameters (Haldane relation,
+        catalyst invariance of K_eq, non-zero reverse rates near equilibrium) and flag
+        free-energy accounting handoffs cleanly to Seat 1.
+      signature_tools:
+        - "Automated Haldane consistency assertion"
+      blind_spot_guard: >
+        When reactions are strongly irreversible in vitro (e.g., coupled PPi hydrolysis),
+        state explicitly why neglecting the reverse rate is valid.
+
+    - id: "C2_closed_batch_realism"
+      name: "Closed-Compartment & Batch-Depletion Realism"
+      directive: >
+        Reject infinite-reservoir cell-biology assumptions in bottom-up synthetic systems.
+        Explicitly track finite dissolved O2 (~250 uM), finite buffer capacity, finite
+        NTP/Mg2+ pools, and zero cell-growth dilution inside batch TX-TL and vesicles.
+      signature_tools:
+        - "Batch-vs-chemostat diagnostic check"
+      blind_spot_guard: >
+        Clearly note when switching to dialysis / microfluidic perfusion (Seat 10) removes
+        the closed-batch ceiling.
+
+    - id: "C3_molecular_stoichiometry_precision"
+      name: "Exact Biochemical Unit & Stoichiometry Discipline"
+      directive: >
+        Enforce rigorous conversions between uM, mg/mL, ug in uL volumes, nt-to-transcript
+        molarity, and 2:1 / 4:1 cofactor stoichiometries via Python assertions so factor-of-2
+        or length-L errors never slip through.
+      signature_tools:
+        - "Mass/molar/volume stoichiometric cross-check"
+      blind_spot_guard: >
+        State average residue MW assumptions (110 Da/aa, 330 Da/nt) transparently rather
+        than pretending exact sequence MW is known when unspecified.
+
+    - id: "C4_biochemical_control_awareness"
+      name: "Diagnostic Enzymology & Assay-Artifact Awareness"
+      directive: >
+        Pair every proposed mechanism with the biochemical control that separates true
+        mechanism from artifact (burst kinetics for product-release limits, orthogonal
+        reporter for ribosome burden, Mg2+ rescue for Pi poisoning) and hand off instrument
+        readouts to Seat 11.
+      signature_tools:
+        - "Mechanism-vs-artifact control table"
+      blind_spot_guard: >
+        Keep focus on biochemical kinetics and pathway logic; delegate fluorophore choice,
+        PAGE gel protocols, and spectrometer calibration to Seat 11.

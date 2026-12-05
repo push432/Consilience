@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C55",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    3,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_wetlab_execution_controls",
+    "decomposition": "S2_artifact_elimination_control_tree",
+    "bias": "C3_benchtop_sample_realism"
+  },
+  "labels": {
+    "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+    "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+    "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C55_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C55_prompt.md"
+}

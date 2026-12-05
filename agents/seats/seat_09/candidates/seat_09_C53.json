@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C53",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    3,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_experimental_design_stats",
+    "decomposition": "S2_identifiability_and_fim_audit",
+    "bias": "C1_exact_asymptotic_discipline"
+  },
+  "labels": {
+    "paradigm": "Statistical Power, DoE & Hierarchical Modeling",
+    "decomposition": "Parameter Identifiability & Information-Matrix Audit First",
+    "bias": "Exact Exponent, Rank & Boundary-Layer Discipline"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C53_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C53_prompt.md"
+}

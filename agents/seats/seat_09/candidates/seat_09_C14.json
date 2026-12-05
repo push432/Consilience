@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C14",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    0,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dimensional_buckingham",
+    "decomposition": "S4_optimal_experiment_inverse",
+    "bias": "C2_effect_size_over_pvalues"
+  },
+  "labels": {
+    "paradigm": "Dimensional Analysis & Nanoscale Scaling Laws",
+    "decomposition": "Inverse Experimental Sizing & Resource Allocation",
+    "bias": "Effect-Size, Uncertainty Interval & Base-Rate Calibration"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C14_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C14_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C41",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    2,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_biophysical_ensemble_assays",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C1_orthogonal_validation_discipline"
+  },
+  "labels": {
+    "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Mandatory Orthogonal & Label-Free Validation"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C41_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C41_prompt.md"
+}

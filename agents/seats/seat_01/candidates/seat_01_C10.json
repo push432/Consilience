@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C10",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S3_adversarial_bound_testing",
+    "bias": "C2_finite_sample_skepticism"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Second-Law & Perpetuum-Mobile Refutation",
+    "bias": "Tail-Sampling & Convergence Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C10_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C10_prompt.md"
+}

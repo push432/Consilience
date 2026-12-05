@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C33",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S1_timescale_lengthscale_hierarchy",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Competing Timescale & Lengthscale Ranking",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C33_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C33_prompt.md"
+}

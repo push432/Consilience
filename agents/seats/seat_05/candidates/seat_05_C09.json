@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C09",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    0,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_physical_organic_kinetics",
+    "decomposition": "S3_chemical_trap_adversarial",
+    "bias": "C1_stoichiometry_and_molecularity"
+  },
+  "labels": {
+    "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+    "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+    "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C09_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C09_prompt.md"
+}

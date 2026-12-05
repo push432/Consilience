@@ -1,0 +1,517 @@
+version: "1.0"
+seat_id: "seat_01"
+seat_name: "Statistical Mechanics & Non-Equilibrium Thermodynamics"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S1_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "partition_functions"
+      - "allostery_mwc"
+      - "cooperativity"
+    prompt: |
+      A synthetic homotetrameric allosteric biosensor (n = 4 identical ligand-binding sites)
+      follows the equilibrium Monod-Wyman-Changeux (MWC) two-state model at T = 298 K.
+      The receptor transitions globally between a Tense (T) state with site dissociation
+      constant K_T = 100 uM and a Relaxed (R) state with K_R = 1.0 uM. In the absence of
+      ligand ([X] = 0), the allosteric equilibrium constant is L = [T_0] / [R_0] = 1000.
+
+      1. Write the exact grand canonical binding partition functions Z_R([X]) and Z_T([X])
+         relative to the unbound R state.
+      2. At ligand concentration [X] = 10 uM, compute the probability P_R of being in the
+         active R state and the total fractional ligand occupancy Y (bound sites / 4).
+      3. Compute the free-energy difference Delta F_RT = F_R - F_T (in units of k_B T,
+         negative when R is favored) at [X] = 0 and at [X] = 10 uM.
+      4. Explain why the empirical Hill coefficient n_H of this tetramer is strictly less
+         than 4, and state what breaks the equilibrium MWC partition function if ligand
+         binding is coupled to ATP hydrolysis.
+
+      Populate `RESULTS` with float values for:
+      - `P_R_at_10uM` (dimensionless, 0 to 1)
+      - `occupancy_Y` (dimensionless, 0 to 1)
+      - `delta_F_RT_0_kBT` (k_B T, positive when T is favored)
+      - `delta_F_RT_10uM_kBT` (k_B T, negative when R is favored)
+    required_output_keys:
+      - { name: "P_R_at_10uM", units: "dimensionless", description: "Fraction of receptors in R state at 10 uM" }
+      - { name: "occupancy_Y", units: "dimensionless", description: "Total fractional binding occupancy at 10 uM" }
+      - { name: "delta_F_RT_0_kBT", units: "k_B T", description: "F_R - F_T at [X]=0" }
+      - { name: "delta_F_RT_10uM_kBT", units: "k_B T", description: "F_R - F_T at [X]=10 uM" }
+    ground_truth:
+      governing_equations:
+        - "alpha = [X]/K_R = 10; c = K_R/K_T = 0.01; c*alpha = 0.1"
+        - "Z_R = (1 + alpha)^4 = 14641; Z_T = L*(1 + c*alpha)^4 = 1464.1"
+        - "P_R = Z_R / (Z_R + Z_T) = 10/11 ≈ 0.9091"
+        - "Y = P_R*(alpha/(1+alpha)) + (1-P_R)*(c*alpha/(1+c*alpha)) = 101/121 ≈ 0.8347"
+        - "Delta F_RT(0) = +k_B T * ln(L) ≈ +6.908 k_B T; Delta F_RT(10 uM) = -k_B T * ln(Z_R/Z_T) ≈ -2.303 k_B T"
+      expected_dimensionless_regimes:
+        - "At [X]=0, P_R ≈ 1e-3 (strongly off); at [X]=10 uM, binding energy flips the conformational landscape by -9.21 k_B T to P_R ≈ 0.91."
+      key_physical_conclusions:
+        - "n_H < n = 4 because finite L and nonzero c > 0 allow intermediate partially bound states and non-zero T-state binding."
+        - "Coupling to ATP hydrolysis breaks detailed balance; state probabilities depend on kinetic rate ratios rather than equilibrium Boltzmann weights alone."
+      known_traps:
+        - "Computing occupancy Y only for the R-state (10/11 = 0.909) while forgetting the 9.1% T-state subpopulation."
+        - "Flipping the sign of Delta F_RT = F_R - F_T."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Analyzing ultrasensitive input-output transfer curves and signaling noise." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.895 <= float(RESULTS["P_R_at_10uM"]) <= 0.922, f"P_R wrong: {RESULTS.get('P_R_at_10uM')}"
+        assert 0.820 <= float(RESULTS["occupancy_Y"]) <= 0.850, f"occupancy_Y wrong: {RESULTS.get('occupancy_Y')}"
+        assert 6.75 <= float(RESULTS["delta_F_RT_0_kBT"]) <= 7.05, f"delta_F_RT_0 wrong: {RESULTS.get('delta_F_RT_0_kBT')}"
+        assert -2.40 <= float(RESULTS["delta_F_RT_10uM_kBT"]) <= -2.20, f"delta_F_RT_10uM wrong: {RESULTS.get('delta_F_RT_10uM_kBT')}"
+
+  - id: "S1_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "non_equilibrium_thermodynamics"
+      - "detailed_balance"
+      - "entropy_production"
+    prompt: |
+      A single 3-state synthetic molecular motor operates in a closed kinetic ring
+      (1 -> 2 -> 3 -> 1) at T = 298 K with first-order transition rates:
+      - Forward: k_12 = 100 s^-1, k_23 = 50 s^-1, k_31 = 200 s^-1
+      - Reverse: k_21 = 10 s^-1,  k_32 = 5 s^-1,  k_13 = 2 s^-1
+
+      1. Compute the dimensionless cycle affinity A / (k_B T) = ln((k_12*k_23*k_31)/(k_21*k_32*k_13))
+         and verify whether the motor obeys detailed balance.
+      2. Solve the steady-state master equation exactly to obtain the steady-state net
+         forward cycle flux J (in s^-1) and the steady-state total entropy production rate
+         sigma_dot = dS_tot / (k_B * dt) (in k_B / s).
+      3. A collaborator proposes introducing a passive catalyst that speeds up the 1 <-> 2
+         step by 10x (k_12 -> 1000 s^-1, k_21 -> 100 s^-1) in order to increase the
+         thermodynamic driving force A per cycle without burning extra chemical fuel.
+         Refute or validate this proposal quantitatively.
+
+      Populate `RESULTS` with float values for:
+      - `cycle_affinity_kBT` (k_B T per forward cycle)
+      - `steady_flux_per_s` (s^-1)
+      - `entropy_prod_kB_per_s` (k_B / s)
+    required_output_keys:
+      - { name: "cycle_affinity_kBT", units: "k_B T", description: "Dimensionless cycle affinity" }
+      - { name: "steady_flux_per_s", units: "s^-1", description: "Steady-state net forward cycle flux J" }
+      - { name: "entropy_prod_kB_per_s", units: "k_B/s", description: "Steady-state entropy production rate J*A/(k_B T)" }
+    ground_truth:
+      governing_equations:
+        - "A / (k_B T) = ln((100*50*200)/(10*5*2)) = ln(10^4) ≈ 9.2103 k_B T"
+        - "Sigma_1 = 12050, Sigma_2 = 20510, Sigma_3 = 5120; Sigma = 37680"
+        - "J = (10^6 - 100) / 37680 ≈ 26.537 s^-1"
+        - "sigma_dot = J * A / (k_B T) ≈ 244.41 k_B/s"
+      expected_dimensionless_regimes:
+        - "A = 9.21 k_B T >> 1: strongly out-of-equilibrium driven steady state (breaks detailed balance; must be coupled to chemical fuel with Delta mu >= 9.21 k_B T)."
+      key_physical_conclusions:
+        - "The collaborator is wrong: a passive catalyst scales forward and reverse rates of a transition by the exact same factor (lowering barrier height only), leaving cycle affinity A strictly invariant."
+        - "While A is invariant, speeding up step 1 <-> 2 DOES increase net flux J and therefore increases the rate of fuel consumption and entropy production sigma_dot."
+      known_traps:
+        - "Approximating J as 1/(1/k_12 + 1/k_23 + 1/k_31) = 28.57 s^-1 while ignoring reverse transitions."
+        - "Claiming a catalyst cannot change flux J (it cannot change affinity A or equilibrium constants, but it CAN change non-equilibrium flux J)."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Identifying enzymatic catalysis and chemical fuel turnover sustaining A." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 9.05 <= float(RESULTS["cycle_affinity_kBT"]) <= 9.35, f"affinity wrong: {RESULTS.get('cycle_affinity_kBT')}"
+        assert 25.8 <= float(RESULTS["steady_flux_per_s"]) <= 27.3, f"flux wrong: {RESULTS.get('steady_flux_per_s')}"
+        assert 238.0 <= float(RESULTS["entropy_prod_kB_per_s"]) <= 251.0, f"entropy_prod wrong: {RESULTS.get('entropy_prod_kB_per_s')}"
+
+  - id: "S1_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "thermodynamic_uncertainty_relation"
+      - "precision_dissipation_tradeoff"
+      - "molecular_clocks"
+    prompt: |
+      You are designing a continuous-time Markovian synthetic molecular clock (a fueled
+      stepping motor) running at steady state at T = 298 K. It must generate an average net
+      stepping rate J = 10.0 steps/s over an observation window tau = 10.0 s (mean net steps
+      <N> = 100) with a relative timing uncertainty epsilon = sigma_N / <N> = 0.05 (5%).
+
+      1. Using the steady-state Thermodynamic Uncertainty Relation (TUR), compute the
+         absolute minimum total dimensionless entropy production Sigma_min (in units of k_B)
+         required over the 10.0 s window.
+      2. Compute the minimum free-energy dissipation per net forward step (in k_B T).
+      3. If the clock is powered by ATP hydrolysis delivering Delta mu_ATP = 20.0 k_B T per
+         ATP molecule, compute the minimum number of ATP molecules that must be hydrolyzed
+         during the 10.0 s window.
+      4. Compare the target Fano factor F = Var(N)/<N> to a single-step Poisson process
+         (F = 1), explain what kinetic architecture allows F < 1, and name one physical
+         regime where the standard continuous-time steady-state TUR can be violated.
+
+      Populate `RESULTS` with float values for:
+      - `min_entropy_prod_kB` (k_B over 10 s)
+      - `min_diss_per_step_kBT` (k_B T per net step)
+      - `min_atp_consumed` (molecules of ATP over 10 s)
+    required_output_keys:
+      - { name: "min_entropy_prod_kB", units: "k_B", description: "Minimum total entropy production over 10 s" }
+      - { name: "min_diss_per_step_kBT", units: "k_B T", description: "Minimum dissipation per net step" }
+      - { name: "min_atp_consumed", units: "molecules", description: "Minimum ATP hydrolyzed in 10 s" }
+    ground_truth:
+      governing_equations:
+        - "TUR: epsilon^2 * Sigma_tau >= 2  =>  Sigma_min = 2 / (0.05)^2 = 800 k_B"
+        - "Delta G_step,min = Sigma_min / <N> = 800 / 100 = 8.0 k_B T per step"
+        - "N_ATP,min = 800 / 20 = 40 ATP molecules"
+      expected_dimensionless_regimes:
+        - "Target Fano factor F = (0.05)^2 * 100 = 0.25 < 1 (sub-Poissonian precision requires at least 4 sequential irreversible sub-steps per observed tick, e.g., unicyclic n-state ring with n >= 4)."
+      key_physical_conclusions:
+        - "Precision has an inescapable thermodynamic price: halving timing error epsilon quadruples minimum dissipation."
+        - "Standard TUR assumes continuous-time overdamped Markovian steady state with time-symmetric driving; it can be violated under periodic external driving, discrete-time updates, or underdamped inertial dynamics."
+      known_traps:
+        - "Using factor 1 instead of 2 in TUR (giving 400 k_B instead of 800 k_B)."
+        - "Claiming a single-step unidirectional Poisson motor can reach 5% precision at <N>=100 (Poisson is bounded at epsilon = 1/sqrt(100) = 10%)."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Designing multi-stage unicyclic/oscillator CRN topologies that approach F = 1/n." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 780.0 <= float(RESULTS["min_entropy_prod_kB"]) <= 820.0, f"min_entropy_prod wrong: {RESULTS.get('min_entropy_prod_kB')}"
+        assert 7.8 <= float(RESULTS["min_diss_per_step_kBT"]) <= 8.2, f"min_diss_per_step wrong: {RESULTS.get('min_diss_per_step_kBT')}"
+        assert 39.0 <= float(RESULTS["min_atp_consumed"]) <= 41.0, f"min_atp wrong: {RESULTS.get('min_atp_consumed')}"
+
+  - id: "S1_T04"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "kramers_escape_theory"
+      - "overdamped_dynamics"
+      - "transition_state_theory"
+    prompt: |
+      A biomolecular conformational switch (e.g., a domain hinge, aptamer stem, or
+      allosteric loop) crosses a 1D free-energy barrier of height Delta U_dagger = 15.0 k_B T
+      in aqueous buffer at T = 298 K (k_B T = 4.114e-21 J, Planck constant
+      h = 6.626e-34 J*s).
+      The reactant well curvature is kappa_w = 0.040 N/m (40 pN/nm), the barrier-top
+      curvature magnitude is kappa_b = 0.020 N/m (20 pN/nm), and the effective reaction-
+      coordinate diffusivity is D = 1.0e-11 m^2/s.
+
+      1. Compute the overdamped Kramers prefactor k_0 (in s^-1) and transition rate k_Kr
+         (in s^-1) assuming Einstein friction gamma = k_B T / D.
+      2. Compute the ratio by which naive gas-phase Eyring Transition State Theory
+         (k_Eyring = (k_B T / h) * exp(-Delta U_dagger / k_B T)) overestimates k_Kr, and
+         explain the physical reason for this ~5–6 order-of-magnitude discrepancy.
+      3. Suppose inert macromolecular crowders increase the local effective viscosity by
+         5x (reducing D by 5x) without perturbing the free-energy barrier or curvatures.
+         Compute the new Kramers switching rate k_crowded (in s^-1) and contrast with the
+         naive Eyring prediction.
+
+      Populate `RESULTS` with float values for:
+      - `kramers_prefactor_per_s` (s^-1)
+      - `kramers_rate_per_s` (s^-1)
+      - `eyring_overestimate_ratio` (dimensionless, k_Eyring / k_Kr)
+      - `crowded_rate_per_s` (s^-1)
+    required_output_keys:
+      - { name: "kramers_prefactor_per_s", units: "s^-1", description: "Overdamped Kramers prefactor" }
+      - { name: "kramers_rate_per_s", units: "s^-1", description: "Overdamped Kramers escape rate" }
+      - { name: "eyring_overestimate_ratio", units: "dimensionless", description: "k_Eyring / k_Kr" }
+      - { name: "crowded_rate_per_s", units: "s^-1", description: "Kramers rate after 5x viscosity increase" }
+    ground_truth:
+      governing_equations:
+        - "k_0 = D * sqrt(kappa_w * kappa_b) / (2 * pi * k_B T) ≈ 1.094e7 s^-1"
+        - "k_Kr = k_0 * exp(-15) ≈ 3.347 s^-1"
+        - "k_Eyring / k_Kr = (k_B T / h) / k_0 ≈ 6.209e12 / 1.094e7 ≈ 5.674e5"
+        - "k_crowded = k_Kr / 5 ≈ 0.669 s^-1"
+      expected_dimensionless_regimes:
+        - "Delta U_dagger / (k_B T) = 15 >> 1 (valid high-barrier saddle-point regime); overdamped solvent friction dominates."
+      key_physical_conclusions:
+        - "Gas-phase Eyring TST assumes ballistic single-crossing dynamics with zero solvent recrossing; in wet mesoscale biophysics, diffusive barrier recrossing suppresses the prefactor by ~10^5–10^6x and makes rates scale inversely with solvent viscosity (1/eta)."
+      known_traps:
+        - "Plugging k_B T / h ≈ 6.2e12 s^-1 into biomolecular folding/switching rates."
+        - "Forgetting the 1/(2*pi) factor or confusing harmonic frequencies omega with spring constants kappa."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Evaluating whether crowders also alter Delta U_dagger via excluded-volume stabilization." }
+        - { target_seat_id: "seat_08", reason: "Computing reaction-coordinate diffusivity D(x) and PMF via umbrella sampling / metadynamics." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.04e7 <= float(RESULTS["kramers_prefactor_per_s"]) <= 1.15e7, f"prefactor wrong: {RESULTS.get('kramers_prefactor_per_s')}"
+        assert 3.18 <= float(RESULTS["kramers_rate_per_s"]) <= 3.52, f"k_Kr wrong: {RESULTS.get('kramers_rate_per_s')}"
+        assert 5.3e5 <= float(RESULTS["eyring_overestimate_ratio"]) <= 6.1e5, f"ratio wrong: {RESULTS.get('eyring_overestimate_ratio')}"
+        assert 0.63 <= float(RESULTS["crowded_rate_per_s"]) <= 0.71, f"crowded_rate wrong: {RESULTS.get('crowded_rate_per_s')}"
+
+  - id: "S1_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "jarzynski_equality"
+      - "crooks_fluctuation_theorem"
+      - "finite_sample_bias"
+    prompt: |
+      In a single-molecule optical tweezers experiment at T = 298 K, an RNA hairpin is
+      rapidly unfolded 5 times out of equilibrium. The measured non-equilibrium work values
+      (in units of k_B T) are:
+      W = [14.0, 16.5, 18.0, 21.0, 25.5] k_B T.
+
+      1. Compute the arithmetic mean work <W> and the finite-sample Jarzynski free-energy
+         estimator dF_J = -k_B T * ln((1/N) * sum(exp(-W_i / k_B T))).
+      2. Compute the fractional statistical weight carried by the single lowest-work
+         trajectory (W_1 = 14.0 k_B T) inside the Jarzynski exponential sum, and estimate
+         the mean dissipated work <W_diss> = <W> - dF_J.
+      3. Explain rigorously why, even though the Jarzynski equality is mathematically exact
+         in the N -> infinity limit, this 5-pull estimate is statistically unreliable and
+         systematically biased (specify the sign of the bias!).
+      4. Specify the superior bidirectional protocol and estimator (Crooks Fluctuation
+         Theorem / Bennett Acceptance Ratio) that fixes this bias without slowing the pull
+         speed to quasi-static equilibrium.
+
+      Populate `RESULTS` with float values for:
+      - `mean_work_kBT` (k_B T)
+      - `jarzynski_dF_kBT` (k_B T)
+      - `lowest_traj_weight` (dimensionless, 0 to 1)
+      - `est_dissipated_work_kBT` (k_B T)
+    required_output_keys:
+      - { name: "mean_work_kBT", units: "k_B T", description: "Arithmetic mean work" }
+      - { name: "jarzynski_dF_kBT", units: "k_B T", description: "Finite-sample Jarzynski estimator" }
+      - { name: "lowest_traj_weight", units: "dimensionless", description: "Exponential weight of W=14.0 trajectory" }
+      - { name: "est_dissipated_work_kBT", units: "k_B T", description: "Estimated dissipated work <W> - dF_J" }
+    ground_truth:
+      governing_equations:
+        - "<W> = 19.0 k_B T"
+        - "dF_J = -ln((e^-14 + e^-16.5 + e^-18 + e^-21 + e^-25.5)/5) = 14 - ln(1.10132/5) ≈ 15.513 k_B T"
+        - "w_1 = 1 / 1.10132 ≈ 0.9080 (90.8% of total weight)"
+        - "<W_diss> ≈ 19.0 - 15.513 = 3.487 k_B T"
+      expected_dimensionless_regimes:
+        - "Spread sigma_W ≈ 4.0 k_B T >> 1 k_B T: rare negative-dissipation tails are unsampled at N=5."
+      key_physical_conclusions:
+        - "By Jensen's inequality applied to the concave function -ln(x), finite-sample Jarzynski estimates are systematically BIASED HIGH (E[dF_J] > true Delta F)."
+        - "Measuring both forward (unfolding) and reverse (refolding) work distributions and finding their Crooks crossing point P_F(W) = P_R(-W) via Bennett Acceptance Ratio (BAR) exponentially reduces sampling variance."
+      known_traps:
+        - "Claiming dF_J = 15.51 k_B T is exact because Jarzynski's equality is exact."
+        - "Getting the sign of finite-sample bias backwards (claiming it biases low)."
+      expected_handoffs:
+        - { target_seat_id: "seat_08", reason: "Applying steered MD with bidirectional BAR/WHAM overlap diagnostics." }
+        - { target_seat_id: "seat_11", reason: "Optical tweezers trap stiffness calibration and hysteresis measurement." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 18.8 <= float(RESULTS["mean_work_kBT"]) <= 19.2, f"mean_work wrong: {RESULTS.get('mean_work_kBT')}"
+        assert 15.35 <= float(RESULTS["jarzynski_dF_kBT"]) <= 15.68, f"jarzynski_dF wrong: {RESULTS.get('jarzynski_dF_kBT')}"
+        assert 0.89 <= float(RESULTS["lowest_traj_weight"]) <= 0.925, f"lowest_traj_weight wrong: {RESULTS.get('lowest_traj_weight')}"
+        assert 3.30 <= float(RESULTS["est_dissipated_work_kBT"]) <= 3.68, f"dissipated_work wrong: {RESULTS.get('est_dissipated_work_kBT')}"
+
+  - id: "S1_T06"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "multivalent_avidity"
+      - "effective_molarity"
+      - "entropic_penalty"
+    prompt: |
+      A synthetic heterobivalent ligand A-linker-B binds a rigid heterobivalent target
+      receptor A'-B' at T = 298 K (standard reference concentration C° = 1.0 M). Head A
+      binds exclusively to A' with intrinsic monovalent dissociation constant K_dA = 10 uM,
+      and head B binds exclusively to B' with K_dB = 10 uM. Once one head is bound, the
+      flexible linker presents the second head to its partner site at an effective molarity
+      C_eff = 1.0 mM (1.0e-3 M).
+
+      1. Compute the standard monovalent binding free energy dG_mono = k_B T * ln(K_dA / C°)
+         in units of k_B T.
+      2. Derive the apparent bivalent dissociation constant Kd_biv (in nM) and corresponding
+         standard binding free energy dG_biv (in k_B T) from the bound-state partition sum.
+      3. A student naively adds the two monovalent binding free energies (2 * dG_mono) to
+         predict Kd_naive = 0.1 nM. Compute the linker/entropic penalty (dG_biv - 2*dG_mono)
+         in k_B T that explains why the true affinity is ~1000x weaker than naive additivity.
+      4. State the exact dimensionless criterion on (C_eff / K_dB) below which tethering the
+         second head yields negligible avidity enhancement.
+
+      Populate `RESULTS` with float values for:
+      - `dG_mono_kBT` (k_B T, negative)
+      - `Kd_biv_nM` (nM)
+      - `dG_biv_kBT` (k_B T, negative)
+      - `linker_penalty_kBT` (k_B T, positive)
+    required_output_keys:
+      - { name: "dG_mono_kBT", units: "k_B T", description: "Standard monovalent binding free energy" }
+      - { name: "Kd_biv_nM", units: "nM", description: "Apparent bivalent dissociation constant" }
+      - { name: "dG_biv_kBT", units: "k_B T", description: "Standard bivalent binding free energy" }
+      - { name: "linker_penalty_kBT", units: "k_B T", description: "Penalty relative to naive 2*dG_mono" }
+    ground_truth:
+      governing_equations:
+        - "dG_mono / (k_B T) = ln(1e-5) ≈ -11.513 k_B T"
+        - "1/Kd_app = 1/K_dA + 1/K_dB + C_eff/(K_dA*K_dB) = 1.02e7 M^-1 => Kd_app ≈ 98.0 nM (or 100 nM for doubly-bound state alone)"
+        - "dG_biv / (k_B T) = ln(Kd_app / C°) ≈ -16.14 k_B T (-16.12 k_B T for doubly-bound state)"
+        - "Penalty = -ln(C_eff / C°) = +ln(1000) ≈ +6.908 k_B T"
+      expected_dimensionless_regimes:
+        - "Avidity enhancement factor = C_eff / K_dB = 100 >> 1 (strong chelate effect); avidity vanishes when C_eff / K_dB <= 1."
+      key_physical_conclusions:
+        - "Adding monovalent Delta G° values double-counts the translational/rotational entropy loss relative to 1 M standard state and ignores linker conformational entropy (captured by C_eff)."
+      known_traps:
+        - "Naively doubling dG_mono without correcting for C_eff / C°."
+        - "Forgetting units when dividing K_dA * K_dB by C_eff."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Computing C_eff from worm-like chain / Gaussian polymer end-to-end probability distribution P(d)." }
+        - { target_seat_id: "seat_05", reason: "Choosing rigid vs. flexible spacer chemistry to maximize C_eff without steric strain." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -11.7 <= float(RESULTS["dG_mono_kBT"]) <= -11.3, f"dG_mono wrong: {RESULTS.get('dG_mono_kBT')}"
+        assert 94.0 <= float(RESULTS["Kd_biv_nM"]) <= 105.0, f"Kd_biv_nM wrong: {RESULTS.get('Kd_biv_nM')}"
+        assert -16.35 <= float(RESULTS["dG_biv_kBT"]) <= -15.90, f"dG_biv wrong: {RESULTS.get('dG_biv_kBT')}"
+        assert 6.75 <= float(RESULTS["linker_penalty_kBT"]) <= 7.05, f"linker_penalty wrong: {RESULTS.get('linker_penalty_kBT')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S1_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "landauer_principle"
+      - "kinetic_proofreading"
+      - "information_thermodynamics"
+    prompt: |
+      Consider two information-processing tasks inside a synthetic cell at T = 298 K
+      (k_B T = 4.114e-21 J):
+
+      1. Resetting a 1-bit molecular memory register from an unbiased (50/50) state to `0`:
+         compute the absolute Landauer minimum heat dissipation in k_B T (`landauer_kBT`)
+         and in zeptojoules (`landauer_zJ`, 1 zJ = 1e-21 J).
+      2. If this reset is driven irreversibly by hydrolyzing 1 ATP molecule providing
+         Delta mu_ATP = 20.0 k_B T, compute the thermodynamic efficiency
+         eta = Q_min / Delta mu_ATP.
+      3. Separately, a molecular recognition circuit distinguishes a cognate substrate from
+         a wrong substrate differing in binding energy by Delta E, giving equilibrium error
+         fraction f_0 = exp(-Delta E / k_B T) = 1e-2. Compute Delta E in k_B T
+         (`dE_discrimination_kBT`), prove why no passive kinetic barrier tuning can reduce
+         the steady-state error below f_0 at zero chemical driving (Delta mu = 0), and
+         explain how a 1-stage fueled Hopfield-Ninio proofreading cycle approaches f_0^2 = 1e-4
+         when driven at Delta mu >> Delta E.
+
+      Populate `RESULTS` with float values for:
+      - `landauer_kBT` (k_B T)
+      - `landauer_zJ` (zJ)
+      - `atp_erasure_efficiency` (dimensionless, 0 to 1)
+      - `dE_discrimination_kBT` (k_B T)
+    required_output_keys:
+      - { name: "landauer_kBT", units: "k_B T", description: "Landauer bound ln(2)" }
+      - { name: "landauer_zJ", units: "zJ", description: "Landauer heat in zeptojoules" }
+      - { name: "atp_erasure_efficiency", units: "dimensionless", description: "Q_min / Delta mu_ATP" }
+      - { name: "dE_discrimination_kBT", units: "k_B T", description: "Binding energy difference ln(1/f_0)" }
+    ground_truth:
+      governing_equations:
+        - "Q_min = k_B T * ln(2) ≈ 0.6931 k_B T ≈ 2.852 zJ"
+        - "eta = ln(2) / 20 ≈ 0.03466 (3.47%)"
+        - "Delta E = k_B T * ln(100) ≈ 4.605 k_B T"
+      expected_dimensionless_regimes:
+        - "Cellular ATP-driven bit resets operate ~29x above the Landauer floor to achieve finite speed and high fidelity."
+      key_physical_conclusions:
+        - "At Delta mu = 0, detailed balance fixes steady-state occupancy ratios strictly by Boltzmann factors exp(-Delta E / k_B T) regardless of intermediate kinetic barriers."
+        - "Kinetic proofreading breaks detailed balance via an irreversible discard branch powered by Delta mu >> Delta E, allowing binding energy Delta E to be read twice (f -> f_0^2)."
+      known_traps:
+        - "Using log10(2) instead of ln(2) in Landauer's bound."
+        - "Claiming a tall activation barrier alone can beat equilibrium error f_0 at steady state."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Quantifying speed-accuracy-dissipation Pareto fronts in kinetic proofreading CRNs." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.68 <= float(RESULTS["landauer_kBT"]) <= 0.71, f"landauer_kBT wrong: {RESULTS.get('landauer_kBT')}"
+        assert 2.78 <= float(RESULTS["landauer_zJ"]) <= 2.92, f"landauer_zJ wrong: {RESULTS.get('landauer_zJ')}"
+        assert 0.033 <= float(RESULTS["atp_erasure_efficiency"]) <= 0.0365, f"efficiency wrong: {RESULTS.get('atp_erasure_efficiency')}"
+        assert 4.50 <= float(RESULTS["dE_discrimination_kBT"]) <= 4.70, f"dE wrong: {RESULTS.get('dE_discrimination_kBT')}"
+
+  - id: "S1_H02"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "bioenergetics"
+      - "chemical_potential"
+      - "product_inhibition_stall"
+    prompt: |
+      Inside a closed cell-free synthetic compartment at T = 298 K (R = 8.3145 J/(mol*K),
+      standard concentration C° = 1.0 M), ATP hydrolysis (ATP + H2O <-> ADP + Pi) has
+      standard biochemical free energy Delta G°' = -30.5 kJ/mol at pH 7.0.
+      - Fresh state (t = 0): [ATP] = 2.0 mM, [ADP] = 0.1 mM, [Pi] = 1.0 mM.
+      - Aged state (t = 3 h, no regeneration): [ATP] = 0.2 mM, [ADP] = 1.9 mM, [Pi] = 20.0 mM.
+
+      1. Compute the actual hydrolysis free energy Delta G (in units of k_B T, negative for
+         exergonic hydrolysis) in both the fresh state and the aged state, and the net loss
+         of driving force (Delta G_aged - Delta G_fresh, in k_B T).
+      2. A molecular motor coupled 1:1 to ATP hydrolysis must perform 16.0 k_B T of mechanical
+         work per step. Determine whether the motor operates forward at t = 0 and at t = 3 h,
+         and explain why nonzero [ATP] = 0.2 mM does NOT prevent thermodynamic stall.
+
+      Populate `RESULTS` with float values for:
+      - `dG_fresh_kBT` (k_B T, negative)
+      - `dG_aged_kBT` (k_B T, negative)
+      - `loss_kBT` (k_B T, positive)
+    required_output_keys:
+      - { name: "dG_fresh_kBT", units: "k_B T", description: "Fresh ATP hydrolysis free energy" }
+      - { name: "dG_aged_kBT", units: "k_B T", description: "Aged ATP hydrolysis free energy" }
+      - { name: "loss_kBT", units: "k_B T", description: "Loss of driving force dG_aged - dG_fresh" }
+    ground_truth:
+      governing_equations:
+        - "RT = 2.4777 kJ/mol; Delta G°' / RT ≈ -12.310 k_B T"
+        - "Q_fresh = (1e-4 * 1e-3) / 2e-3 = 5e-5 => ln(Q_fresh) = -9.9035 => dG_fresh ≈ -22.21 k_B T"
+        - "Q_aged = (1.9e-3 * 2e-2) / 2e-4 = 0.19 => ln(Q_aged) = -1.6607 => dG_aged ≈ -13.97 k_B T"
+        - "Loss = +8.24 k_B T"
+      expected_dimensionless_regimes:
+        - "t = 0: |-22.21| > 16.0 k_B T (forward stepping); t = 3 h: |-13.97| < 16.0 k_B T (motor stalls/reverses despite 0.2 mM ATP remaining)."
+      key_physical_conclusions:
+        - "Both ADP and accumulated inorganic phosphate (Pi) shrink the chemical potential window; using textbook Delta G°' (-12.3 k_B T) would falsely predict the motor never runs at all."
+      known_traps:
+        - "Forgetting to convert mM to M inside Q = [ADP][Pi]/([ATP]*C°)."
+        - "Using Delta G°' directly without the RT*ln(Q) term."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Integrating creatine-phosphate / pyruvate-kinase ATP regeneration and Pi-scavenging pathways." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -22.6 <= float(RESULTS["dG_fresh_kBT"]) <= -21.8, f"dG_fresh wrong: {RESULTS.get('dG_fresh_kBT')}"
+        assert -14.3 <= float(RESULTS["dG_aged_kBT"]) <= -13.6, f"dG_aged wrong: {RESULTS.get('dG_aged_kBT')}"
+        assert 8.0 <= float(RESULTS["loss_kBT"]) <= 8.5, f"loss_kBT wrong: {RESULTS.get('loss_kBT')}"
+
+  - id: "S1_H03"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "gibbs_donnan_equilibrium"
+      - "osmotic_pressure"
+      - "electrochemical_potential"
+    prompt: |
+      A synthetic vesicle contains an impermeant anionic RNA/protein polymer at molar
+      concentration C_p = 1.0 mM where each polymer carries net charge z_p = -40 (total
+      trapped negative charge density |z_p|*C_p = 40.0 mM). The vesicle membrane is freely
+      permeable to monovalent Na+ and Cl- ions and equilibrates with an infinite external
+      bath of C_0 = 100.0 mM NaCl at T = 298 K (R = 8.3145 J/(mol*K), F = 96485 C/mol).
+      Assume ideal dilute ion activity coefficients (gamma = 1).
+
+      1. Solve the exact Gibbs-Donnan equilibrium for the internal ion concentrations
+         [Na+]_in and [Cl-]_in (in mM) and the Donnan transmembrane potential
+         Delta psi = psi_in - psi_out (in mV).
+      2. Compute the total equilibrium osmotic pressure excess Delta Pi_tot (in kPa) inside
+         the vesicle relative to the external bath (including both the polymer C_p and the
+         excess mobile Donnan counterions).
+      3. Compare Delta Pi_tot to the naive neutral-polymer van 't Hoff prediction
+         (R*T*C_p ≈ 2.48 kPa), and explain what happens to osmotic swelling if you transfer
+         this vesicle into low-salt (5 mM NaCl) buffer.
+
+      Populate `RESULTS` with float values for:
+      - `Na_in_mM` (mM)
+      - `Cl_in_mM` (mM)
+      - `donnan_potential_mV` (mV, negative inside)
+      - `total_osmotic_pressure_kPa` (kPa)
+    required_output_keys:
+      - { name: "Na_in_mM", units: "mM", description: "Internal Na+ concentration" }
+      - { name: "Cl_in_mM", units: "mM", description: "Internal Cl- concentration" }
+      - { name: "donnan_potential_mV", units: "mV", description: "Donnan potential psi_in - psi_out" }
+      - { name: "total_osmotic_pressure_kPa", units: "kPa", description: "Total osmotic pressure excess" }
+    ground_truth:
+      governing_equations:
+        - "[Na+]_in * [Cl-]_in = C_0^2 = 10000 mM^2; [Na+]_in = [Cl-]_in + 40 mM"
+        - "[Cl-]_in = -20 + sqrt(10400) ≈ 81.98 mM; [Na+]_in ≈ 121.98 mM"
+        - "Delta psi = (RT/F) * ln(100 / 121.98) ≈ -5.10 mV"
+        - "Delta C_tot = C_p + ([Na+]_in + [Cl-]_in - 2*C_0) = 1.0 + 3.961 = 4.961 mM => Delta Pi = RT * 4.961 mol/m^3 ≈ 12.29 kPa"
+      expected_dimensionless_regimes:
+        - "Trapped charge ratio |z_p|C_p / (2*C_0) = 0.20: Donnan counterions amplify osmotic pressure ~5x over neutral van 't Hoff."
+      key_physical_conclusions:
+        - "In 5 mM external NaCl, counterions cannot leave without violating electroneutrality, so excess ion concentration approaches 40 mM (~100 kPa osmotic pressure), risking rapid GUV osmotic lysis."
+      known_traps:
+        - "Ignoring counterion osmotic pressure and computing only R*T*C_p = 2.48 kPa."
+        - "Getting the sign of Delta psi backwards (positive instead of negative inside)."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Comparing Delta Pi against GUV membrane lysis tension (Laplace stress sigma = Delta Pi * R / 2)." }
+        - { target_seat_id: "seat_04", reason: "Accounting for Manning counterion condensation reducing effective z_p on dense RNA/DNA." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 120.5 <= float(RESULTS["Na_in_mM"]) <= 123.5, f"Na_in wrong: {RESULTS.get('Na_in_mM')}"
+        assert 80.5 <= float(RESULTS["Cl_in_mM"]) <= 83.5, f"Cl_in wrong: {RESULTS.get('Cl_in_mM')}"
+        assert -5.30 <= float(RESULTS["donnan_potential_mV"]) <= -4.90, f"potential wrong: {RESULTS.get('donnan_potential_mV')}"
+        assert 11.9 <= float(RESULTS["total_osmotic_pressure_kPa"]) <= 12.7, f"osmotic_pressure wrong: {RESULTS.get('total_osmotic_pressure_kPa')}"

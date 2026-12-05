@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C09",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    0,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_continuum_pde_stokes",
+    "decomposition": "S3_adversarial_fluidics_traps",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Continuum Stokes & Advection-Diffusion PDEs",
+    "decomposition": "Low-Re & Microfluidic-Trap First",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C09_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C09_prompt.md"
+}

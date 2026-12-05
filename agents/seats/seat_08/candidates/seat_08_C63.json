@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C63",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    3,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_generative_and_sequence_ml",
+    "decomposition": "S4_multiscale_compute_budgeting",
+    "bias": "C3_paradigm_neutral_transferability"
+  },
+  "labels": {
+    "paradigm": "Generative Biomolecular ML, Structure Prediction & Coevolution",
+    "decomposition": "Compute-Budget & Resolution Inverse Design",
+    "bias": "Model-Neutral Transferability & Domain-Shift Realism"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C63_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C63_prompt.md"
+}

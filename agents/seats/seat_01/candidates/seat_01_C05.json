@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C05",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C05_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C05_prompt.md"
+}

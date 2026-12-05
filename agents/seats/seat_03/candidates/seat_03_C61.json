@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C61",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    3,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_active_network_kinetics",
+    "decomposition": "S4_inverse_design_bounding",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "Non-Equilibrium Active Matter & Network Percolation",
+    "decomposition": "Inverse Parameter-Space Bounding",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C61_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C61_prompt.md"
+}

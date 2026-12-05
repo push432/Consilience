@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C43",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    2,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_hybrid_and_physics_ml",
+    "decomposition": "S3_modeling_artifact_adversarial",
+    "bias": "C3_paradigm_neutral_transferability"
+  },
+  "labels": {
+    "paradigm": "Physics-Informed ML, Neural Potentials & Differentiable Simulators",
+    "decomposition": "Cross-Paradigm Artifact & Failure-Mode Audit First",
+    "bias": "Model-Neutral Transferability & Domain-Shift Realism"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C43_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C43_prompt.md"
+}

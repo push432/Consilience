@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C30",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    1,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_thermo",
+    "decomposition": "S4_asymptotic_limiting_regimes",
+    "bias": "C2_finite_sample_skepticism"
+  },
+  "labels": {
+    "paradigm": "Stochastic Thermodynamics & Fluctuation Theorems",
+    "decomposition": "Extreme-Regime & Perturbation Bounding",
+    "bias": "Tail-Sampling & Convergence Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C30_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C30_prompt.md"
+}

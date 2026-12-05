@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C47",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    2,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_external_field_actuation",
+    "decomposition": "S4_fabrication_inverse_sizing",
+    "bias": "C3_ensemble_and_throughput_realism"
+  },
+  "labels": {
+    "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+    "decomposition": "Inverse Device, Modality & Actuation Sizing",
+    "bias": "3D Ensemble & Real-Throughput Realism"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C47_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C47_prompt.md"
+}

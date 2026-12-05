@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C52",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    3,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_dissipative_information_thermo",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C4_fuel_and_waste_closure"
+  },
+  "labels": {
+    "paradigm": "Information Thermodynamics & Bioenergetic Accounting",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Closed-Compartment Bioenergetic Closure"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C52_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C52_prompt.md"
+}

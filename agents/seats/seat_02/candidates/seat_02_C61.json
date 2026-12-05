@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C61",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    3,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_electrokinetic_phoretic",
+    "decomposition": "S4_geometric_inverse_design",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Electrokinetics, Phoresis & Interfacial Coupling",
+    "decomposition": "Geometric & Flow-Rate Inverse Sizing",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C61_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C61_prompt.md"
+}

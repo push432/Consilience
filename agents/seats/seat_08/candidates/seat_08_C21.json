@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C21",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_coarse_grained_multiscale",
+    "decomposition": "S2_inductive_bias_and_invariants",
+    "bias": "C1_statistical_convergence_rigor"
+  },
+  "labels": {
+    "paradigm": "Coarse-Grained & Continuum Multiscale Simulation",
+    "decomposition": "Symmetry, Conservation & Inductive-Bias Matching First",
+    "bias": "Autocorrelation & True Error-Bar Rigor"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C21_prompt.md"
+}

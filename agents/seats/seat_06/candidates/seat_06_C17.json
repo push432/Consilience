@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C17",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    1,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_txtl_resource_allocation",
+    "decomposition": "S1_stoichiometric_ledger_first",
+    "bias": "C1_thermodynamic_kinetic_consistency"
+  },
+  "labels": {
+    "paradigm": "Cell-Free TX-TL & Shared-Resource Kinetics",
+    "decomposition": "Strict Stoichiometric & Conservation Ledger First",
+    "bias": "Strict Haldane & Microscopic-Reversibility Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C17_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C17_prompt.md"
+}

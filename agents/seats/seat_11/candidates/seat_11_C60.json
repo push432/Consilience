@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C60",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    3,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_wetlab_execution_controls",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C4_model_to_experiment_feedback"
+  },
+  "labels": {
+    "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Quantitative Feedback to Theory & Simulation Seats"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C60_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C60_prompt.md"
+}

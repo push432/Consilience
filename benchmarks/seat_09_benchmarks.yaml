@@ -1,0 +1,566 @@
+version: "1.0"
+seat_id: "seat_09"
+seat_name: "Applied Mathematics, Scaling & Statistics"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S9_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "buckingham_pi_theorem"
+      - "nanoscale_scaling_laws"
+      - "dimensional_analysis"
+    prompt: |
+      Part A (Buckingham Pi Theorem):
+      Consider the steady hydrodynamic drag force F on a sphere of radius R moving at speed
+      U through an incompressible Newtonian fluid of density rho and dynamic viscosity eta:
+      variable set {F, R, U, rho, eta} in fundamental dimensions {M, L, T}.
+      1. Construct the 3 x 5 dimensional matrix, verify its rank, compute the exact number
+         of independent dimensionless Pi groups `pi_group_count`, and derive two canonical
+         groups (Stokes drag number and Reynolds number).
+
+      Part B (Nanoscale Isometric Scaling Trap):
+      An engineer takes a 1.0 mm magnetically pulled fluidic micro-carrier and shrinks every linear
+      dimension isotropically by a factor s = L_new / L_old = 1.0e-3 (down to 1.0 um),
+      holding material density rho, magnetization M, external magnetic field gradient
+      grad_B, surface tension gamma, fluid viscosity eta, and thermal energy k_B T constant.
+      2. Compute the multiplicative factor (new / old) for:
+         - `cap_to_grav_mult`: ratio of capillary force (F_cap ~ gamma*L) to gravitational
+           weight (F_g ~ rho*g*L^3).
+         - `mag_speed_mult`: steady Stokes swimming speed (v_mag ~ F_mag / (eta*L), where
+           magnetic body force scales as F_mag ~ M * grad_B * L^3).
+         - `rot_diff_mult`: Brownian rotational diffusivity (D_r ~ k_B T / (eta * L^3)).
+      3. Explain why macroscale engineering intuitions (gravity, magnetic-gradient pulling,
+         deterministic heading) collapse at the micron scale, and name the dominant physical
+         forces that take over.
+
+      Populate `RESULTS` with float values for:
+      - `pi_group_count` (integer count as float)
+      - `cap_to_grav_mult` (dimensionless multiplier)
+      - `mag_speed_mult` (dimensionless multiplier)
+      - `rot_diff_mult` (dimensionless multiplier)
+    required_output_keys:
+      - { name: "pi_group_count", units: "dimensionless", description: "Number of independent Pi groups" }
+      - { name: "cap_to_grav_mult", units: "dimensionless", description: "Capillary/gravity ratio multiplier for s=1e-3" }
+      - { name: "mag_speed_mult", units: "dimensionless", description: "Magnetic Stokes speed multiplier for s=1e-3" }
+      - { name: "rot_diff_mult", units: "dimensionless", description: "Rotational diffusivity multiplier for s=1e-3" }
+    ground_truth:
+      governing_equations:
+        - "n = 5 variables, rank r = 3 => p = n - r = 2 Pi groups (Pi_1 = F/(eta*U*R), Pi_2 = rho*U*R/eta)"
+        - "F_cap / F_g ~ L^(-2) => s^(-2) = 1.0e6"
+        - "v_mag ~ L^3 / L = L^2 => s^2 = 1.0e-6 (1 million times slower!)"
+        - "D_r ~ L^(-3) => s^(-3) = 1.0e9 (1 billion times faster rotational scrambling!)"
+      expected_dimensionless_regimes:
+        - "At L = 1 um, surface forces (capillary/adhesion) and thermal Brownian rotation completely overwhelm gravity and magnetic-gradient pulling."
+      key_physical_conclusions:
+        - "Because magnetic pulling speed collapses as L^2, nanoscale magnetic robots use rotating uniform magnetic fields applying magnetic TORQUE (~L^3) to helical swimmers (angular velocity scales as L^0) rather than magnetic field-gradient pulling."
+      known_traps:
+        - "Assuming magnetic propulsion scales as L^0 or L^1 instead of L^2."
+        - "Forgetting to verify the rank of the dimensional matrix before subtracting k."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Comparing rotating magnetic torque, acoustic, optical, and chemical actuation modalities to overcome the L^2 gradient-pulling penalty." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.99 <= float(RESULTS["pi_group_count"]) <= 2.01, f"pi_count wrong: {RESULTS.get('pi_group_count')}"
+        assert 0.95e6 <= float(RESULTS["cap_to_grav_mult"]) <= 1.05e6, f"cap_to_grav wrong: {RESULTS.get('cap_to_grav_mult')}"
+        assert 0.95e-6 <= float(RESULTS["mag_speed_mult"]) <= 1.05e-6, f"mag_speed wrong: {RESULTS.get('mag_speed_mult')}"
+        assert 0.95e9 <= float(RESULTS["rot_diff_mult"]) <= 1.05e9, f"rot_diff wrong: {RESULTS.get('rot_diff_mult')}"
+
+  - id: "S9_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "singular_perturbation"
+      - "matched_asymptotics"
+      - "boundary_layers"
+    prompt: |
+      Consider the singularly perturbed 1D boundary-value problem (modeling strong advection
+      relative to weak diffusion, with small inverse Péclet parameter eps = 0.010):
+        eps * y''(x) + y'(x) = 0,   for x in [0, 1],   with y(0) = 0,  y(1) = 1.
+
+      1. Explain why a naive regular perturbation expansion y(x) = y_0(x) + eps*y_1(x) + ...
+         fails fundamentally when eps -> 0.
+      2. Derive both the exact analytical solution y(x) and the leading-order matched
+         asymptotic composite solution (identifying the outer solution, the inner stretched
+         variable X = x / eps, and the boundary-layer thickness `bl_thickness`).
+      3. Evaluate the exact solution at x = 0.01 (`y_exact_at_001`), at x = 0.05
+         (`y_exact_at_005`), and compute the exact boundary gradient `wall_slope_at_0` = y'(0).
+      4. Prove mathematically why the boundary layer MUST sit at x = 0 rather than x = 1
+         (sign of the coefficient multiplying y'), and draw the direct mathematical parallel
+         to the fast initial transient layer in enzyme Michaelis-Menten QSSA.
+
+      Populate `RESULTS` with float values for:
+      - `bl_thickness` (dimensionless)
+      - `y_exact_at_001` (dimensionless)
+      - `y_exact_at_005` (dimensionless)
+      - `wall_slope_at_0` (dimensionless)
+    required_output_keys:
+      - { name: "bl_thickness", units: "dimensionless", description: "Boundary-layer thickness scale O(eps)" }
+      - { name: "y_exact_at_001", units: "dimensionless", description: "Exact y(0.01) for eps=0.01" }
+      - { name: "y_exact_at_005", units: "dimensionless", description: "Exact y(0.05) for eps=0.01" }
+      - { name: "wall_slope_at_0", units: "dimensionless", description: "Exact wall gradient y'(0)" }
+    ground_truth:
+      governing_equations:
+        - "Exact: y(x) = (1 - exp(-x/eps)) / (1 - exp(-1/eps)); composite: y_comp(x) = 1 - exp(-x/eps)"
+        - "bl_thickness = eps = 0.010"
+        - "y(0.01) = 1 - e^(-1) ≈ 0.63212; y(0.05) = 1 - e^(-5) ≈ 0.99326"
+        - "y'(0) = 1 / (eps * (1 - e^(-100))) = 100.0"
+      expected_dimensionless_regimes:
+        - "Setting eps = 0 drops the 2nd derivative (order reduction 2 -> 1), forcing an O(eps) boundary layer at x = 0 with steep O(1/eps) gradient."
+      key_physical_conclusions:
+        - "Placing the inner layer at x = 1 with X = (1-x)/eps yields Y'' - Y' = 0 -> exponentially growing exp(+X) mode that cannot match any finite outer constant as X -> infinity. Identically, Michaelis-Menten QSSA drops eps * d[ES]/dt, creating a fast initial boundary layer of duration O(eps) before the outer slow manifold applies."
+      known_traps:
+        - "Attempting to drop eps*y''(x) globally or guessing the boundary layer sits at x = 1."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Applying advection-diffusion boundary layers to microfluidic wall mass transfer." }
+        - { target_seat_id: "seat_06", reason: "Connecting inner/outer matching to pre-steady-state burst vs. QSSA enzyme kinetics." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.0095 <= float(RESULTS["bl_thickness"]) <= 0.0105, f"bl_thickness wrong: {RESULTS.get('bl_thickness')}"
+        assert 0.618 <= float(RESULTS["y_exact_at_001"]) <= 0.646, f"y_001 wrong: {RESULTS.get('y_exact_at_001')}"
+        assert 0.985 <= float(RESULTS["y_exact_at_005"]) <= 1.000, f"y_005 wrong: {RESULTS.get('y_exact_at_005')}"
+        assert 97.0 <= float(RESULTS["wall_slope_at_0"]) <= 103.0, f"slope wrong: {RESULTS.get('wall_slope_at_0')}"
+
+  - id: "S9_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "parameter_identifiability"
+      - "fisher_information_matrix"
+      - "cramer_rao_bound"
+    prompt: |
+      Part A (Structural Non-Identifiability in Kinetics):
+      Consider a sequential irreversible cascade A --(k_1)--> B --(k_2)--> C with known
+      A(0) = A_0, B(0) = 0, where only an uncalibrated fluorescence readout of intermediate B
+      is observed: y(t) = alpha * B(t) = (alpha * A_0 * k_1 / (k_2 - k_1)) * (e^(-k_1*t) - e^(-k_2*t)).
+      1. Prove algebraically that the parameter vector (alpha, k_1, k_2) is structurally
+         UNIDENTIFIABLE from noiseless y(t) data alone (state the exact symmetry transformation
+         leaving y(t) invariant for all t >= 0, and identify which parameter combinations ARE
+         identifiable).
+
+      Part B (Practical Non-Identifiability & Sloppy Fisher Information Matrix):
+      Now consider estimating two mechanistic parameters (theta_1, theta_2) from a linear
+      model y_i = theta_1 * x_{1i} + theta_2 * x_{2i} + eps_i with N = 100 observations,
+      i.i.d. Gaussian noise sigma = 0.10, and strongly collinear predictors such that
+      X^T X = N * [[1, rho], [rho, 1]] with correlation rho = 0.99.
+      2. Compute the Fisher Information Matrix F = (1 / sigma^2) * X^T X, its maximum and
+         minimum eigenvalues `fim_lambda_max` and `fim_lambda_min`, and its condition number
+         `fim_cond_number` = lambda_max / lambda_min.
+      3. Compute the Cramér-Rao lower bound standard deviation of theta_1 under collinearity
+         (`crlb_std_theta1` = sqrt((F^-1)_{11})) and compare it to an orthogonal design
+         (rho = 0, `crlb_std_orthog`).
+      4. Explain physically why theta_1 + theta_2 is estimated with high precision while
+         theta_1 and theta_2 individually are poorly constrained ("sloppy model"), and state
+         the experimental-design fix.
+
+      Populate `RESULTS` with float values for:
+      - `fim_lambda_max` (dimensionless)
+      - `fim_lambda_min` (dimensionless)
+      - `fim_cond_number` (dimensionless)
+      - `crlb_std_theta1` (parameter units)
+      - `crlb_std_orthog` (parameter units)
+    required_output_keys:
+      - { name: "fim_lambda_max", units: "dimensionless", description: "Largest FIM eigenvalue" }
+      - { name: "fim_lambda_min", units: "dimensionless", description: "Smallest FIM eigenvalue" }
+      - { name: "fim_cond_number", units: "dimensionless", description: "FIM condition number lambda_max/lambda_min" }
+      - { name: "crlb_std_theta1", units: "dimensionless", description: "Collinear CRLB std of theta_1" }
+      - { name: "crlb_std_orthog", units: "dimensionless", description: "Orthogonal (rho=0) CRLB std of theta_1" }
+    ground_truth:
+      governing_equations:
+        - "Structural symmetry: (alpha, k_1, k_2) -> (alpha * k_1 / k_2, k_2, k_1) leaves y(t) identical for all t >= 0!"
+        - "F = 10000 * [[1, 0.99], [0.99, 1]] => lambda_max = 19900, lambda_min = 100, cond = 199"
+        - "(F^-1)_11 = sigma^2 / (N*(1 - rho^2)) = 0.01 / (100 * 0.0199) ≈ 0.005025 => std = 0.07089 (vs. 0.010 orthogonal: 7.09x inflation)"
+      expected_dimensionless_regimes:
+        - "Condition number 199 (VIF = 50.25): individual parameter uncertainty explodes by >7x even with N = 100 clean measurements."
+      key_physical_conclusions:
+        - "No amount of extra data at the same collinear design resolves structural non-identifiability (requires independent calibration of alpha or measuring A(t)/C(t)); breaking practical collinearity requires orthogonal experimental perturbations (D-optimal DoE)."
+      known_traps:
+        - "Forgetting the 1/sigma^2 factor in FIM eigenvalues."
+        - "Assuming the 2-exponential curve uniquely labels which decay rate is k_1 vs. k_2 when alpha is unknown."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Adding an absolute fluorescence standard curve to pin alpha and break structural flip-flop symmetry." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 19500.0 <= float(RESULTS["fim_lambda_max"]) <= 20300.0, f"lambda_max wrong: {RESULTS.get('fim_lambda_max')}"
+        assert 97.0 <= float(RESULTS["fim_lambda_min"]) <= 103.0, f"lambda_min wrong: {RESULTS.get('fim_lambda_min')}"
+        assert 194.0 <= float(RESULTS["fim_cond_number"]) <= 204.0, f"cond wrong: {RESULTS.get('fim_cond_number')}"
+        assert 0.0685 <= float(RESULTS["crlb_std_theta1"]) <= 0.0735, f"crlb_col wrong: {RESULTS.get('crlb_std_theta1')}"
+        assert 0.0095 <= float(RESULTS["crlb_std_orthog"]) <= 0.0105, f"crlb_orth wrong: {RESULTS.get('crlb_std_orthog')}"
+
+  - id: "S9_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "bayesian_inference"
+      - "base_rate_fallacy"
+      - "conjugate_updating"
+    prompt: |
+      Part A (High-Throughput Screening Base-Rate Fallacy):
+      You screen a de novo protein-binder library where true functional hits have prior
+      prevalence P(H_1) = 0.005 (0.5%). Your primary fluorescence screen has sensitivity
+      P(+ | H_1) = 0.95 and false-positive rate P(+ | H_0) = 0.02 (98% specificity).
+      1. Compute the Positive Predictive Value `ppv_single_screen` = P(H_1 | +) after one
+         positive screen.
+      2. Every primary hit is re-tested using an independent orthogonal secondary assay with
+         identical sensitivity (0.95) and false-positive rate (0.02). Compute the posterior
+         probability `ppv_double_screen` = P(H_1 | +, +) after passing both screens.
+
+      Part B (Conjugate Bayesian Estimation of Binding Free Energy):
+      Prior computational modeling places a Gaussian prior on a ligand's binding free energy:
+      Delta G ~ Normal(mu_0 = -10.0 kcal/mol, tau_0 = 2.0 kcal/mol). You then perform n = 4
+      independent ITC measurements (known measurement std sigma = 1.0 kcal/mol) yielding a
+      sample mean x_bar = -12.0 kcal/mol.
+      3. Compute the exact conjugate Normal-Normal posterior mean `post_mean_kcal` (in
+         kcal/mol) and posterior standard deviation `post_std_kcal` (in kcal/mol).
+      4. Explain why jumping directly from a 98%-specific primary screen to expensive cryo-EM
+         wastes >80% of resources, and explain what happens to `ppv_double_screen` if the
+         secondary assay shares the same systematic artifact (e.g., fluorophore aggregation)
+         as the primary assay.
+
+      Populate `RESULTS` with float values for:
+      - `ppv_single_screen` (dimensionless, 0 to 1)
+      - `ppv_double_screen` (dimensionless, 0 to 1)
+      - `post_mean_kcal` (kcal/mol)
+      - `post_std_kcal` (kcal/mol)
+    required_output_keys:
+      - { name: "ppv_single_screen", units: "dimensionless", description: "Posterior PPV after 1 screen" }
+      - { name: "ppv_double_screen", units: "dimensionless", description: "Posterior PPV after 2 independent screens" }
+      - { name: "post_mean_kcal", units: "kcal/mol", description: "Conjugate posterior mean Delta G" }
+      - { name: "post_std_kcal", units: "kcal/mol", description: "Conjugate posterior std Delta G" }
+    ground_truth:
+      governing_equations:
+        - "PPV_1 = (0.005*0.95) / (0.005*0.95 + 0.995*0.02) = 0.00475 / 0.02465 ≈ 0.1927"
+        - "PPV_2 = (0.005*0.95^2) / (0.005*0.95^2 + 0.995*0.02^2) = 0.0045125 / 0.0049105 ≈ 0.9189"
+        - "Precision: Lambda_0 = 1/4 = 0.25, Lambda_lik = 4/1 = 4.0 => Lambda_post = 4.25"
+        - "post_mean = (0.25*(-10) + 4.0*(-12)) / 4.25 ≈ -11.882 kcal/mol; post_std = 1/sqrt(4.25) ≈ 0.4851 kcal/mol"
+      expected_dimensionless_regimes:
+        - "Low prior prevalence (0.5%) overwhelms 98% specificity (80.7% false discovery rate); an independent orthogonal second screen flips PPV to 91.9%."
+      key_physical_conclusions:
+        - "If Screen 2 simply repeats Screen 1 using the same label/mechanism, false positives are correlated (P(+_2 | +_1, H_0) >> 0.02), destroying the Bayesian update; orthogonality (e.g., fluorescence screen -> label-free SPR/ITC) is mandatory."
+      known_traps:
+        - "Confusing P(+ | H_1) = 95% with P(H_1 | +) (the base-rate fallacy)."
+        - "Averaging prior mean and sample mean unweighted (-11.0) or forgetting n = 4 in likelihood precision."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Selecting a truly orthogonal label-free secondary validation assay (ITC/BLI/SPR)." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.186 <= float(RESULTS["ppv_single_screen"]) <= 0.200, f"ppv1 wrong: {RESULTS.get('ppv_single_screen')}"
+        assert 0.905 <= float(RESULTS["ppv_double_screen"]) <= 0.932, f"ppv2 wrong: {RESULTS.get('ppv_double_screen')}"
+        assert -12.05 <= float(RESULTS["post_mean_kcal"]) <= -11.70, f"post_mean wrong: {RESULTS.get('post_mean_kcal')}"
+        assert 0.468 <= float(RESULTS["post_std_kcal"]) <= 0.502, f"post_std wrong: {RESULTS.get('post_std_kcal')}"
+
+  - id: "S9_T05"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "statistical_power"
+      - "sample_size"
+      - "multiple_testing_fwer_fdr"
+    prompt: |
+      Part A (Power Analysis & The n = 3 Wet-Lab Trap):
+      You want to detect a true shift Delta = 2.0 uM in condensate saturation concentration
+      c_sat between wild-type and a point mutant, where batch-to-batch biological standard
+      deviation is sigma = 2.5 uM. Use a two-sided two-sample test at alpha = 0.05
+      (z_0.975 = 1.9600) and target power 1 - beta = 0.80 (z_0.80 = 0.8416).
+      1. Compute Cohen's standardized effect size `cohens_d` = Delta / sigma.
+      2. Compute the required independent sample size per group `n_per_group` using the
+         standard two-sample normal power formula n = 2 * ((z_{1-alpha/2} + z_{1-beta}) / d)^2
+         (or exact two-sample t-test).
+      3. If an experimentalist instead runs only n = 3 independent preps per group, compute
+         the actual statistical power `power_at_n3` (using the normal or exact noncentral-t
+         two-sided power formula) and explain why low-powered studies not only miss real
+         effects but also suffer from severe winner's curse (effect-size exaggeration).
+
+      Part B (Multiple Testing Across a Mutant Library):
+      Suppose you screen m = 100 independent sequence mutants at nominal alpha = 0.05 when
+      in reality ALL 100 are null (zero true shift).
+      4. Compute the Family-Wise Error Rate `fwer_100_nulls` = 1 - (1 - alpha)^m and the
+         Bonferroni-adjusted per-test threshold `alpha_bonf` = alpha / m.
+      5. Contrast Bonferroni (FWER) against Benjamini-Hochberg (FDR) for exploratory mutant
+         screens.
+
+      Populate `RESULTS` with float values for:
+      - `cohens_d` (dimensionless)
+      - `n_per_group` (samples per group)
+      - `power_at_n3` (dimensionless, 0 to 1)
+      - `fwer_100_nulls` (dimensionless, 0 to 1)
+      - `alpha_bonf` (dimensionless)
+    required_output_keys:
+      - { name: "cohens_d", units: "dimensionless", description: "Standardized effect size Delta / sigma" }
+      - { name: "n_per_group", units: "samples", description: "Required sample size per group for 80% power" }
+      - { name: "power_at_n3", units: "dimensionless", description: "Achieved power when n=3 per group" }
+      - { name: "fwer_100_nulls", units: "dimensionless", description: "Probability of >=1 false positive in 100 nulls" }
+      - { name: "alpha_bonf", units: "dimensionless", description: "Bonferroni significance threshold" }
+    ground_truth:
+      governing_equations:
+        - "d = 2.0 / 2.5 = 0.80"
+        - "n_normal = 2 * ((1.9600 + 0.8416)/0.80)^2 ≈ 24.53 (ceil: 25; exact two-sample t-test: 26)"
+        - "At n = 3: normal approx power ≈ 0.165 (exact noncentral-t df=4 power ≈ 0.119)"
+        - "FWER = 1 - 0.95^100 ≈ 0.9941 (99.4% guaranteed false positive!); alpha_bonf = 0.0005"
+      expected_dimensionless_regimes:
+        - "At n = 3, power is only 12-17% even for a 'large' effect size d = 0.80: >83% false-negative rate, and any statistically significant hit massively overestimates Delta."
+      key_physical_conclusions:
+        - "Benjamini-Hochberg controls the expected proportion of false discoveries (FDR) rather than preventing even a single false positive, preserving statistical power in large screens while bounding follow-up waste."
+      known_traps:
+        - "Omitting the factor of 2 in two-sample n = 2*((z_a+z_b)/d)^2 (confusing 1-sample with 2-sample)."
+        - "Treating n = 3 as universally sufficient regardless of effect size d."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Reducing measurement/prep variance sigma via paired controls or automated liquid handling to raise d." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.78 <= float(RESULTS["cohens_d"]) <= 0.82, f"d wrong: {RESULTS.get('cohens_d')}"
+        assert 24.0 <= float(RESULTS["n_per_group"]) <= 27.0, f"n_per_group wrong: {RESULTS.get('n_per_group')}"
+        assert 0.11 <= float(RESULTS["power_at_n3"]) <= 0.18, f"power_n3 wrong: {RESULTS.get('power_at_n3')}"
+        assert 0.988 <= float(RESULTS["fwer_100_nulls"]) <= 0.999, f"fwer wrong: {RESULTS.get('fwer_100_nulls')}"
+        assert 4.8e-4 <= float(RESULTS["alpha_bonf"]) <= 5.2e-4, f"alpha_bonf wrong: {RESULTS.get('alpha_bonf')}"
+
+  - id: "S9_T06"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "design_of_experiments"
+      - "factorial_vs_ofat"
+      - "interaction_effects"
+    prompt: |
+      You are optimizing protein yield Y (in uM) in a cell-free TX-TL buffer across two
+      coded factors: Mg2+ (x_1 = -1 at 6 mM, +1 at 14 mM) and K+ glutamate (x_2 = -1 at
+      50 mM, +1 at 150 mM). A full 2^2 factorial design yields:
+        Y(x_1 = -1, x_2 = -1) = 10.0 uM
+        Y(x_1 = +1, x_2 = -1) = 18.0 uM
+        Y(x_1 = -1, x_2 = +1) = 14.0 uM
+        Y(x_1 = +1, x_2 = +1) =  6.0 uM
+
+      1. Fit the exact orthogonal coded linear + interaction model
+         Y = beta_0 + beta_1*x_1 + beta_2*x_2 + beta_12*x_1*x_2, reporting `beta_0`,
+         `beta_1`, `beta_2`, and `beta_12` (all in uM).
+      2. A researcher instead runs One-Factor-At-a-Time (OFAT) optimization starting at
+         (x_1 = -1, x_2 = +1) (yield 14.0 uM): first toggling x_1 from -1 to +1 (keeps the
+         better x_1), then toggling x_2 from +1 to -1 (keeps the better x_2). Compute the
+         final yield reached by OFAT (`ofat_yield_uM`) vs. the true factorial optimum
+         (`true_opt_yield_uM`).
+      3. Explain why beta_1 = 0 does NOT mean Mg2+ has zero impact on TX-TL yield, and
+         explain why 2^k factorial / response-surface DoE outperforms OFAT in both
+         interaction detection and variance efficiency.
+
+      Populate `RESULTS` with float values for:
+      - `beta_0` (uM)
+      - `beta_1` (uM)
+      - `beta_2` (uM)
+      - `beta_12` (uM)
+      - `ofat_yield_uM` (uM)
+      - `true_opt_yield_uM` (uM)
+    required_output_keys:
+      - { name: "beta_0", units: "uM", description: "Grand mean intercept" }
+      - { name: "beta_1", units: "uM", description: "Coded half-effect of Mg2+" }
+      - { name: "beta_2", units: "uM", description: "Coded half-effect of K+" }
+      - { name: "beta_12", units: "uM", description: "Coded Mg2+ x K+ interaction coefficient" }
+      - { name: "ofat_yield_uM", units: "uM", description: "Yield found by OFAT starting at (-1, +1)" }
+      - { name: "true_opt_yield_uM", units: "uM", description: "True optimum yield across the 2^2 corners" }
+    ground_truth:
+      governing_equations:
+        - "beta_0 = (10+18+14+6)/4 = 12.0; beta_1 = (-10+18-14+6)/4 = 0.0"
+        - "beta_2 = (-10-18+14+6)/4 = -2.0; beta_12 = (10-18-14+6)/4 = -4.0"
+        - "OFAT from (-1,+1)=14: test (+1,+1)=6 (reject -> keep x_1=-1); test (-1,-1)=10 (reject -> keep x_2=+1) => stuck at 14.0 uM vs. true optimum 18.0 uM at (+1,-1)."
+      expected_dimensionless_regimes:
+        - "Strong crossover interaction (|beta_12| = 4 > |beta_2| = 2 > |beta_1| = 0) completely traps OFAT at a suboptimal local ridge."
+      key_physical_conclusions:
+        - "Raising Mg2+ increases yield by +8 uM at low K+ but decreases yield by -8 uM at high K+ (total ionic strength toxicity); averaging produces beta_1 = 0, illustrating why main effects must never be interpreted without checking interactions."
+      known_traps:
+        - "Confusing full factorial effect E_i = 2*beta_i with coded regression coefficient beta_i."
+        - "Concluding beta_1 = 0 means Mg2+ is an unimportant buffer variable."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Adding center points (0, 0) to detect quadratic curvature in Mg2+/K+ ribosome optima." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 11.7 <= float(RESULTS["beta_0"]) <= 12.3, f"beta_0 wrong: {RESULTS.get('beta_0')}"
+        assert -0.1 <= float(RESULTS["beta_1"]) <= 0.1, f"beta_1 wrong: {RESULTS.get('beta_1')}"
+        assert -2.15 <= float(RESULTS["beta_2"]) <= -1.85, f"beta_2 wrong: {RESULTS.get('beta_2')}"
+        assert -4.2 <= float(RESULTS["beta_12"]) <= -3.8, f"beta_12 wrong: {RESULTS.get('beta_12')}"
+        assert 13.7 <= float(RESULTS["ofat_yield_uM"]) <= 14.3, f"ofat wrong: {RESULTS.get('ofat_yield_uM')}"
+        assert 17.7 <= float(RESULTS["true_opt_yield_uM"]) <= 18.3, f"opt wrong: {RESULTS.get('true_opt_yield_uM')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S9_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "global_sensitivity_analysis"
+      - "sobol_indices"
+      - "variance_decomposition"
+    prompt: |
+      Consider a nonlinear dimensionless biomolecular response model:
+        Y(X_1, X_2) = X_1 + 3 * X_1 * X_2
+      where input parameters X_1 and X_2 are independent and identically distributed as
+      Uniform(-1, 1) (so E[X_i] = 0 and Var(X_i) = 1/3).
+
+      1. Compute the exact total output variance `var_Y` = Var(Y).
+      2. Using Hoeffding-Sobol ANOVA variance decomposition, compute the exact first-order
+         (main-effect) Sobol indices `S1_X1` and `S1_X2`, and the exact total-effect Sobol
+         indices `ST_X1` and `ST_X2`.
+      3. Evaluate a local one-at-a-time derivative check dY/dX_2 at the nominal center point
+         (X_1 = 0, X_2 = 0), and explain why BOTH local sensitivity analysis AND first-order
+         Sobol index S1_X2 falsely suggest X_2 can be fixed/pruned, even though X_2 actually
+         drives 75% of total output variance through its interaction with X_1.
+
+      Populate `RESULTS` with float values for:
+      - `var_Y` (dimensionless)
+      - `S1_X1` (dimensionless, 0 to 1)
+      - `S1_X2` (dimensionless, 0 to 1)
+      - `ST_X1` (dimensionless, 0 to 1)
+      - `ST_X2` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "var_Y", units: "dimensionless", description: "Total output variance Var(Y)" }
+      - { name: "S1_X1", units: "dimensionless", description: "First-order Sobol index of X_1" }
+      - { name: "S1_X2", units: "dimensionless", description: "First-order Sobol index of X_2" }
+      - { name: "ST_X1", units: "dimensionless", description: "Total-effect Sobol index of X_1" }
+      - { name: "ST_X2", units: "dimensionless", description: "Total-effect Sobol index of X_2" }
+    ground_truth:
+      governing_equations:
+        - "Var(X_1) = 1/3; Var(3*X_1*X_2) = 9*(1/3)*(1/3) = 1.0 => Var(Y) = 4/3 ≈ 1.3333"
+        - "S1_X1 = (1/3)/(4/3) = 0.25; S1_X2 = 0.00; S12 = 1.0/(4/3) = 0.75"
+        - "ST_X1 = S1_X1 + S12 = 1.00; ST_X2 = S1_X2 + S12 = 0.75"
+      expected_dimensionless_regimes:
+        - "S1_X1 + S1_X2 = 0.25 << 1 (strongly non-additive model); ST_X1 + ST_X2 = 1.75 > 1 because interaction variance S12 = 0.75 is counted in both total indices."
+      key_physical_conclusions:
+        - "A parameter can only be safely fixed/pruned when its TOTAL-effect index S_Ti ≈ 0, never from local derivatives or S1_i alone."
+      known_traps:
+        - "Thinking total-effect Sobol indices must sum to 1.0."
+        - "Using Var(Uniform(-1,1)) = 1/12 instead of (b-a)^2/12 = 4/12 = 1/3."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Applying global Sobol sensitivity to high-dimensional CRN rate constants." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.30 <= float(RESULTS["var_Y"]) <= 1.37, f"var_Y wrong: {RESULTS.get('var_Y')}"
+        assert 0.24 <= float(RESULTS["S1_X1"]) <= 0.26, f"S1_X1 wrong: {RESULTS.get('S1_X1')}"
+        assert -0.01 <= float(RESULTS["S1_X2"]) <= 0.01, f"S1_X2 wrong: {RESULTS.get('S1_X2')}"
+        assert 0.98 <= float(RESULTS["ST_X1"]) <= 1.02, f"ST_X1 wrong: {RESULTS.get('ST_X1')}"
+        assert 0.73 <= float(RESULTS["ST_X2"]) <= 0.77, f"ST_X2 wrong: {RESULTS.get('ST_X2')}"
+
+  - id: "S9_H02"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "pseudoreplication"
+      - "hierarchical_mixed_effects"
+      - "intraclass_correlation"
+    prompt: |
+      A biophysics group measures condensate viscosity across G = 3 independent biological
+      sample preparations (batches), imaging m = 50 droplets per batch (N_tot = 150 droplets).
+      The true hierarchical variance components are:
+        between-batch variance sigma_batch^2 = 4.0 (Pa*s)^2
+        within-batch droplet variance sigma_within^2 = 1.0 (Pa*s)^2.
+
+      1. Compute the Intraclass Correlation Coefficient
+         `ICC` = sigma_batch^2 / (sigma_batch^2 + sigma_within^2).
+      2. Compute the TRUE standard error of the grand mean Y_bar:
+         `SE_true` = sqrt(sigma_batch^2 / G + sigma_within^2 / (G * m)) (in Pa*s).
+      3. A student pools all N_tot = 150 droplets as if they were independent i.i.d. draws
+         from total marginal variance sigma_tot^2 = sigma_batch^2 + sigma_within^2 = 5.0.
+         Compute the naive pooled standard error `SE_naive` = sqrt(sigma_tot^2 / N_tot), the
+         underestimation ratio `se_underestimate_ratio` = SE_true / SE_naive, and the true
+         effective independent sample size `N_eff_clustered` = sigma_tot^2 / Var_true(Y_bar).
+      4. Explain why imaging 10,000 droplets per batch barely moves SE_true at all, and
+         state the correct experimental allocation and hierarchical reporting standard
+         (SuperPlots / linear mixed-effects models).
+
+      Populate `RESULTS` with float values for:
+      - `ICC` (dimensionless, 0 to 1)
+      - `SE_true` (Pa*s)
+      - `SE_naive` (Pa*s)
+      - `se_underestimate_ratio` (dimensionless)
+      - `N_eff_clustered` (effective independent samples)
+    required_output_keys:
+      - { name: "ICC", units: "dimensionless", description: "Intraclass correlation coefficient" }
+      - { name: "SE_true", units: "Pa*s", description: "True hierarchical SE of the grand mean" }
+      - { name: "SE_naive", units: "Pa*s", description: "Naive pooled i.i.d. SE" }
+      - { name: "se_underestimate_ratio", units: "dimensionless", description: "SE_true / SE_naive" }
+      - { name: "N_eff_clustered", units: "samples", description: "Effective independent sample size" }
+    ground_truth:
+      governing_equations:
+        - "ICC = 4.0 / (4.0 + 1.0) = 0.80"
+        - "Var_true(Y_bar) = 4.0/3 + 1.0/150 = 1.3400 => SE_true ≈ 1.1576 Pa*s"
+        - "SE_naive = sqrt(5.0 / 150) ≈ 0.1826 Pa*s => ratio ≈ 6.340"
+        - "N_eff = 5.0 / 1.3400 ≈ 3.731 (as m -> inf, N_eff saturates at G / ICC = 3.75!)"
+      expected_dimensionless_regimes:
+        - "High ICC = 0.80 means 150 imaged droplets contain only 3.73 effective independent observations; pooling them shrinks SE by 6.34x and generates rampant false-positive p-values."
+      key_physical_conclusions:
+        - "Once m >> sigma_within^2 / sigma_batch^2 (here m >> 0.25), extra technical droplets yield near-zero precision gain; only increasing independent biological preparations G lowers SE_true."
+      known_traps:
+        - "Treating technical microscopy replicates as independent biological sample size N = 150."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Structuring microscopy acquisition budgets around independent reagent preps rather than excessive fields per coverslip." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.78 <= float(RESULTS["ICC"]) <= 0.82, f"ICC wrong: {RESULTS.get('ICC')}"
+        assert 1.12 <= float(RESULTS["SE_true"]) <= 1.20, f"SE_true wrong: {RESULTS.get('SE_true')}"
+        assert 0.175 <= float(RESULTS["SE_naive"]) <= 0.190, f"SE_naive wrong: {RESULTS.get('SE_naive')}"
+        assert 6.15 <= float(RESULTS["se_underestimate_ratio"]) <= 6.55, f"ratio wrong: {RESULTS.get('se_underestimate_ratio')}"
+        assert 3.60 <= float(RESULTS["N_eff_clustered"]) <= 3.88, f"N_eff wrong: {RESULTS.get('N_eff_clustered')}"
+
+  - id: "S9_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "model_selection"
+      - "aicc_bic"
+      - "overfitting_bias_variance"
+    prompt: |
+      You fit three nested mechanistic kinetic models to N = 20 independent experimental
+      data points assuming i.i.d. Gaussian errors:
+      - Model 1: k = 2 mechanistic parameters, Residual Sum of Squares RSS_1 = 10.0
+      - Model 2: k = 4 mechanistic parameters, RSS_2 = 3.5
+      - Model 3: k = 10 mechanistic parameters, RSS_3 = 2.6
+
+      Define total estimated parameters p = k + 1 (including error variance sigma^2, so
+      p_1 = 3, p_2 = 5, p_3 = 11), and use the standard Gaussian maximum-likelihood forms:
+        AIC  = N * ln(RSS / N) + 2 * p
+        AICc = AIC + 2 * p * (p + 1) / (N - p - 1)
+        BIC  = N * ln(RSS / N) + p * ln(N)
+
+      1. Compute `AICc_M1`, `AICc_M2`, and `AICc_M3` for all three models.
+      2. Compute `BIC_M2` and `BIC_M3`.
+      3. Identify the winning model and explain why choosing Model 3 purely because it has
+         the lowest RSS (highest R^2) causes catastrophic out-of-sample prediction error,
+         and why small-sample AICc (mandatory whenever N / p < 40) penalizes Model 3 far
+         more sharply than asymptotic AIC.
+
+      Populate `RESULTS` with float values for:
+      - `AICc_M1` (dimensionless)
+      - `AICc_M2` (dimensionless)
+      - `AICc_M3` (dimensionless)
+      - `BIC_M2` (dimensionless)
+      - `BIC_M3` (dimensionless)
+    required_output_keys:
+      - { name: "AICc_M1", units: "dimensionless", description: "Small-sample AICc for Model 1 (p=3)" }
+      - { name: "AICc_M2", units: "dimensionless", description: "Small-sample AICc for Model 2 (p=5)" }
+      - { name: "AICc_M3", units: "dimensionless", description: "Small-sample AICc for Model 3 (p=11)" }
+      - { name: "BIC_M2", units: "dimensionless", description: "BIC for Model 2 (p=5)" }
+      - { name: "BIC_M3", units: "dimensionless", description: "BIC for Model 3 (p=11)" }
+    ground_truth:
+      governing_equations:
+        - "M1 (p=3): 20*ln(0.5) + 6 + 24/16 = -13.863 + 6 + 1.50 = -6.363"
+        - "M2 (p=5): 20*ln(0.175) + 10 + 60/14 = -34.859 + 10 + 4.286 = -20.574; BIC_2 = -34.859 + 14.979 = -19.881"
+        - "M3 (p=11): 20*ln(0.13) + 22 + 264/8 = -40.804 + 22 + 33.0 = +14.196; BIC_3 = -40.804 + 32.953 = -7.851"
+      expected_dimensionless_regimes:
+        - "Model 2 decisively beats both underfit Model 1 (Delta AICc = 14.2) and severely overfit Model 3 (Delta AICc = 34.8, Akaike weight > 99.9%)."
+      key_physical_conclusions:
+        - "As p approaches N, adding parameters absorbs random noise (driving RSS down monotonically while variance explodes). At N = 20, p = 11, asymptotic AIC under-penalizes complexity by 33 points compared to exact finite-sample AICc."
+      known_traps:
+        - "Using log10 instead of natural log ln inside AIC/BIC."
+        - "Forgetting to include sigma^2 in p = k + 1 or selecting Model 3 by lowest RSS."
+      expected_handoffs:
+        - { target_seat_id: "seat_08", reason: "Pairing AICc/BIC with k-fold or leave-one-out cross-validation for physics-informed ML surrogates." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -6.60 <= float(RESULTS["AICc_M1"]) <= -6.10, f"AICc_M1 wrong: {RESULTS.get('AICc_M1')}"
+        assert -21.0 <= float(RESULTS["AICc_M2"]) <= -20.1, f"AICc_M2 wrong: {RESULTS.get('AICc_M2')}"
+        assert 13.7 <= float(RESULTS["AICc_M3"]) <= 14.7, f"AICc_M3 wrong: {RESULTS.get('AICc_M3')}"
+        assert -20.3 <= float(RESULTS["BIC_M2"]) <= -19.4, f"BIC_M2 wrong: {RESULTS.get('BIC_M2')}"
+        assert -8.15 <= float(RESULTS["BIC_M3"]) <= -7.55, f"BIC_M3 wrong: {RESULTS.get('BIC_M3')}"

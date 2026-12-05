@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C06",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S2_noise_and_information_budget",
+    "bias": "C2_exact_bifurcation_rigor"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+    "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C06_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C06_prompt.md"
+}

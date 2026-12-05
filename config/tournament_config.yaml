@@ -1,0 +1,60 @@
+version: "1.0"
+project_name: "consilience"
+
+# Pilot first with bracket_size: 8 on one seat, then scale to 64
+tournament:
+  bracket_size: 8                    # Valid values: 8 | 16 | 64
+  format: "swiss_elo"                # Valid values: "swiss_elo" | "single_elimination"
+  swiss_rounds: 3                    # Recommended: 3 for N=8, 4 for N=16, 6 for N=64
+  problems_per_match: 3              # Drawn from train split; holdout split never exposed
+  turn_structure:
+    max_rebuttal_rounds: 2           # Initial -> Rebuttal 1 -> Rebuttal 2 / Concession
+    allow_early_concession: true     # Candidate may concede early to earn epistemic credit
+  elo:
+    initial_rating: 1200
+    k_factor: 32
+    bonus_for_validated_flaw_catch: 8
+
+# Anti-bias & verification controls for the Neutral Judge
+judge:
+  position_swap_verification: true   # Re-evaluate close matches (margin < 10%) with A/B swapped
+  sandbox:
+    enabled: true
+    timeout_seconds: 15
+    allowed_packages: ["math", "numpy", "scipy", "sympy", "pint"]
+    network_access: false
+  instant_death_penalties:
+    conservation_law_violation: true
+    fabricated_constant_or_citation: true
+    dimensional_mismatch_uncorrected: true
+    sandbox_code_faking: true
+
+# Playbook distillation & anti-bloat constraints
+distillation:
+  max_playbook_tokens: 10000
+  target_playbook_tokens: 6500
+  prune_every_round: true
+  require_judge_validated_delta: true # Only deltas verified by Judge can enter winner's playbook
+
+# Automated sanity checks between rounds
+sanity_checks:
+  run_after_every_round: true
+  max_position_a_win_rate: 0.65      # Flag Judge bias if Position A wins > 65%
+  max_verbosity_win_correlation: 0.50 # Flag length bias if longer replies win disproportionately
+  min_survivor_embedding_diversity: 0.20
+  halt_on_critical_failure: true
+
+# Execution, checkpointing & cost guardrails
+runtime:
+  rng_seed: 42
+  checkpoint_after_every_match: true
+  checkpoint_path: "state/checkpoint.json"
+  cost_ledger_path: "state/cost_ledger.json"
+  token_limits:
+    max_submission_tokens: 3500
+    max_rebuttal_tokens: 2000
+    max_judge_tokens: 3000
+  budget_caps:
+    max_usd_per_seat_pilot: 15.0
+    max_usd_per_seat_full_64: 120.0
+    hard_stop_on_budget_exceeded: true

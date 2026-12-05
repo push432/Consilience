@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C46",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S4_inverse_design_bounding",
+    "bias": "C2_dimensionless_exactness"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Inverse Parameter-Space Bounding",
+    "bias": "Rigorous Dimensional & Prefactor Discipline"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C46_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C46_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C48",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    2,
+    3,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_hybrid_and_physics_ml",
+    "decomposition": "S4_multiscale_compute_budgeting",
+    "bias": "C4_experimental_observable_bridging"
+  },
+  "labels": {
+    "paradigm": "Physics-Informed ML, Neural Potentials & Differentiable Simulators",
+    "decomposition": "Compute-Budget & Resolution Inverse Design",
+    "bias": "Forward-Model & Experimental Validation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C48_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C48_prompt.md"
+}

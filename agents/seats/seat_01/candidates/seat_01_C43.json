@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C43",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S3_adversarial_bound_testing",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Second-Law & Perpetuum-Mobile Refutation",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C43_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C43_prompt.md"
+}

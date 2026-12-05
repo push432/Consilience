@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C21",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    1,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_asymptotics_perturbation",
+    "decomposition": "S2_identifiability_and_fim_audit",
+    "bias": "C1_exact_asymptotic_discipline"
+  },
+  "labels": {
+    "paradigm": "Asymptotic Analysis & Singular Perturbation Theory",
+    "decomposition": "Parameter Identifiability & Information-Matrix Audit First",
+    "bias": "Exact Exponent, Rank & Boundary-Layer Discipline"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C21_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C21_prompt.md"
+}

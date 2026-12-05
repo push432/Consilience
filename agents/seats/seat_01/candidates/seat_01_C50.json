@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C50",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    3,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_dissipative_information_thermo",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C2_finite_sample_skepticism"
+  },
+  "labels": {
+    "paradigm": "Information Thermodynamics & Bioenergetic Accounting",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Tail-Sampling & Convergence Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C50_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C50_prompt.md"
+}

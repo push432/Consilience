@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C15",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S4_circuit_inverse_synthesis",
+    "bias": "C3_retroactivity_and_context_guard"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Inverse Parameter & Topology Synthesis",
+    "bias": "Anti-Modularity & Context-Coupling Guard"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C15_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C15_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C32",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    1,
+    3,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_dimensionless_scaling_transport",
+    "decomposition": "S4_geometric_inverse_design",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Dimensionless Transport & Boundary-Layer Scaling",
+    "decomposition": "Geometric & Flow-Rate Inverse Sizing",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C32_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C32_prompt.md"
+}

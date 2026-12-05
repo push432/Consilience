@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C42",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    2,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_supramolecular_multivalency",
+    "decomposition": "S3_chemical_trap_adversarial",
+    "bias": "C2_aqueous_buffer_realism"
+  },
+  "labels": {
+    "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+    "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+    "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C42_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C42_prompt.md"
+}

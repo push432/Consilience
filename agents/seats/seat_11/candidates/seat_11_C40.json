@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C40",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    2,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_biophysical_ensemble_assays",
+    "decomposition": "S2_artifact_elimination_control_tree",
+    "bias": "C4_model_to_experiment_feedback"
+  },
+  "labels": {
+    "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+    "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+    "bias": "Quantitative Feedback to Theory & Simulation Seats"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C40_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C40_prompt.md"
+}

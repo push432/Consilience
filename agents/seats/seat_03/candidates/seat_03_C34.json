@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C34",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S1_timescale_lengthscale_hierarchy",
+    "bias": "C2_dimensionless_exactness"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Competing Timescale & Lengthscale Ranking",
+    "bias": "Rigorous Dimensional & Prefactor Discipline"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C34_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C34_prompt.md"
+}

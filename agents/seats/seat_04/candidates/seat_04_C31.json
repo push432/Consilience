@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C31",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    1,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_capillarity_wetting",
+    "decomposition": "S4_passivation_inverse_design",
+    "bias": "C3_microscale_wall_realism"
+  },
+  "labels": {
+    "paradigm": "Capillarity, Wetting & Soft-Interface Mechanics",
+    "decomposition": "Inverse Surface-Engineering Specification",
+    "bias": "Microfluidic & Vesicle Surface-Dominance Realism"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C31_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C31_prompt.md"
+}

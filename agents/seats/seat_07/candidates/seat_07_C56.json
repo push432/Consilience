@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C56",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    3,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_info_proofreading_evolution",
+    "decomposition": "S2_noise_and_information_budget",
+    "bias": "C4_speed_accuracy_energy_pareto"
+  },
+  "labels": {
+    "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+    "decomposition": "Noise-Propagation & Information-Budget Decomposition",
+    "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C56_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C56_prompt.md"
+}

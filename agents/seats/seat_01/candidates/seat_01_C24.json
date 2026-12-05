@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C24",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    1,
+    1,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_thermo",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C4_fuel_and_waste_closure"
+  },
+  "labels": {
+    "paradigm": "Stochastic Thermodynamics & Fluctuation Theorems",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Closed-Compartment Bioenergetic Closure"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C24_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C24_prompt.md"
+}

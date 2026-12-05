@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C51",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    3,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_dissipative_information_thermo",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Information Thermodynamics & Bioenergetic Accounting",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C51_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C51_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C51",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    3,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_molecular_bio_cotranscriptional",
+    "decomposition": "S1_stoichiometric_ledger_first",
+    "bias": "C3_molecular_stoichiometry_precision"
+  },
+  "labels": {
+    "paradigm": "Molecular Biology, Polymerase Kinetics & Nucleic Catalysis",
+    "decomposition": "Strict Stoichiometric & Conservation Ledger First",
+    "bias": "Exact Biochemical Unit & Stoichiometry Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C51_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C51_prompt.md"
+}

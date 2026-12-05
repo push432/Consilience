@@ -1,0 +1,1362 @@
+{
+  "seat_id": "seat_11",
+  "seat_name": "Wet-Lab Execution, Photophysics & Analytical Metrology",
+  "total_generated": 64,
+  "active_bracket_size": 8,
+  "selected_candidate_ids": [
+    "seat_11_C01",
+    "seat_11_C11",
+    "seat_11_C22",
+    "seat_11_C32",
+    "seat_11_C36",
+    "seat_11_C42",
+    "seat_11_C55",
+    "seat_11_C61"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "seat_11_C01",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C01_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C01_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C02",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C02_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C02_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C03",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C03_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C03_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C04",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C04_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C04_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C05",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C05_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C05_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C06",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C06_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C06_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C07",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C07_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C07_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C08",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C08_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C08_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C09",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C09_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C09_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C10",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C10_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C10_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C11",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C11_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C11_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C12",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C12_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C12_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C13",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C13_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C13_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C14",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C14_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C14_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C15",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C15_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C15_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C16",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        0,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_photophysics_microscopy_metrology",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C16_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C16_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C17",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C17_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C17_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C18",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C18_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C18_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C19",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C19_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C19_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C20",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C20_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C20_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C21",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C21_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C21_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C22",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C22_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C22_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C23",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C23_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C23_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C24",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C24_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C24_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C25",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C25_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C25_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C26",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C26_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C26_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C27",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C27_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C27_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C28",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C28_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C28_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C29",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C29_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C29_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C30",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C30_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C30_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C31",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C31_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C31_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C32",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        1,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_condensate_and_viscoelastic_characterization",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C32_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C32_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C33",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C33_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C33_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C34",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C34_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C34_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C35",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C35_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C35_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C36",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C36_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C36_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C37",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C37_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C37_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C38",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C38_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C38_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C39",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C39_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C39_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C40",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C40_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C40_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C41",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C41_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C41_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C42",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C42_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C42_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C43",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C43_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C43_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C44",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C44_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C44_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C45",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C45_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C45_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C46",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C46_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C46_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C47",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C47_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C47_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C48",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        2,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_biophysical_ensemble_assays",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Ensemble Biophysical Assays (DLS, ITC, PAGE, SEC-MALS)",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C48_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C48_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C49",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C49_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C49_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C50",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C50_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C50_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C51",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C51_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C51_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C52",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S1_dynamic_range_and_noise_floor_first",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C52_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C52_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C53",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C53_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C53_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C54",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C54_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C54_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C55",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C55_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C55_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C56",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S2_artifact_elimination_control_tree",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Competing-Mechanism & Artifact-Control Decomposition",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C56_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C56_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C57",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C57_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C57_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C58",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C58_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C58_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C59",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C59_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C59_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C60",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S3_metrology_trap_adversarial",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Wet-Lab & Measurement-Trap First",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C60_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C60_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C61",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C1_orthogonal_validation_discipline"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Mandatory Orthogonal & Label-Free Validation"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C61_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C61_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C62",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C2_exact_metrology_units_and_prefactors"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Exact Metrology Prefactors & Error-Propagation Discipline"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C62_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C62_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C63",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C3_benchtop_sample_realism"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Realistic Benchtop Losses, RNase & Contamination Realism"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C63_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C63_prompt.md"
+    },
+    {
+      "candidate_id": "seat_11_C64",
+      "seat_id": "seat_11",
+      "coord_indices": [
+        3,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_wetlab_execution_controls",
+        "decomposition": "S4_assay_inverse_design",
+        "bias": "C4_model_to_experiment_feedback"
+      },
+      "labels": {
+        "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+        "decomposition": "Inverse Protocol & Instrument-Parameter Design",
+        "bias": "Quantitative Feedback to Theory & Simulation Seats"
+      },
+      "playbook_path": "agents/seats/seat_11/candidates/seat_11_C64_playbook.md",
+      "prompt_path": "agents/seats/seat_11/candidates/seat_11_C64_prompt.md"
+    }
+  ]
+}

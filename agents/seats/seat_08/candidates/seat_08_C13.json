@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C13",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S4_multiscale_compute_budgeting",
+    "bias": "C1_statistical_convergence_rigor"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Compute-Budget & Resolution Inverse Design",
+    "bias": "Autocorrelation & True Error-Bar Rigor"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C13_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C13_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C19",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    1,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_asymptotics_perturbation",
+    "decomposition": "S1_nondimensionalize_first",
+    "bias": "C3_hierarchical_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Asymptotic Analysis & Singular Perturbation Theory",
+    "decomposition": "Strict Nondimensionalization & Pi-Group Reduction First",
+    "bias": "Batch-Variance & Pseudoreplication Realism"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C19_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C19_prompt.md"
+}

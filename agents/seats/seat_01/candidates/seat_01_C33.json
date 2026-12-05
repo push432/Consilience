@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C33",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S1_conservation_and_affinity_audit",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Detailed-Balance & Conservation Audit First",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C33_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C33_prompt.md"
+}

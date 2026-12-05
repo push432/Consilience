@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C39",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S2_first_principles_variational",
+    "bias": "C3_crowded_physiological_realism"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Variational Free-Energy & Balance Derivation",
+    "bias": "Crowded Aqueous & Multicomponent Realism"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C39_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C39_prompt.md"
+}

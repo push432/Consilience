@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C28",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    1,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_condensate_and_viscoelastic_characterization",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C4_model_to_experiment_feedback"
+  },
+  "labels": {
+    "paradigm": "Condensate, Microrheology & Nanomechanical Metrology",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Quantitative Feedback to Theory & Simulation Seats"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C28_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C28_prompt.md"
+}

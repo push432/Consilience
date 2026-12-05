@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C62",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    3,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_protein_and_biomaterial_grammar",
+    "decomposition": "S4_molecular_inverse_tuning",
+    "bias": "C2_aqueous_buffer_realism"
+  },
+  "labels": {
+    "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+    "decomposition": "Molecular-Motif Inverse Tuning",
+    "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C62_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C62_prompt.md"
+}

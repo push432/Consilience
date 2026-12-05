@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C09",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S3_modeling_artifact_adversarial",
+    "bias": "C1_statistical_convergence_rigor"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Cross-Paradigm Artifact & Failure-Mode Audit First",
+    "bias": "Autocorrelation & True Error-Bar Rigor"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C09_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C09_prompt.md"
+}

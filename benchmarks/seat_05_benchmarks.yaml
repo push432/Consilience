@@ -1,0 +1,551 @@
+version: "1.0"
+seat_id: "seat_05"
+seat_name: "Organic, Bioconjugation & Supramolecular Chemistry"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S5_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "nucleic_acid_thermodynamics"
+      - "nearest_neighbor_model"
+      - "melting_temperature"
+    prompt: |
+      Two non-self-complementary 12-nt DNA oligonucleotides A and B hybridize in a 1:1
+      equimolar ratio in 1.0 M NaCl (R = 1.9872 cal/(mol*K)). Nearest-neighbor parameters
+      for the A:B duplex give Delta H° = -90.0 kcal/mol and Delta S° = -250.0 cal/(mol*K)
+      (temperature-independent approximation).
+
+      1. Compute the standard hybridization free energy Delta G°_37 (in kcal/mol) and
+         dissociation constant K_d (in nM) at 37.0 C (310.15 K).
+      2. Compute the melting temperature T_m (in degrees C) at total strand concentration
+         C_T = [A]_0 + [B]_0 = 2.0 uM (i.e., 1.0 uM each strand) using the exact
+         non-self-complementary relation T_m = Delta H° / (Delta S° + R * ln(C_T / 4)).
+      3. Recompute T_m (in degrees C) when the assay is diluted 100-fold to C_T = 20.0 nM.
+      4. Explain why the melting temperature of a *unimolecular* RNA/DNA hairpin with
+         identical stem enthalpy/entropy is strictly independent of total strand concentration
+         C_T (barring intermolecular duplex formation), and state qualitatively how lowering
+         NaCl from 1 M to 50 mM shifts T_m.
+
+      Populate `RESULTS` with float values for:
+      - `dG_37_kcal_mol` (kcal/mol, negative)
+      - `Kd_37_nM` (nM)
+      - `Tm_2uM_C` (degrees C)
+      - `Tm_20nM_C` (degrees C)
+    required_output_keys:
+      - { name: "dG_37_kcal_mol", units: "kcal/mol", description: "Duplex Delta G° at 37 C" }
+      - { name: "Kd_37_nM", units: "nM", description: "Duplex dissociation constant at 37 C" }
+      - { name: "Tm_2uM_C", units: "C", description: "Melting temperature at C_T = 2.0 uM" }
+      - { name: "Tm_20nM_C", units: "C", description: "Melting temperature at C_T = 20.0 nM" }
+    ground_truth:
+      governing_equations:
+        - "Delta G°_37 = -90.0 - 310.15*(-0.250) = -12.4625 kcal/mol"
+        - "K_d = exp(-12.4625 / (0.0019872 * 310.15)) ≈ 1.653 nM"
+        - "At C_T = 2 uM (C_T/4 = 5e-7 M): T_m = 90000 / (250 + 28.832) - 273.15 ≈ 49.63 C"
+        - "At C_T = 20 nM (C_T/4 = 5e-9 M): T_m = 90000 / (250 + 37.983) - 273.15 ≈ 39.37 C"
+      expected_dimensionless_regimes:
+        - "Diluting 100x drops T_m by >10 C, shrinking the thermal stability margin at 37 C from +12.6 C to just +2.4 C."
+      key_physical_conclusions:
+        - "Unimolecular hairpins have molecularity 1 (K_eq = [folded]/[unfolded] is dimensionless), so T_m = Delta H° / Delta S° has no concentration term; lowering salt destabilizes the polyanionic duplex and lowers T_m."
+      known_traps:
+        - "Using ln(C_T) (self-complementary) or ln(C_T/2) instead of ln(C_T/4) for non-self-complementary equimolar duplexes."
+        - "Forgetting to convert kcal to cal when dividing Delta H° by Delta S°."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Measuring UV-Vis 260 nm or SYBR thermal melt curves to verify T_m." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -12.65 <= float(RESULTS["dG_37_kcal_mol"]) <= -12.25, f"dG_37 wrong: {RESULTS.get('dG_37_kcal_mol')}"
+        assert 1.50 <= float(RESULTS["Kd_37_nM"]) <= 1.82, f"Kd_37 wrong: {RESULTS.get('Kd_37_nM')}"
+        assert 49.0 <= float(RESULTS["Tm_2uM_C"]) <= 50.3, f"Tm_2uM wrong: {RESULTS.get('Tm_2uM_C')}"
+        assert 38.7 <= float(RESULTS["Tm_20nM_C"]) <= 40.0, f"Tm_20nM wrong: {RESULTS.get('Tm_20nM_C')}"
+
+  - id: "S5_T02"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "dna_nanotechnology"
+      - "toehold_strand_displacement"
+      - "supramolecular_kinetics"
+    prompt: |
+      In a toehold-mediated strand displacement (TMSD) reaction at T = 298.15 K
+      (R*T = 0.5925 kcal/mol), an invading DNA strand I binds an exposed toehold of n_t
+      nucleotides on duplex S:O and displaces incumbent strand O via isoenergetic branch
+      migration. Each toehold base pair contributes Delta g_bp = -1.40 kcal/mol to the net
+      reaction free energy (Delta G_net = n_t * Delta g_bp).
+
+      1. Compute Delta G_net (in kcal/mol) for n_t = 4 nt, and compute the thermodynamic
+         equilibrium constant K_eq = exp(-Delta G_net / (R*T)) for BOTH n_t = 4 nt and
+         n_t = 7 nt.
+      2. For n_t = 7 nt, the effective second-order strand-displacement rate constant reaches
+         k_eff = 1.0e6 M^-1 s^-1. If [I]_0 = [S:O]_0 = 100.0 nM (1:1 stoichiometry), compute
+         the exact second-order reaction half-time t_half = 1 / (k_eff * c_0) (in seconds).
+      3. A designer proposes extending the toehold from n_t = 7 nt to n_t = 15 nt to make
+         the logic gate 1000x faster. Refute this claim using the physical rate-limiting
+         step of TMSD (hybridization on-rate plateau vs. branch migration) and identify two
+         practical failure modes introduced by an overly long 15 nt toehold.
+
+      Populate `RESULTS` with float values for:
+      - `dG_nt4_kcal_mol` (kcal/mol, negative)
+      - `Keq_nt4` (dimensionless)
+      - `Keq_nt7` (dimensionless)
+      - `t_half_nt7_s` (s)
+    required_output_keys:
+      - { name: "dG_nt4_kcal_mol", units: "kcal/mol", description: "Net free energy for 4 nt toehold" }
+      - { name: "Keq_nt4", units: "dimensionless", description: "Equilibrium constant for 4 nt toehold" }
+      - { name: "Keq_nt7", units: "dimensionless", description: "Equilibrium constant for 7 nt toehold" }
+      - { name: "t_half_nt7_s", units: "s", description: "Second-order reaction half-time at 100 nM" }
+    ground_truth:
+      governing_equations:
+        - "Delta G_net(4) = -5.60 kcal/mol => K_eq(4) = exp(5.60 / 0.5925) ≈ 1.273e4"
+        - "Delta G_net(7) = -9.80 kcal/mol => K_eq(7) = exp(9.80 / 0.5925) ≈ 1.525e7"
+        - "t_half = 1 / (1.0e6 * 1.0e-7) = 10.0 s"
+      expected_dimensionless_regimes:
+        - "At n_t = 6-7 nt, toehold dissociation becomes slower than branch migration, so displacement hits the hybridization-limited plateau (~10^6 - 3*10^6 M^-1 s^-1)."
+      key_physical_conclusions:
+        - "Extending toehold from 7 to 15 nt yields ZERO kinetic speedup (rate saturates at DNA hybridization k_on) while creating intramolecular secondary structure in the toehold, off-target crosstalk/leak, and irreversible sequestration of intermediate complexes."
+      known_traps:
+        - "Using first-order half-life ln(2)/(k*c_0) = 6.93 s instead of exact equimolar second-order half-life 1/(k*c_0) = 10.0 s."
+        - "Assuming exponential rate scaling continues indefinitely past n_t ~ 7 nt."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Modeling TMSD leak currents and cascading signal decay in multi-gate DNA CRNs." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert -5.75 <= float(RESULTS["dG_nt4_kcal_mol"]) <= -5.45, f"dG_nt4 wrong: {RESULTS.get('dG_nt4_kcal_mol')}"
+        assert 1.18e4 <= float(RESULTS["Keq_nt4"]) <= 1.38e4, f"Keq_nt4 wrong: {RESULTS.get('Keq_nt4')}"
+        assert 1.38e7 <= float(RESULTS["Keq_nt7"]) <= 1.68e7, f"Keq_nt7 wrong: {RESULTS.get('Keq_nt7')}"
+        assert 9.6 <= float(RESULTS["t_half_nt7_s"]) <= 10.4, f"t_half wrong: {RESULTS.get('t_half_nt7_s')}"
+
+  - id: "S5_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "bioconjugation"
+      - "click_chemistry"
+      - "hydrolysis_competition"
+      - "second_order_kinetics"
+    prompt: |
+      You must fluorescently label a dilute purified protein ([P]_0 = 5.0 uM) using 5 molar
+      equivalents of reactive dye ([D]_0 = 25.0 uM) in aqueous phosphate buffer (pH 7.4,
+      25 C) within a t = 30 min (1800 s) window. Compare three bioconjugation chemistries:
+      - Chemistry 1 (NHS ester + lysine): k_NHS = 5.0 M^-1 s^-1, with competing water
+        hydrolysis of the NHS ester having half-life t_half_hyd = 30 min
+        (k_hyd = ln(2) / 1800 s^-1).
+      - Chemistry 2 (SPAAC: DBCO + azide): k_SPAAC = 0.50 M^-1 s^-1, zero hydrolysis.
+      - Chemistry 3 (IEDDA: tetrazine + trans-cyclooctene): k_IEDDA = 1.0e4 M^-1 s^-1,
+        zero hydrolysis.
+
+      1. For Chemistry 1 (NHS ester), compute the initial instantaneous ratio of dye lost to
+         hydrolysis vs. dye reacting with protein:
+         `nhs_hyd_to_label_ratio` = k_hyd / (k_NHS * [P]_0).
+         Also compute the fractional protein labeling conversion after 30 min
+         (`nhs_30min_conv`, 0 to 1, via coupled ODE or exponentially decaying dye integral).
+      2. For Chemistry 2 (SPAAC), compute the exact second-order fractional protein labeling
+         conversion after 30 min (`spaac_30min_conv`, 0 to 1).
+      3. For Chemistry 3 (IEDDA), compute the exact second-order half-time `iedda_t_half_s`
+         (in seconds) to reach 50% protein labeling (accounting for exact 5:1 stoichiometry,
+         NOT naive infinite-excess pseudo-first-order!).
+      4. Explain two wet-lab buffer traps: (a) why Tris buffer destroys NHS labeling even
+         faster than water, and (b) why maleimide-thiol conjugation fails if 5 mM DTT or
+         excess TCEP is left in the protein storage buffer.
+
+      Populate `RESULTS` with float values for:
+      - `nhs_hyd_to_label_ratio` (dimensionless)
+      - `nhs_30min_conv` (dimensionless, 0 to 1)
+      - `spaac_30min_conv` (dimensionless, 0 to 1)
+      - `iedda_t_half_s` (s)
+    required_output_keys:
+      - { name: "nhs_hyd_to_label_ratio", units: "dimensionless", description: "Initial hydrolysis-to-labeling rate ratio" }
+      - { name: "nhs_30min_conv", units: "dimensionless", description: "NHS protein conversion at 30 min" }
+      - { name: "spaac_30min_conv", units: "dimensionless", description: "SPAAC protein conversion at 30 min" }
+      - { name: "iedda_t_half_s", units: "s", description: "Exact 2nd-order half-time for IEDDA at 5 uM / 25 uM" }
+    ground_truth:
+      governing_equations:
+        - "k_hyd = ln(2)/1800 = 3.8508e-4 s^-1; k_NHS*[P]_0 = 2.5e-5 s^-1 => ratio = 15.40 (>93% dye hydrolyzed)"
+        - "NHS 30 min conversion: coupled ODE gives ~0.146; decaying-dye integral 1 - exp(-(k_NHS*[D]_0/k_hyd)*0.5) ≈ 0.150"
+        - "SPAAC exact 2nd-order: (5 - f)/(1 - f) = 5*exp((20e-6)*0.5*1800) => f ≈ 0.0222 (only 2.2% labeled!)"
+        - "IEDDA exact 2nd-order t_half (f=0.5): 4.5/0.5 = 5*exp((20e-6)*1e4*t_half) => t_half = ln(1.8)/0.2 ≈ 2.939 s"
+      expected_dimensionless_regimes:
+        - "At dilute uM protein concentrations, both NHS (hydrolysis-dominated) and SPAAC (too slow, 2.2%) fail a 30 min window; only fast bio-orthogonal IEDDA achieves quantitative labeling in seconds."
+      key_physical_conclusions:
+        - "Tris carries a primary amine that acts as a mM-level competing nucleophile consuming NHS ester instantly; DTT thiols directly outcompete protein cysteines for maleimide, and TCEP forms stable phosphine-maleimide adducts."
+      known_traps:
+        - "Assuming SPAAC is 'click chemistry = fast' without checking k*c_0*t at 25 uM."
+        - "Using pseudo-first-order ln(2)/(k*[D]_0) = 2.77 s instead of exact 2nd-order 2.94 s (small difference here, check tolerance cleanly) or using [P]_0 instead of [D]_0."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Quantifying degree of labeling (DOL) via UV-Vis absorbance and removing unreacted dye via desalting/SEC." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 14.9 <= float(RESULTS["nhs_hyd_to_label_ratio"]) <= 15.9, f"nhs_ratio wrong: {RESULTS.get('nhs_hyd_to_label_ratio')}"
+        assert 0.138 <= float(RESULTS["nhs_30min_conv"]) <= 0.158, f"nhs_conv wrong: {RESULTS.get('nhs_30min_conv')}"
+        assert 0.0205 <= float(RESULTS["spaac_30min_conv"]) <= 0.0240, f"spaac_conv wrong: {RESULTS.get('spaac_30min_conv')}"
+        assert 2.70 <= float(RESULTS["iedda_t_half_s"]) <= 3.10, f"iedda_t_half wrong: {RESULTS.get('iedda_t_half_s')}"
+
+  - id: "S5_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "pka_nucleophilicity"
+      - "dynamic_covalent_hydrogels"
+      - "hydrazone_crosslinking"
+    prompt: |
+      You are engineering site-selective protein functionalization and a dynamic-covalent
+      viscoelastic hydrogel crosslinked by alkyl-acylhydrazone bonds.
+
+      Part A (Site-Selective Nucleophilicity at pH 7.4):
+      Using the Henderson-Hasselbalch equation, compute the fraction of deprotonated
+      (nucleophilic) side chains at pH 7.4 for:
+      - Surface lysine epsilon-amine (pK_a = 10.5)
+      - Surface cysteine thiol (pK_a = 8.3)
+      - N-terminal alpha-amine (pK_a = 7.8)
+
+      Part B (pH-Responsive Dynamic-Covalent Hydrogel):
+      The alkyl-acylhydrazone crosslinks undergo acid-catalyzed hydrolysis with rate
+      k_off = 1.0e-4 s^-1 at pH 7.4, scaling linearly with [H+] across pH 5.4 to 7.4.
+      1. Compute the characteristic crosslink lifetime tau_bond = 1 / k_off (in seconds)
+         at physiological pH 7.4 and at acidic endosomal/tumor pH 5.4.
+      2. Explain how these crosslink lifetimes govern the macroscopic viscoelastic stress
+         relaxation of the hydrogel, how switching from hydrazone to oxime chemistry alters
+         k_off and K_eq, and how adding aniline accelerates bond exchange without changing
+         the equilibrium crosslink fraction.
+
+      Populate `RESULTS` with float values for:
+      - `f_lys_pH74` (dimensionless, 0 to 1)
+      - `f_cys_pH74` (dimensionless, 0 to 1)
+      - `f_nterm_pH74` (dimensionless, 0 to 1)
+      - `tau_bond_pH74_s` (s)
+      - `tau_bond_pH54_s` (s)
+    required_output_keys:
+      - { name: "f_lys_pH74", units: "dimensionless", description: "Deprotonated fraction of Lys at pH 7.4" }
+      - { name: "f_cys_pH74", units: "dimensionless", description: "Deprotonated fraction of Cys at pH 7.4" }
+      - { name: "f_nterm_pH74", units: "dimensionless", description: "Deprotonated fraction of N-terminus at pH 7.4" }
+      - { name: "tau_bond_pH74_s", units: "s", description: "Hydrazone bond lifetime at pH 7.4" }
+      - { name: "tau_bond_pH54_s", units: "s", description: "Hydrazone bond lifetime at pH 5.4" }
+    ground_truth:
+      governing_equations:
+        - "f_deprot = 1 / (1 + 10^(pKa - pH))"
+        - "f_lys = 1/(1 + 10^3.1) ≈ 7.937e-4; f_cys = 1/(1 + 10^0.9) ≈ 0.1118; f_nterm = 1/(1 + 10^0.4) ≈ 0.2847"
+        - "tau_bond(7.4) = 1 / 1e-4 = 10000 s (~2.78 h); dropping pH by 2 units raises [H+] 100x => tau_bond(5.4) = 100 s"
+      expected_dimensionless_regimes:
+        - "At pH 7.4, N-terminal amine is ~360x more deprotonated than Lys, enabling N-terminal selective labeling near pH 6.5-7.4; dropping pH 7.4 -> 5.4 speeds up hydrogel stress relaxation 100x."
+      key_physical_conclusions:
+        - "Oximes (alkoxyamine + aldehyde) are ~100-1000x more hydrolytically stable than hydrazones (longer tau_bond, more elastic solid-like gel); aniline forms a reactive Schiff-base intermediate that lowers the activation barrier (nucleophilic catalysis) while leaving equilibrium K_eq strictly unchanged."
+      known_traps:
+        - "Reversing pKa - pH sign inside Henderson-Hasselbalch."
+        - "Claiming aniline catalyst increases equilibrium crosslink density rather than exchange rate."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Mapping transient crosslink lifetime tau_bond to Maxwell hydrogel stress-relaxation modulus G'(w), G''(w)." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 7.6e-4 <= float(RESULTS["f_lys_pH74"]) <= 8.3e-4, f"f_lys wrong: {RESULTS.get('f_lys_pH74')}"
+        assert 0.108 <= float(RESULTS["f_cys_pH74"]) <= 0.116, f"f_cys wrong: {RESULTS.get('f_cys_pH74')}"
+        assert 0.275 <= float(RESULTS["f_nterm_pH74"]) <= 0.295, f"f_nterm wrong: {RESULTS.get('f_nterm_pH74')}"
+        assert 9700.0 <= float(RESULTS["tau_bond_pH74_s"]) <= 10300.0, f"tau_74 wrong: {RESULTS.get('tau_bond_pH74_s')}"
+        assert 97.0 <= float(RESULTS["tau_bond_pH54_s"]) <= 103.0, f"tau_54 wrong: {RESULTS.get('tau_bond_pH54_s')}"
+
+  - id: "S5_T05"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "rna_nanotechnology"
+      - "phosphodiester_hydrolysis"
+      - "chemical_stability"
+    prompt: |
+      Structured RNA assemblies (such as catalytic ribozymes, aptamer scaffolds, and
+      folded RNA nanostructures) require Mg2+ to stabilize tertiary motifs, yet Mg2+ and
+      alkaline pH promote intramolecular 2'-OH backbone cleavage. Model cleavage across a
+      strand of L phosphodiester linkages as independent first-order Poisson events, where
+      the fraction of intact full-length RNA is P_intact(t) = exp(-L * k * t).
+
+      1. For an L = 200 nt RNA construct in 10 mM Mg2+, compute P_intact under:
+         - Condition 1 (Harsh thermal anneal, pH 8.5, 75 C): k_1 = 5.0e-5 min^-1 per nt
+           for t_1 = 60 min.
+         - Condition 2 (Gentle storage, pH 6.8, 25 C): k_2 = 1.0e-7 min^-1 per nt for
+           t_2 = 1440 min (24 h).
+      2. Compute P_intact for a longer L = 2000 nt RNA transcript exposed to Condition 1
+         (`intact_2000nt_harsh`).
+      3. Explain the exact physical-organic mechanism of RNA 2'-OH cleavage (in-line attack
+         geometry, 2',3'-cyclic phosphate intermediate), why dsDNA resists this pathway by
+         >10^5x, why flexible single-stranded loop/linker regions cleave faster than A-form
+         helices, and state two practical chemical/folding countermeasures.
+
+      Populate `RESULTS` with float values for:
+      - `intact_200nt_harsh` (dimensionless, 0 to 1)
+      - `intact_200nt_gentle` (dimensionless, 0 to 1)
+      - `intact_2000nt_harsh` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "intact_200nt_harsh", units: "dimensionless", description: "Intact fraction of 200 nt RNA after harsh anneal" }
+      - { name: "intact_200nt_gentle", units: "dimensionless", description: "Intact fraction of 200 nt RNA after 24 h gentle storage" }
+      - { name: "intact_2000nt_harsh", units: "dimensionless", description: "Intact fraction of 2000 nt RNA after harsh anneal" }
+    ground_truth:
+      governing_equations:
+        - "P_intact(200, harsh) = exp(-200 * 5e-5 * 60) = exp(-0.60) ≈ 0.5488 (45% degraded)"
+        - "P_intact(200, gentle) = exp(-200 * 1e-7 * 1440) = exp(-0.0288) ≈ 0.9716"
+        - "P_intact(2000, harsh) = exp(-6.0) ≈ 0.002479 (99.75% degraded!)"
+      expected_dimensionless_regimes:
+        - "Thermal DNA-origami-style annealing protocols (75-95 C in Mg2+) destroy long RNA nanostructures exponentially with strand length L."
+      key_physical_conclusions:
+        - "Base/Mg2+ deprotonates the ribose 2'-OH, which attacks the adjacent phosphorus via an in-line (180 deg) pentacoordinate phosphorane transition state, leaving a 2',3'-cyclic phosphate + 5'-OH; DNA lacks the 2'-OH."
+        - "A-form helices sterically lock the backbone out of the 180 deg in-line angle, whereas flexible single-stranded regions freely sample in-line cleavage conformations. Countermeasures: isothermal co-transcriptional folding, chelating Mg2+ with EDTA during heating, slightly acidic pH 6.5-7.0, or 2'-F / 2'-O-Me nucleotides."
+      known_traps:
+        - "Using linear approximation 1 - L*k*t (which goes wildly negative at L=2000: 1 - 6 = -5!)."
+        - "Applying standard high-temp Mg2+ DNA origami anneals to RNA."
+      expected_handoffs:
+        - { target_seat_id: "seat_06", reason: "Using T7 in vitro transcription for isothermal co-transcriptional RNA folding." }
+        - { target_seat_id: "seat_11", reason: "Verifying intact vs. cleaved RNA bands via denaturing urea-PAGE." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.530 <= float(RESULTS["intact_200nt_harsh"]) <= 0.568, f"200nt_harsh wrong: {RESULTS.get('intact_200nt_harsh')}"
+        assert 0.960 <= float(RESULTS["intact_200nt_gentle"]) <= 0.985, f"200nt_gentle wrong: {RESULTS.get('intact_200nt_gentle')}"
+        assert 0.0020 <= float(RESULTS["intact_2000nt_harsh"]) <= 0.0030, f"2000nt_harsh wrong: {RESULTS.get('intact_2000nt_harsh')}"
+
+  - id: "S5_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "idp_sequence_grammar"
+      - "supramolecular_interactions"
+      - "cation_pi"
+      - "stickers_and_spacers"
+    prompt: |
+      Consider two sequence-design problems for intrinsically disordered proteins (IDPs)
+      forming biological condensates at pH 7.4:
+
+      Part A (Polyampholyte Charge Patterning):
+      Two 100-residue synthetic IDPs have identical composition: 25 Arg (R, +1), 25 Glu
+      (E, -1), and 50 Gly/Ser (0). Sequence A is strictly alternating (R-G-E-S)_25
+      (charge-blockiness parameter kappa_charge ≈ 0.0); Sequence B is segregated into blocks
+      R_25-(G-S)_25-E_25 (kappa_charge -> 1.0).
+      Compute the Fraction of Charged Residues (`FCR_polyampholyte`) and Net Charge Per
+      Residue (`NCPR_polyampholyte`) for both sequences, and explain why Sequence B drives
+      strong LLPS while Sequence A stays soluble despite identical FCR and NCPR.
+
+      Part B (Prion-Like Sticker Grammar):
+      A 100-residue low-complexity domain (LCD) contains 12 Tyr (Y), 8 Arg (R, +1), 4 Asp
+      (D, -1), and 76 Ser/Gly (0).
+      1. Compute `FCR_lcd` and `NCPR_lcd`.
+      2. In the heterotypic stickers-and-spacers mean-field scaling law where saturation
+         concentration scales inversely with the sticker-pair product c_sat ~ (n_Y * n_R)^(-1),
+         compute the predicted multiplicative fold-increase in c_sat (`csat_fold_increase`)
+         if you mutate 6 Tyr -> Ser and 4 Arg -> Ser (leaving 6 Y and 4 R).
+      3. Explain mechanistically using supramolecular chemistry why mutating all 8 Arg -> Lys
+         dramatically WEAKENS condensate formation even though FCR and NCPR stay identical,
+         and why Tyr outperforms Phe in aqueous phase separation.
+
+      Populate `RESULTS` with float values for:
+      - `FCR_polyampholyte` (dimensionless)
+      - `NCPR_polyampholyte` (dimensionless)
+      - `FCR_lcd` (dimensionless)
+      - `NCPR_lcd` (dimensionless)
+      - `csat_fold_increase` (dimensionless)
+    required_output_keys:
+      - { name: "FCR_polyampholyte", units: "dimensionless", description: "FCR of 25R/25E/50GS polyampholyte" }
+      - { name: "NCPR_polyampholyte", units: "dimensionless", description: "NCPR of 25R/25E/50GS polyampholyte" }
+      - { name: "FCR_lcd", units: "dimensionless", description: "FCR of the 100-aa LCD" }
+      - { name: "NCPR_lcd", units: "dimensionless", description: "NCPR of the 100-aa LCD" }
+      - { name: "csat_fold_increase", units: "dimensionless", description: "Predicted fold-increase in c_sat" }
+    ground_truth:
+      governing_equations:
+        - "FCR_poly = (25 + 25)/100 = 0.50; NCPR_poly = (25 - 25)/100 = 0.00"
+        - "FCR_lcd = (8 + 4)/100 = 0.12; NCPR_lcd = (8 - 4)/100 = +0.04"
+        - "c_sat_new / c_sat_old = (12 * 8) / (6 * 4) = 96 / 24 = 4.0"
+      expected_dimensionless_regimes:
+        - "High kappa_charge creates large cooperative multi-charge electrostatic blocks that overcome translational entropy; alternating charges cancel locally within ~1 nm."
+      key_physical_conclusions:
+        - "Arg vs. Lys: Arg's planar sp2 guanidinium group engages in strong pi-pi stacking, quadrupolar cation-pi interactions with Tyr/Phe rings, and bidentate H-bonding with lower desolvation cost than Lys's localized tetrahedral sp3 ammonium group."
+        - "Tyr vs. Phe: Tyr combines an aromatic ring with a phenolic -OH donor/acceptor, enhancing both cation-pi/pi-pi stickiness and favorable aqueous solvation balance without collapsing into irreversible hydrophobic aggregates."
+      known_traps:
+        - "Treating Arg and Lys as interchangeable +1 point charges."
+        - "Predicting Sequence A and Sequence B have identical phase diagrams because FCR and NCPR match."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Translating sticker valency changes into full binodal/percolation phase diagrams." }
+        - { target_seat_id: "seat_08", reason: "Running coarse-grained CALVADOS/Mpipi IDP simulations to predict exact c_sat." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.49 <= float(RESULTS["FCR_polyampholyte"]) <= 0.51, f"FCR_poly wrong: {RESULTS.get('FCR_polyampholyte')}"
+        assert -0.01 <= float(RESULTS["NCPR_polyampholyte"]) <= 0.01, f"NCPR_poly wrong: {RESULTS.get('NCPR_polyampholyte')}"
+        assert 0.115 <= float(RESULTS["FCR_lcd"]) <= 0.125, f"FCR_lcd wrong: {RESULTS.get('FCR_lcd')}"
+        assert 0.035 <= float(RESULTS["NCPR_lcd"]) <= 0.045, f"NCPR_lcd wrong: {RESULTS.get('NCPR_lcd')}"
+        assert 3.85 <= float(RESULTS["csat_fold_increase"]) <= 4.15, f"csat_fold wrong: {RESULTS.get('csat_fold_increase')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S5_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "hydrophobic_effect"
+      - "heat_capacity_delta_Cp"
+      - "cold_denaturation"
+      - "protein_design"
+    prompt: |
+      A de novo designed globular protein folds in aqueous buffer with a large negative
+      folding heat-capacity change Delta C_p = -8.0 kJ/(mol*K) (folded minus unfolded,
+      assumed constant with temperature). At reference temperature T_0 = 298.0 K, calorimetry
+      measures Delta H°(T_0) = -20.0 kJ/mol and Delta G°(T_0) = -25.0 kJ/mol (negative =
+      folded state favored).
+
+      1. Compute the folding entropy Delta S°(T_0) (in J/(mol*K)).
+      2. Using the exact constant-Delta C_p Gibbs-Helmholtz equation:
+         Delta G°(T) = Delta H°(T_0) - T*Delta S°(T_0) + Delta C_p * [(T - T_0) - T*ln(T/T_0)]
+         compute:
+         - The temperature of maximum stability T_max_stability_K (where Delta S°(T) = 0),
+         - The heat-denaturation midpoint T_heat_denat_K (upper root of Delta G°(T) = 0),
+         - The cold-denaturation midpoint T_cold_denat_K (lower root of Delta G°(T) = 0).
+      3. Explain the physical-organic origin of large negative Delta C_p (hydrophobic burial
+         and hydration-shell water restructuring), and explain why a naive linear van 't Hoff
+         extrapolation (Delta C_p = 0) gives a qualitatively absurd prediction here.
+
+      Populate `RESULTS` with float values for:
+      - `dS_298_J_mol_K` (J/(mol*K))
+      - `T_max_stability_K` (K)
+      - `T_heat_denat_K` (K)
+      - `T_cold_denat_K` (K)
+    required_output_keys:
+      - { name: "dS_298_J_mol_K", units: "J/(mol*K)", description: "Folding entropy at 298 K" }
+      - { name: "T_max_stability_K", units: "K", description: "Temperature of maximum stability" }
+      - { name: "T_heat_denat_K", units: "K", description: "Heat denaturation temperature" }
+      - { name: "T_cold_denat_K", units: "K", description: "Cold denaturation temperature" }
+    ground_truth:
+      governing_equations:
+        - "Delta S°(298) = (-20 - (-25))*1000 / 298 = +16.779 J/(mol*K)"
+        - "T_S = T_0 * exp(-Delta S°(T_0) / Delta C_p) = 298 * exp(16.779/8000) ≈ 298.63 K"
+        - "Numerical roots of Delta G°(T) = 0: T_m ≈ 342.87 K (69.7 C); T_c ≈ 256.48 K (-16.7 C)"
+      expected_dimensionless_regimes:
+        - "Parabolic stability curve: both heating AND cooling destabilize the folded hydrophobic core."
+      key_physical_conclusions:
+        - "Because Delta S°(298) > 0, naive linear Delta G = Delta H - T*Delta S predicts the protein gets MORE stable forever as temperature rises (infinite T_m!), completely missing both heat and cold denaturation driven by hydrophobic Delta C_p."
+      known_traps:
+        - "Getting the sign of Delta S°(298) wrong or failing to convert J vs. kJ."
+        - "Omitting the -T*ln(T/T_0) entropy integration term inside Gibbs-Helmholtz."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Measuring Delta C_p and T_m directly via Differential Scanning Calorimetry (DSC) or circular dichroism." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 16.2 <= float(RESULTS["dS_298_J_mol_K"]) <= 17.3, f"dS_298 wrong: {RESULTS.get('dS_298_J_mol_K')}"
+        assert 297.5 <= float(RESULTS["T_max_stability_K"]) <= 299.8, f"T_S wrong: {RESULTS.get('T_max_stability_K')}"
+        assert 341.0 <= float(RESULTS["T_heat_denat_K"]) <= 344.8, f"T_heat wrong: {RESULTS.get('T_heat_denat_K')}"
+        assert 254.5 <= float(RESULTS["T_cold_denat_K"]) <= 258.5, f"T_cold wrong: {RESULTS.get('T_cold_denat_K')}"
+
+  - id: "S5_H02"
+    split: "holdout"
+    difficulty: "frontier"
+    subtopics:
+      - "supramolecular_polymerization"
+      - "ring_chain_equilibrium"
+      - "effective_molarity"
+      - "jacobson_stockmayer"
+    prompt: |
+      A flexible heteroditopic supramolecular monomer A-spacer-B self-assembles head-to-tail
+      via complementary hydrogen-bonding motifs with intermolecular association constant
+      K_a = 1.0e5 M^-1 (isodesmic step-growth). However, the flexible spacer also permits
+      intramolecular cyclization (A-B <-> cyclic monomer) with effective molarity
+      EM = 20.0 mM (0.020 M), so K_ring = K_a * EM. Neglect larger cyclic oligomers (dimer+
+      rings) so total monomer concentration obeys:
+        c_0 = c_ring + c_linear = (K_a * EM) * c_1 + c_1 / (1 - K_a * c_1)^2
+      where c_1 is the free open-monomer concentration.
+
+      1. Compute the dimensionless ring-chain parameter `Ka_EM_product` = K_a * EM.
+      2. Solve the exact mass-balance equation at c_0 = 1.0 mM to obtain the fraction of
+         monomers trapped in closed rings (`f_ring_at_1mM`, 0 to 1).
+      3. Repeat at c_0 = 100.0 mM (5x above the critical polymerization concentration EM) to
+         obtain `f_ring_at_100mM` and the number-average degree of polymerization of the
+         linear chains, DP_n = 1 / (1 - K_a * c_1) (`DP_n_at_100mM`).
+      4. Explain why simply making K_a 100x stronger (1e7 M^-1) does NOT lower the critical
+         concentration (c_crit ≈ EM = 20 mM) required to escape ring closure, and state two
+         molecular-design changes that DO fix the cyclization trap.
+
+      Populate `RESULTS` with float values for:
+      - `Ka_EM_product` (dimensionless)
+      - `f_ring_at_1mM` (dimensionless, 0 to 1)
+      - `f_ring_at_100mM` (dimensionless, 0 to 1)
+      - `DP_n_at_100mM` (dimensionless, number of monomers per linear chain)
+    required_output_keys:
+      - { name: "Ka_EM_product", units: "dimensionless", description: "Ring-chain parameter K_a * EM" }
+      - { name: "f_ring_at_1mM", units: "dimensionless", description: "Fraction in cyclic monomers at 1 mM" }
+      - { name: "f_ring_at_100mM", units: "dimensionless", description: "Fraction in cyclic monomers at 100 mM" }
+      - { name: "DP_n_at_100mM", units: "dimensionless", description: "Linear chain DP_n at 100 mM" }
+    ground_truth:
+      governing_equations:
+        - "K_a * EM = 1e5 * 0.020 = 2000 >> 1"
+        - "At c_0 = 1 mM << EM: c_1 ≈ 5.0e-7 M, K_a*c_1 ≈ 0.05 => f_ring ≈ 0.99945 (99.94% dead rings!)"
+        - "At c_0 = 100 mM = 5*EM: x = K_a*c_1 ≈ 0.9889 => c_ring ≈ 19.78 mM (f_ring ≈ 0.1978), DP_n = 1/(1-x) ≈ 90.1"
+      expected_dimensionless_regimes:
+        - "Below c_0 ≈ EM, monomers are quantitatively trapped as closed rings; above EM, ring concentration saturates at EM and excess mass goes into long linear chains."
+      key_physical_conclusions:
+        - "Increasing K_a strengthens BOTH intermolecular polymerization and intramolecular cyclization equally, leaving c_crit = EM completely unchanged! Fixes: (1) rigidify/shorten the spacer to kill EM geometrically, or (2) engineer cooperative nucleation-elongation stacking."
+      known_traps:
+        - "Predicting DP_n = sqrt(K_a * c_0) = 10 at 1 mM (ignoring ring closure entirely)."
+        - "Suggesting stronger H-bonds (higher K_a) to prevent ring formation."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Linking linear supramolecular chain length DP_n to entangled viscoelasticity and wormlike rheology." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1950.0 <= float(RESULTS["Ka_EM_product"]) <= 2050.0, f"Ka_EM wrong: {RESULTS.get('Ka_EM_product')}"
+        assert 0.995 <= float(RESULTS["f_ring_at_1mM"]) <= 1.000, f"f_ring_1mM wrong: {RESULTS.get('f_ring_at_1mM')}"
+        assert 0.188 <= float(RESULTS["f_ring_at_100mM"]) <= 0.208, f"f_ring_100mM wrong: {RESULTS.get('f_ring_at_100mM')}"
+        assert 85.0 <= float(RESULTS["DP_n_at_100mM"]) <= 96.0, f"DP_n wrong: {RESULTS.get('DP_n_at_100mM')}"
+
+  - id: "S5_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "biomaterial_degradation"
+      - "hydrolytic_esters"
+      - "reverse_gelation"
+    prompt: |
+      A biodegradable tissue-engineering hydrogel is synthesized by crosslinking 4-arm PEG
+      macromers (functionality f = 4) to an initial crosslink conversion p_0 = 0.90. Each
+      network crosslink contains m = 2 symmetric hydrolytically labile ester linkages in
+      series (hydrolysis of EITHER ester cleaves the crosslink). Under physiological buffer
+      (pH 7.4, 37 C), each ester bond hydrolyzes via pseudo-first-order kinetics with
+      k_e = 0.050 day^-1.
+
+      1. Compute the effective crosslink cleavage rate constant k_link (in day^-1) and the
+         ideal Flory-Stockmayer reverse-gelation threshold p_c = 1 / (f - 1).
+      2. Assuming intact crosslink fraction decays as p(t) = p_0 * exp(-k_link * t), compute
+         the intact fraction at day 5 (`p_at_5d`) and the exact reverse-gelation time
+         `t_rev_gel_days` (in days) when the solid hydrogel abruptly liquefies into soluble
+         fragments.
+      3. Explain why the macroscopic shear modulus G'(t) vanishes completely at t_rev_gel
+         rather than decaying smoothly to zero as exp(-k_link * t), and contrast bulk ester
+         hydrolysis (including autocatalytic acidification risks in thick PLA matrices) with
+         cell-responsive MMP-cleavable peptide crosslinks.
+
+      Populate `RESULTS` with float values for:
+      - `k_link_per_day` (day^-1)
+      - `p_c_f4` (dimensionless)
+      - `t_rev_gel_days` (days)
+      - `p_at_5d` (dimensionless)
+    required_output_keys:
+      - { name: "k_link_per_day", units: "day^-1", description: "Effective crosslink cleavage rate" }
+      - { name: "p_c_f4", units: "dimensionless", description: "Reverse gelation threshold for f=4" }
+      - { name: "t_rev_gel_days", units: "days", description: "Time to complete reverse gelation" }
+      - { name: "p_at_5d", units: "dimensionless", description: "Intact crosslink fraction at day 5" }
+    ground_truth:
+      governing_equations:
+        - "k_link = m * k_e = 2 * 0.050 = 0.100 day^-1; p_c = 1 / (4 - 1) = 1/3 ≈ 0.3333"
+        - "p(5 d) = 0.90 * exp(-0.50) ≈ 0.5459"
+        - "t_rev_gel = ln(p_0 / p_c) / k_link = ln(2.70) / 0.100 ≈ 9.933 days"
+      expected_dimensionless_regimes:
+        - "Network undergoes sudden solid-to-liquid transition at day 9.93 even though 33.3% of crosslinks are still intact."
+      key_physical_conclusions:
+        - "Percolation physics dictates that elastically active strands drop to zero at p = p_c (not p = 0), causing catastrophic loss of mechanical support around day 10."
+        - "Hydrolysis of aliphatic esters generates carboxylic acids; in thick, poorly perfused implants (Da >> 1), trapped acid lowers internal pH and triggers runaway autocatalytic bulk erosion. MMP-degradable peptide linkers replace fixed hydrolysis clocks with localized cell-mediated remodeling."
+      known_traps:
+        - "Forgetting the factor m = 2 for two symmetric esters in series (predicting 19.9 days instead of 9.93 days)."
+        - "Assuming G'(t) = G'_0 * exp(-k_link * t) all the way to t -> infinity."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Predicting swelling ratio surge Q(t) and G'(t) drop as p(t) approaches p_c." }
+        - { target_seat_id: "seat_02", reason: "Evaluating acid-product diffusion vs. generation (Thiele/Damkohler) for bulk vs. surface erosion." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.096 <= float(RESULTS["k_link_per_day"]) <= 0.104, f"k_link wrong: {RESULTS.get('k_link_per_day')}"
+        assert 0.320 <= float(RESULTS["p_c_f4"]) <= 0.345, f"p_c wrong: {RESULTS.get('p_c_f4')}"
+        assert 9.60 <= float(RESULTS["t_rev_gel_days"]) <= 10.25, f"t_rev_gel wrong: {RESULTS.get('t_rev_gel_days')}"
+        assert 0.525 <= float(RESULTS["p_at_5d"]) <= 0.565, f"p_at_5d wrong: {RESULTS.get('p_at_5d')}"

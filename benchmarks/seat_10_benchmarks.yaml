@@ -1,0 +1,549 @@
+version: "1.0"
+seat_id: "seat_10"
+seat_name: "Nanosystems Engineering, Microfluidics & External Actuation"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S10_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "microfluidics"
+      - "hydraulic_resistance"
+      - "pdms_burst_limits"
+    prompt: |
+      A straight rectangular PDMS-glass microfluidic channel has width W = 50.0 um,
+      height H = 20.0 um, and length L = 2.00 cm (0.020 m), carrying aqueous buffer
+      (viscosity eta = 1.00e-3 Pa*s) at volumetric flow rate Q = 10.0 uL/min.
+      Use the standard rectangular Poiseuille hydraulic resistance formula (valid for H < W):
+        R_h = (12 * eta * L) / (W * H^3 * (1 - 0.630 * H / W))
+
+      1. Compute the hydraulic resistance `R_h_Pa_s_m3` (in Pa*s/m^3) and required driving
+         pressure drop `delta_P_orig_kPa` (in kPa).
+      2. To match smaller synthetic compartments, a designer shrinks BOTH W and H
+         isotropically by a factor of 2 (to W = 25 um, H = 10 um) while keeping L = 2.0 cm
+         and total flow rate Q = 10.0 uL/min fixed. Compute the new pressure drop
+         `delta_P_half_kPa` (in kPa).
+      3. Standard plasma-bonded PDMS-glass chips delaminate/burst above ~200-300 kPa.
+         Compute the minimum integer number of identical shrunken channels placed in parallel
+         (`min_parallel_channels`) required to deliver the full 10.0 uL/min while keeping
+         Delta P <= 150.0 kPa.
+      4. Explain why the 2x linear shrink triggered a 16x pressure catastrophe, and flag
+         what additional physical effect (PDMS roof bulging / hydraulic compliance) occurs
+         even below the burst threshold.
+
+      Populate `RESULTS` with float values for:
+      - `R_h_Pa_s_m3` (Pa*s/m^3)
+      - `delta_P_orig_kPa` (kPa)
+      - `delta_P_half_kPa` (kPa)
+      - `min_parallel_channels` (integer count as float)
+    required_output_keys:
+      - { name: "R_h_Pa_s_m3", units: "Pa*s/m^3", description: "Original rectangular hydraulic resistance" }
+      - { name: "delta_P_orig_kPa", units: "kPa", description: "Pressure drop in 50x20 um channel" }
+      - { name: "delta_P_half_kPa", units: "kPa", description: "Pressure drop in 25x10 um channel at same Q" }
+      - { name: "min_parallel_channels", units: "channels", description: "Minimum parallel channels to keep Delta P <= 150 kPa" }
+    ground_truth:
+      governing_equations:
+        - "1 - 0.630*(20/50) = 0.748 => R_h = 2.4e-4 / (5e-5 * 8e-15 * 0.748) ≈ 8.021e14 Pa*s/m^3"
+        - "Q = 10e-9 / 60 = 1.6667e-10 m^3/s => Delta P_orig ≈ 133.69 kPa"
+        - "Isotropic 2x shrink raises R_h by 2^4 = 16x => Delta P_half ≈ 2139.0 kPa (~21.4 bar -> catastrophic burst!)"
+        - "N_min = ceil(2139.0 / 150.0) = 15 parallel channels"
+      expected_dimensionless_regimes:
+        - "R_h ~ L^-4 scaling turns minor geometric miniaturization into an order-of-magnitude pressure barrier exceeding PDMS bonding limits by ~10x."
+      key_physical_conclusions:
+        - "Parallelization (or shortening high-resistance sections / switching to glass-silicon bonding) is mandatory; soft PDMS walls deform elastically under pressure (capacitive compliance), altering channel height and causing long flow-equilibration transients."
+      known_traps:
+        - "Scaling R_h as 1/Area (4x) instead of 1/L^4 (16x)."
+        - "Forgetting to convert uL/min to m^3/s."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Verifying laminar Reynolds number and parabolic velocity profile inside parallel branches." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 7.80e14 <= float(RESULTS["R_h_Pa_s_m3"]) <= 8.25e14, f"R_h wrong: {RESULTS.get('R_h_Pa_s_m3')}"
+        assert 130.0 <= float(RESULTS["delta_P_orig_kPa"]) <= 137.5, f"dP_orig wrong: {RESULTS.get('delta_P_orig_kPa')}"
+        assert 2080.0 <= float(RESULTS["delta_P_half_kPa"]) <= 2200.0, f"dP_half wrong: {RESULTS.get('delta_P_half_kPa')}"
+        assert 14.0 <= float(RESULTS["min_parallel_channels"]) <= 16.0, f"N_par wrong: {RESULTS.get('min_parallel_channels')}"
+
+  - id: "S10_T02"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "droplet_encapsulation"
+      - "poisson_statistics"
+      - "single_cell_isolation"
+    prompt: |
+      You are encapsulating synthetic beads (or single cells) inside monodisperse spherical
+      microfluidic droplets (or GUVs) of diameter d = 40.0 um (radius R = 20.0 um) under
+      uncorrelated random arrival governed by Poisson statistics P(k) = lambda^k * e^(-lambda) / k!.
+
+      1. Compute the single-droplet volume `droplet_vol_pL` (in picoliters, 1 pL = 1000 um^3)
+         and the stock suspension concentration `conc_lambda1_per_mL` (in particles/mL)
+         required to achieve mean occupancy lambda = 1.0 particle/droplet.
+      2. A collaborator sets lambda = 1.0 expecting most occupied droplets to hold exactly
+         1 particle. Compute the fraction of *occupied* droplets that actually contain 2 or
+         more particles (multiplet contamination):
+           `occupied_multiplet_frac_lam1` = P(k >= 2 | k >= 1).
+      3. Solve numerically for the maximum allowable mean occupancy `lambda_max_5pct` that
+         keeps multiplet contamination among occupied droplets at or below 5.0%
+         (P(k >= 2 | k >= 1) <= 0.05).
+      4. Explain the severe empty-droplet throughput penalty incurred at `lambda_max_5pct`
+         (>90% empty waste!) and name two microfluidic hardware strategies that beat the
+         Poisson single-occupancy ceiling.
+
+      Populate `RESULTS` with float values for:
+      - `droplet_vol_pL` (pL)
+      - `conc_lambda1_per_mL` (particles/mL)
+      - `occupied_multiplet_frac_lam1` (dimensionless, 0 to 1)
+      - `lambda_max_5pct` (particles/droplet)
+    required_output_keys:
+      - { name: "droplet_vol_pL", units: "pL", description: "Volume of 40 um diameter droplet" }
+      - { name: "conc_lambda1_per_mL", units: "particles/mL", description: "Stock concentration for lambda=1" }
+      - { name: "occupied_multiplet_frac_lam1", units: "dimensionless", description: "P(k>=2 | k>=1) at lambda=1" }
+      - { name: "lambda_max_5pct", units: "dimensionless", description: "Max lambda for <=5% occupied multiplets" }
+    ground_truth:
+      governing_equations:
+        - "V = (4/3)*pi*(20 um)^3 = 33510.3 um^3 = 33.510 pL"
+        - "c(lambda=1) = 1 / (33.510e-9 mL) ≈ 2.984e7 particles/mL"
+        - "At lambda=1: P(0)=0.3679, P(1)=0.3679, P(>=2)=0.2642 => P(>=2 | >=1) = 0.2642 / 0.6321 ≈ 0.4180 (41.8%!)"
+        - "P(>=2 | >=1) = 1 - lambda/(e^lambda - 1) = 0.05 => lambda_max ≈ 0.1017"
+      expected_dimensionless_regimes:
+        - "Random Poisson loading forces a brutal trade-off: lambda=1 gives 41.8% doublets/multiplets; lambda=0.10 cuts multiplets to 5% but wastes >90% of droplets as empty."
+      key_physical_conclusions:
+        - "Hardware workarounds: (1) inertial microfluidic focusing / Dean-flow ordering (spaces particles evenly before pinch-off, reaching >70-80% single occupancy), or (2) on-chip fluorescence/impedance active droplet sorting (FADS) or close-packed deformable hydrogel beads."
+      known_traps:
+        - "Reporting unconditional P(k >= 2) = 0.264 instead of conditional P(k >= 2 | k >= 1) = 0.418."
+        - "Confusing diameter 40 um with radius 40 um (8x volume error)."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Preventing cell/bead settling and aggregation in syringes prior to encapsulation." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 32.8 <= float(RESULTS["droplet_vol_pL"]) <= 34.2, f"vol wrong: {RESULTS.get('droplet_vol_pL')}"
+        assert 2.90e7 <= float(RESULTS["conc_lambda1_per_mL"]) <= 3.07e7, f"conc wrong: {RESULTS.get('conc_lambda1_per_mL')}"
+        assert 0.405 <= float(RESULTS["occupied_multiplet_frac_lam1"]) <= 0.431, f"multiplet wrong: {RESULTS.get('occupied_multiplet_frac_lam1')}"
+        assert 0.098 <= float(RESULTS["lambda_max_5pct"]) <= 0.106, f"lambda_max wrong: {RESULTS.get('lambda_max_5pct')}"
+
+  - id: "S10_T03"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "two_photon_polymerization"
+      - "nanofabrication_resolution"
+      - "throughput_scaling"
+    prompt: |
+      You are fabricating 3D biomaterial microscaffolds using Two-Photon Polymerization (2PP)
+      direct laser writing with a femtosecond laser at wavelength lambda = 780.0 nm focused
+      through an oil-immersion objective (NA = 1.40) into a photoresist of refractive index
+      n = 1.52.
+
+      1. Using the standard squared-PSF two-photon diffraction resolution scalings:
+           d_xy_2P = lambda / (2 * sqrt(2) * NA)
+           d_z_2P  = sqrt(2) * lambda * n / NA^2
+         compute `d_xy_2P_nm` (in nm), `d_z_2P_nm` (in nm), and the elongated ellipsoidal
+         `voxel_aspect_ratio` = d_z_2P / d_xy_2P.
+      2. Because two-photon absorption scales quadratically with intensity (D(r) ~ I(r)^2),
+         a radial Gaussian focal profile I(r) = I_0 * exp(-2 * r^2 / w_0^2) with beam waist
+         w_0 = 250.0 nm polymerizes wherever D(r) >= D_th, yielding thresholded voxel width
+         d_vox = w_0 * sqrt(2 * ln(P / P_th)). Compute the sub-diffraction voxel diameter
+         `d_vox_near_thresh_nm` (in nm) when operating just above threshold at P / P_th = 1.10.
+      3. Now compute the total direct-writing print time `print_time_1mm3_hr` (in hours) to
+         solid-fill a macroscopic V = 1.00 mm^3 (1.0e-9 m^3) scaffold using fine hatching
+         spacing h_x = 100 nm, vertical slicing h_z = 300 nm, and stage/galvo scan speed
+         v_scan = 100 mm/s (0.10 m/s), neglecting turnaround delays.
+      4. Compare this serial multiphoton writing trade-off objectively against alternative
+         fabrication methods: explain when mask-based photolithography / soft lithography,
+         DLP/extrusion 3D bioprinting, or bottom-up self-assembly should replace serial
+         direct laser writing (and name two optical strategies such as shell-and-scaffold or
+         multi-focus arrays when 3D sub-micron geometry genuinely requires multiphoton writing).
+
+      Populate `RESULTS` with float values for:
+      - `d_xy_2P_nm` (nm)
+      - `d_z_2P_nm` (nm)
+      - `voxel_aspect_ratio` (dimensionless)
+      - `d_vox_near_thresh_nm` (nm)
+      - `print_time_1mm3_hr` (hours)
+    required_output_keys:
+      - { name: "d_xy_2P_nm", units: "nm", description: "Two-photon lateral diffraction width" }
+      - { name: "d_z_2P_nm", units: "nm", description: "Two-photon axial diffraction length" }
+      - { name: "voxel_aspect_ratio", units: "dimensionless", description: "d_z_2P / d_xy_2P" }
+      - { name: "d_vox_near_thresh_nm", units: "nm", description: "Thresholded voxel diameter at P/P_th=1.10" }
+      - { name: "print_time_1mm3_hr", units: "hours", description: "Print time for 1 mm^3 solid fill" }
+    ground_truth:
+      governing_equations:
+        - "d_xy_2P = 780 / (2*sqrt(2)*1.40) ≈ 196.98 nm; d_z_2P = sqrt(2)*780*1.52 / 1.96 ≈ 855.45 nm"
+        - "AR = 4*n / NA = 4*1.52 / 1.40 ≈ 4.343 (tall vertical cigar-shaped voxel)"
+        - "d_vox = 250 * sqrt(2*ln(1.10)) ≈ 109.15 nm (sub-diffraction!)"
+        - "L_scan = 1e-9 / (1e-7 * 3e-7) = 33333.3 m => t = 333333.3 s ≈ 92.59 hours"
+      expected_dimensionless_regimes:
+        - "Nonlinear I^2 thresholding breaks the diffraction limit (~109 nm), but serial voxel writing scales as (L/h)^3 -> ~93 hours per cubic millimeter."
+      key_physical_conclusions:
+        - "Near threshold, d(d_vox)/dP diverges as 1/sqrt(ln(P/P_th)), so tiny power fluctuations cause huge width jitter or structural collapse; shell-and-scaffold (polymerizing only outer skin + UV flood cure) or multifocal beams cut print times by 10-100x."
+      known_traps:
+        - "Treating 2PP voxels as isotropic spheres (AR = 1) instead of >4:1 axial ellipsoids."
+        - "Missing the sqrt(2) factor inside d_vox = w_0 * sqrt(2*ln(P/P_th))."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Preventing elastocapillary collapse of 100 nm 2PP beams during solvent development/drying." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 191.0 <= float(RESULTS["d_xy_2P_nm"]) <= 203.0, f"d_xy wrong: {RESULTS.get('d_xy_2P_nm')}"
+        assert 830.0 <= float(RESULTS["d_z_2P_nm"]) <= 880.0, f"d_z wrong: {RESULTS.get('d_z_2P_nm')}"
+        assert 4.22 <= float(RESULTS["voxel_aspect_ratio"]) <= 4.46, f"AR wrong: {RESULTS.get('voxel_aspect_ratio')}"
+        assert 105.0 <= float(RESULTS["d_vox_near_thresh_nm"]) <= 113.0, f"d_vox wrong: {RESULTS.get('d_vox_near_thresh_nm')}"
+        assert 90.0 <= float(RESULTS["print_time_1mm3_hr"]) <= 95.2, f"time wrong: {RESULTS.get('print_time_1mm3_hr')}"
+
+  - id: "S10_T04"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "plasmonic_photothermal"
+      - "collective_heating"
+      - "thermal_damage_ceiling"
+    prompt: |
+      You are designing plasmonic photothermal actuation inside a biological condensate or
+      synthetic cell at T_0 = 37.0 C using spherical gold nanoparticles (radius a = 25.0 nm,
+      absorption cross-section sigma_abs = 5.0e-15 m^2) illuminated by a continuous-wave (CW)
+      laser at intensity I = 1.0e8 W/m^2 (10 kW/cm^2) in aqueous buffer (thermal conductivity
+      k_w = 0.60 W/(m*K), thermal diffusivity alpha_w = 1.43e-7 m^2/s).
+
+      1. Compute the absorbed optical power per nanoparticle `P_abs_uW` (in uW) and the
+         steady-state surface temperature rise of a SINGLE isolated nanoparticle in bulk
+         water, `dT_single_K` = P_abs / (4 * pi * k_w * a) (in K).
+      2. Seeing that a single nanoparticle heats up by less than 3 K, a collaborator loads
+         N = 1000 identical nanoparticles uniformly into a spherical compartment of radius
+         R_col = 5.0 um under the exact same CW beam I. Approximating the ensemble as a
+         uniform spherical heat source of total power P_tot = N * P_abs in an infinite
+         aqueous medium, compute the steady-state COLLECTIVE temperature rise at the sphere
+         center, `dT_col_center_K` = 3 * P_tot / (8 * pi * k_w * R_col) (in K).
+      3. Compute the characteristic thermal relaxation time of a single nanoparticle in
+         water, `tau_th_np_ns` = a^2 / alpha_w (in nanoseconds).
+      4. Diagnose why CW illumination cooks the compartment to ~57 C (denaturing enzymes)
+         even though each isolated particle only rose 2.65 K, and explain how switching to
+         short nanosecond/picosecond pulses with low duty cycle restores localized nanoscale
+         heating without bulk thermal damage.
+
+      Populate `RESULTS` with float values for:
+      - `P_abs_uW` (uW)
+      - `dT_single_K` (K)
+      - `dT_col_center_K` (K)
+      - `tau_th_np_ns` (ns)
+    required_output_keys:
+      - { name: "P_abs_uW", units: "uW", description: "Absorbed optical power per nanoparticle" }
+      - { name: "dT_single_K", units: "K", description: "Steady-state Delta T of a single isolated NP" }
+      - { name: "dT_col_center_K", units: "K", description: "Collective steady-state Delta T at sphere center" }
+      - { name: "tau_th_np_ns", units: "ns", description: "Single-nanoparticle thermal diffusion time" }
+    ground_truth:
+      governing_equations:
+        - "P_abs = 5e-15 * 1e8 = 5.0e-7 W = 0.50 uW"
+        - "dT_single = 5e-7 / (4*pi*0.60*25e-9) ≈ 2.653 K (T ≈ 39.7 C)"
+        - "P_tot = 5.0e-4 W => dT_col_center = 3*5e-4 / (8*pi*0.60*5e-6) ≈ 19.894 K (T ≈ 56.9 C -> thermal denaturation!)"
+        - "tau_th_np = (25e-9)^2 / 1.43e-7 ≈ 4.371 ns"
+      expected_dimensionless_regimes:
+        - "Collective-to-single heating ratio ~ N*a/R_col = 1000 * 0.025 / 5 = 5.0 (7.5x at center): long-range 1/r thermal fields superpose additively under CW irradiation."
+      key_physical_conclusions:
+        - "Under CW illumination, steady-state thermal fields extend far beyond each nanoparticle (1/r decay), causing collective overheating. Pulsed illumination with pulse width ~ tau_th_np (~ns) and long off-times confines heat locally around each particle while letting bulk heat dissipate."
+      known_traps:
+        - "Assuming particles spaced ~1 um apart (~40 radii) are thermally independent under CW illumination."
+        - "Using surface formula (1/(4*pi)) instead of center formula (3/(8*pi)) for a uniformly heated sphere."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Measuring local vs. bulk temperature using ratiometric fluorescent nanothermometers." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.48 <= float(RESULTS["P_abs_uW"]) <= 0.52, f"P_abs wrong: {RESULTS.get('P_abs_uW')}"
+        assert 2.55 <= float(RESULTS["dT_single_K"]) <= 2.75, f"dT_single wrong: {RESULTS.get('dT_single_K')}"
+        assert 19.3 <= float(RESULTS["dT_col_center_K"]) <= 20.5, f"dT_col wrong: {RESULTS.get('dT_col_center_K')}"
+        assert 4.20 <= float(RESULTS["tau_th_np_ns"]) <= 4.55, f"tau_th wrong: {RESULTS.get('tau_th_np_ns')}"
+
+  - id: "S10_T05"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "magnetic_actuation"
+      - "helical_microswimmers"
+      - "step_out_frequency"
+    prompt: |
+      A magnetically actuated helical microswimmer carries a permanent magnetic dipole moment
+      m = 5.0e-16 A*m^2 perpendicular to its helical axis and is driven by a uniform rotating
+      magnetic field B = 5.0 mT (5.0e-3 T) in water (eta_w = 1.0e-3 Pa*s, T = 298 K,
+      k_B T = 4.114e-21 J). Its axial rotational drag coefficient in water is
+      gamma_r = 2.0e-19 N*m*s/rad, and its synchronous forward swimming speed is
+      v = c_prop * f with coupling constant c_prop = 0.80 um/rev.
+
+      1. Compute the maximum magnetic torque `tau_max_pN_um` = m * B (in pN*um, note
+         1 pN*um = 1e-18 N*m) and the magnetic-to-thermal energy ratio
+         `mag_to_thermal_ratio` = m * B / (k_B T) (confirming alignment beats Brownian tumbling).
+      2. Compute the critical step-out frequency in water `f_stepout_water_Hz` = m*B / (2*pi*gamma_r)
+         (in Hz) and maximum synchronous swimming speed `v_max_water_um_s` (in um/s).
+      3. The microswimmer then enters a viscoelastic mucin gel with 5x higher effective
+         viscosity (gamma_r_gel = 5 * gamma_r). Trying to power through, an operator cranks
+         the rotating field frequency up to f = 4.00 Hz (holding B = 5.0 mT fixed). Using the
+         exact asynchronous Adler-equation average rotation rate above step-out:
+           <f> = f - sqrt(f^2 - f_so_gel^2)
+         compute the actual time-averaged rotation rate `f_avg_gel_at_4Hz` (in Hz).
+      4. Explain why raising frequency above step-out causes a catastrophic ~80x stall,
+         state two valid magnetic control adjustments to restore speed inside the gel, and
+         briefly compare magnetic torque actuation against acoustic or optical actuation
+         for navigating opaque viscoelastic biomaterials.
+
+      Populate `RESULTS` with float values for:
+      - `tau_max_pN_um` (pN*um)
+      - `mag_to_thermal_ratio` (dimensionless)
+      - `f_stepout_water_Hz` (Hz)
+      - `v_max_water_um_s` (um/s)
+      - `f_avg_gel_at_4Hz` (Hz)
+    required_output_keys:
+      - { name: "tau_max_pN_um", units: "pN*um", description: "Maximum magnetic torque m*B" }
+      - { name: "mag_to_thermal_ratio", units: "dimensionless", description: "Magnetic alignment energy / k_B T" }
+      - { name: "f_stepout_water_Hz", units: "Hz", description: "Step-out rotation frequency in water" }
+      - { name: "v_max_water_um_s", units: "um/s", description: "Max synchronous speed in water" }
+      - { name: "f_avg_gel_at_4Hz", units: "Hz", description: "Average asynchronous rotation rate at 4 Hz in 5x gel" }
+    ground_truth:
+      governing_equations:
+        - "tau_max = 5e-16 * 5e-3 = 2.50e-18 N*m = 2.50 pN*um; mB / (k_B T) ≈ 607.7 >> 1"
+        - "omega_so = 2.5e-18 / 2.0e-19 = 12.5 rad/s => f_so = 12.5 / (2*pi) ≈ 1.9894 Hz"
+        - "v_max = 0.80 * 1.9894 ≈ 1.5915 um/s"
+        - "In 5x gel: f_so_gel = 0.3979 Hz => at f = 4.0 Hz: <f> = 4 - sqrt(16 - 0.1583) ≈ 0.01984 Hz (v ≈ 0.016 um/s!)"
+      expected_dimensionless_regimes:
+        - "f / f_so_gel ≈ 10 >> 1: asynchronous slip regime where <f> decays as f_so^2 / (2*f), stalling propulsion completely."
+      key_physical_conclusions:
+        - "Magnetic torque is bounded at m*B; once viscous drag exceeds m*B, the field laps the swimmer repeatedly. Fix: drop frequency back to <= 0.35 Hz (giving 0.28 um/s immediately) or boost magnetic field B 5x (raising f_so_gel back to ~2 Hz)."
+      known_traps:
+        - "Forgetting 2*pi when converting omega_so (rad/s) to f_so (Hz)."
+        - "Assuming speed plateaus at v_max above step-out instead of crashing toward zero."
+      expected_handoffs:
+        - { target_seat_id: "seat_03", reason: "Accounting for non-Newtonian shear-thinning and mesh steric hindrance in mucin/hydrogels." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.42 <= float(RESULTS["tau_max_pN_um"]) <= 2.58, f"tau_max wrong: {RESULTS.get('tau_max_pN_um')}"
+        assert 590.0 <= float(RESULTS["mag_to_thermal_ratio"]) <= 625.0, f"mB/kBT wrong: {RESULTS.get('mag_to_thermal_ratio')}"
+        assert 1.93 <= float(RESULTS["f_stepout_water_Hz"]) <= 2.05, f"f_so wrong: {RESULTS.get('f_stepout_water_Hz')}"
+        assert 1.54 <= float(RESULTS["v_max_water_um_s"]) <= 1.64, f"v_max wrong: {RESULTS.get('v_max_water_um_s')}"
+        assert 0.0190 <= float(RESULTS["f_avg_gel_at_4Hz"]) <= 0.0207, f"f_avg wrong: {RESULTS.get('f_avg_gel_at_4Hz')}"
+
+  - id: "S10_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "acoustic_actuation"
+      - "acoustophoresis"
+      - "gorkov_radiation_vs_streaming"
+    prompt: |
+      A silicon-glass acoustophoretic microchannel of width W = 375.0 um operates at its
+      fundamental half-wavelength standing-wave resonance (W = lambda / 2) in water
+      (speed of sound c_0 = 1500.0 m/s, density rho_0 = 1000.0 kg/m^3, viscosity
+      eta = 1.00e-3 Pa*s) with acoustic energy density E_ac = 20.0 J/m^3.
+      For spherical particles of radius a and acoustic contrast factor Phi = 0.165, the
+      peak 1D Gor'kov acoustic radiation force is F_rad_max = 4 * pi * Phi * k * a^3 * E_ac
+      (where wavenumber k = pi / W).
+
+      1. Compute the resonant excitation frequency `freq_MHz` (in MHz).
+      2. For a synthetic cell / bead of radius a = 5.0 um, compute `F_rad_max_pN` (in pN)
+         and its peak Stokes transverse focusing velocity `v_rad_5um_um_s` (in um/s).
+      3. Now compute the peak acoustic focusing velocity `v_rad_100nm_um_s` (in um/s) for a
+         sub-micron liposome/exosome of radius a_exo = 100.0 nm (0.10 um, same Phi and E_ac).
+      4. Boundary-driven Rayleigh acoustic streaming rolls inside this channel have typical
+         speed v_stream = 10.0 um/s (proportional to E_ac). Compute the critical crossover
+         particle radius `a_crit_um` (in um) where v_rad(a_crit) = v_stream, and explain why
+         simply turning up transducer power (higher E_ac) CANNOT focus 100 nm liposomes
+         (and what physical levers DO lower a_crit).
+
+      Populate `RESULTS` with float values for:
+      - `freq_MHz` (MHz)
+      - `F_rad_max_pN` (pN)
+      - `v_rad_5um_um_s` (um/s)
+      - `v_rad_100nm_um_s` (um/s)
+      - `a_crit_um` (um)
+    required_output_keys:
+      - { name: "freq_MHz", units: "MHz", description: "Half-wavelength resonance frequency" }
+      - { name: "F_rad_max_pN", units: "pN", description: "Peak Gor'kov radiation force on 5 um sphere" }
+      - { name: "v_rad_5um_um_s", units: "um/s", description: "Peak focusing speed of 5 um sphere" }
+      - { name: "v_rad_100nm_um_s", units: "um/s", description: "Peak focusing speed of 100 nm liposome" }
+      - { name: "a_crit_um", units: "um", description: "Critical radius where v_rad equals v_stream" }
+    ground_truth:
+      governing_equations:
+        - "f_0 = c_0 / (2*W) = 1500 / 750e-6 = 2.00 MHz; k = pi / 375e-6 = 8377.6 m^-1"
+        - "F_rad_max(5 um) = 4*pi*0.165*8377.6*(5e-6)^3*20 ≈ 43.43 pN"
+        - "v_rad(5 um) = 43.43e-12 / (6*pi*1e-3*5e-6) ≈ 460.8 um/s"
+        - "v_rad ~ a^2 => v_rad(100 nm) = 460.8 / 50^2 ≈ 0.1843 um/s (<< 10 um/s streaming!)"
+        - "a_crit = 5.0 * sqrt(10.0 / 460.78) ≈ 0.737 um"
+      expected_dimensionless_regimes:
+        - "Below a_crit ≈ 0.74 um, acoustic streaming vortices overpower Gor'kov radiation forces and scramble nanoparticles."
+      key_physical_conclusions:
+        - "Because both Gor'kov radiation velocity and Rayleigh streaming velocity scale linearly with E_ac, increasing acoustic power cancels out of a_crit completely! Focusing sub-micron vesicles requires higher frequency (SAW at 20-100 MHz since v_rad ~ f => a_crit ~ f^(-1/2)), acoustic seed-particle trapping, or acoustic impedance matching to suppress streaming."
+      known_traps:
+        - "Assuming higher transducer voltage solves sub-micron acoustic focusing."
+        - "Scaling v_rad as a^3 instead of a^2 (forgetting Stokes drag scales as a)."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Modeling boundary-layer Schlichting/Rayleigh acoustic streaming rolls inside microchannels." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.95 <= float(RESULTS["freq_MHz"]) <= 2.05, f"freq wrong: {RESULTS.get('freq_MHz')}"
+        assert 42.0 <= float(RESULTS["F_rad_max_pN"]) <= 44.8, f"F_rad wrong: {RESULTS.get('F_rad_max_pN')}"
+        assert 448.0 <= float(RESULTS["v_rad_5um_um_s"]) <= 474.0, f"v_5um wrong: {RESULTS.get('v_rad_5um_um_s')}"
+        assert 0.178 <= float(RESULTS["v_rad_100nm_um_s"]) <= 0.191, f"v_100nm wrong: {RESULTS.get('v_rad_100nm_um_s')}"
+        assert 0.715 <= float(RESULTS["a_crit_um"]) <= 0.760, f"a_crit wrong: {RESULTS.get('a_crit_um')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S10_H01"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "optical_tweezers"
+      - "equipartition_calibration"
+      - "corner_frequency"
+    prompt: |
+      A spherical silica bead of radius a = 0.50 um is held in a 1D harmonic optical trap
+      with stiffness kappa = 50.0 pN/um (5.0e-5 N/m) in water (eta = 1.00e-3 Pa*s,
+      T = 298 K, k_B T = 4.114e-21 J).
+
+      1. Using the equipartition theorem, compute the RMS thermal position fluctuation
+         `x_rms_nm` = sqrt(k_B T / kappa) (in nm).
+      2. Compute the Lorentzian power-spectral-density corner frequency
+         `f_corner_Hz` = kappa / (2 * pi * gamma) (in Hz), where gamma = 6 * pi * eta * a.
+      3. If the linear escape force of the trap is F_esc = 15.0 pN, compute the maximum
+         background fluid speed `v_escape_mm_s` (in mm/s) before Stokes drag rips the bead
+         out of the trap.
+      4. Explain why calibrating this trap using a 50 Hz standard CMOS camera (exposure
+         20 ms >> 1 / (2*pi*f_corner)) suffers severe motion-blur bias that makes kappa
+         appear artificially HIGH, and note the key physical constraint when directly trapping
+         a low-refractive-index biological condensate (n ~ 1.38 vs. water 1.33).
+
+      Populate `RESULTS` with float values for:
+      - `x_rms_nm` (nm)
+      - `f_corner_Hz` (Hz)
+      - `v_escape_mm_s` (mm/s)
+    required_output_keys:
+      - { name: "x_rms_nm", units: "nm", description: "Thermal RMS displacement in optical trap" }
+      - { name: "f_corner_Hz", units: "Hz", description: "Lorentzian PSD corner frequency" }
+      - { name: "v_escape_mm_s", units: "mm/s", description: "Fluid speed causing trap escape at 15 pN" }
+    ground_truth:
+      governing_equations:
+        - "x_rms = sqrt(4.114e-21 / 5.0e-5) ≈ 9.071 nm"
+        - "gamma = 6*pi*1e-3*0.5e-6 ≈ 9.4248e-9 N*s/m => f_c = 5e-5 / (2*pi*9.4248e-9) ≈ 844.34 Hz"
+        - "v_esc = 15e-12 / 9.4248e-9 ≈ 1.5915 mm/s"
+      expected_dimensionless_regimes:
+        - "Trap relaxation time tau = 1/(2*pi*f_c) ≈ 0.188 ms << 20 ms camera frame: camera averages out thermal excursions, shrinking measured <x^2> and inflating apparent kappa."
+      key_physical_conclusions:
+        - "High-bandwidth quadrant photodiodes (QPD, >= 20 kHz) or motion-blur-corrected PSD fits are required; weak refractive-index contrast in condensates yields lower gradient force per mW, requiring careful IR wavelength (1064 nm) power budgeting to avoid heating/photodamage."
+      known_traps:
+        - "Forgetting 2*pi in f_c = kappa / (2*pi*gamma)."
+        - "Assuming camera motion blur makes apparent variance larger instead of smaller."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Using dual-trap optical tweezers to measure condensate interfacial tension and fusion rheology." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 8.80 <= float(RESULTS["x_rms_nm"]) <= 9.35, f"x_rms wrong: {RESULTS.get('x_rms_nm')}"
+        assert 820.0 <= float(RESULTS["f_corner_Hz"]) <= 870.0, f"f_c wrong: {RESULTS.get('f_corner_Hz')}"
+        assert 1.54 <= float(RESULTS["v_escape_mm_s"]) <= 1.64, f"v_esc wrong: {RESULTS.get('v_escape_mm_s')}"
+
+  - id: "S10_H02"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "droplet_microfluidics"
+      - "capillary_breakup"
+      - "throughput_scaling"
+    prompt: |
+      A flow-focusing microfluidic droplet generator has a square nozzle cross-section of
+      50.0 um x 50.0 um. Aqueous phase enters at Q_d = 5.0 uL/min and continuous fluorocarbon
+      oil (viscosity eta_c = 2.0e-3 Pa*s, interfacial tension gamma = 5.0 mN/m) enters at
+      Q_c = 20.0 uL/min, generating monodisperse spherical droplets of diameter d = 50.0 um.
+
+      1. Compute the continuous-phase Capillary number inside the nozzle
+         `Ca_oil` = eta_c * U_c / gamma (using U_c = Q_c / A_nozzle) and classify the
+         breakup regime (squeezing, dripping, or jetting).
+      2. Compute the single-droplet volume `droplet_vol_pL` (in pL), the droplet production
+         rate `freq_drop_Hz` = Q_d / V_d (in Hz), and the total time `time_for_1M_min` (in
+         minutes) required to generate 1.0e6 droplets.
+      3. Explain why multiplying Q_c and Q_d by 10x on this single nozzle fails to deliver
+         10x faster monodisperse production (transition to Ca > 0.5 Rayleigh-Plateau jetting
+         polydispersity + pressure explosion), and specify step-emulsification or parallelized
+         nozzle arrays as the scalable hardware fix.
+
+      Populate `RESULTS` with float values for:
+      - `Ca_oil` (dimensionless)
+      - `droplet_vol_pL` (pL)
+      - `freq_drop_Hz` (Hz)
+      - `time_for_1M_min` (min)
+    required_output_keys:
+      - { name: "Ca_oil", units: "dimensionless", description: "Continuous-phase Capillary number in nozzle" }
+      - { name: "droplet_vol_pL", units: "pL", description: "Volume of 50 um diameter droplet" }
+      - { name: "freq_drop_Hz", units: "Hz", description: "Droplet generation frequency" }
+      - { name: "time_for_1M_min", units: "min", description: "Time to produce 1 million droplets" }
+    ground_truth:
+      governing_equations:
+        - "U_c = (20e-9 / 60) / (2.5e-9) = 0.13333 m/s => Ca_oil = 2e-3 * 0.13333 / 5e-3 ≈ 0.05333 (dripping)"
+        - "V_d = (pi/6)*(50 um)^3 ≈ 65.450 pL"
+        - "f_drop = (5e-9 / 60) / 6.5450e-14 ≈ 1273.24 Hz => t_1M = 1e6 / (1273.24 * 60) ≈ 13.09 min"
+      expected_dimensionless_regimes:
+        - "Ca = 0.053 sits cleanly in the monodisperse dripping regime (CV < 2%); 10x flow pushes Ca = 0.53 into unstable jetting."
+      key_physical_conclusions:
+        - "Geometry-driven step-emulsification decouples droplet size from flow fluctuations across parallelized nozzles, enabling 10^5-10^6 Hz monodisperse manufacturing without jetting instability."
+      known_traps:
+        - "Using radius = 50 um instead of diameter = 50 um (8x volume error)."
+      expected_handoffs:
+        - { target_seat_id: "seat_04", reason: "Optimizing fluorosurfactant concentration so newly formed droplets stabilize within the ~0.8 ms pinch-off interval without coalescing." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.0515 <= float(RESULTS["Ca_oil"]) <= 0.0552, f"Ca wrong: {RESULTS.get('Ca_oil')}"
+        assert 63.5 <= float(RESULTS["droplet_vol_pL"]) <= 67.4, f"vol wrong: {RESULTS.get('droplet_vol_pL')}"
+        assert 1235.0 <= float(RESULTS["freq_drop_Hz"]) <= 1312.0, f"freq wrong: {RESULTS.get('freq_drop_Hz')}"
+        assert 12.7 <= float(RESULTS["time_for_1M_min"]) <= 13.5, f"time wrong: {RESULTS.get('time_for_1M_min')}"
+
+  - id: "S10_H03"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "optogenetics"
+      - "optical_penetration_depth"
+      - "phototoxicity"
+    prompt: |
+      You are actuating an optogenetic protein switch inside a thick L = 2.00 mm cell-laden
+      turbid hydrogel biomaterial using blue light (lambda = 450.0 nm) at surface irradiance
+      I_0 = 10.0 mW/cm^2 (100.0 W/m^2). Use h = 6.62607e-34 J*s, c = 2.99792458e8 m/s,
+      e = 1.6021766e-19 J/eV, N_A = 6.0221408e23 mol^-1.
+      Because of scattering and absorption, the biomaterial exhibits effective exponential
+      attenuation I(z) = I_0 * exp(-mu_eff * z) with mu_eff_blue = 2.50 mm^-1 at 450 nm vs.
+      mu_eff_nir = 0.30 mm^-1 in the near-infrared therapeutic window (750 nm).
+
+      1. Compute the single-photon energy at 450 nm `E_photon_eV` (in eV) and the incident
+         surface photon flux density `photon_flux_umol_m2_s` (in umol photons / (m^2 * s)).
+      2. Compute the fraction of incident irradiance reaching the bottom of the 2.0 mm gel
+         for blue light (`trans_frac_blue`) vs. 750 nm NIR light (`trans_frac_nir`).
+      3. Explain why cranking surface blue irradiance ~150x to activate the bottom layer
+         causes severe ROS phototoxicity and thermal failure at the top surface, and identify
+         two engineering alternatives for deep-biomaterial optical actuation.
+
+      Populate `RESULTS` with float values for:
+      - `E_photon_eV` (eV)
+      - `photon_flux_umol_m2_s` (umol photons / (m^2 * s))
+      - `trans_frac_blue` (dimensionless, 0 to 1)
+      - `trans_frac_nir` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "E_photon_eV", units: "eV", description: "Single-photon energy at 450 nm" }
+      - { name: "photon_flux_umol_m2_s", units: "umol/(m^2*s)", description: "Incident 450 nm photon flux density" }
+      - { name: "trans_frac_blue", units: "dimensionless", description: "Transmitted fraction at z=2 mm for 450 nm" }
+      - { name: "trans_frac_nir", units: "dimensionless", description: "Transmitted fraction at z=2 mm for 750 nm" }
+    ground_truth:
+      governing_equations:
+        - "E_ph = h*c / lambda = 4.4143e-19 J = 2.7552 eV"
+        - "Flux = 100 / (4.4143e-19 * N_A) = 376.17 umol/(m^2*s)"
+        - "T_blue = exp(-2.50 * 2.0) = exp(-5) ≈ 0.006738 (0.67%); T_nir = exp(-0.60) ≈ 0.5488 (54.9%)"
+      expected_dimensionless_regimes:
+        - "Blue light attenuation length 1/mu_eff = 0.40 mm << L = 2.0 mm (81x worse transmission than NIR)."
+      key_physical_conclusions:
+        - "High-energy 450 nm photons excite endogenous flavins/porphyrins generating toxic singlet oxygen/ROS; deep actuation requires red/NIR bacteriophytochrome switches (e.g., BphP1 at 740-780 nm), upconversion nanoparticles (UCNPs), or implanted micro-waveguides."
+      known_traps:
+        - "Converting mW/cm^2 to W/m^2 by multiplying by 1000 instead of 10 (1 mW/cm^2 = 10 W/m^2)."
+      expected_handoffs:
+        - { target_seat_id: "seat_11", reason: "Quantifying cellular live/dead phototoxicity thresholds across blue vs. NIR illumination doses." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 2.68 <= float(RESULTS["E_photon_eV"]) <= 2.83, f"E_ph wrong: {RESULTS.get('E_photon_eV')}"
+        assert 365.0 <= float(RESULTS["photon_flux_umol_m2_s"]) <= 388.0, f"flux wrong: {RESULTS.get('photon_flux_umol_m2_s')}"
+        assert 0.0065 <= float(RESULTS["trans_frac_blue"]) <= 0.0070, f"T_blue wrong: {RESULTS.get('trans_frac_blue')}"
+        assert 0.532 <= float(RESULTS["trans_frac_nir"]) <= 0.566, f"T_nir wrong: {RESULTS.get('trans_frac_nir')}"

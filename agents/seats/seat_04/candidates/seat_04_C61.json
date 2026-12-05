@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C61",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S4_passivation_inverse_design",
+    "bias": "C1_multivalent_ionic_rigor"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Inverse Surface-Engineering Specification",
+    "bias": "Exact Ionic Strength & Multivalent Ion Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C61_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C61_prompt.md"
+}

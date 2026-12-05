@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C50",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    3,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_experimental_design_stats",
+    "decomposition": "S1_nondimensionalize_first",
+    "bias": "C2_effect_size_over_pvalues"
+  },
+  "labels": {
+    "paradigm": "Statistical Power, DoE & Hierarchical Modeling",
+    "decomposition": "Strict Nondimensionalization & Pi-Group Reduction First",
+    "bias": "Effect-Size, Uncertainty Interval & Base-Rate Calibration"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C50_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C50_prompt.md"
+}

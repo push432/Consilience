@@ -1,0 +1,1362 @@
+{
+  "seat_id": "seat_05",
+  "seat_name": "Organic, Bioconjugation & Supramolecular Chemistry",
+  "total_generated": 64,
+  "active_bracket_size": 8,
+  "selected_candidate_ids": [
+    "seat_05_C01",
+    "seat_05_C11",
+    "seat_05_C22",
+    "seat_05_C32",
+    "seat_05_C36",
+    "seat_05_C42",
+    "seat_05_C55",
+    "seat_05_C61"
+  ],
+  "candidates": [
+    {
+      "candidate_id": "seat_05_C01",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C01_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C01_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C02",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C02_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C02_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C03",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C03_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C03_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C04",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C04_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C04_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C05",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C05_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C05_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C06",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C06_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C06_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C07",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C07_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C07_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C08",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C08_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C08_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C09",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C09_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C09_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C10",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C10_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C10_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C11",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C11_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C11_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C12",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C12_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C12_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C13",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C13_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C13_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C14",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C14_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C14_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C15",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C15_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C15_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C16",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        0,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P1_physical_organic_kinetics",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C16_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C16_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C17",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C17_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C17_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C18",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C18_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C18_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C19",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C19_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C19_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C20",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C20_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C20_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C21",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C21_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C21_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C22",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C22_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C22_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C23",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C23_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C23_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C24",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C24_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C24_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C25",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C25_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C25_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C26",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C26_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C26_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C27",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C27_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C27_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C28",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C28_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C28_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C29",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C29_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C29_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C30",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C30_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C30_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C31",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C31_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C31_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C32",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        1,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P2_nucleic_acid_engineering",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Nucleic Acid Thermodynamics & Dynamic Nanotech",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C32_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C32_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C33",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C33_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C33_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C34",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C34_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C34_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C35",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C35_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C35_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C36",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C36_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C36_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C37",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C37_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C37_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C38",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C38_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C38_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C39",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C39_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C39_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C40",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C40_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C40_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C41",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C41_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C41_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C42",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C42_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C42_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C43",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C43_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C43_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C44",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C44_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C44_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C45",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C45_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C45_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C46",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C46_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C46_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C47",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C47_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C47_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C48",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        2,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P3_supramolecular_multivalency",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Supramolecular Self-Assembly, Ring-Chain & Avidity",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C48_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C48_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C49",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        0,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C49_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C49_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C50",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        0,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C50_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C50_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C51",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        0,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C51_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C51_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C52",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        0,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S1_selectivity_and_competing_pathways",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C52_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C52_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C53",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        1,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C53_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C53_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C54",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        1,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C54_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C54_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C55",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        1,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C55_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C55_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C56",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        1,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S2_thermo_vs_kinetic_control",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Thermodynamic Product vs. Kinetic Trap Separation",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C56_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C56_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C57",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        2,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C57_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C57_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C58",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        2,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C58_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C58_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C59",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        2,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C59_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C59_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C60",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        2,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S3_chemical_trap_adversarial",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Aqueous Bio-Orthogonality & Degradation-Trap First",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C60_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C60_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C61",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        3,
+        0
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C1_stoichiometry_and_molecularity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Strict Molecularity, Symmetry & Concentration Discipline"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C61_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C61_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C62",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        3,
+        1
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C2_aqueous_buffer_realism"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Physiological Buffer, pH & Divalent-Ion Realism"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C62_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C62_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C63",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        3,
+        2
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C3_molecular_mechanism_fidelity"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Atomistic Interaction-Mechanism Fidelity"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C63_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C63_prompt.md"
+    },
+    {
+      "candidate_id": "seat_05_C64",
+      "seat_id": "seat_05",
+      "coord_indices": [
+        3,
+        3,
+        3
+      ],
+      "matrix_coords": {
+        "paradigm": "P4_protein_and_biomaterial_grammar",
+        "decomposition": "S4_molecular_inverse_tuning",
+        "bias": "C4_analytical_verification_link"
+      },
+      "labels": {
+        "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+        "decomposition": "Molecular-Motif Inverse Tuning",
+        "bias": "Chemical Identity & Yield Verification Awareness"
+      },
+      "playbook_path": "agents/seats/seat_05/candidates/seat_05_C64_playbook.md",
+      "prompt_path": "agents/seats/seat_05/candidates/seat_05_C64_prompt.md"
+    }
+  ]
+}

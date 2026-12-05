@@ -1,0 +1,51 @@
+# Canonical Schema for Council of Experts Grounded Benchmark Suites
+# Copy and populate per seat as `benchmarks/seat_XX_benchmarks.yaml`.
+#
+# CRITICAL RULE:
+# - `train` problems are used during tournament matches.
+# - `holdout` problems are NEVER shown during tournament matches or distillation;
+#   they are reserved exclusively for `validation/ablation_eval.md`.
+
+version: "1.0"
+seat_id: "seat_XX"
+seat_name: "<Canonical Seat Name from config/niches_registry.yaml>"
+
+problems:
+  - id: "SX_T01"                     # Prefix T = train, H = holdout
+    split: "train"                   # "train" | "holdout"
+    difficulty: "hard"               # "medium" | "hard" | "frontier"
+    subtopics:
+      - "<subtopic_1>"
+      - "<subtopic_2>"
+
+    # Shown verbatim to candidates (must NOT leak ground truth or trap names)
+    prompt: |
+      <Concrete physical problem statement with explicit temperature, units, and
+      system parameters. Must list the exact `required_output_keys` to store in
+      the Python `RESULTS` dict.>
+
+    required_output_keys:
+      - name: "<key_name>"
+        units: "<expected units or 'dimensionless'>"
+        description: "<exact definition of the quantity>"
+
+    # Hidden from candidates; provided ONLY to the Neutral Judge and verifier_sandbox.py
+    ground_truth:
+      governing_equations:
+        - "<Canonical equation 1>"
+      expected_dimensionless_regimes:
+        - "<Dimensionless group, value, and physical regime>"
+      key_physical_conclusions:
+        - "<Core physical takeaway required for full marks>"
+      known_traps:
+        - "<Specific misconception or regime violation that naive models fall into>"
+      expected_handoffs:
+        - target_seat_id: "seat_YY"
+          reason: "<Why this boundary crosses into Seat YY>"
+
+      # Executed immediately after candidate_code in `judge/verifier_sandbox.py`.
+      # Must inspect the candidate's `RESULTS` dictionary using bounded tolerances.
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        # Example:
+        # assert 0.085 <= float(RESULTS["phi_c"]) <= 0.095, f"phi_c out of bounds: {RESULTS.get('phi_c')}"

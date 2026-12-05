@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C57",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    3,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_experimental_design_stats",
+    "decomposition": "S3_statistical_fallacy_adversarial",
+    "bias": "C1_exact_asymptotic_discipline"
+  },
+  "labels": {
+    "paradigm": "Statistical Power, DoE & Hierarchical Modeling",
+    "decomposition": "Statistical Fallacy, Pseudoreplication & Scaling-Trap First",
+    "bias": "Exact Exponent, Rank & Boundary-Layer Discipline"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C57_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C57_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C06",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S2_inductive_bias_and_invariants",
+    "bias": "C2_numerical_stability_precision"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Symmetry, Conservation & Inductive-Bias Matching First",
+    "bias": "Exact Integrator, CFL & Overlap Precision"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C06_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C06_prompt.md"
+}

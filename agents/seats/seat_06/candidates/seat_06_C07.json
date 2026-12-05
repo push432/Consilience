@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C07",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    0,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mechanistic_enzymology",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C3_molecular_stoichiometry_precision"
+  },
+  "labels": {
+    "paradigm": "Mechanistic Enzymology & Exact Binding Kinetics",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Exact Biochemical Unit & Stoichiometry Discipline"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C07_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C07_prompt.md"
+}

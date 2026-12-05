@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C44",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    2,
+    2,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_molecular_control_cybernetics",
+    "decomposition": "S3_control_trap_adversarial",
+    "bias": "C4_speed_accuracy_energy_pareto"
+  },
+  "labels": {
+    "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+    "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+    "bias": "Thermodynamic Cost & Speed-Accuracy Pareto Awareness"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C44_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C44_prompt.md"
+}

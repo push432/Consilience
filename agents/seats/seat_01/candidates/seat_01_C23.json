@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C23",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    1,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_stochastic_thermo",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Stochastic Thermodynamics & Fluctuation Theorems",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C23_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C23_prompt.md"
+}

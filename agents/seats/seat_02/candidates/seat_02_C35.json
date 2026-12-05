@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C35",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    0,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S1_timescale_competition",
+    "bias": "C3_asymptotic_validity_guard"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Competing Transport Timescale Matrix",
+    "bias": "Entry-Length & Regime-Validity Guard"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C35_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C35_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C16",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    0,
+    3,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_atomistic_md_sampling",
+    "decomposition": "S4_multiscale_compute_budgeting",
+    "bias": "C4_experimental_observable_bridging"
+  },
+  "labels": {
+    "paradigm": "Atomistic Molecular Dynamics & Enhanced Sampling",
+    "decomposition": "Compute-Budget & Resolution Inverse Design",
+    "bias": "Forward-Model & Experimental Validation Discipline"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C16_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C16_prompt.md"
+}

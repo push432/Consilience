@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C04",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    0,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_physical_organic_kinetics",
+    "decomposition": "S1_selectivity_and_competing_pathways",
+    "bias": "C4_analytical_verification_link"
+  },
+  "labels": {
+    "paradigm": "Physical Organic Mechanisms & Bioconjugation Kinetics",
+    "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+    "bias": "Chemical Identity & Yield Verification Awareness"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C04_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C04_prompt.md"
+}

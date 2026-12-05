@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_10_C42",
+  "seat_id": "seat_10",
+  "coord_indices": [
+    2,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_external_field_actuation",
+    "decomposition": "S3_hardware_trap_adversarial",
+    "bias": "C2_nonlinear_scaling_vigilance"
+  },
+  "labels": {
+    "paradigm": "Magnetic, Acoustic, Optical & Electrokinetic Actuation",
+    "decomposition": "Burst-Chip, Collective-Cooking & Poisson-Trap First",
+    "bias": "Exact High-Power Scaling Exponent Discipline"
+  },
+  "playbook_path": "agents/seats/seat_10/candidates/seat_10_C42_playbook.md",
+  "prompt_path": "agents/seats/seat_10/candidates/seat_10_C42_prompt.md"
+}

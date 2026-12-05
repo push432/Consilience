@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C45",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S4_geometric_inverse_design",
+    "bias": "C1_dimensionality_and_geometry"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Geometric & Flow-Rate Inverse Sizing",
+    "bias": "Strict 1D/2D/3D & Boundary-Condition Precision"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C45_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C45_prompt.md"
+}

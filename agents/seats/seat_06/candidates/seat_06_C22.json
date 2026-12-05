@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_06_C22",
+  "seat_id": "seat_06",
+  "coord_indices": [
+    1,
+    1,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_txtl_resource_allocation",
+    "decomposition": "S2_qssa_and_bottleneck_ranking",
+    "bias": "C2_closed_batch_realism"
+  },
+  "labels": {
+    "paradigm": "Cell-Free TX-TL & Shared-Resource Kinetics",
+    "decomposition": "QSSA Validity & Rate-Limiting Step Decomposition",
+    "bias": "Closed-Compartment & Batch-Depletion Realism"
+  },
+  "playbook_path": "agents/seats/seat_06/candidates/seat_06_C22_playbook.md",
+  "prompt_path": "agents/seats/seat_06/candidates/seat_06_C22_prompt.md"
+}

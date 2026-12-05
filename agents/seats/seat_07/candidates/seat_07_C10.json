@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C10",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    0,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_nonlinear_crnt_bifurcations",
+    "decomposition": "S3_control_trap_adversarial",
+    "bias": "C2_exact_bifurcation_rigor"
+  },
+  "labels": {
+    "paradigm": "Nonlinear CRNs, Jacobians & Bifurcation Theory",
+    "decomposition": "Modularity, Instability & Error-Catastrophe Trap First",
+    "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C10_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C10_prompt.md"
+}

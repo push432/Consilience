@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C59",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S3_fouling_and_collapse_adversarial",
+    "bias": "C3_microscale_wall_realism"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Aggregation, Fouling & Wetting-Trap First",
+    "bias": "Microfluidic & Vesicle Surface-Dominance Realism"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C59_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C59_prompt.md"
+}

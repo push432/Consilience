@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C39",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S2_flux_and_resistance_networks",
+    "bias": "C3_asymptotic_validity_guard"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Flux Conservation & Resistance-in-Series Analysis",
+    "bias": "Entry-Length & Regime-Validity Guard"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C39_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C39_prompt.md"
+}

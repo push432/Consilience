@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C09",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    0,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_mean_field_thermo",
+    "decomposition": "S3_failure_mode_adversarial",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "Mean-Field Phase & Polymer Thermodynamics",
+    "decomposition": "Failure-Mode & Physical-Trap First",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C09_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C09_prompt.md"
+}

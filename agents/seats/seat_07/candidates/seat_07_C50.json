@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C50",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    3,
+    0,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_info_proofreading_evolution",
+    "decomposition": "S1_jacobian_and_eigenvalue_first",
+    "bias": "C2_exact_bifurcation_rigor"
+  },
+  "labels": {
+    "paradigm": "Information Theory, Proofreading & Evolutionary Dynamics",
+    "decomposition": "Fixed-Point, Jacobian & Stability Decomposition First",
+    "bias": "Exact Analytical Threshold & Pre-Factor Rigor"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C50_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C50_prompt.md"
+}

@@ -1,0 +1,525 @@
+version: "1.0"
+seat_id: "seat_06"
+seat_name: "Biochemistry, Molecular Biology & Cell-Free Systems"
+
+problems:
+  # ============================================================================
+  # TRAIN SPLIT (Used in Tournament Matches)
+  # ============================================================================
+
+  - id: "S6_T01"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "enzyme_kinetics"
+      - "qssa_breakdown"
+      - "morrison_tight_binding"
+      - "haldane_relation"
+    prompt: |
+      Part A (Tight-Binding Breakdown of Michaelis-Menten):
+      An engineered synthetic enzyme operates at high concentration [E]_T = 5.0 uM with
+      initial substrate [S]_0 = 5.0 uM, K_m = 2.0 uM (rapid-equilibrium regime, K_m ≈ K_d),
+      and k_cat = 10.0 s^-1.
+      1. Compute the reactant-stationary QSSA validity ratio `qssa_param` = [E]_T / ([S]_0 + K_m).
+      2. Compute the naive Michaelis-Menten initial velocity `v_naive_MM_uM_s` (in uM/s) and
+         compare it against the exact Morrison / quadratic mass-balance velocity
+         `v_exact_uM_s` (in uM/s) that accounts for substrate sequestration inside [ES].
+
+      Part B (Thermodynamic Haldane Consistency):
+      A reversible isomerase (S <-> P) catalyzes a reaction with thermodynamic equilibrium
+      constant K_eq = [P]_eq / [S]_eq = 4.0. Kinetic measurements yield k_cat_f = 200.0 s^-1,
+      K_m_S = 100.0 uM, and K_m_P = 50.0 uM.
+      3. Using the Haldane relation, compute the exact required reverse turnover number
+         `kcat_rev_per_s` (in s^-1), and explain why directed evolution CANNOT increase
+         k_cat_f by 10x while leaving K_m_S, K_m_P, and k_cat_r completely unchanged.
+
+      Populate `RESULTS` with float values for:
+      - `qssa_param` (dimensionless)
+      - `v_naive_MM_uM_s` (uM/s)
+      - `v_exact_uM_s` (uM/s)
+      - `kcat_rev_per_s` (s^-1)
+    required_output_keys:
+      - { name: "qssa_param", units: "dimensionless", description: "QSSA validity ratio [E]_T / ([S]_0 + K_m)" }
+      - { name: "v_naive_MM_uM_s", units: "uM/s", description: "Naive Michaelis-Menten velocity" }
+      - { name: "v_exact_uM_s", units: "uM/s", description: "Exact Morrison tight-binding velocity" }
+      - { name: "kcat_rev_per_s", units: "s^-1", description: "Reverse k_cat fixed by Haldane relation" }
+    ground_truth:
+      governing_equations:
+        - "qssa_param = 5 / (5 + 2) ≈ 0.7143 (NOT << 1 -> standard QSSA invalid)"
+        - "v_naive_MM = (10 * 5 * 5) / (2 + 5) ≈ 35.714 uM/s"
+        - "[ES] = 0.5 * (12 - sqrt(144 - 100)) ≈ 2.6834 uM => v_exact = 26.834 uM/s"
+        - "Haldane: K_eq = (k_cat_f / K_m_S) / (k_cat_r / K_m_P) => k_cat_r = (200 * 50) / (100 * 4) = 25.0 s^-1"
+      expected_dimensionless_regimes:
+        - "[E]_T / ([S]_0 + K_m) = 0.714: enzyme sequesters >53% of total substrate into [ES], causing naive MM to overestimate initial rate by +33%."
+      key_physical_conclusions:
+        - "Any enzyme mutation must satisfy the Haldane relation because a catalyst cannot alter K_eq = exp(-Delta G° / RT) without violating the Second Law of Thermodynamics."
+      known_traps:
+        - "Applying standard Michaelis-Menten without checking [E]_T << [S]_0 + K_m."
+        - "Inverting K_m_S and K_m_P in the Haldane equation."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Connecting K_eq to standard reaction free energy Delta G°." }
+        - { target_seat_id: "seat_09", reason: "Using total QSSA (tQSSA) and parameter identifiability when fitting tight-binding progress curves." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.69 <= float(RESULTS["qssa_param"]) <= 0.74, f"qssa_param wrong: {RESULTS.get('qssa_param')}"
+        assert 34.8 <= float(RESULTS["v_naive_MM_uM_s"]) <= 36.6, f"v_naive_MM wrong: {RESULTS.get('v_naive_MM_uM_s')}"
+        assert 26.0 <= float(RESULTS["v_exact_uM_s"]) <= 27.6, f"v_exact wrong: {RESULTS.get('v_exact_uM_s')}"
+        assert 24.2 <= float(RESULTS["kcat_rev_per_s"]) <= 25.8, f"kcat_rev wrong: {RESULTS.get('kcat_rev_per_s')}"
+
+  - id: "S6_T02"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "cell_free_txtl"
+      - "bioenergetics"
+      - "phosphate_poisoning"
+      - "mg2_chelation"
+    prompt: |
+      A closed batch cell-free transcription-translation (TX-TL / PURE) reaction of volume
+      V = 10.0 uL aims to synthesize [P] = 20.0 uM of a 250-amino-acid reporter protein
+      (MW = 27.5 kDa). Each amino acid incorporated into the polypeptide chain consumes
+      4 high-energy phosphate bonds (2 ATP equivalents for aminoacyl-tRNA charging + 2 GTP
+      equivalents for elongation) and ultimately releases 4 equivalents of free inorganic
+      phosphate (Pi) into the buffer (neglect initiation and transcription overhead).
+
+      1. Compute the total protein mass produced in the 10 uL reaction (`protein_yield_ug`,
+         in ug), the total high-energy phosphate bond demand (`energy_bonds_mM`, in mM), and
+         the resulting inorganic phosphate concentration accumulated (`Pi_accumulated_mM`, in mM)
+         when creatine phosphate (CrP) regenerates ATP/GTP continuously.
+      2. Suppose the PURE buffer starts with 12.0 mM total Mg2+ and 4.0 mM total NTPs
+         (maintained constant by CrP regeneration; assume 1:1 tight NTP-Mg2+ binding leaves
+         M_0 = 8.0 mM available Mg2+). Accumulated Pi (20.0 mM) chelates available Mg2+
+         with 1:1 apparent dissociation constant K_d = 4.0 mM (ignoring solid Mg3(PO4)2
+         precipitation as a conservative upper bound on free Mg2+). Solve the exact mass-
+         balance quadratic for the remaining free magnesium concentration `Mg_free_final_mM`
+         (in mM).
+      3. Given that 70S ribosome stability requires free [Mg2+] >= 3.5-5.0 mM, diagnose why
+         the reaction dies prematurely despite abundant ATP/GTP, and specify the biochemical
+         secondary energy-regeneration strategy (e.g., maltodextrin/glycolytic phosphorylation)
+         that prevents Pi accumulation.
+
+      Populate `RESULTS` with float values for:
+      - `protein_yield_ug` (ug)
+      - `energy_bonds_mM` (mM)
+      - `Pi_accumulated_mM` (mM)
+      - `Mg_free_final_mM` (mM)
+    required_output_keys:
+      - { name: "protein_yield_ug", units: "ug", description: "Mass of protein synthesized in 10 uL" }
+      - { name: "energy_bonds_mM", units: "mM", description: "Total ATP/GTP high-energy bonds consumed" }
+      - { name: "Pi_accumulated_mM", units: "mM", description: "Total free inorganic phosphate released" }
+      - { name: "Mg_free_final_mM", units: "mM", description: "Remaining free Mg2+ after Pi chelation" }
+    ground_truth:
+      governing_equations:
+        - "Mass = 20e-6 mol/L * 27500 g/mol * 10e-6 L = 5.50 ug"
+        - "Energy demand = 20 uM * 250 aa * 4 = 20.0 mM = Pi_accumulated"
+        - "Mg_free + 20*Mg_free / (4 + Mg_free) = 8 => Mg_free^2 + 16*Mg_free - 32 = 0 => Mg_free = -8 + sqrt(96) ≈ 1.798 mM"
+      expected_dimensionless_regimes:
+        - "Free [Mg2+] collapses from 8.0 mM to 1.80 mM (below the ~3.5-5 mM 70S ribosome stability floor), halting translation even with full CrP/ATP."
+      key_physical_conclusions:
+        - "Phosphate-donor fuels (CrP, PEP) dump stoichiometric Pi into closed batch TX-TL; replacing them with Pi-consuming polysaccharide fuels (maltodextrin + maltodextrin phosphorylase -> G1P -> glycolysis -> ATP) recycles free Pi back into phosphorylated intermediates and stabilizes free [Mg2+]."
+      known_traps:
+        - "Forgetting the factor of 4 high-energy bonds per peptide bond (or assuming CrP prevents Pi buildup)."
+        - "Assuming Pi concentration is much larger than M_0 without solving the exact quadratic mass balance."
+      expected_handoffs:
+        - { target_seat_id: "seat_10", reason: "Using semi-permeable dialysis membranes or microfluidic perfusion to wash out Pi continuously." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 5.30 <= float(RESULTS["protein_yield_ug"]) <= 5.70, f"yield wrong: {RESULTS.get('protein_yield_ug')}"
+        assert 19.4 <= float(RESULTS["energy_bonds_mM"]) <= 20.6, f"energy_bonds wrong: {RESULTS.get('energy_bonds_mM')}"
+        assert 19.4 <= float(RESULTS["Pi_accumulated_mM"]) <= 20.6, f"Pi wrong: {RESULTS.get('Pi_accumulated_mM')}"
+        assert 1.72 <= float(RESULTS["Mg_free_final_mM"]) <= 1.88, f"Mg_free wrong: {RESULTS.get('Mg_free_final_mM')}"
+
+  - id: "S6_T03"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "resource_competition"
+      - "ribosome_burden"
+      - "cell_free_txtl"
+    prompt: |
+      Two orthogonal genes—Reporter A and Competitor B—are co-expressed in a cell-free TX-TL
+      extract with a fixed pool of active ribosomes R_T = 2.0 uM (2000 nM). Under steady-state
+      ribosome competition, the concentration of ribosome-mRNA translation complexes for
+      species i is C_i = R_T * (M_i / K_i) / (1 + sum_j (M_j / K_j)), and protein synthesis
+      rate is v_i = k_tl * C_i, with k_tl = 0.050 s^-1 for both genes.
+      - Gene A: mRNA M_A = 100.0 nM, effective ribosome-binding constant K_A = 100.0 nM.
+      - Gene B (strong RBS): K_B = 25.0 nM.
+
+      1. With Gene B absent (M_B = 0), compute Gene A's protein production rate
+         `v_A_alone_nM_s` (in nM/s).
+      2. Now induce Gene B to M_B = 200.0 nM while holding M_A = 100.0 nM fixed. Compute
+         Gene A's new production rate `v_A_comp_nM_s` (in nM/s), the fold suppression
+         `fold_suppression_A` = v_A_alone / v_A_comp, and the remaining free ribosome
+         fraction `free_ribosome_frac_comp` = R_free / R_T.
+      3. Explain why an experimentalist could mistake this 5x drop in Reporter A for direct
+         transcriptional repression by Protein B, and specify both an experimental control to
+         diagnose translational burden and two circuit-level mitigation strategies.
+
+      Populate `RESULTS` with float values for:
+      - `v_A_alone_nM_s` (nM/s)
+      - `v_A_comp_nM_s` (nM/s)
+      - `fold_suppression_A` (dimensionless)
+      - `free_ribosome_frac_comp` (dimensionless, 0 to 1)
+    required_output_keys:
+      - { name: "v_A_alone_nM_s", units: "nM/s", description: "Gene A synthesis rate alone" }
+      - { name: "v_A_comp_nM_s", units: "nM/s", description: "Gene A synthesis rate with Gene B" }
+      - { name: "fold_suppression_A", units: "dimensionless", description: "v_A_alone / v_A_comp" }
+      - { name: "free_ribosome_frac_comp", units: "dimensionless", description: "Free ribosome fraction under competition" }
+    ground_truth:
+      governing_equations:
+        - "Alone: M_A/K_A = 1.0 => C_A = 1000 nM => v_A_alone = 50.0 nM/s"
+        - "With B: M_B/K_B = 8.0 => denom = 10.0 => R_free/R_T = 0.10, C_A = 200 nM => v_A_comp = 10.0 nM/s"
+        - "fold_suppression_A = 50 / 10 = 5.0"
+      expected_dimensionless_regimes:
+        - "Load demand M_B/K_B = 8.0 >> 1 saturates 80% of all ribosomes, inducing severe indirect coupling (5x drop) between nominally 'orthogonal' genes."
+      key_physical_conclusions:
+        - "Control: replace Gene B coding sequence with a frameshifted/inactive mutant or constitutive second reporter; if Gene A still drops identically, the cause is shared resource burden rather than Protein B function. Fixes: weaken Gene B RBS / plasmid copy number, add orthogonal ribosomes, or deploy negative feedback."
+      known_traps:
+        - "Treating genes without shared transcription factors as dynamically decoupled."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Designing feedback burden controllers or accounting for resource coupling in CRN ODEs." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 48.5 <= float(RESULTS["v_A_alone_nM_s"]) <= 51.5, f"v_A_alone wrong: {RESULTS.get('v_A_alone_nM_s')}"
+        assert 9.6 <= float(RESULTS["v_A_comp_nM_s"]) <= 10.4, f"v_A_comp wrong: {RESULTS.get('v_A_comp_nM_s')}"
+        assert 4.85 <= float(RESULTS["fold_suppression_A"]) <= 5.15, f"fold wrong: {RESULTS.get('fold_suppression_A')}"
+        assert 0.095 <= float(RESULTS["free_ribosome_frac_comp"]) <= 0.105, f"R_free wrong: {RESULTS.get('free_ribosome_frac_comp')}"
+
+  - id: "S6_T04"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "enzyme_inhibition"
+      - "competitive_vs_uncompetitive"
+      - "metabolic_control"
+    prompt: |
+      An enzyme has V_max = 100.0 uM/min and K_m = 10.0 uM. You are comparing two reversible
+      inhibitors that have identical inhibition constant K_i = 2.0 uM and are dosed at
+      [I] = 8.0 uM (so alpha = 1 + [I]/K_i = 5.0):
+      - Inhibitor 1 (purely competitive): binds only free enzyme E.
+      - Inhibitor 2 (purely uncompetitive): binds only the ES complex.
+
+      1. Compute the fractional inhibition (1 - v_I / v_0) for BOTH inhibitors at low
+         substrate [S] = 2.0 uM (`inhib_comp_lowS`, `inhib_uncomp_lowS`) and at saturating
+         substrate [S] = 100.0 uM (`inhib_comp_highS`, `inhib_uncomp_highS`).
+      2. Derive the exact crossover substrate concentration `S_crossover_uM` (in uM) at which
+         the two inhibitors yield identical inhibition.
+      3. Explain why inside an open metabolic pathway receiving constant upstream substrate
+         flux, an uncompetitive inhibitor is far more catastrophic than a competitive inhibitor
+         (feedback between substrate accumulation and ES complex formation).
+
+      Populate `RESULTS` with float values for:
+      - `inhib_comp_lowS` (dimensionless, 0 to 1)
+      - `inhib_uncomp_lowS` (dimensionless, 0 to 1)
+      - `inhib_comp_highS` (dimensionless, 0 to 1)
+      - `inhib_uncomp_highS` (dimensionless, 0 to 1)
+      - `S_crossover_uM` (uM)
+    required_output_keys:
+      - { name: "inhib_comp_lowS", units: "dimensionless", description: "Competitive fractional inhibition at 2 uM" }
+      - { name: "inhib_uncomp_lowS", units: "dimensionless", description: "Uncompetitive fractional inhibition at 2 uM" }
+      - { name: "inhib_comp_highS", units: "dimensionless", description: "Competitive fractional inhibition at 100 uM" }
+      - { name: "inhib_uncomp_highS", units: "dimensionless", description: "Uncompetitive fractional inhibition at 100 uM" }
+      - { name: "S_crossover_uM", units: "uM", description: "Substrate concentration where inhibition matches" }
+    ground_truth:
+      governing_equations:
+        - "v_comp = V_max*[S] / (alpha*K_m + [S]); v_uncomp = V_max*[S] / (K_m + alpha*[S])"
+        - "At [S]=2 uM: comp = 40/52 ≈ 0.7692; uncomp = 8/20 = 0.4000"
+        - "At [S]=100 uM: comp = 40/150 ≈ 0.2667; uncomp = 400/510 ≈ 0.7843"
+        - "Crossover: alpha*K_m + [S] = K_m + alpha*[S] => [S]_cross = K_m = 10.0 uM (independent of [I]!)"
+      expected_dimensionless_regimes:
+        - "Competitive dominates for [S] < K_m; uncompetitive dominates for [S] > K_m."
+      key_physical_conclusions:
+        - "In an open pathway with fixed upstream flux, blocking an enzyme causes [S] to accumulate: rising [S] outcompetes a competitive inhibitor (restoring flux), whereas rising [S] drives more enzyme into ES and STRENGTHENS an uncompetitive inhibitor, causing toxic runaway substrate buildup."
+      known_traps:
+        - "Confusing uncompetitive (ES only) with noncompetitive (both E and ES equally)."
+        - "Assuming competitive inhibition stays strong at high substrate concentrations."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Analyzing metabolic stability and flux-control coefficients in multi-enzyme pathways." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.750 <= float(RESULTS["inhib_comp_lowS"]) <= 0.788, f"comp_lowS wrong: {RESULTS.get('inhib_comp_lowS')}"
+        assert 0.388 <= float(RESULTS["inhib_uncomp_lowS"]) <= 0.412, f"uncomp_lowS wrong: {RESULTS.get('inhib_uncomp_lowS')}"
+        assert 0.255 <= float(RESULTS["inhib_comp_highS"]) <= 0.278, f"comp_highS wrong: {RESULTS.get('inhib_comp_highS')}"
+        assert 0.765 <= float(RESULTS["inhib_uncomp_highS"]) <= 0.802, f"uncomp_highS wrong: {RESULTS.get('inhib_uncomp_highS')}"
+        assert 9.7 <= float(RESULTS["S_crossover_uM"]) <= 10.3, f"S_cross wrong: {RESULTS.get('S_crossover_uM')}"
+
+  - id: "S6_T05"
+    split: "train"
+    difficulty: "medium"
+    subtopics:
+      - "in_vitro_transcription"
+      - "cotranscriptional_folding"
+      - "pyrophosphate_precipitation"
+    prompt: |
+      You are synthesizing a 300-nt structured RNA transcript (balanced base composition,
+      average nucleotide residue MW = 330 Da, transcript MW = 99.0 kDa) in a V = 20.0 uL
+      T7 RNA polymerase in vitro transcription (IVT) reaction containing 4.0 mM of each NTP
+      (total 16.0 mM NTPs) and 20.0 mM MgCl2. T7 RNAP elongates at v_el = 150 nt/s.
+
+      1. Compute the single-transcript synthesis time `tx_time_s` (in s), and explain why a
+         5'-proximal stem-loop that folds in ~10 ms folds *before* the 3'-end is synthesized
+         (creating co-transcriptional kinetic pathways distinct from thermal equilibrium).
+      2. Suppose 60.0% of the total NTP pool is incorporated into full-length 300-nt RNA.
+         Compute the final molar RNA concentration `rna_conc_uM` (in uM), the total RNA
+         mass produced in 20 uL (`rna_yield_ug`, in ug), and the concentration of inorganic
+         pyrophosphate released (`PPi_released_mM`, in mM).
+      3. Explain the physical chemistry behind the white cloudy precipitate observed in
+         high-yield T7 IVT reactions, how it stalls transcription, and how adding inorganic
+         pyrophosphatase (IPPase) rescues yield (including any caveat if this IVT runs
+         directly inside a coupled TX-TL reaction).
+
+      Populate `RESULTS` with float values for:
+      - `tx_time_s` (s)
+      - `rna_conc_uM` (uM)
+      - `rna_yield_ug` (ug)
+      - `PPi_released_mM` (mM)
+    required_output_keys:
+      - { name: "tx_time_s", units: "s", description: "Co-transcriptional elongation time for 300 nt" }
+      - { name: "rna_conc_uM", units: "uM", description: "Final molar concentration of 300-nt RNA" }
+      - { name: "rna_yield_ug", units: "ug", description: "Total RNA mass produced in 20 uL" }
+      - { name: "PPi_released_mM", units: "mM", description: "Pyrophosphate concentration released" }
+    ground_truth:
+      governing_equations:
+        - "tx_time = 300 / 150 = 2.0 s >> 10 ms local hairpin folding"
+        - "Incorporated nt = 0.60 * 16.0 mM = 9.60 mM => [RNA] = 9.60 mM / 300 = 32.0 uM"
+        - "Mass = 32e-6 mol/L * 99000 g/mol * 20e-6 L = 63.36 ug"
+        - "[PPi] = (299/300) * 9.60 ≈ 9.57 mM (or 9.60 mM)"
+      expected_dimensionless_regimes:
+        - "Local folding (10 ms) << transcription time (2.0 s): co-transcriptional order of synthesis dictates kinetic folding pathways."
+      key_physical_conclusions:
+        - "Released PPi forms insoluble Mg2PPi precipitate (white cloudiness), depleting free Mg2+ required for T7 RNAP catalysis and RNA tertiary folding. IPPase hydrolyzes PPi -> 2 Pi (preventing Mg2PPi precipitation and pulling transcription thermodynamically forward), though in closed TX-TL the extra Pi still contributes to gradual Mg2+ chelation."
+      known_traps:
+        - "Forgetting to divide incorporated nucleotide molarity (9.6 mM) by transcript length (300 nt) when computing RNA molarity."
+        - "Confusing total NTPs (16 mM) with per-NTP concentration (4 mM)."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Designing RNA sequence order to avoid 5'-to-3' co-transcriptional kinetic folding traps." }
+        - { target_seat_id: "seat_11", reason: "DNase I template removal, solid-phase/spin-column purification, UV A260 quantification, and gel electrophoresis QC." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 1.92 <= float(RESULTS["tx_time_s"]) <= 2.08, f"tx_time wrong: {RESULTS.get('tx_time_s')}"
+        assert 31.0 <= float(RESULTS["rna_conc_uM"]) <= 33.0, f"rna_conc wrong: {RESULTS.get('rna_conc_uM')}"
+        assert 61.5 <= float(RESULTS["rna_yield_ug"]) <= 65.3, f"rna_yield wrong: {RESULTS.get('rna_yield_ug')}"
+        assert 9.35 <= float(RESULTS["PPi_released_mM"]) <= 9.85, f"PPi wrong: {RESULTS.get('PPi_released_mM')}"
+
+  - id: "S6_T06"
+    split: "train"
+    difficulty: "hard"
+    subtopics:
+      - "bioenergetics"
+      - "energy_charge"
+      - "atp_regeneration"
+      - "amp_dead_end_trap"
+    prompt: |
+      You are designing an enzymatic ATP regeneration module for a synthetic cell carrying
+      a total adenylate pool A_tot = [ATP] + [ADP] + [AMP] = 2.0 mM.
+
+      1. Compute Atkinson's Adenylate Energy Charge EC = ([ATP] + 0.5*[ADP]) / A_tot for:
+         - Healthy state: [ATP] = 1.70 mM, [ADP] = 0.25 mM, [AMP] = 0.05 mM (`EC_healthy`).
+         - Stressed state: [ATP] = 0.30 mM, [ADP] = 0.70 mM, [AMP] = 1.00 mM (`EC_stressed`).
+      2. A biosynthetic pathway consumes ATP -> ADP + Pi at constant load v_load = 50.0 uM/min.
+         Creatine kinase (CK) regenerates ADP + CrP -> ATP + Cr with V_max_CK = 250.0 uM/min
+         and K_m_ADP = 0.10 mM (assume saturating initial [CrP]_0 = 30.0 mM, irreversible
+         forward kinetics, and [AMP] = 0). Compute the steady-state [ADP]_ss (`ADP_ss_mM`,
+         in mM) and the maximum operating lifetime until CrP exhaustion (`fuel_lifetime_hr`,
+         in hours).
+      3. Now introduce a single AMP-producing enzyme (e.g., an aminoacyl-tRNA synthetase or
+         DNA ligase: ATP -> AMP + PPi) running at even 1% of v_load. Explain why Creatine
+         Kinase ALONE fails catastrophically (the AMP dead-end trap), and name the exact
+         auxiliary enzyme required to close the adenylate cycle.
+
+      Populate `RESULTS` with float values for:
+      - `EC_healthy` (dimensionless, 0 to 1)
+      - `EC_stressed` (dimensionless, 0 to 1)
+      - `ADP_ss_mM` (mM)
+      - `fuel_lifetime_hr` (hours)
+    required_output_keys:
+      - { name: "EC_healthy", units: "dimensionless", description: "Energy charge in healthy state" }
+      - { name: "EC_stressed", units: "dimensionless", description: "Energy charge in stressed state" }
+      - { name: "ADP_ss_mM", units: "mM", description: "Steady-state ADP under CK regeneration" }
+      - { name: "fuel_lifetime_hr", units: "hours", description: "Time to exhaust 30 mM CrP at 50 uM/min" }
+    ground_truth:
+      governing_equations:
+        - "EC_healthy = (1.70 + 0.125) / 2.0 = 0.9125; EC_stressed = (0.30 + 0.35) / 2.0 = 0.3250"
+        - "250 * [ADP] / (0.10 + [ADP]) = 50 => [ADP]_ss = 0.025 mM (25 uM; [ATP]_ss = 1.975 mM)"
+        - "t_fuel = 30000 uM / 50 uM/min = 600 min = 10.0 hours"
+      expected_dimensionless_regimes:
+        - "V_max_CK / v_load = 5.0 >> 1 maintains EC = 0.994 until CrP runs out at 10 h."
+      key_physical_conclusions:
+        - "Creatine kinase (and pyruvate kinase) phosphorylates ONLY ADP, not AMP. Any side pathway converting ATP -> AMP irreversibly drains the entire 2 mM adenylate pool into inert AMP unless Adenylate Kinase (AMP + ATP <-> 2 ADP) is co-encapsulated to convert AMP back into CK-accessible ADP."
+      known_traps:
+        - "Forgetting the 0.5 weight on [ADP] in Atkinson's Energy Charge."
+        - "Assuming an ATP->ADP regeneration system automatically recovers AMP."
+      expected_handoffs:
+        - { target_seat_id: "seat_01", reason: "Tracking actual Delta G_ATP(t) decline as [Cr] and [Pi] rise over the 10-hour run." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.895 <= float(RESULTS["EC_healthy"]) <= 0.930, f"EC_healthy wrong: {RESULTS.get('EC_healthy')}"
+        assert 0.315 <= float(RESULTS["EC_stressed"]) <= 0.335, f"EC_stressed wrong: {RESULTS.get('EC_stressed')}"
+        assert 0.0235 <= float(RESULTS["ADP_ss_mM"]) <= 0.0265, f"ADP_ss wrong: {RESULTS.get('ADP_ss_mM')}"
+        assert 9.7 <= float(RESULTS["fuel_lifetime_hr"]) <= 10.3, f"fuel_lifetime wrong: {RESULTS.get('fuel_lifetime_hr')}"
+
+  # ============================================================================
+  # HOLDOUT SPLIT (Hidden During Tournament — Used ONLY in validation/ablation_eval.md)
+  # ============================================================================
+
+  - id: "S6_H01"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "proteolytic_queueing"
+      - "clpxp_saturation"
+      - "hidden_crosstalk"
+    prompt: |
+      Inside a batch cell-free extract (zero cell-growth dilution), two ssrA-tagged proteins
+      X and Y are synthesized at constant rates alpha_X = 2.0 nM/min and alpha_Y = 3.0 nM/min.
+      Both proteins are degraded exclusively by a shared, limited pool of ClpXP protease with
+      V_max = 6.0 nM/min and identical Michaelis constant K_m = 50.0 nM:
+        d_X = V_max * (X / K_m) / (1 + X/K_m + Y/K_m)
+        d_Y = V_max * (Y / K_m) / (1 + X/K_m + Y/K_m)
+
+      1. Compute the steady-state concentration `X_alone_nM` (in nM) when Y is absent
+         (alpha_Y = 0).
+      2. Compute the steady-state concentrations `X_coupled_nM` and `Y_coupled_nM` (in nM)
+         when both are expressed, and the queueing crosstalk fold-increase
+         `crosstalk_fold_X` = X_coupled / X_alone.
+      3. Predict qualitatively and quantitatively what happens if alpha_Y increases to
+         4.5 nM/min (so alpha_X + alpha_Y = 6.5 nM/min > V_max = 6.0 nM/min) in this batch
+         cell-free reactor without dilution.
+
+      Populate `RESULTS` with float values for:
+      - `X_alone_nM` (nM)
+      - `X_coupled_nM` (nM)
+      - `Y_coupled_nM` (nM)
+      - `crosstalk_fold_X` (dimensionless)
+    required_output_keys:
+      - { name: "X_alone_nM", units: "nM", description: "Steady-state X with Y absent" }
+      - { name: "X_coupled_nM", units: "nM", description: "Steady-state X with Y present" }
+      - { name: "Y_coupled_nM", units: "nM", description: "Steady-state Y with X present" }
+      - { name: "crosstalk_fold_X", units: "dimensionless", description: "X_coupled / X_alone" }
+    ground_truth:
+      governing_equations:
+        - "Alone: 6*X_0/(50 + X_0) = 2 => X_0 = 25.0 nM"
+        - "Coupled: sum d_X + d_Y = 5.0 = 6*(X+Y)/(50+X+Y) => X+Y = 250.0 nM"
+        - "X/Y = 2/3 => X_coupled = 100.0 nM, Y_coupled = 150.0 nM => crosstalk = 4.0x"
+      expected_dimensionless_regimes:
+        - "Total load (5/6 = 83% of V_max) pushes ClpXP into near-saturation, coupling independent proteins strongly."
+      key_physical_conclusions:
+        - "When alpha_X + alpha_Y > V_max in batch TX-TL (no dilution), zero-order protease overload eliminates any bounded steady state: total protein climbs linearly at +0.5 nM/min until expression resources die."
+      known_traps:
+        - "Treating ClpXP degradation as linear first-order decay (k_deg * X) near V_max."
+      expected_handoffs:
+        - { target_seat_id: "seat_07", reason: "Exploiting or mitigating proteolytic queueing in synthetic oscillators and bistable switches." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 24.0 <= float(RESULTS["X_alone_nM"]) <= 26.0, f"X_alone wrong: {RESULTS.get('X_alone_nM')}"
+        assert 96.0 <= float(RESULTS["X_coupled_nM"]) <= 104.0, f"X_coupled wrong: {RESULTS.get('X_coupled_nM')}"
+        assert 144.0 <= float(RESULTS["Y_coupled_nM"]) <= 156.0, f"Y_coupled wrong: {RESULTS.get('Y_coupled_nM')}"
+        assert 3.85 <= float(RESULTS["crosstalk_fold_X"]) <= 4.15, f"crosstalk wrong: {RESULTS.get('crosstalk_fold_X')}"
+
+  - id: "S6_H02"
+    split: "holdout"
+    difficulty: "medium"
+    subtopics:
+      - "ribozyme_catalysis"
+      - "product_inhibition"
+      - "single_vs_multiple_turnover"
+    prompt: |
+      An engineered RNA-cleaving ribozyme displays steady-state multiple-turnover parameters
+      k_cat = 0.050 s^-1 and K_m = 50.0 nM.
+
+      1. Compute its catalytic efficiency `cat_eff_M_inv_s` = k_cat / K_m (in M^-1 s^-1)
+         and compare it to the diffusion-controlled enzymatic ceiling (~10^8 - 10^9 M^-1 s^-1).
+      2. In a pre-steady-state multiple-turnover experiment ([E]_T = 5.0 nM, saturating
+         [S]_0 = 500.0 nM), you observe a rapid initial burst of 5.0 nM cleaved product
+         occurring at chemical cleavage rate k_chem = 0.50 s^-1, followed by a 10x slower
+         linear steady-state phase at v_ss = k_cat * [E]_T = 0.25 nM/s. Modeling turnover
+         via two sequential irreversible steps (k_cat = k_chem * k_off_P / (k_chem + k_off_P)),
+         solve for the product-dissociation rate constant `k_off_prod_per_s` (in s^-1) and
+         estimate the time `t_50_turnover_s` (in s) to cleave 50% (250 nM) of the substrate.
+      3. Explain the **Nucleic-Acid Product-Inhibition Paradox**: why lengthening the
+         ribozyme's substrate-recognition arms to tighten binding K_d often *destroys*
+         multiple-turnover catalysis while making single-turnover assays look unchanged.
+
+      Populate `RESULTS` with float values for:
+      - `cat_eff_M_inv_s` (M^-1 s^-1)
+      - `k_off_prod_per_s` (s^-1)
+      - `t_50_turnover_s` (s)
+    required_output_keys:
+      - { name: "cat_eff_M_inv_s", units: "M^-1 s^-1", description: "Catalytic efficiency k_cat / K_m" }
+      - { name: "k_off_prod_per_s", units: "s^-1", description: "Product dissociation rate constant" }
+      - { name: "t_50_turnover_s", units: "s", description: "Time to cleave 50% of 500 nM substrate" }
+    ground_truth:
+      governing_equations:
+        - "k_cat / K_m = 0.050 / 50e-9 = 1.0e6 M^-1 s^-1"
+        - "0.050 = 0.50 * k_off_P / (0.50 + k_off_P) => k_off_P = 0.025 / 0.45 ≈ 0.05556 s^-1"
+        - "t_50 ≈ 250 / 0.25 = 1000 s (or (250 - 5)/0.25 ≈ 980 s accounting for initial 5 nM burst)"
+      expected_dimensionless_regimes:
+        - "k_off_P << k_chem (9x slower): product release—NOT chemical cleavage—is rate-limiting in multiple turnover."
+      key_physical_conclusions:
+        - "Longer hybridization arms stabilize the ribozyme-product duplex exponentially (lowering k_off_P), trapping the ribozyme after 1 turnover; single-turnover assays ([E] >> [S]) completely hide this flaw because the enzyme never needs to release product."
+      known_traps:
+        - "Assuming single-turnover k_chem = 0.50 s^-1 gives t_50 = 100 s in multiple turnover."
+      expected_handoffs:
+        - { target_seat_id: "seat_05", reason: "Optimizing ribozyme arm lengths (typically 5-7 bp per arm) via nearest-neighbor T_m so substrate binds while cleaved halves melt off spontaneously." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 0.95e6 <= float(RESULTS["cat_eff_M_inv_s"]) <= 1.05e6, f"cat_eff wrong: {RESULTS.get('cat_eff_M_inv_s')}"
+        assert 0.053 <= float(RESULTS["k_off_prod_per_s"]) <= 0.058, f"k_off_P wrong: {RESULTS.get('k_off_prod_per_s')}"
+        assert 940.0 <= float(RESULTS["t_50_turnover_s"]) <= 1060.0, f"t_50 wrong: {RESULTS.get('t_50_turnover_s')}"
+
+  - id: "S6_H03"
+    split: "holdout"
+    difficulty: "hard"
+    subtopics:
+      - "redox_regeneration"
+      - "oxygen_limitation"
+      - "buffer_acidification"
+      - "cell_free_metabolism"
+    prompt: |
+      A closed-tube cell-free metabolic pathway reduces NAD+ to NADH at constant rate
+      v_gen = 100.0 uM/min from a fixed cofactor pool [NAD+] + [NADH] = 1.0 mM (1000 uM).
+      A water-forming NADH oxidase (NOX: 2 NADH + O2 + 2 H+ -> 2 NAD+ + 2 H2O) recycles
+      NADH with V_max_NOX = 400.0 uM/min and K_m_NADH = 50.0 uM (while O2 is saturating).
+
+      1. While dissolved O2 is abundant, compute the steady-state `NADH_ss_uM` (in uM) and
+         the redox ratio `redox_ratio` = [NAD+]_ss / [NADH]_ss.
+      2. The sealed microtube initially contains air-saturated water with [O2]_0 = 250.0 uM
+         and zero headspace oxygen replenishment. Accounting for the exact 2:1 NADH:O2
+         stoichiometry, compute `t_anoxia_min` (in minutes) until dissolved O2 hits zero.
+      3. Simultaneously, the pathway generates organic acid protons in 50.0 mM HEPES buffer
+         (pK_a = 7.50) initially poised at pH = 7.50. Compute the buffer pH (`pH_after_15mM_H`)
+         after 15.0 mM of H+ has been released.
+      4. Explain both failure modes in closed cell-free reactors (rapid anoxic redox collapse
+         and metabolic acidification) and identify the engineering fixes across seats.
+
+      Populate `RESULTS` with float values for:
+      - `NADH_ss_uM` (uM)
+      - `redox_ratio` (dimensionless, [NAD+]/[NADH])
+      - `t_anoxia_min` (min)
+      - `pH_after_15mM_H` (pH units)
+    required_output_keys:
+      - { name: "NADH_ss_uM", units: "uM", description: "Steady-state NADH concentration" }
+      - { name: "redox_ratio", units: "dimensionless", description: "Steady-state [NAD+]/[NADH]" }
+      - { name: "t_anoxia_min", units: "min", description: "Time to exhaust 250 uM dissolved O2" }
+      - { name: "pH_after_15mM_H", units: "pH", description: "HEPES pH after 15 mM H+ addition" }
+    ground_truth:
+      governing_equations:
+        - "400 * [NADH] / (50 + [NADH]) = 100 => [NADH]_ss = 50/3 ≈ 16.67 uM; [NAD+]_ss = 983.33 uM => ratio = 59.0"
+        - "O2 consumption rate = v_gen / 2 = 50.0 uM/min => t_anoxia = 250 / 50 = 5.0 min"
+        - "HEPES at pH 7.50: [A-] = [HA] = 25 mM; after 15 mM H+: [A-]=10 mM, [HA]=40 mM => pH = 7.50 + log10(10/40) ≈ 6.898"
+      expected_dimensionless_regimes:
+        - "Despite 4x excess NOX V_max, low aqueous O2 solubility (250 uM) causes complete anoxic redox stall in just 5 minutes in a sealed tube."
+      key_physical_conclusions:
+        - "Fixes: high surface-area shaking/O2-permeable PDMS microfluidics or fluorocarbon O2 carriers (Seat 2/10), or switching to an O2-independent redox sink (e.g., lactate/formate dehydrogenase); buffer pH stability requires matching proton-neutral stoichiometry or perfusion."
+      known_traps:
+        - "Forgetting the 2:1 NADH:O2 stoichiometry (giving 2.5 min instead of 5.0 min)."
+        - "Computing Henderson-Hasselbalch without subtracting 15 mM from [A-] AND adding 15 mM to [HA]."
+      expected_handoffs:
+        - { target_seat_id: "seat_02", reason: "Computing O2 diffusive mass transfer across thin liquid layers or PDMS walls." }
+        - { target_seat_id: "seat_10", reason: "Designing O2-permeable microfluidic reactors or fluorocarbon oil emulsions." }
+      sandbox_assertions: |
+        assert "RESULTS" in globals() and isinstance(RESULTS, dict), "Missing RESULTS dict"
+        assert 16.0 <= float(RESULTS["NADH_ss_uM"]) <= 17.4, f"NADH_ss wrong: {RESULTS.get('NADH_ss_uM')}"
+        assert 56.5 <= float(RESULTS["redox_ratio"]) <= 61.5, f"redox_ratio wrong: {RESULTS.get('redox_ratio')}"
+        assert 4.8 <= float(RESULTS["t_anoxia_min"]) <= 5.2, f"t_anoxia wrong: {RESULTS.get('t_anoxia_min')}"
+        assert 6.80 <= float(RESULTS["pH_after_15mM_H"]) <= 7.00, f"pH wrong: {RESULTS.get('pH_after_15mM_H')}"

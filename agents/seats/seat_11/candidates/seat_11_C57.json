@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C57",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    3,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_wetlab_execution_controls",
+    "decomposition": "S3_metrology_trap_adversarial",
+    "bias": "C1_orthogonal_validation_discipline"
+  },
+  "labels": {
+    "paradigm": "Benchtop Wet-Lab Execution, Purification & Experimental Controls",
+    "decomposition": "Wet-Lab & Measurement-Trap First",
+    "bias": "Mandatory Orthogonal & Label-Free Validation"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C57_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C57_prompt.md"
+}

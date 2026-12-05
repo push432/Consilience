@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C58",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    3,
+    2,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_generative_and_sequence_ml",
+    "decomposition": "S3_modeling_artifact_adversarial",
+    "bias": "C2_numerical_stability_precision"
+  },
+  "labels": {
+    "paradigm": "Generative Biomolecular ML, Structure Prediction & Coevolution",
+    "decomposition": "Cross-Paradigm Artifact & Failure-Mode Audit First",
+    "bias": "Exact Integrator, CFL & Overlap Precision"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C58_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C58_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C11",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    2,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S3_adversarial_bound_testing",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Second-Law & Perpetuum-Mobile Refutation",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C11_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C11_prompt.md"
+}

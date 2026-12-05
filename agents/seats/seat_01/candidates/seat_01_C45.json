@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C45",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    2,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_barrier_kinetics_landscape",
+    "decomposition": "S4_asymptotic_limiting_regimes",
+    "bias": "C1_standard_state_rigor"
+  },
+  "labels": {
+    "paradigm": "Free-Energy Landscapes & Kramers Escape Theory",
+    "decomposition": "Extreme-Regime & Perturbation Bounding",
+    "bias": "Exact Reference-State & Unit Discipline"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C45_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C45_prompt.md"
+}

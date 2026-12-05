@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_07_C47",
+  "seat_id": "seat_07",
+  "coord_indices": [
+    2,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_molecular_control_cybernetics",
+    "decomposition": "S4_circuit_inverse_synthesis",
+    "bias": "C3_retroactivity_and_context_guard"
+  },
+  "labels": {
+    "paradigm": "Molecular Control Theory, RPA & Retroactivity",
+    "decomposition": "Inverse Parameter & Topology Synthesis",
+    "bias": "Anti-Modularity & Context-Coupling Guard"
+  },
+  "playbook_path": "agents/seats/seat_07/candidates/seat_07_C47_playbook.md",
+  "prompt_path": "agents/seats/seat_07/candidates/seat_07_C47_prompt.md"
+}

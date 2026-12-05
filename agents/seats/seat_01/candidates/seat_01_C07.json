@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C07",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    1,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S2_microstate_enumeration",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Explicit Microstate & Degeneracy Enumeration",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C07_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C07_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_03_C45",
+  "seat_id": "seat_03",
+  "coord_indices": [
+    2,
+    3,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_continuum_rheology_mechanics",
+    "decomposition": "S4_inverse_design_bounding",
+    "bias": "C1_thermodynamic_kinetic_separator"
+  },
+  "labels": {
+    "paradigm": "Continuum Viscoelasticity & Membrane Mechanics",
+    "decomposition": "Inverse Parameter-Space Bounding",
+    "bias": "Strict Thermodynamic vs. Kinetic Separation"
+  },
+  "playbook_path": "agents/seats/seat_03/candidates/seat_03_C45_playbook.md",
+  "prompt_path": "agents/seats/seat_03/candidates/seat_03_C45_prompt.md"
+}

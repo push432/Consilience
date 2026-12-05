@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C53",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    3,
+    1,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_amphiphilic_biointerface",
+    "decomposition": "S2_force_and_mass_balance",
+    "bias": "C1_multivalent_ionic_rigor"
+  },
+  "labels": {
+    "paradigm": "Amphiphilic Self-Assembly & Bio-Interface Engineering",
+    "decomposition": "Exact Force, Chemical-Potential & Mass-Balance Closure",
+    "bias": "Exact Ionic Strength & Multivalent Ion Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C53_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C53_prompt.md"
+}

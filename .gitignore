@@ -1,0 +1,9 @@
+# Ignore local environment variables and tokens
+.env
+*.key
+
+# Ignore OS / editor artifacts
+.vscode/
+.antigravity/
+__pycache__/
+*.pyc

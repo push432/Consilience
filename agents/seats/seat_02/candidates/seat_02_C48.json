@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_02_C48",
+  "seat_id": "seat_02",
+  "coord_indices": [
+    2,
+    3,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_stochastic_first_passage",
+    "decomposition": "S4_geometric_inverse_design",
+    "bias": "C4_experimental_artifact_check"
+  },
+  "labels": {
+    "paradigm": "Stochastic Transport & First-Passage Physics",
+    "decomposition": "Geometric & Flow-Rate Inverse Sizing",
+    "bias": "Transport-Induced Measurement Artifact Skepticism"
+  },
+  "playbook_path": "agents/seats/seat_02/candidates/seat_02_C48_playbook.md",
+  "prompt_path": "agents/seats/seat_02/candidates/seat_02_C48_prompt.md"
+}

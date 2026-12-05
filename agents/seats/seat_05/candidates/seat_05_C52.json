@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_05_C52",
+  "seat_id": "seat_05",
+  "coord_indices": [
+    3,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P4_protein_and_biomaterial_grammar",
+    "decomposition": "S1_selectivity_and_competing_pathways",
+    "bias": "C4_analytical_verification_link"
+  },
+  "labels": {
+    "paradigm": "Protein Design, IDP Grammar & Degradable Networks",
+    "decomposition": "Competing-Pathway Selectivity & Side-Reaction Audit",
+    "bias": "Chemical Identity & Yield Verification Awareness"
+  },
+  "playbook_path": "agents/seats/seat_05/candidates/seat_05_C52_playbook.md",
+  "prompt_path": "agents/seats/seat_05/candidates/seat_05_C52_prompt.md"
+}

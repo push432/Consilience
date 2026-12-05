@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_09_C36",
+  "seat_id": "seat_09",
+  "coord_indices": [
+    2,
+    0,
+    3
+  ],
+  "matrix_coords": {
+    "paradigm": "P3_bayesian_uq_identifiability",
+    "decomposition": "S1_nondimensionalize_first",
+    "bias": "C4_parsimony_and_falsifiability"
+  },
+  "labels": {
+    "paradigm": "Bayesian Inference, Fisher Information & Identifiability",
+    "decomposition": "Strict Nondimensionalization & Pi-Group Reduction First",
+    "bias": "Model Parsimony & Out-of-Sample Generalization"
+  },
+  "playbook_path": "agents/seats/seat_09/candidates/seat_09_C36_playbook.md",
+  "prompt_path": "agents/seats/seat_09/candidates/seat_09_C36_prompt.md"
+}

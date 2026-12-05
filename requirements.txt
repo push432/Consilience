@@ -1,0 +1,6 @@
+pyyaml>=6.0
+numpy>=1.26
+scipy>=1.11
+sympy>=1.12
+pint>=0.23
+jsonschema>=4.21

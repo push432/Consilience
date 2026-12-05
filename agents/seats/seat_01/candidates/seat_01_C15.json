@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_01_C15",
+  "seat_id": "seat_01",
+  "coord_indices": [
+    0,
+    3,
+    2
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_ensemble_partition",
+    "decomposition": "S4_asymptotic_limiting_regimes",
+    "bias": "C3_overdamped_aqueous_realism"
+  },
+  "labels": {
+    "paradigm": "Equilibrium Ensembles & Partition Functions",
+    "decomposition": "Extreme-Regime & Perturbation Bounding",
+    "bias": "Overdamped Aqueous Mesoscale Realism"
+  },
+  "playbook_path": "agents/seats/seat_01/candidates/seat_01_C15_playbook.md",
+  "prompt_path": "agents/seats/seat_01/candidates/seat_01_C15_prompt.md"
+}

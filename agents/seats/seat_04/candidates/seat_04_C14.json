@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_04_C14",
+  "seat_id": "seat_04",
+  "coord_indices": [
+    0,
+    3,
+    1
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_dlvo_electrostatics",
+    "decomposition": "S4_passivation_inverse_design",
+    "bias": "C2_standard_state_and_geometry"
+  },
+  "labels": {
+    "paradigm": "DLVO & Electrolyte Electrostatics",
+    "decomposition": "Inverse Surface-Engineering Specification",
+    "bias": "Exact Interfacial Units & Standard-State Discipline"
+  },
+  "playbook_path": "agents/seats/seat_04/candidates/seat_04_C14_playbook.md",
+  "prompt_path": "agents/seats/seat_04/candidates/seat_04_C14_prompt.md"
+}

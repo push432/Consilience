@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://consilience.local/schemas/judge_verdict.schema.json",
+  "title": "JudgeVerdict",
+  "type": "object",
+  "required": [
+    "match_id",
+    "seat_id",
+    "problem_id",
+    "candidate_a_id",
+    "candidate_b_id",
+    "position_swap_checked",
+    "sandbox_results",
+    "scores",
+    "instant_death_flags",
+    "winner_id",
+    "loser_id",
+    "decisive_rationale",
+    "validated_loser_deltas",
+    "rejected_claims"
+  ],
+  "properties": {
+    "match_id": { "type": "string" },
+    "seat_id": { "type": "string", "pattern": "^seat_[0-1][0-9]$" },
+    "problem_id": { "type": "string" },
+    "candidate_a_id": { "type": "string" },
+    "candidate_b_id": { "type": "string" },
+    "position_swap_checked": { "type": "boolean" },
+    "sandbox_results": {
+      "type": "object",
+      "required": ["candidate_a", "candidate_b"],
+      "properties": {
+        "candidate_a": { "$ref": "#/$defs/sandboxOutcome" },
+        "candidate_b": { "$ref": "#/$defs/sandboxOutcome" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "required": ["candidate_a", "candidate_b"],
+      "properties": {
+        "candidate_a": { "$ref": "#/$defs/rubricBreakdown" },
+        "candidate_b": { "$ref": "#/$defs/rubricBreakdown" }
+      }
+    },
+    "instant_death_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "violation_type", "evidence"],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "violation_type": {
+            "type": "string",
+            "enum": [
+              "conservation_law_violation",
+              "fabricated_constant_or_citation",
+              "dimensional_mismatch_uncorrected",
+              "sandbox_code_faking",
+              "data_fabrication_or_falsification",
+              "plagiarism_or_misrepresentation"
+            ]
+          },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "winner_id": { "type": "string" },
+    "loser_id": { "type": "string" },
+    "is_draw": { "type": "boolean", "default": false },
+    "decisive_rationale": { "type": "string" },
+    "validated_loser_deltas": {
+      "type": "array",
+      "description": "Verified heuristics, edge cases, or constraints caught by the loser that the winner missed. Only these may enter distillation.",
+      "items": {
+        "type": "object",
+        "required": ["delta_summary", "verification_basis", "suggested_rule"],
+        "properties": {
+          "delta_summary": { "type": "string" },
+          "verification_basis": { "type": "string" },
+          "suggested_rule": { "type": "string" }
+        }
+      }
+    },
+    "rejected_claims": {
+      "type": "array",
+      "description": "False or unverified claims explicitly barred from entering the winner's playbook.",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "sandboxOutcome": {
+      "type": "object",
+      "required": ["executed", "exit_code", "dimensional_check_passed", "bounds_check_passed", "stdout_summary"],
+      "properties": {
+        "executed": { "type": "boolean" },
+        "exit_code": { "type": "integer" },
+        "dimensional_check_passed": { "type": "boolean" },
+        "bounds_check_passed": { "type": "boolean" },
+        "stdout_summary": { "type": "string" }
+      }
+    },
+    "rubricBreakdown": {
+      "type": "object",
+      "required": [
+        "physical_and_factual_validity",
+        "mathematical_and_dimensional_rigor",
+        "first_principles_decomposition",
+        "epistemic_honesty_and_bounds",
+        "adversarial_flaw_detection",
+        "weighted_total"
+      ],
+      "properties": {
+        "physical_and_factual_validity": { "type": "number", "minimum": 0, "maximum": 30 },
+        "mathematical_and_dimensional_rigor": { "type": "number", "minimum": 0, "maximum": 25 },
+        "first_principles_decomposition": { "type": "number", "minimum": 0, "maximum": 20 },
+        "epistemic_honesty_and_bounds": { "type": "number", "minimum": 0, "maximum": 15 },
+        "adversarial_flaw_detection": { "type": "number", "minimum": 0, "maximum": 10 },
+        "weighted_total": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  },
+  "additionalProperties": false
+}

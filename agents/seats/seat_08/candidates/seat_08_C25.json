@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_08_C25",
+  "seat_id": "seat_08",
+  "coord_indices": [
+    1,
+    2,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P2_coarse_grained_multiscale",
+    "decomposition": "S3_modeling_artifact_adversarial",
+    "bias": "C1_statistical_convergence_rigor"
+  },
+  "labels": {
+    "paradigm": "Coarse-Grained & Continuum Multiscale Simulation",
+    "decomposition": "Cross-Paradigm Artifact & Failure-Mode Audit First",
+    "bias": "Autocorrelation & True Error-Bar Rigor"
+  },
+  "playbook_path": "agents/seats/seat_08/candidates/seat_08_C25_playbook.md",
+  "prompt_path": "agents/seats/seat_08/candidates/seat_08_C25_prompt.md"
+}

@@ -1,0 +1,21 @@
+{
+  "candidate_id": "seat_11_C01",
+  "seat_id": "seat_11",
+  "coord_indices": [
+    0,
+    0,
+    0
+  ],
+  "matrix_coords": {
+    "paradigm": "P1_photophysics_microscopy_metrology",
+    "decomposition": "S1_dynamic_range_and_noise_floor_first",
+    "bias": "C1_orthogonal_validation_discipline"
+  },
+  "labels": {
+    "paradigm": "Photophysics, Quantitative Microscopy & Shot-Noise Metrology",
+    "decomposition": "Linearity, Resolution & Noise-Floor Audit First",
+    "bias": "Mandatory Orthogonal & Label-Free Validation"
+  },
+  "playbook_path": "agents/seats/seat_11/candidates/seat_11_C01_playbook.md",
+  "prompt_path": "agents/seats/seat_11/candidates/seat_11_C01_prompt.md"
+}
