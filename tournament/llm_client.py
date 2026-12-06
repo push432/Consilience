@@ -1,12 +1,15 @@
 """
 Resilient OpenAI-Compatible LLM Client with:
-  1. Exponential backoff retry on transient HTTP (429/500/502/503/504) & network timeouts.
-  2. Strict JSON parsing + optional `jsonschema` validation with 1-shot automatic repair retry.
-  3. Cross-family role routing via optional env vars:
-       - LLM_BASE_URL, LLM_API_KEY, LLM_MODEL (default / contestants)
+  1. Automatic `.env` loading from repository root (if present).
+  2. Multi-key rotation (`LLM_API_KEYS`, switching after `LLM_MAX_KEY_RETRIES` tries, default 10)
+     and multi-model fallback (`LLM_MODELS`) on rate limits, context-length errors, or 404/5xx.
+  3. Exponential backoff retry on transient HTTP (408/429/500/502/503/504) & network timeouts.
+  4. Strict JSON parsing + optional `jsonschema` validation with 1-shot automatic repair retry.
+  5. Cross-family role routing via optional env vars:
+       - LLM_BASE_URL, LLM_API_KEY / LLM_API_KEYS, LLM_MODEL / LLM_MODELS (default / contestants)
        - JUDGE_LLM_BASE_URL, JUDGE_LLM_API_KEY, JUDGE_LLM_MODEL (neutral Judge override)
        - DISTILLER_LLM_BASE_URL, DISTILLER_LLM_API_KEY, DISTILLER_LLM_MODEL (Distiller override)
-  4. Configurable pricing via LLM_INPUT_COST_PER_1M and LLM_OUTPUT_COST_PER_1M.
+  6. Configurable pricing via LLM_INPUT_COST_PER_1M and LLM_OUTPUT_COST_PER_1M.
 """
 
 from __future__ import annotations
@@ -19,7 +22,8 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from typing import Any, Dict, Optional, Tuple
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
 
 try:
     import jsonschema
@@ -27,6 +31,24 @@ except ImportError:
     jsonschema = None  # Graceful fallback if jsonschema is not yet installed
 
 TRANSIENT_HTTP_CODES = frozenset({408, 429, 500, 502, 503, 504})
+FALLBACK_HTTP_CODES = frozenset({400, 402, 403, 404, 408, 413, 429, 500, 502, 503, 504})
+
+
+def load_dotenv(env_path: Optional[Path] = None) -> None:
+    """Loads key=value pairs from `.env` into `os.environ` without overwriting existing vars."""
+    path = env_path or (Path(__file__).resolve().parent.parent / ".env")
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+
 
 @dataclass
 class LLMResponse:
@@ -34,8 +56,10 @@ class LLMResponse:
     input_tokens: int
     output_tokens: int
 
+
 def estimate_tokens(text: str) -> int:
     return max(1, len(text) // 4)
+
 
 def extract_json_object(raw_text: str) -> Dict[str, Any]:
     """Parses raw JSON or strips surrounding Markdown ```json fences."""
@@ -50,8 +74,9 @@ def extract_json_object(raw_text: str) -> Dict[str, Any]:
             cleaned = cleaned[start : end + 1]
     return json.loads(cleaned)
 
+
 class ResilientOpenAIClient:
-    """Drop-in replacement for OpenAICompatibleClient with retries and JSON repair."""
+    """Drop-in replacement for OpenAICompatibleClient with key/model rotation, retries, and JSON repair."""
 
     def __init__(
         self,
@@ -61,11 +86,17 @@ class ResilientOpenAIClient:
         input_cost_per_1m: float = 2.50,
         output_cost_per_1m: float = 10.00,
         timeout: int = 120,
-        max_retries: int = 5,
+        max_retries: int = 10,
+        api_keys: Optional[List[str]] = None,
+        fallback_models: Optional[List[str]] = None,
     ) -> None:
         self.base_url = base_url
-        self.api_key = api_key
-        self.model = model
+        self.api_keys = [k.strip() for k in (api_keys or [api_key]) if k and k.strip()]
+        self.api_key = self.api_keys[0] if self.api_keys else api_key
+        self.models = [m.strip() for m in (fallback_models or [model]) if m and m.strip()]
+        self.model = self.models[0] if self.models else model
+        self.key_idx = 0
+        self.model_idx = 0
         self.input_cost_per_1m = input_cost_per_1m
         self.output_cost_per_1m = output_cost_per_1m
         self.timeout = timeout
@@ -77,6 +108,51 @@ class ResilientOpenAIClient:
             + (output_tokens / 1_000_000.0) * self.output_cost_per_1m
         )
 
+    def _post_once(
+        self,
+        api_key: str,
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        max_tokens: int,
+        temperature: float,
+        use_response_format: bool = True,
+    ) -> LLMResponse:
+        body: Dict[str, Any] = {
+            "model": model,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+        }
+        if use_response_format:
+            body["response_format"] = {"type": "json_object"}
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        }
+        if "openrouter.ai" in self.base_url:
+            headers["HTTP-Referer"] = "https://github.com/push432/Consilience"
+            headers["X-Title"] = "Consilience"
+
+        req = urllib.request.Request(
+            self.base_url,
+            data=json.dumps(body).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        text = data["choices"][0]["message"]["content"]
+        if not text:
+            raise json.JSONDecodeError("Empty response content", "", 0)
+        usage = data.get("usage", {})
+        in_tok = int(usage.get("prompt_tokens", estimate_tokens(system_prompt + user_prompt)))
+        out_tok = int(usage.get("completion_tokens", estimate_tokens(text)))
+        return LLMResponse(text=text, input_tokens=in_tok, output_tokens=out_tok)
+
     def complete(
         self,
         system_prompt: str,
@@ -84,55 +160,55 @@ class ResilientOpenAIClient:
         max_tokens: int = 3500,
         temperature: float = 0.2,
     ) -> LLMResponse:
-        body = {
-            "model": self.model,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-        }
-        encoded = json.dumps(body).encode("utf-8")
-
         last_err: Optional[Exception] = None
-        for attempt in range(1, self.max_retries + 1):
-            req = urllib.request.Request(
-                self.base_url,
-                data=encoded,
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {self.api_key}",
-                },
-                method="POST",
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-                    data = json.loads(resp.read().decode("utf-8"))
-                text = data["choices"][0]["message"]["content"]
-                usage = data.get("usage", {})
-                in_tok = int(
-                    usage.get("prompt_tokens", estimate_tokens(system_prompt + user_prompt))
-                )
-                out_tok = int(usage.get("completion_tokens", estimate_tokens(text)))
-                return LLMResponse(text=text, input_tokens=in_tok, output_tokens=out_tok)
+        total_models = len(self.models)
+        total_keys = len(self.api_keys)
 
-            except urllib.error.HTTPError as exc:
-                detail = exc.read().decode("utf-8", errors="replace")
-                last_err = RuntimeError(f"LLM API HTTP {exc.code}: {detail[:500]}")
-                if exc.code not in TRANSIENT_HTTP_CODES or attempt == self.max_retries:
-                    raise last_err from exc
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-                last_err = exc
-                if attempt == self.max_retries:
-                    raise RuntimeError(f"LLM API failed after {attempt} attempts: {exc}") from exc
+        for m_offset in range(total_models):
+            m_idx = (self.model_idx + m_offset) % total_models
+            cur_model = self.models[m_idx]
 
-            sleep_s = min(60.0, (2.0 ** attempt) + random.uniform(0.2, 1.2))
-            print(f"  [RETRY {attempt}/{self.max_retries}] Transient API error; sleeping {sleep_s:.1f}s...")
-            time.sleep(sleep_s)
+            for k_offset in range(total_keys):
+                k_idx = (self.key_idx + k_offset) % total_keys
+                cur_key = self.api_keys[k_idx]
+                use_rf = True
 
-        raise RuntimeError(f"Unreachable retry exit: {last_err}")
+                for attempt in range(1, self.max_retries + 1):
+                    try:
+                        resp = self._post_once(
+                            cur_key, cur_model, system_prompt, user_prompt, max_tokens, temperature, use_rf
+                        )
+                        self.model_idx = m_idx
+                        self.key_idx = k_idx
+                        self.model = cur_model
+                        self.api_key = cur_key
+                        return resp
+                    except urllib.error.HTTPError as exc:
+                        detail = exc.read().decode("utf-8", errors="replace")
+                        last_err = RuntimeError(f"LLM API HTTP {exc.code} ({cur_model}): {detail[:500]}")
+                        if exc.code == 400 and use_rf and "response_format" in detail.lower():
+                            use_rf = False
+                            continue
+                        if exc.code in (400, 402, 403, 404, 413):
+                            break
+                        if exc.code not in TRANSIENT_HTTP_CODES or attempt == self.max_retries:
+                            break
+                    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError) as exc:
+                        last_err = exc
+                        if attempt == self.max_retries:
+                            break
+
+                    sleep_s = min(30.0, (1.5 ** min(attempt, 6)) + random.uniform(0.2, 1.0))
+                    print(
+                        f"  [RETRY {attempt}/{self.max_retries}] {cur_model} (key#{k_idx + 1}); "
+                        f"sleeping {sleep_s:.1f}s..."
+                    )
+                    time.sleep(sleep_s)
+
+                print(f"  [KEY SWITCH] Exhausted {cur_model} on key#{k_idx + 1}; rotating...")
+            print(f"  [MODEL SWITCH] Moving past {cur_model} to next fallback model...")
+
+        raise RuntimeError(f"All models/keys exhausted. Last error: {last_err}")
 
     def complete_json(
         self,
@@ -170,31 +246,48 @@ class ResilientOpenAIClient:
             )
             return obj, merged
 
+
 def build_role_client(role: str = "default") -> ResilientOpenAIClient:
     """
     Constructs a client for `default` (contestants), `judge`, or `distiller`.
-    Falls back to LLM_* env vars when role-specific overrides are not set.
+    Loads `.env` automatically and falls back to LLM_* env vars when role-specific overrides are not set.
     """
+    load_dotenv()
     prefix = "" if role == "default" else f"{role.upper()}_"
     base_url = os.environ.get(f"{prefix}LLM_BASE_URL") or os.environ.get("LLM_BASE_URL", "")
-    api_key = os.environ.get(f"{prefix}LLM_API_KEY") or os.environ.get("LLM_API_KEY", "")
-    model = os.environ.get(f"{prefix}LLM_MODEL") or os.environ.get("LLM_MODEL", "")
+
+    raw_keys = os.environ.get(f"{prefix}LLM_API_KEYS") or os.environ.get("LLM_API_KEYS", "")
+    single_key = os.environ.get(f"{prefix}LLM_API_KEY") or os.environ.get("LLM_API_KEY", "")
+    api_keys = [k.strip() for k in raw_keys.split(",") if k.strip() and "PASTE_" not in k]
+    if not api_keys and single_key and "PASTE_" not in single_key:
+        api_keys = [single_key.strip()]
+
+    raw_models = os.environ.get(f"{prefix}LLM_MODELS") or os.environ.get("LLM_MODELS", "")
+    single_model = os.environ.get(f"{prefix}LLM_MODEL") or os.environ.get("LLM_MODEL", "")
+    models = [m.strip() for m in raw_models.split(",") if m.strip()]
+    if single_model and single_model.strip() not in models:
+        models.insert(0, single_model.strip())
+
+    max_retries = int(os.environ.get("LLM_MAX_KEY_RETRIES", "10"))
     in_cost = float(
         os.environ.get(f"{prefix}LLM_INPUT_COST_PER_1M")
-        or os.environ.get("LLM_INPUT_COST_PER_1M", "2.50")
+        or os.environ.get("LLM_INPUT_COST_PER_1M", "0.0")
     )
     out_cost = float(
         os.environ.get(f"{prefix}LLM_OUTPUT_COST_PER_1M")
-        or os.environ.get("LLM_OUTPUT_COST_PER_1M", "10.00")
+        or os.environ.get("LLM_OUTPUT_COST_PER_1M", "0.0")
     )
-    if not (base_url and api_key and model):
+    if not (base_url and api_keys and models):
         raise ValueError(
-            f"Missing API credentials for role='{role}'. Set LLM_BASE_URL, LLM_API_KEY, and LLM_MODEL."
+            f"Missing API credentials for role='{role}'. Set LLM_BASE_URL, LLM_API_KEYS (or LLM_API_KEY), and LLM_MODELS (or LLM_MODEL) in .env."
         )
     return ResilientOpenAIClient(
         base_url=base_url,
-        api_key=api_key,
-        model=model,
+        api_key=api_keys[0],
+        model=models[0],
         input_cost_per_1m=in_cost,
         output_cost_per_1m=out_cost,
+        max_retries=max_retries,
+        api_keys=api_keys,
+        fallback_models=models,
     )
