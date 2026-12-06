@@ -13,10 +13,11 @@
 - [x] Assign the 56 unplayed Seat 3 candidates to balanced qualifiers, retain the pilot winner for the final, and verify round-by-round resume and neutral holdout judge aliases with mock clients.
 - [x] Initialize and publish Qualifier 1 state and Round 1 pairings for the in-session execution path.
 - [x] Complete Qualifier 1, Round 1, Match 1. Record verified verdicts, a 284–283 win for `seat_03_C02`, and its validated playbook transfer.
+- [x] Complete Qualifier 1, Round 1, Match 2 while Match 3 is in progress. Record the verified 278–272 win for `seat_03_C23`.
 
 ## Pending in Order
 
-1. [ ] Complete Qualifier 1, Round 1, Matches 2–4 with isolated contestants and the current chat model as judge. Record sandbox evidence, match results, and the round sanity report.
+1. [ ] Complete Qualifier 1, Round 1, Matches 3 and 4 with isolated contestants and the current chat model as judge. Record sandbox evidence, match results, and the round sanity report.
 2. [ ] Complete the seven Seat 3 qualifiers, then the final with the seven qualifier winners and `seat_03_C11`. Update `champions/seat_03/tournament_log.md` and push as each round finishes.
 3. [ ] Run the three-arm holdout ablation only for the final winner and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the final result.
 4. [ ] After Seat 3 sign-off, resume Seat 1 and work through Seat 2 and Seats 4–11. The planned bracket is 64 candidates and six Swiss rounds per seat. Keep a `tournament_log.md` for each and validate each candidate on the holdout split.

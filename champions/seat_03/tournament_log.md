@@ -192,7 +192,7 @@ The user approved promotion of `seat_03_C11` after reviewing the pilot evidence.
 
 `seat_03_C11` advances directly to the final with its pilot playbook. The 56 candidates who sat out the pilot enter seven balanced qualifiers of eight candidates each. The [roster file](qualifier_rosters.json) assigns every remaining candidate exactly once and gives each matrix level two representatives per axis in each qualifier.
 
-Each qualifier and the final runs three Swiss rounds of four matches. Start each stage at the configured initial Elo so entrants within the stage use the same starting rating. The top qualifier by runner standings advances with its evolved playbook. The seven qualifiers and the final schedule 96 matches total, one in flight at a time. Only the final winner enters holdout validation. The pilot playbook remains active pending that result and the recorded promotion decision.
+Each qualifier and the final runs three Swiss rounds of four matches. Start each stage at the configured initial Elo so entrants within the stage use the same starting rating. The top qualifier by runner standings advances with its evolved playbook. The seven qualifiers and the final schedule 96 matches total. The first match ran alone. The user then authorized two disjoint matches from the same round to overlap, with results recorded in match order. Only the final winner enters holdout validation. The pilot playbook remains active pending that result and the recorded promotion decision.
 
 ### Qualifier 1, Round 1, Match 1
 
@@ -201,4 +201,11 @@ Each qualifier and the final runs three Swiss rounds of four matches. Start each
 - **Decisive difference:** C02's Maxwell-fluid reasoning distinguished the decay of stress inherited from earlier strains from ongoing viscous stress during deformation. C12 led the raw Flory–Huggins score, and the hydrogel problem's raw totals tied. C12's verified fixed-volume surface-area comparison entered C02's playbook as one transferable rule.
 - **Usage:** The runner estimated 235,384 input and 40,388 output tokens from the recorded prompts and responses. These counts describe the replay inputs and outputs. Codex platform billing was unavailable, and no external LLM endpoint was called.
 - **Handoff:** Round 1 has one of four matches recorded. Match 2 is `seat_03_C23` vs `seat_03_C29`. The round sanity check follows Match 4. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M01/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M01/judge_passes.json)
+
+### Qualifier 1, Round 1, Match 2
+
+- **Result:** `seat_03_C23` beat `seat_03_C29` 278–272. Their Elo ratings are 1216 and 1184. Both remain active in the Swiss qualifier.
+- **Evidence:** All six final sandbox checks passed. All three close problem verdicts were checked in swapped order with consistent outcomes. No instant-death flags or new verified playbook rules were recorded.
+- **Decisive difference:** C23 checked the stability of the tether energy minimum and separated the specified spherical-bud costs from the full pathway and its parent reference state. C29 corrected its initial budding inference in rebuttal. Both correctly distinguished connectivity from phase coexistence.
+- **Handoff:** Two of four matches were recorded when this result was published. Match 3 was in progress. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M02/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M02/judge_passes.json)
 

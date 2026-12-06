@@ -1,0 +1,300 @@
+{
+  "execution_mode": "isolated_codex_contestants_current_chat_judge",
+  "model_usage_note": "Token counts are prompt/response estimates; charge only tracks external API calls.",
+  "orientation_passes": [
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C29",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 10.0, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04} crossover_rad_s 0.5 stress_fraction_at_tau_cap 1.3887943864964021e-11"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 13,
+          "adversarial_flaw_detection": 6,
+          "weighted_total": 91
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 5,
+          "weighted_total": 90
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C29",
+      "loser_id": "seat_03_C23",
+      "is_draw": false,
+      "decisive_rationale": "Both reproduce every numerical scale. C23 more explicitly separates decaying elastic memory from continued viscous stress. Within one point, physical and math scores tie, and C29 wins the epistemic tiebreak for its combined shape and long-time stress falsifier. C29 corrected its overly literal timing claim.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C23",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04} crossover_rad_s 0.5 stress_fraction_at_tau_cap 1.3887943864964021e-11"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 10.0, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 5,
+          "weighted_total": 90
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 13,
+          "adversarial_flaw_detection": 6,
+          "weighted_total": 91
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C29",
+      "loser_id": "seat_03_C23",
+      "is_draw": false,
+      "decisive_rationale": "The swapped order gives the same scores. Both justify terminal rounding under positive tension, and C29's final interpretation uses the 50 s scale without assigning a start time. Its explicit test distinguishes a persistent bulk plateau from an unconfined shape trajectory.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T04",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C23",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417} bud_bend_J 2.0679219482989453e-18 bud_tens_J 3.1415926535897928e-18 equal_work_radius_nm 40.565995612088706"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 5,
+          "weighted_total": 91
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 94
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C23",
+      "loser_id": "seat_03_C29",
+      "is_draw": false,
+      "decisive_rationale": "Both pass the tether and spherical-energy checks. C23 establishes the stable radial energy minimum and identifies reference-state and neck contributions needed before making a claim about spontaneous budding. C29 acknowledged that it initially inferred spontaneity from the two specified terms alone.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T04",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C29",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417} bud_bend_J 2.0679219482989453e-18 bud_tens_J 3.1415926535897928e-18 equal_work_radius_nm 40.565995612088706"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 94
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 5,
+          "weighted_total": 91
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C23",
+      "loser_id": "seat_03_C29",
+      "is_draw": false,
+      "decisive_rationale": "The swapped assessment confirms the same scale-invariant 8 pi kappa and larger prescribed area cost. C23 distinguishes local stability of a tether and the missing thermodynamic terms of the whole pathway. C29's corrected conclusion is sound.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C23",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2} limiting_bounds [(0.0, 0.0), (1.0, 3.0), (100.0, 0.30000000000000004)] necessary_ratio_window (0.1111111111111111, 9.0)"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 6,
+          "weighted_total": 91
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 93
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C23",
+      "loser_id": "seat_03_C29",
+      "is_draw": true,
+      "decisive_rationale": "Both compute the loopless thresholds and distinguish connectivity from coexistence. C23 more explicitly uses local occupancies and states the concentration-path crossing. C29's spectral-radius criterion is equivalent. The two-point band and equal physical, math and epistemic tiebreaks give a draw.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M02",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C29",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2} limiting_bounds [(0.0, 0.0), (1.0, 3.0), (100.0, 0.30000000000000004)] necessary_ratio_window (0.1111111111111111, 9.0)"
+        }
+      },
+      "position_swap_checked": false,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 19,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 93
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29,
+          "mathematical_and_dimensional_rigor": 24,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 6,
+          "weighted_total": 91
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C23",
+      "loser_id": "seat_03_C29",
+      "is_draw": true,
+      "decisive_rationale": "The swapped order preserves the result. Both predict the association-driven reentrant window conditionally and avoid inferring bulk coexistence from the 100:1 random-mixture bound. C23's clearer local concentration decomposition earns a small raw margin, with the tiebreak categories equal.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    }
+  ]
+}

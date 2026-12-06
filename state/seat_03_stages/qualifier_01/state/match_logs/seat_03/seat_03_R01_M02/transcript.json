@@ -1,0 +1,1283 @@
+{
+  "match_id": "seat_03_R01_M02",
+  "problems": [
+    {
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C29",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "Passive, homogeneous one-mode Maxwell liquid with clean fluid interface and constant positive tension.",
+              "justification_or_bound": "The prompt gives a terminal relaxation time. The specified R-scale fusion estimate assumes negligible external drag and inertia.",
+              "falsifiable_if": "Small-strain relaxation has a persistent plateau, or interfacial rheology or exterior dissipation controls the shape dynamics."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Put Maxwell spring and dashpot in series. Their strains add at common shear stress. Sinusoidal response gives G*=G0(i*w*tau_R)/(1+i*w*tau_R).",
+            "At fixed combined volume the area term gamma*A favors the sphere. Compare capillary driving stress gamma/R to elastic stress G0 at unit strain, then balance it with terminal viscous stress eta0/t. The spring stores stress temporarily, and the dashpot dissipates stored energy."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Probe Deborah numbers",
+              "expression": "w*tau_R",
+              "estimated_value_or_range": "20 and 0.1",
+              "regime_implication": "The fast probe is elastic-dominated and the slow probe is loss-dominated."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G0*R) = l_ec/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The overall fusion time spans 25 terminal relaxation times. Early neck growth can have a separate, shorter local timescale."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "stress + tau_R*d(stress)/dt = G0*tau_R*d(strain)/dt. eta0=G0*tau_R. G''/G'=1/(w*tau_R). w_c=1/tau_R.",
+              "variables_and_units": "G0 and stress in Pa, strain dimensionless, eta0 in Pa s, w in rad/s.",
+              "validity_regime": "Linear small-strain oscillatory shear with a single relaxation mode."
+            },
+            {
+              "equation": "G0*l_ec=gamma. eta0/tau_cap=gamma/R.",
+              "variables_and_units": "gamma in N/m, R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Elastocapillary balance and droplet-scale terminal viscocapillary scaling without confinement or dominant exterior drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nw_fast, w_slow = 10.0, 0.05\neta0 = G0 * tau_R\nw_c = 1.0 / tau_R\nl_ec = gamma / G0\ntau_cap = eta0 * R / gamma\nde_fusion = tau_R / tau_cap\ninitial_area = 8.0 * pi * R**2\nfinal_area = 4.0 * pi * (2**(1.0/3.0) * R)**2\nassert isclose(de_fusion, l_ec / R)\nassert isclose(w_c * tau_R, 1.0) and final_area < initial_area\nRESULTS = {\n    \"eta_0_Pa_s\": eta0,\n    \"tan_delta_fast\": 1.0 / (w_fast * tau_R),\n    \"tan_delta_slow\": 1.0 / (w_slow * tau_R),\n    \"l_ec_nm\": l_ec * 1e9,\n    \"tau_cap_s\": tau_cap,\n    \"de_fusion\": de_fusion,\n}\nprint(RESULTS)",
+          "proposed_solution": "eta0 = 100 Pa s, loss tangents = 0.05 and 10, crossover w_c = 0.5 rad/s, l_ec = 200 nm, tau_cap = 50 s and De_fusion = 0.04. A Maxwell liquid has G(t)=G0 exp(-t/tau_R) and G'(0)=0. After transient loading the stress relaxes and capillarity drives rounding. A transition to a permanently connected elastic network, for example irreversible gelation, can sustain arrest if the residual modulus and any yield threshold support the capillary stress (gamma/R = 2 Pa on the outer scale). A finite but longer relaxation time can instead delay fusion over the observation window.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s result is a scaling time. Neck geometry, external viscosity, heterogeneous aging and nonlinear rheology can alter the time course. A high-frequency plateau or connectivity alone cannot establish static rigidity."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and interfacial rheology for an absolute fusion curve",
+              "Low-frequency relaxation spectrum after contact, if the material ages"
+            ],
+            "falsifying_experiment_or_test": "Track the aspect ratio for several estimated fusion times in unconfined conditions and independently measure long-time stress relaxation. A verified nonzero stress plateau rejects the one-mode Maxwell explanation.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether the specified effective tension describes a freely mobile, unpinned interface throughout fusion."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Test terminal flow and residual modulus with low-frequency rheology or long-time stress relaxation."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "Passive, homogeneous one-mode Maxwell liquid with clean fluid interface and constant positive tension.",
+              "justification_or_bound": "The prompt gives a terminal relaxation time. The specified R-scale fusion estimate assumes negligible external drag and inertia.",
+              "falsifiable_if": "Small-strain relaxation has a persistent plateau, or interfacial rheology or exterior dissipation controls the shape dynamics."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Put Maxwell spring and dashpot in series. Their strains add at common shear stress. Sinusoidal response gives G*=G0(i*w*tau_R)/(1+i*w*tau_R).",
+            "At fixed combined volume the area term gamma*A favors the sphere. Compare capillary driving stress gamma/R to elastic stress G0 at unit strain, then balance it with terminal viscous stress eta0/t. The spring stores stress temporarily, and the dashpot dissipates stored energy."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Probe Deborah numbers",
+              "expression": "w*tau_R",
+              "estimated_value_or_range": "20 and 0.1",
+              "regime_implication": "The fast probe is elastic-dominated and the slow probe is loss-dominated."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G0*R) = l_ec/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The overall fusion time spans 25 terminal relaxation times. Early neck growth can have a separate, shorter local timescale."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "stress + tau_R*d(stress)/dt = G0*tau_R*d(strain)/dt. eta0=G0*tau_R. G''/G'=1/(w*tau_R). w_c=1/tau_R.",
+              "variables_and_units": "G0 and stress in Pa, strain dimensionless, eta0 in Pa s, w in rad/s.",
+              "validity_regime": "Linear small-strain oscillatory shear with a single relaxation mode."
+            },
+            {
+              "equation": "G0*l_ec=gamma. eta0/tau_cap=gamma/R.",
+              "variables_and_units": "gamma in N/m, R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Elastocapillary balance and droplet-scale terminal viscocapillary scaling without confinement or dominant exterior drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nw_fast, w_slow = 10.0, 0.05\neta0 = G0 * tau_R\nw_c = 1.0 / tau_R\nl_ec = gamma / G0\ntau_cap = eta0 * R / gamma\nde_fusion = tau_R / tau_cap\ninitial_area = 8.0 * pi * R**2\nfinal_area = 4.0 * pi * (2**(1.0/3.0) * R)**2\nassert isclose(de_fusion, l_ec / R)\nassert isclose(w_c * tau_R, 1.0) and final_area < initial_area\nRESULTS = {\n    \"eta_0_Pa_s\": eta0,\n    \"tan_delta_fast\": 1.0 / (w_fast * tau_R),\n    \"tan_delta_slow\": 1.0 / (w_slow * tau_R),\n    \"l_ec_nm\": l_ec * 1e9,\n    \"tau_cap_s\": tau_cap,\n    \"de_fusion\": de_fusion,\n}\nprint(RESULTS)",
+          "proposed_solution": "eta0 = 100 Pa s, loss tangents = 0.05 and 10, crossover w_c = 0.5 rad/s, l_ec = 200 nm, tau_cap = 50 s and De_fusion = 0.04. A Maxwell liquid has G(t)=G0 exp(-t/tau_R) and G'(0)=0. After transient loading the stress relaxes and capillarity drives rounding. A transition to a permanently connected elastic network, for example irreversible gelation, can sustain arrest if the residual modulus and any yield threshold support the capillary stress (gamma/R = 2 Pa on the outer scale). A finite but longer relaxation time can instead delay fusion over the observation window. Both verified calculations support terminal flow. The 25 relaxation times compare the droplet-scale time to the Maxwell relaxation time. The exponential factor C29 evaluated describes decay of the stress from an initial step. During ongoing fusion the dashpot still carries viscous stress, of order eta0/tau_cap. This permits motion under capillary forcing and leaves zero equilibrium shear modulus after the forcing relaxes.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s result is a scaling time. Neck geometry, external viscosity, heterogeneous aging and nonlinear rheology can alter the time course. A high-frequency plateau or connectivity alone cannot establish static rigidity."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and interfacial rheology for an absolute fusion curve",
+              "Low-frequency relaxation spectrum after contact, if the material ages"
+            ],
+            "falsifying_experiment_or_test": "Track the aspect ratio for several estimated fusion times in unconfined conditions and independently measure long-time stress relaxation. A verified nonzero stress plateau rejects the one-mode Maxwell explanation.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether the specified effective tension describes a freely mobile, unpinned interface throughout fusion."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Test terminal flow and residual modulus with low-frequency rheology or long-time stress relaxation."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "Passive, homogeneous one-mode Maxwell liquid with clean fluid interface and constant positive tension.",
+              "justification_or_bound": "The prompt gives a terminal relaxation time. The specified R-scale fusion estimate assumes negligible external drag and inertia.",
+              "falsifiable_if": "Small-strain relaxation has a persistent plateau, or interfacial rheology or exterior dissipation controls the shape dynamics."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Put Maxwell spring and dashpot in series. Their strains add at common shear stress. Sinusoidal response gives G*=G0(i*w*tau_R)/(1+i*w*tau_R).",
+            "At fixed combined volume the area term gamma*A favors the sphere. Compare capillary driving stress gamma/R to elastic stress G0 at unit strain, then balance it with terminal viscous stress eta0/t. The spring stores stress temporarily, and the dashpot dissipates stored energy."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Probe Deborah numbers",
+              "expression": "w*tau_R",
+              "estimated_value_or_range": "20 and 0.1",
+              "regime_implication": "The fast probe is elastic-dominated and the slow probe is loss-dominated."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G0*R) = l_ec/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The overall fusion time spans 25 terminal relaxation times. Early neck growth can have a separate, shorter local timescale."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "stress + tau_R*d(stress)/dt = G0*tau_R*d(strain)/dt. eta0=G0*tau_R. G''/G'=1/(w*tau_R). w_c=1/tau_R.",
+              "variables_and_units": "G0 and stress in Pa, strain dimensionless, eta0 in Pa s, w in rad/s.",
+              "validity_regime": "Linear small-strain oscillatory shear with a single relaxation mode."
+            },
+            {
+              "equation": "G0*l_ec=gamma. eta0/tau_cap=gamma/R.",
+              "variables_and_units": "gamma in N/m, R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Elastocapillary balance and droplet-scale terminal viscocapillary scaling without confinement or dominant exterior drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nw_fast, w_slow = 10.0, 0.05\neta0 = G0 * tau_R\nw_c = 1.0 / tau_R\nl_ec = gamma / G0\ntau_cap = eta0 * R / gamma\nde_fusion = tau_R / tau_cap\ninitial_area = 8.0 * pi * R**2\nfinal_area = 4.0 * pi * (2**(1.0/3.0) * R)**2\nassert isclose(de_fusion, l_ec / R)\nassert isclose(w_c * tau_R, 1.0) and final_area < initial_area\nRESULTS = {\n    \"eta_0_Pa_s\": eta0,\n    \"tan_delta_fast\": 1.0 / (w_fast * tau_R),\n    \"tan_delta_slow\": 1.0 / (w_slow * tau_R),\n    \"l_ec_nm\": l_ec * 1e9,\n    \"tau_cap_s\": tau_cap,\n    \"de_fusion\": de_fusion,\n}\nprint(RESULTS)",
+          "proposed_solution": "eta0 = 100 Pa s, loss tangents = 0.05 and 10, crossover w_c = 0.5 rad/s, l_ec = 200 nm, tau_cap = 50 s and De_fusion = 0.04. A Maxwell liquid has G(t)=G0 exp(-t/tau_R) and G'(0)=0. After transient loading the stress relaxes and capillarity drives rounding. A transition to a permanently connected elastic network, for example irreversible gelation, can sustain arrest if the residual modulus and any yield threshold support the capillary stress (gamma/R = 2 Pa on the outer scale). A finite but longer relaxation time can instead delay fusion over the observation window. C29's revised argument correctly treats 25 relaxation times as a characteristic rounding interval. The exponential gives step-strain stress decay. Capillary forcing can still drive viscous stress of order eta0/tau_cap during fusion. The Maxwell model has zero equilibrium shear modulus, so that transient stress cannot support a static dumbbell.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s result is a scaling time. Neck geometry, external viscosity, heterogeneous aging and nonlinear rheology can alter the time course. A high-frequency plateau or connectivity alone cannot establish static rigidity."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and interfacial rheology for an absolute fusion curve",
+              "Low-frequency relaxation spectrum after contact, if the material ages"
+            ],
+            "falsifying_experiment_or_test": "Track the aspect ratio for several estimated fusion times in unconfined conditions and independently measure long-time stress relaxation. A verified nonzero stress plateau rejects the one-mode Maxwell explanation.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether the specified effective tension describes a freely mobile, unpinned interface throughout fusion."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Test terminal flow and residual modulus with low-frequency rheology or long-time stress relaxation."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The condensate has the stated single-mode Maxwell terminal relaxation and a positive, constant interfacial tension.",
+              "justification_or_bound": "Bulk linear response is given. The fusion estimate uses a clean interface, a dynamically passive exterior and negligible inertia at the droplet scale.",
+              "falsifiable_if": "Small-strain step relaxation approaches a finite plateau or late fusion is limited by the surrounding fluid or interface."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compare the oscillatory time 1/omega with the Maxwell stress lifetime. Infer terminal viscosity from the stress integral.",
+            "Balance capillary stress of order gamma/R with the terminal viscous stress eta0/t. Compare the resulting deformation time with the stress lifetime, then assess the fixed-volume equilibrium."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe, 0.1 at slow probe",
+              "regime_implication": "Elastic storage dominates the fast probe and viscous loss dominates the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = (gamma/G0)/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Terminal flow controls the droplet-scale shape relaxation. De ~ 1 would require R ~ 200 nm at the stated material parameters."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Maxwell: G(t)=G0 exp(-t/tau_R); eta0=G0*tau_R; G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; omega_c=1/tau_R.",
+              "variables_and_units": "G(t), G0, G', G'' in Pa, tau_R in s, eta0 in Pa s, omega in rad/s.",
+              "validity_regime": "Small-amplitude linear shear with one finite relaxation mode."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap~eta0*R/gamma.",
+              "variables_and_units": "gamma in N/m=Pa m; R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Droplet-scale creeping flow with interior terminal viscosity setting the stress balance. The geometry fixes an order-one prefactor."
+            }
+          ],
+          "python_verification_code": "from math import isclose, exp\ng0, tau, gamma, radius = 50.0, 2.0, 10.0e-6, 5.0e-6\neta = g0 * tau                 # Pa s\nlength = gamma / g0            # (Pa m)/Pa\nfusion = eta * radius / gamma  # (Pa s)m/(Pa m)\ndef loss_tangent(omega):\n    x = omega * tau\n    storage = g0 * x**2 / (1 + x**2)\n    loss = g0 * x / (1 + x**2)\n    return loss / storage\ncrossover = 1 / tau\nde = tau / fusion\nassert isclose(loss_tangent(crossover), 1.0)\nassert isclose(de, length / radius)\nassert isclose(eta / fusion, gamma / radius)\nRESULTS = {\n    'eta_0_Pa_s': eta, 'tan_delta_fast': loss_tangent(10.0),\n    'tan_delta_slow': loss_tangent(0.05), 'l_ec_nm': length * 1e9,\n    'tau_cap_s': fusion, 'de_fusion': de,\n}\nprint(RESULTS, 'crossover_rad_s', crossover, 'stress_fraction_at_tau_cap', exp(-fusion/tau))",
+          "proposed_solution": "The zero-shear viscosity is 100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equal loss and storage occur at 0.5 rad/s. The elastocapillary length is 200 nm, the viscocapillary time is about 50 s and De_fusion is 0.04. A ramp or neck transient can probe short-time elasticity. By the time the overall shape evolves, 25 relaxation times have elapsed and the Maxwell mode carries no persistent stress. At fixed volume the equilibrium shape minimizes positive interfacial energy by rounding to a sphere. Permanent mechanical arrest would require a transition to a load-bearing solid, such as permanent gelation with a nonzero equilibrium shear modulus, strong enough to support the capillary stress. A yield-stress material can arrest when its yield stress exceeds the local driving stress, of order 2 Pa at the droplet scale. Aging or a broad but finite relaxation spectrum can give apparent arrest over a finite observation window.",
+          "failure_modes_and_validity_bounds": [
+            "The initial neck has a local length and strain rate different from the droplet-scale estimates. Global De gives the late regime even when neck growth is initially viscoelastic.",
+            "Interfacial stress, exterior viscosity or an evolving material can alter the time and require a different model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity, interface rheology and long-time stress measurements are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Compare late shape relaxation and small-strain step relaxation over several tau_cap. A persistent strain-dependent stress plateau and a stable nonspherical shape in an unpinned droplet would falsify the simple terminal-fluid description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Measure or bound interfacial tension and interface mobility if fusion departs from the predicted scaling."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve a terminal stress plateau versus slow decay using low-frequency rheology or step relaxation."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The condensate has the stated single-mode Maxwell terminal relaxation and a positive, constant interfacial tension.",
+              "justification_or_bound": "Bulk linear response is given. The fusion estimate uses a clean interface, a dynamically passive exterior and negligible inertia at the droplet scale.",
+              "falsifiable_if": "Small-strain step relaxation approaches a finite plateau or late fusion is limited by the surrounding fluid or interface."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compare the oscillatory time 1/omega with the Maxwell stress lifetime. Infer terminal viscosity from the stress integral.",
+            "Balance capillary stress of order gamma/R with the terminal viscous stress eta0/t. Compare the resulting deformation time with the stress lifetime, then assess the fixed-volume equilibrium."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe, 0.1 at slow probe",
+              "regime_implication": "Elastic storage dominates the fast probe and viscous loss dominates the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = (gamma/G0)/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Terminal flow controls the droplet-scale shape relaxation. De ~ 1 would require R ~ 200 nm at the stated material parameters."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Maxwell: G(t)=G0 exp(-t/tau_R); eta0=G0*tau_R; G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; omega_c=1/tau_R.",
+              "variables_and_units": "G(t), G0, G', G'' in Pa, tau_R in s, eta0 in Pa s, omega in rad/s.",
+              "validity_regime": "Small-amplitude linear shear with one finite relaxation mode."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap~eta0*R/gamma.",
+              "variables_and_units": "gamma in N/m=Pa m; R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Droplet-scale creeping flow with interior terminal viscosity setting the stress balance. The geometry fixes an order-one prefactor."
+            }
+          ],
+          "python_verification_code": "from math import isclose, exp\ng0, tau, gamma, radius = 50.0, 2.0, 10.0e-6, 5.0e-6\neta = g0 * tau                 # Pa s\nlength = gamma / g0            # (Pa m)/Pa\nfusion = eta * radius / gamma  # (Pa s)m/(Pa m)\ndef loss_tangent(omega):\n    x = omega * tau\n    storage = g0 * x**2 / (1 + x**2)\n    loss = g0 * x / (1 + x**2)\n    return loss / storage\ncrossover = 1 / tau\nde = tau / fusion\nassert isclose(loss_tangent(crossover), 1.0)\nassert isclose(de, length / radius)\nassert isclose(eta / fusion, gamma / radius)\nRESULTS = {\n    'eta_0_Pa_s': eta, 'tan_delta_fast': loss_tangent(10.0),\n    'tan_delta_slow': loss_tangent(0.05), 'l_ec_nm': length * 1e9,\n    'tau_cap_s': fusion, 'de_fusion': de,\n}\nprint(RESULTS, 'crossover_rad_s', crossover, 'stress_fraction_at_tau_cap', exp(-fusion/tau))",
+          "proposed_solution": "The zero-shear viscosity is 100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equal loss and storage occur at 0.5 rad/s. The elastocapillary length is 200 nm, the viscocapillary time is about 50 s and De_fusion is 0.04. A ramp or neck transient can probe short-time elasticity. The characteristic time for overall rounding spans 25 relaxation times. A step-strain stress decays over this interval, while capillarity can sustain viscous stress as long as the shape is changing. At fixed volume the equilibrium shape minimizes positive interfacial energy by rounding to a sphere. Permanent mechanical arrest would require a transition to a load-bearing solid, such as permanent gelation with a nonzero equilibrium shear modulus, strong enough to support the capillary stress. A yield-stress material can arrest when its yield stress exceeds the local driving stress, of order 2 Pa at the droplet scale. Aging or a broad but finite relaxation spectrum can give apparent arrest over a finite observation window.",
+          "failure_modes_and_validity_bounds": [
+            "The initial neck has a local length and strain rate different from the droplet-scale estimates. Global De gives the late regime even when neck growth is initially viscoelastic.",
+            "Interfacial stress, exterior viscosity or an evolving material can alter the time and require a different model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity, interface rheology and long-time stress measurements are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Compare late shape relaxation and small-strain step relaxation over several tau_cap. A persistent strain-dependent stress plateau and a stable nonspherical shape in an unpinned droplet would falsify the simple terminal-fluid description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Measure or bound interfacial tension and interface mobility if fusion departs from the predicted scaling."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve a terminal stress plateau versus slow decay using low-frequency rheology or step relaxation."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial wording implied that global shape change starts only after 25 relaxation times. That ratio characterizes the overall rounding timescale, with some deformation possible earlier."
+            ],
+            "transferable_insights": [
+              "C23 independently verifies the fixed-volume equilibrium drive by checking that the final sphere has less interface than the two original spheres."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The condensate has the stated single-mode Maxwell terminal relaxation and a positive, constant interfacial tension.",
+              "justification_or_bound": "Bulk linear response is given. The fusion estimate uses a clean interface, a dynamically passive exterior and negligible inertia at the droplet scale.",
+              "falsifiable_if": "Small-strain step relaxation approaches a finite plateau or late fusion is limited by the surrounding fluid or interface."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compare the oscillatory time 1/omega with the Maxwell stress lifetime. Infer terminal viscosity from the stress integral.",
+            "Balance capillary stress of order gamma/R with the terminal viscous stress eta0/t. Compare the resulting deformation time with the stress lifetime, then assess the fixed-volume equilibrium."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe, 0.1 at slow probe",
+              "regime_implication": "Elastic storage dominates the fast probe and viscous loss dominates the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = (gamma/G0)/R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Terminal flow controls the droplet-scale shape relaxation. De ~ 1 would require R ~ 200 nm at the stated material parameters."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Maxwell: G(t)=G0 exp(-t/tau_R); eta0=G0*tau_R; G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; omega_c=1/tau_R.",
+              "variables_and_units": "G(t), G0, G', G'' in Pa, tau_R in s, eta0 in Pa s, omega in rad/s.",
+              "validity_regime": "Small-amplitude linear shear with one finite relaxation mode."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap~eta0*R/gamma.",
+              "variables_and_units": "gamma in N/m=Pa m; R and l_ec in m, tau_cap in s.",
+              "validity_regime": "Droplet-scale creeping flow with interior terminal viscosity setting the stress balance. The geometry fixes an order-one prefactor."
+            }
+          ],
+          "python_verification_code": "from math import isclose, exp\ng0, tau, gamma, radius = 50.0, 2.0, 10.0e-6, 5.0e-6\neta = g0 * tau                 # Pa s\nlength = gamma / g0            # (Pa m)/Pa\nfusion = eta * radius / gamma  # (Pa s)m/(Pa m)\ndef loss_tangent(omega):\n    x = omega * tau\n    storage = g0 * x**2 / (1 + x**2)\n    loss = g0 * x / (1 + x**2)\n    return loss / storage\ncrossover = 1 / tau\nde = tau / fusion\nassert isclose(loss_tangent(crossover), 1.0)\nassert isclose(de, length / radius)\nassert isclose(eta / fusion, gamma / radius)\nRESULTS = {\n    'eta_0_Pa_s': eta, 'tan_delta_fast': loss_tangent(10.0),\n    'tan_delta_slow': loss_tangent(0.05), 'l_ec_nm': length * 1e9,\n    'tau_cap_s': fusion, 'de_fusion': de,\n}\nprint(RESULTS, 'crossover_rad_s', crossover, 'stress_fraction_at_tau_cap', exp(-fusion/tau))",
+          "proposed_solution": "The zero-shear viscosity is 100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equal loss and storage occur at 0.5 rad/s. The elastocapillary length is 200 nm, the viscocapillary time is about 50 s and De_fusion is 0.04. A ramp or neck transient can probe short-time elasticity. The characteristic time for overall rounding spans 25 relaxation times. A step-strain stress decays over this interval, while capillarity can sustain viscous stress as long as the shape is changing. At fixed volume the equilibrium shape minimizes positive interfacial energy by rounding to a sphere. Permanent mechanical arrest would require a transition to a load-bearing solid, such as permanent gelation with a nonzero equilibrium shear modulus, strong enough to support the capillary stress. A yield-stress material can arrest when its yield stress exceeds the local driving stress, of order 2 Pa at the droplet scale. Aging or a broad but finite relaxation spectrum can give apparent arrest over a finite observation window.",
+          "failure_modes_and_validity_bounds": [
+            "The initial neck has a local length and strain rate different from the droplet-scale estimates. Global De gives the late regime even when neck growth is initially viscoelastic.",
+            "Interfacial stress, exterior viscosity or an evolving material can alter the time and require a different model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity, interface rheology and long-time stress measurements are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Compare late shape relaxation and small-strain step relaxation over several tau_cap. A persistent strain-dependent stress plateau and a stable nonspherical shape in an unpinned droplet would falsify the simple terminal-fluid description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Measure or bound interfacial tension and interface mobility if fusion departs from the predicted scaling."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve a terminal stress plateau versus slow decay using low-frequency rheology or step relaxation."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial wording implied that global shape change starts only after 25 relaxation times. That ratio characterizes the overall rounding timescale, with some deformation possible earlier."
+            ],
+            "transferable_insights": [
+              "C23 independently verifies the fixed-volume equilibrium drive by checking that the final sphere has less interface than the two original spheres."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 10.0, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04} crossover_rad_s 0.5 stress_fraction_at_tau_cap 1.3887943864964021e-11"
+      }
+    },
+    {
+      "problem_id": "S3_T04",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C23",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the supplied symmetric membrane, zero spontaneous curvature and fixed lateral tension, with a long cylinder and an area reservoir.",
+              "justification_or_bound": "The stated area work implies an effectively constant tension over the added area. Cylinder end and neck terms are neglected in the long-tether force. The bud is modeled as a spherical patch with the prescribed area and no pressure work.",
+              "falsifiable_if": "The force and radius depend strongly on tether length in the long quasi-static limit, or tension changes substantially as area is recruited."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Balance curvature and tension to define the crossover length. Minimize the tether energy per length with respect to radius, then differentiate the minimized energy with respect to length.",
+            "Integrate the sphere's curvature energy and area work separately. Solve for the bud radius where those terms would be equal."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud radius relative to bendocapillary scale",
+              "expression": "R_b/lambda_sigma; E_tens/E_bend=(R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.743; 1.519",
+              "regime_implication": "Tension work is larger at 50 nm, with bending still appreciable. Equality occurs at R_b about 40.57 nm."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Helfrich mean-curvature energy E_bend=(kappa/2)*integral (C1+C2)^2 dA; E_tens=sigma*A.",
+              "variables_and_units": "Principal curvatures C1,C2 in 1/m, kappa in J, sigma in N/m=J/m^2, area in m^2, energy in J.",
+              "validity_regime": "Continuum symmetric bilayer, c0=0, prescribed tension and fixed pre-scission topology."
+            },
+            {
+              "equation": "E_tube/L=pi*kappa/r+2*pi*sigma*r; d(E_tube/L)/dr=0 gives r=sqrt(kappa/(2*sigma)); F=dE_tube,min/dL=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "r and L in m; E_tube/L and F in J/m=N.",
+              "validity_regime": "Long quasi-static cylinder, one principal curvature 1/r, the other zero; end, pressure, and neck effects negligible."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, pi, isclose\nkbt, sigma, rb = 4.114e-21, 1.0e-4, 50.0e-9\nkappa = 20 * kbt\nscale = sqrt(kappa / sigma)  # sqrt(J/(J/m^2))\nrt = scale / sqrt(2)\nbend_per_length = pi * kappa / rt\ntens_per_length = 2 * pi * sigma * rt\nforce = bend_per_length + tens_per_length  # J/m\narea = 4 * pi * rb**2\nbend = 0.5 * kappa * (2 / rb)**2 * area\ntens = sigma * area\nassert isclose(bend_per_length, tens_per_length, abs_tol=0.0)\nassert isclose(force, 2 * pi * sqrt(2 * kappa * sigma), abs_tol=0.0)\nassert isclose(bend, 8*pi*kappa, abs_tol=0.0)\nassert isclose(tens / bend, (rb / scale)**2 / 2)\nRESULTS = {\n    'lambda_sigma_nm': scale * 1e9, 'tether_radius_nm': rt * 1e9,\n    'tether_force_pN': force * 1e12, 'bud_bend_kBT': bend / kbt,\n    'bud_tens_kBT': tens / kbt,\n}\nprint(RESULTS, 'bud_bend_J', bend, 'bud_tens_J', tens,\n      'equal_work_radius_nm', sqrt(2) * scale * 1e9)",
+          "proposed_solution": "The bendocapillary length is 28.68 nm. The equilibrium tether radius is 20.28 nm and its quasi-static pulling force is 25.49 pN. The spherical bud has two principal curvatures of 1/R_b, so its mean-curvature energy density is 2*kappa/R_b^2. The area grows as 4*pi*R_b^2 and exactly cancels the curvature factor, giving 8*pi*kappa = 502.65 k_B T (2.068e-18 J), independent of radius. The area work at 50 nm is 763.63 k_B T (3.142e-18 J), about 1.52 times the bending term. The supplied terms favor no spontaneous bud at fixed tension in the absence of an energy source or another driving term. These static costs give neither the neck-formation barrier nor a scission time.",
+          "failure_modes_and_validity_bounds": [
+            "The continuum treatment requires radii large compared with membrane thickness. Nonzero spontaneous curvature or finite area availability changes the size dependence.",
+            "A topology change can contribute Gaussian curvature energy. The ideal spherical area estimate excludes the neck and omits the distinction between the initial reference patch and the added area beyond the stated work prescription."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Pressure difference, available excess area, and neck or scission energetics are unspecified."
+            ],
+            "falsifying_experiment_or_test": "At fixed bending rigidity, measure force and radius of a long equilibrated tether while varying known tension. Force should scale as sigma^(1/2), radius as sigma^(-1/2), and their product should be 2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium tether force and radius while validating tension control and rate independence."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the supplied symmetric membrane, zero spontaneous curvature and fixed lateral tension, with a long cylinder and an area reservoir.",
+              "justification_or_bound": "The stated area work implies an effectively constant tension over the added area. Cylinder end and neck terms are neglected in the long-tether force. The bud is modeled as a spherical patch with the prescribed area and no pressure work.",
+              "falsifiable_if": "The force and radius depend strongly on tether length in the long quasi-static limit, or tension changes substantially as area is recruited."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Balance curvature and tension to define the crossover length. Minimize the tether energy per length with respect to radius, then differentiate the minimized energy with respect to length.",
+            "Integrate the sphere's curvature energy and area work separately. Solve for the bud radius where those terms would be equal."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud radius relative to bendocapillary scale",
+              "expression": "R_b/lambda_sigma; E_tens/E_bend=(R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.743; 1.519",
+              "regime_implication": "Tension work is larger at 50 nm, with bending still appreciable. Equality occurs at R_b about 40.57 nm."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Helfrich mean-curvature energy E_bend=(kappa/2)*integral (C1+C2)^2 dA; E_tens=sigma*A.",
+              "variables_and_units": "Principal curvatures C1,C2 in 1/m, kappa in J, sigma in N/m=J/m^2, area in m^2, energy in J.",
+              "validity_regime": "Continuum symmetric bilayer, c0=0, prescribed tension and fixed pre-scission topology."
+            },
+            {
+              "equation": "E_tube/L=pi*kappa/r+2*pi*sigma*r; d(E_tube/L)/dr=0 gives r=sqrt(kappa/(2*sigma)); F=dE_tube,min/dL=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "r and L in m; E_tube/L and F in J/m=N.",
+              "validity_regime": "Long quasi-static cylinder, one principal curvature 1/r, the other zero; end, pressure, and neck effects negligible."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, pi, isclose\nkbt, sigma, rb = 4.114e-21, 1.0e-4, 50.0e-9\nkappa = 20 * kbt\nscale = sqrt(kappa / sigma)  # sqrt(J/(J/m^2))\nrt = scale / sqrt(2)\nbend_per_length = pi * kappa / rt\ntens_per_length = 2 * pi * sigma * rt\nforce = bend_per_length + tens_per_length  # J/m\narea = 4 * pi * rb**2\nbend = 0.5 * kappa * (2 / rb)**2 * area\ntens = sigma * area\nassert isclose(bend_per_length, tens_per_length, abs_tol=0.0)\nassert isclose(force, 2 * pi * sqrt(2 * kappa * sigma), abs_tol=0.0)\nassert isclose(bend, 8*pi*kappa, abs_tol=0.0)\nassert isclose(tens / bend, (rb / scale)**2 / 2)\nRESULTS = {\n    'lambda_sigma_nm': scale * 1e9, 'tether_radius_nm': rt * 1e9,\n    'tether_force_pN': force * 1e12, 'bud_bend_kBT': bend / kbt,\n    'bud_tens_kBT': tens / kbt,\n}\nprint(RESULTS, 'bud_bend_J', bend, 'bud_tens_J', tens,\n      'equal_work_radius_nm', sqrt(2) * scale * 1e9)",
+          "proposed_solution": "The bendocapillary length is 28.68 nm. The equilibrium tether radius is 20.28 nm and its quasi-static pulling force is 25.49 pN. The spherical bud has two principal curvatures of 1/R_b, so its mean-curvature energy density is 2*kappa/R_b^2. The area grows as 4*pi*R_b^2 and exactly cancels the curvature factor, giving 8*pi*kappa = 502.65 k_B T (2.068e-18 J), independent of radius. The area work at 50 nm is 763.63 k_B T (3.142e-18 J), about 1.52 times the bending term. The comparison covers the ideal spherical surface and prescribed area work. A free-energy change for the complete budding pathway also requires the parent reference state and the neck or scission terms.",
+          "failure_modes_and_validity_bounds": [
+            "The continuum treatment requires radii large compared with membrane thickness. Nonzero spontaneous curvature or finite area availability changes the size dependence.",
+            "A topology change can contribute Gaussian curvature energy. The ideal spherical area estimate excludes the neck and omits the distinction between the initial reference patch and the added area beyond the stated work prescription."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Pressure difference, available excess area, and neck or scission energetics are unspecified."
+            ],
+            "falsifying_experiment_or_test": "At fixed bending rigidity, measure force and radius of a long equilibrated tether while varying known tension. Force should scale as sigma^(1/2), radius as sigma^(-1/2), and their product should be 2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium tether force and radius while validating tension control and rate independence."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial statement about spontaneous budding exceeded the two terms calculated. The total energy difference depends on the parent reference state."
+            ],
+            "transferable_insights": [
+              "C23 explicitly distinguishes the stipulated spherical energy terms from the full pathway relative to the parent membrane."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the supplied symmetric membrane, zero spontaneous curvature and fixed lateral tension, with a long cylinder and an area reservoir.",
+              "justification_or_bound": "The stated area work implies an effectively constant tension over the added area. Cylinder end and neck terms are neglected in the long-tether force. The bud is modeled as a spherical patch with the prescribed area and no pressure work.",
+              "falsifiable_if": "The force and radius depend strongly on tether length in the long quasi-static limit, or tension changes substantially as area is recruited."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Balance curvature and tension to define the crossover length. Minimize the tether energy per length with respect to radius, then differentiate the minimized energy with respect to length.",
+            "Integrate the sphere's curvature energy and area work separately. Solve for the bud radius where those terms would be equal."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud radius relative to bendocapillary scale",
+              "expression": "R_b/lambda_sigma; E_tens/E_bend=(R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.743; 1.519",
+              "regime_implication": "Tension work is larger at 50 nm, with bending still appreciable. Equality occurs at R_b about 40.57 nm."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Helfrich mean-curvature energy E_bend=(kappa/2)*integral (C1+C2)^2 dA; E_tens=sigma*A.",
+              "variables_and_units": "Principal curvatures C1,C2 in 1/m, kappa in J, sigma in N/m=J/m^2, area in m^2, energy in J.",
+              "validity_regime": "Continuum symmetric bilayer, c0=0, prescribed tension and fixed pre-scission topology."
+            },
+            {
+              "equation": "E_tube/L=pi*kappa/r+2*pi*sigma*r; d(E_tube/L)/dr=0 gives r=sqrt(kappa/(2*sigma)); F=dE_tube,min/dL=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "r and L in m; E_tube/L and F in J/m=N.",
+              "validity_regime": "Long quasi-static cylinder, one principal curvature 1/r, the other zero; end, pressure, and neck effects negligible."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, pi, isclose\nkbt, sigma, rb = 4.114e-21, 1.0e-4, 50.0e-9\nkappa = 20 * kbt\nscale = sqrt(kappa / sigma)  # sqrt(J/(J/m^2))\nrt = scale / sqrt(2)\nbend_per_length = pi * kappa / rt\ntens_per_length = 2 * pi * sigma * rt\nforce = bend_per_length + tens_per_length  # J/m\narea = 4 * pi * rb**2\nbend = 0.5 * kappa * (2 / rb)**2 * area\ntens = sigma * area\nassert isclose(bend_per_length, tens_per_length, abs_tol=0.0)\nassert isclose(force, 2 * pi * sqrt(2 * kappa * sigma), abs_tol=0.0)\nassert isclose(bend, 8*pi*kappa, abs_tol=0.0)\nassert isclose(tens / bend, (rb / scale)**2 / 2)\nRESULTS = {\n    'lambda_sigma_nm': scale * 1e9, 'tether_radius_nm': rt * 1e9,\n    'tether_force_pN': force * 1e12, 'bud_bend_kBT': bend / kbt,\n    'bud_tens_kBT': tens / kbt,\n}\nprint(RESULTS, 'bud_bend_J', bend, 'bud_tens_J', tens,\n      'equal_work_radius_nm', sqrt(2) * scale * 1e9)",
+          "proposed_solution": "The bendocapillary length is 28.68 nm. The equilibrium tether radius is 20.28 nm and its quasi-static pulling force is 25.49 pN. The spherical bud has two principal curvatures of 1/R_b, so its mean-curvature energy density is 2*kappa/R_b^2. The area grows as 4*pi*R_b^2 and exactly cancels the curvature factor, giving 8*pi*kappa = 502.65 k_B T (2.068e-18 J), independent of radius. The area work at 50 nm is 763.63 k_B T (3.142e-18 J), about 1.52 times the bending term. The comparison covers the ideal spherical surface and prescribed area work. A free-energy change for the complete budding pathway also requires the parent reference state and the neck or scission terms.",
+          "failure_modes_and_validity_bounds": [
+            "The continuum treatment requires radii large compared with membrane thickness. Nonzero spontaneous curvature or finite area availability changes the size dependence.",
+            "A topology change can contribute Gaussian curvature energy. The ideal spherical area estimate excludes the neck and omits the distinction between the initial reference patch and the added area beyond the stated work prescription."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Pressure difference, available excess area, and neck or scission energetics are unspecified."
+            ],
+            "falsifying_experiment_or_test": "At fixed bending rigidity, measure force and radius of a long equilibrated tether while varying known tension. Force should scale as sigma^(1/2), radius as sigma^(-1/2), and their product should be 2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium tether force and radius while validating tension control and rate independence."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial statement about spontaneous budding exceeded the two terms calculated. The total energy difference depends on the parent reference state."
+            ],
+            "transferable_insights": [
+              "C23 explicitly distinguishes the stipulated spherical energy terms from the full pathway relative to the parent membrane."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a symmetric bilayer, uniform externally specified tension, and negligible Gaussian contribution under the prompt's fixed-topology approximation.",
+              "justification_or_bound": "Use a long straight circular tube and the stated supplied area for the sphere. End and neck energies are excluded from these terms.",
+              "falsifiable_if": "Tube force depends strongly on length after transient initiation, or the area reservoir causes tension to change appreciably."
+            }
+          ],
+          "first_principles_decomposition": [
+            "In the Helfrich functional integrate kappa*(C1+C2)^2/2 + sigma over area. The cylinder has C1=1/R and C2=0, so its energy per length is pi*kappa/R+2*pi*sigma*R.",
+            "Set the radial derivative at fixed tube length to zero: -pi*kappa/R^2+2*pi*sigma=0. The radial second derivative 2*pi*kappa/R^3 is positive. The equilibrium pulling force is the length derivative, equal to the minimized energy per length.",
+            "The sphere has C1=C2=1/R_b and area 4*pi*R_b^2. The inverse-square bending density cancels the growth of area, while tension work is proportional to that area."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud tension-to-bending ratio",
+              "expression": "sigma*R_b^2/(2*kappa) = (R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.5192 (R_b/lambda_sigma=1.743)",
+              "regime_implication": "Tension contributes more energy, with bending still comparable. The two spherical terms are equal at R_b=sqrt(2)*lambda_sigma."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "lambda_sigma=sqrt(kappa/sigma). R_t=sqrt(kappa/(2*sigma)). F_t=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "kappa in J, sigma in N/m, lengths in m, force in N.",
+              "validity_regime": "Helfrich continuum with zero spontaneous curvature, sustained tension, long equilibrium cylinder and negligible end terms."
+            },
+            {
+              "equation": "E_bend=8*pi*kappa. E_tens=4*pi*sigma*R_b^2.",
+              "variables_and_units": "E in J, R_b in m.",
+              "validity_regime": "Complete spherical geometry and prescribed supplied area. No scission or neck barrier included."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi, sqrt\nthermal_energy = 4.114e-21\nkappa, sigma, bud_radius = 20.0 * thermal_energy, 1e-4, 50e-9\nlambda_sigma = sqrt(kappa / sigma)\nradius = sqrt(kappa / (2.0 * sigma))\nforce = pi * kappa / radius + 2.0 * pi * sigma * radius\nbud_area = 4.0 * pi * bud_radius**2\nbend = 0.5 * kappa * (2.0 / bud_radius)**2 * bud_area\ntension = sigma * bud_area\nassert isclose(kappa / radius**2, 2.0 * sigma, rel_tol=1e-12)\nassert isclose(force, 2.0 * pi * sqrt(2.0 * kappa * sigma))\nassert isclose(tension / bend, (bud_radius / lambda_sigma)**2 / 2.0)\nRESULTS = {\n    \"lambda_sigma_nm\": lambda_sigma * 1e9,\n    \"tether_radius_nm\": radius * 1e9,\n    \"tether_force_pN\": force * 1e12,\n    \"bud_bend_kBT\": bend / thermal_energy,\n    \"bud_tens_kBT\": tension / thermal_energy,\n}\nprint(RESULTS)",
+          "proposed_solution": "The bending rigidity is 8.228e-20 J (20 kBT). lambda_sigma = 28.68 nm, tether radius = 20.28 nm and plateau force = 25.49 pN. The spherical bending cost is 502.65 kBT and tension work is 763.63 kBT. The bending cost is the same at every spherical radius in this model because curvature squared scales as R_b^-2 and area as R_b^2. Tension dominates by a factor of about 1.52 at 50 nm.",
+          "failure_modes_and_validity_bounds": [
+            "The spherical terms compare the specified contributions, not a full barrier relative to the parent membrane. Neck geometry, parent area and volume constraints, and Gaussian energy at topology change can alter that barrier. The continuum requires radii large relative to membrane thickness."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Neck and parent geometry, Gaussian rigidity at scission, and pressure work if comparing a full budding pathway"
+            ],
+            "falsifying_experiment_or_test": "Compare energy-per-length minimization for several prescribed tensions in a fixed-topology Helfrich calculation. Equilibrium tubes must satisfy F_t*R_t=2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the equilibrium force plateau separately from the transient nucleation force and calibrate membrane tension if applying the model to measured tethers."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a symmetric bilayer, uniform externally specified tension, and negligible Gaussian contribution under the prompt's fixed-topology approximation.",
+              "justification_or_bound": "Use a long straight circular tube and the stated supplied area for the sphere. End and neck energies are excluded from these terms.",
+              "falsifiable_if": "Tube force depends strongly on length after transient initiation, or the area reservoir causes tension to change appreciably."
+            }
+          ],
+          "first_principles_decomposition": [
+            "In the Helfrich functional integrate kappa*(C1+C2)^2/2 + sigma over area. The cylinder has C1=1/R and C2=0, so its energy per length is pi*kappa/R+2*pi*sigma*R.",
+            "Set the radial derivative at fixed tube length to zero: -pi*kappa/R^2+2*pi*sigma=0. The radial second derivative 2*pi*kappa/R^3 is positive. The equilibrium pulling force is the length derivative, equal to the minimized energy per length.",
+            "The sphere has C1=C2=1/R_b and area 4*pi*R_b^2. The inverse-square bending density cancels the growth of area, while tension work is proportional to that area."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud tension-to-bending ratio",
+              "expression": "sigma*R_b^2/(2*kappa) = (R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.5192 (R_b/lambda_sigma=1.743)",
+              "regime_implication": "Tension contributes more energy, with bending still comparable. The two spherical terms are equal at R_b=sqrt(2)*lambda_sigma."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "lambda_sigma=sqrt(kappa/sigma). R_t=sqrt(kappa/(2*sigma)). F_t=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "kappa in J, sigma in N/m, lengths in m, force in N.",
+              "validity_regime": "Helfrich continuum with zero spontaneous curvature, sustained tension, long equilibrium cylinder and negligible end terms."
+            },
+            {
+              "equation": "E_bend=8*pi*kappa. E_tens=4*pi*sigma*R_b^2.",
+              "variables_and_units": "E in J, R_b in m.",
+              "validity_regime": "Complete spherical geometry and prescribed supplied area. No scission or neck barrier included."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi, sqrt\nthermal_energy = 4.114e-21\nkappa, sigma, bud_radius = 20.0 * thermal_energy, 1e-4, 50e-9\nlambda_sigma = sqrt(kappa / sigma)\nradius = sqrt(kappa / (2.0 * sigma))\nforce = pi * kappa / radius + 2.0 * pi * sigma * radius\nbud_area = 4.0 * pi * bud_radius**2\nbend = 0.5 * kappa * (2.0 / bud_radius)**2 * bud_area\ntension = sigma * bud_area\nassert isclose(kappa / radius**2, 2.0 * sigma, rel_tol=1e-12)\nassert isclose(force, 2.0 * pi * sqrt(2.0 * kappa * sigma))\nassert isclose(tension / bend, (bud_radius / lambda_sigma)**2 / 2.0)\nRESULTS = {\n    \"lambda_sigma_nm\": lambda_sigma * 1e9,\n    \"tether_radius_nm\": radius * 1e9,\n    \"tether_force_pN\": force * 1e12,\n    \"bud_bend_kBT\": bend / thermal_energy,\n    \"bud_tens_kBT\": tension / thermal_energy,\n}\nprint(RESULTS)",
+          "proposed_solution": "The bending rigidity is 8.228e-20 J (20 kBT). lambda_sigma = 28.68 nm, tether radius = 20.28 nm and plateau force = 25.49 pN. The spherical bending cost is 502.65 kBT and tension work is 763.63 kBT. The bending cost is the same at every spherical radius in this model because curvature squared scales as R_b^-2 and area as R_b^2. Tension dominates by a factor of about 1.52 at 50 nm. C29's independent calculation agrees with the tether and spherical energy terms. The stable tether follows from positive radial curvature of its energy at the minimum. The energy comparison at 50 nm applies to the prescribed spherical contributions. A thermodynamic prediction for budding from a particular parent additionally requires the parent reference energy and any reservoir or pressure work, consistent with C29's stated bounds.",
+          "failure_modes_and_validity_bounds": [
+            "The spherical terms compare the specified contributions, not a full barrier relative to the parent membrane. Neck geometry, parent area and volume constraints, and Gaussian energy at topology change can alter that barrier. The continuum requires radii large relative to membrane thickness."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Neck and parent geometry, Gaussian rigidity at scission, and pressure work if comparing a full budding pathway"
+            ],
+            "falsifying_experiment_or_test": "Compare energy-per-length minimization for several prescribed tensions in a fixed-topology Helfrich calculation. Equilibrium tubes must satisfy F_t*R_t=2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the equilibrium force plateau separately from the transient nucleation force and calibrate membrane tension if applying the model to measured tethers."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T04",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a symmetric bilayer, uniform externally specified tension, and negligible Gaussian contribution under the prompt's fixed-topology approximation.",
+              "justification_or_bound": "Use a long straight circular tube and the stated supplied area for the sphere. End and neck energies are excluded from these terms.",
+              "falsifiable_if": "Tube force depends strongly on length after transient initiation, or the area reservoir causes tension to change appreciably."
+            }
+          ],
+          "first_principles_decomposition": [
+            "In the Helfrich functional integrate kappa*(C1+C2)^2/2 + sigma over area. The cylinder has C1=1/R and C2=0, so its energy per length is pi*kappa/R+2*pi*sigma*R.",
+            "Set the radial derivative at fixed tube length to zero: -pi*kappa/R^2+2*pi*sigma=0. The radial second derivative 2*pi*kappa/R^3 is positive. The equilibrium pulling force is the length derivative, equal to the minimized energy per length.",
+            "The sphere has C1=C2=1/R_b and area 4*pi*R_b^2. The inverse-square bending density cancels the growth of area, while tension work is proportional to that area."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Bud tension-to-bending ratio",
+              "expression": "sigma*R_b^2/(2*kappa) = (R_b/lambda_sigma)^2/2",
+              "estimated_value_or_range": "1.5192 (R_b/lambda_sigma=1.743)",
+              "regime_implication": "Tension contributes more energy, with bending still comparable. The two spherical terms are equal at R_b=sqrt(2)*lambda_sigma."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "lambda_sigma=sqrt(kappa/sigma). R_t=sqrt(kappa/(2*sigma)). F_t=2*pi*sqrt(2*kappa*sigma).",
+              "variables_and_units": "kappa in J, sigma in N/m, lengths in m, force in N.",
+              "validity_regime": "Helfrich continuum with zero spontaneous curvature, sustained tension, long equilibrium cylinder and negligible end terms."
+            },
+            {
+              "equation": "E_bend=8*pi*kappa. E_tens=4*pi*sigma*R_b^2.",
+              "variables_and_units": "E in J, R_b in m.",
+              "validity_regime": "Complete spherical geometry and prescribed supplied area. No scission or neck barrier included."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi, sqrt\nthermal_energy = 4.114e-21\nkappa, sigma, bud_radius = 20.0 * thermal_energy, 1e-4, 50e-9\nlambda_sigma = sqrt(kappa / sigma)\nradius = sqrt(kappa / (2.0 * sigma))\nforce = pi * kappa / radius + 2.0 * pi * sigma * radius\nbud_area = 4.0 * pi * bud_radius**2\nbend = 0.5 * kappa * (2.0 / bud_radius)**2 * bud_area\ntension = sigma * bud_area\nassert isclose(kappa / radius**2, 2.0 * sigma, rel_tol=1e-12)\nassert isclose(force, 2.0 * pi * sqrt(2.0 * kappa * sigma))\nassert isclose(tension / bend, (bud_radius / lambda_sigma)**2 / 2.0)\nRESULTS = {\n    \"lambda_sigma_nm\": lambda_sigma * 1e9,\n    \"tether_radius_nm\": radius * 1e9,\n    \"tether_force_pN\": force * 1e12,\n    \"bud_bend_kBT\": bend / thermal_energy,\n    \"bud_tens_kBT\": tension / thermal_energy,\n}\nprint(RESULTS)",
+          "proposed_solution": "The bending rigidity is 8.228e-20 J (20 kBT). lambda_sigma = 28.68 nm, tether radius = 20.28 nm and plateau force = 25.49 pN. The spherical bending cost is 502.65 kBT and tension work is 763.63 kBT. The bending cost is the same at every spherical radius in this model because curvature squared scales as R_b^-2 and area as R_b^2. Tension dominates by a factor of about 1.52 at 50 nm. C29 now limits the 50 nm comparison to the two specified energy terms. The stable tether follows from positive radial curvature of its energy at the minimum. The free-energy change from a particular parent requires its reference energy and any reservoir or pressure work. The neck and any topology change must also be accounted for along a full budding pathway.",
+          "failure_modes_and_validity_bounds": [
+            "The spherical terms compare the specified contributions, not a full barrier relative to the parent membrane. Neck geometry, parent area and volume constraints, and Gaussian energy at topology change can alter that barrier. The continuum requires radii large relative to membrane thickness."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Neck and parent geometry, Gaussian rigidity at scission, and pressure work if comparing a full budding pathway"
+            ],
+            "falsifying_experiment_or_test": "Compare energy-per-length minimization for several prescribed tensions in a fixed-topology Helfrich calculation. Equilibrium tubes must satisfy F_t*R_t=2*pi*kappa.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the equilibrium force plateau separately from the transient nucleation force and calibrate membrane tension if applying the model to measured tethers."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417} bud_bend_J 2.0679219482989453e-18 bud_tens_J 3.1415926535897928e-18 equal_work_radius_nm 40.565995612088706"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098728, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+      }
+    },
+    {
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C23",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Equivalent independent stickers make one bond each, with random intermolecular bonding in a locally homogeneous tree-like Flory\u2013Stockmayer network.",
+              "justification_or_bound": "This is the stipulated mean-field limit. Every bond consumes two stickers, and for heterotypic bonds it consumes exactly one from each species.",
+              "falsifiable_if": "Bond maps reveal substantial intramolecular loops, repeated contacts with the same partner or correlated occupancies."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one bond into a molecule, discard the arrival sticker and count the expected occupied outgoing branches.",
+            "Determine density coexistence from the free energy and connectivity from bond occupancy. For A4+B4, conserve each type's sites and bound the branching by the limiting stoichiometry."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching factor",
+              "expression": "m=(f-1)*p",
+              "estimated_value_or_range": "0 <= m <= f-1; threshold m=1",
+              "regime_implication": "m>1 supports an infinite cluster in the thermodynamic tree-like limit."
+            },
+            {
+              "group_name": "Alternating-species branching factor",
+              "expression": "rho=3*sqrt(p_A*p_B), r=c_B/c_A; rho <= 3*sqrt(min(r,1/r)) for r>0",
+              "estimated_value_or_range": "0 at r=0; at most 3 at balance and 0.30 at r=100",
+              "regime_implication": "A homogeneous phase requires 1/9<r<9 to be supercritical even if every limiting sticker is bound."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); for heterotypic bonds p_A=x/(4*c_A), p_B=x/(4*c_B), x<=4*min(c_A,c_B), and 9*p_A*p_B>1 is supercritical.",
+              "variables_and_units": "p, f, p_A, p_B and r dimensionless; x is bond concentration, c_A and c_B are molecular concentrations in the same units as x.",
+              "validity_regime": "Loop-free equivalent-site mean field, with concentrations and occupancies taken in the phase whose connectivity is tested."
+            },
+            {
+              "equation": "At one-component coexistence, g'(c_dil)=g'(c_den)=(g(c_den)-g(c_dil))/(c_den-c_dil), with a globally supporting common tangent.",
+              "variables_and_units": "g is free energy per volume for fixed solvent conditions; c is molar concentration; c_sat=c_dil.",
+              "validity_regime": "Equilibrated bulk phases; a mixture requires equality of independent chemical potentials and osmotic pressure."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, isclose\nRESULTS = {f'p_c_f{f}': 1.0 / (f - 1) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    assert isclose((f - 1) * RESULTS[f'p_c_f{f}'], 1.0)\nassert (2 - 1) * 1.0 == 1.0\nvalency = 4\ndef saturated_branch_bound(ratio):\n    if ratio == 0:\n        return 0.0\n    a, b = 1.0, ratio  # concentrations relative to c_A\n    bonds = valency * min(a, b)\n    p_a = bonds / (valency * a)\n    p_b = bonds / (valency * b)\n    assert 0 <= p_a <= 1 and 0 <= p_b <= 1\n    return (valency - 1) * sqrt(p_a * p_b)\nr_hi = float((valency - 1)**2)\nassert isclose(saturated_branch_bound(r_hi), 1.0)\nassert saturated_branch_bound(100.0) < 1\nprint(RESULTS, 'limiting_bounds', [(r,saturated_branch_bound(r)) for r in (0.,1.,100.)],\n      'necessary_ratio_window', (1/r_hi, r_hi))",
+          "proposed_solution": "The critical occupancies are 0.5, 1/3 and 0.2 for f=3, 4 and 6. At f=2, only one forward bond is possible. Any finite unbound fraction terminates chains, and perfect conversion is a marginal infinite-chain limit with no branching gel. Poorer spacer solvation can favor bulk demixing, with percolated droplet interiors if p(c_den) exceeds p_c. Reversible bonds can still allow terminal flow. In a better solvent, a globally stable homogeneous phase can nevertheless satisfy p(c)>p_c and form a space-spanning network. Calling it a gel on experimental timescales requires evidence that network relaxation is slow relative to observation. For purely heterotypic association, B-free A cannot bond. Near sticker balance, bonds support many bridges and can drive condensation if association favors a two-phase free energy. Excess B caps A's sites while lowering B's occupied fraction, suppressing bridges. Thus association-driven droplets can appear and then redissolve upon titrating B. At 100:1, p_B<=0.01 in a homogeneous mixture even when A is saturated. The bound constrains bulk connectivity, while equilibrium demixing at that bulk ratio depends on phase-specific composition and free energy. Dense phases can enrich both partners toward balance.",
+          "failure_modes_and_validity_bounds": [
+            "Connectivity gives neither the binodal nor a mechanical relaxation time. Finite loops and compositional fractionation can shift the ideal threshold."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and lifetime, spacer solvent quality, and dense-phase compositions are unspecified. Occupancies are bounded by stoichiometry only."
+            ],
+            "falsifying_experiment_or_test": "Across the composition titration, independently measure coexisting concentrations and cluster connectivity after equilibration. A homogeneous spanning network at 100:1 with only the stipulated one-to-one bonds would falsify the random tree-like model.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether sticker affinity, specificity and spacer solvation support independent-site mean-field behavior."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish a connected transient network from long-lived mechanical arrest through terminal relaxation."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Equivalent independent stickers make one bond each, with random intermolecular bonding in a locally homogeneous tree-like Flory\u2013Stockmayer network.",
+              "justification_or_bound": "This is the stipulated mean-field limit. Every bond consumes two stickers, and for heterotypic bonds it consumes exactly one from each species.",
+              "falsifiable_if": "Bond maps reveal substantial intramolecular loops, repeated contacts with the same partner or correlated occupancies."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one bond into a molecule, discard the arrival sticker and count the expected occupied outgoing branches.",
+            "Determine density coexistence from the free energy and connectivity from bond occupancy. For A4+B4, conserve each type's sites and bound the branching by the limiting stoichiometry."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching factor",
+              "expression": "m=(f-1)*p",
+              "estimated_value_or_range": "0 <= m <= f-1; threshold m=1",
+              "regime_implication": "m>1 supports an infinite cluster in the thermodynamic tree-like limit."
+            },
+            {
+              "group_name": "Alternating-species branching factor",
+              "expression": "rho=3*sqrt(p_A*p_B), r=c_B/c_A; rho <= 3*sqrt(min(r,1/r)) for r>0",
+              "estimated_value_or_range": "0 at r=0; at most 3 at balance and 0.30 at r=100",
+              "regime_implication": "A homogeneous phase requires 1/9<r<9 to be supercritical even if every limiting sticker is bound."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); for heterotypic bonds p_A=x/(4*c_A), p_B=x/(4*c_B), x<=4*min(c_A,c_B), and 9*p_A*p_B>1 is supercritical.",
+              "variables_and_units": "p, f, p_A, p_B and r dimensionless; x is bond concentration, c_A and c_B are molecular concentrations in the same units as x.",
+              "validity_regime": "Loop-free equivalent-site mean field, with concentrations and occupancies taken in the phase whose connectivity is tested."
+            },
+            {
+              "equation": "At one-component coexistence, g'(c_dil)=g'(c_den)=(g(c_den)-g(c_dil))/(c_den-c_dil), with a globally supporting common tangent.",
+              "variables_and_units": "g is free energy per volume for fixed solvent conditions; c is molar concentration; c_sat=c_dil.",
+              "validity_regime": "Equilibrated bulk phases; a mixture requires equality of independent chemical potentials and osmotic pressure."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, isclose\nRESULTS = {f'p_c_f{f}': 1.0 / (f - 1) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    assert isclose((f - 1) * RESULTS[f'p_c_f{f}'], 1.0)\nassert (2 - 1) * 1.0 == 1.0\nvalency = 4\ndef saturated_branch_bound(ratio):\n    if ratio == 0:\n        return 0.0\n    a, b = 1.0, ratio  # concentrations relative to c_A\n    bonds = valency * min(a, b)\n    p_a = bonds / (valency * a)\n    p_b = bonds / (valency * b)\n    assert 0 <= p_a <= 1 and 0 <= p_b <= 1\n    return (valency - 1) * sqrt(p_a * p_b)\nr_hi = float((valency - 1)**2)\nassert isclose(saturated_branch_bound(r_hi), 1.0)\nassert saturated_branch_bound(100.0) < 1\nprint(RESULTS, 'limiting_bounds', [(r,saturated_branch_bound(r)) for r in (0.,1.,100.)],\n      'necessary_ratio_window', (1/r_hi, r_hi))",
+          "proposed_solution": "The critical occupancies are 0.5, 1/3 and 0.2 for f=3, 4 and 6. At f=2, only one forward bond is possible. Any finite unbound fraction terminates chains, and perfect conversion is a marginal infinite-chain limit with no branching gel. Along a homogeneous concentration path, a crossing of p(c_perc)=p_c locates the connectivity threshold. The binodal instead follows from the equilibrium free energy. Poorer spacer solvation can favor bulk demixing, with percolated droplet interiors if p(c_den) exceeds p_c. Reversible bonds can still allow terminal flow. In a better solvent, a globally stable homogeneous phase can nevertheless satisfy p(c)>p_c and form a space-spanning network. Calling it a gel on experimental timescales requires evidence that network relaxation is slow relative to observation. For purely heterotypic association, B-free A cannot bond. Near sticker balance, bonds support many bridges and can drive condensation if association favors a two-phase free energy. Excess B caps A's sites while lowering B's occupied fraction, suppressing bridges. Thus association-driven droplets can appear and then redissolve upon titrating B. At 100:1, p_B<=0.01 in a homogeneous mixture even when A is saturated. The bound constrains bulk connectivity, while equilibrium demixing at that bulk ratio depends on phase-specific composition and free energy. Dense phases can enrich both partners toward balance.",
+          "failure_modes_and_validity_bounds": [
+            "Connectivity gives neither the binodal nor a mechanical relaxation time. Finite loops and compositional fractionation can shift the ideal threshold."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and lifetime, spacer solvent quality, and dense-phase compositions are unspecified. Occupancies are bounded by stoichiometry only."
+            ],
+            "falsifying_experiment_or_test": "Across the composition titration, independently measure coexisting concentrations and cluster connectivity after equilibration. A homogeneous spanning network at 100:1 with only the stipulated one-to-one bonds would falsify the random tree-like model.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether sticker affinity, specificity and spacer solvation support independent-site mean-field behavior."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish a connected transient network from long-lived mechanical arrest through terminal relaxation."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "The first answer used p(c_den) and p_c but left the defining relation for c_perc implicit."
+            ],
+            "transferable_insights": [
+              "C23 states the concentration-path definition explicitly. C23's two-step branching product m2 equals the square of my one-step spectral radius, so the two criteria are equivalent."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C29",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Equivalent independent stickers make one bond each, with random intermolecular bonding in a locally homogeneous tree-like Flory\u2013Stockmayer network.",
+              "justification_or_bound": "This is the stipulated mean-field limit. Every bond consumes two stickers, and for heterotypic bonds it consumes exactly one from each species.",
+              "falsifiable_if": "Bond maps reveal substantial intramolecular loops, repeated contacts with the same partner or correlated occupancies."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one bond into a molecule, discard the arrival sticker and count the expected occupied outgoing branches.",
+            "Determine density coexistence from the free energy and connectivity from bond occupancy. For A4+B4, conserve each type's sites and bound the branching by the limiting stoichiometry."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching factor",
+              "expression": "m=(f-1)*p",
+              "estimated_value_or_range": "0 <= m <= f-1; threshold m=1",
+              "regime_implication": "m>1 supports an infinite cluster in the thermodynamic tree-like limit."
+            },
+            {
+              "group_name": "Alternating-species branching factor",
+              "expression": "rho=3*sqrt(p_A*p_B), r=c_B/c_A; rho <= 3*sqrt(min(r,1/r)) for r>0",
+              "estimated_value_or_range": "0 at r=0; at most 3 at balance and 0.30 at r=100",
+              "regime_implication": "A homogeneous phase requires 1/9<r<9 to be supercritical even if every limiting sticker is bound."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); for heterotypic bonds p_A=x/(4*c_A), p_B=x/(4*c_B), x<=4*min(c_A,c_B), and 9*p_A*p_B>1 is supercritical.",
+              "variables_and_units": "p, f, p_A, p_B and r dimensionless; x is bond concentration, c_A and c_B are molecular concentrations in the same units as x.",
+              "validity_regime": "Loop-free equivalent-site mean field, with concentrations and occupancies taken in the phase whose connectivity is tested."
+            },
+            {
+              "equation": "At one-component coexistence, g'(c_dil)=g'(c_den)=(g(c_den)-g(c_dil))/(c_den-c_dil), with a globally supporting common tangent.",
+              "variables_and_units": "g is free energy per volume for fixed solvent conditions; c is molar concentration; c_sat=c_dil.",
+              "validity_regime": "Equilibrated bulk phases; a mixture requires equality of independent chemical potentials and osmotic pressure."
+            }
+          ],
+          "python_verification_code": "from math import sqrt, isclose\nRESULTS = {f'p_c_f{f}': 1.0 / (f - 1) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    assert isclose((f - 1) * RESULTS[f'p_c_f{f}'], 1.0)\nassert (2 - 1) * 1.0 == 1.0\nvalency = 4\ndef saturated_branch_bound(ratio):\n    if ratio == 0:\n        return 0.0\n    a, b = 1.0, ratio  # concentrations relative to c_A\n    bonds = valency * min(a, b)\n    p_a = bonds / (valency * a)\n    p_b = bonds / (valency * b)\n    assert 0 <= p_a <= 1 and 0 <= p_b <= 1\n    return (valency - 1) * sqrt(p_a * p_b)\nr_hi = float((valency - 1)**2)\nassert isclose(saturated_branch_bound(r_hi), 1.0)\nassert saturated_branch_bound(100.0) < 1\nprint(RESULTS, 'limiting_bounds', [(r,saturated_branch_bound(r)) for r in (0.,1.,100.)],\n      'necessary_ratio_window', (1/r_hi, r_hi))",
+          "proposed_solution": "The critical occupancies are 0.5, 1/3 and 0.2 for f=3, 4 and 6. At f=2, only one forward bond is possible. Any finite unbound fraction terminates chains, and perfect conversion is a marginal infinite-chain limit with no branching gel. Along a homogeneous concentration path, a crossing of p(c_perc)=p_c locates the connectivity threshold. The binodal instead follows from the equilibrium free energy. Poorer spacer solvation can favor bulk demixing, with percolated droplet interiors if p(c_den) exceeds p_c. Reversible bonds can still allow terminal flow. In a better solvent, a globally stable homogeneous phase can nevertheless satisfy p(c)>p_c and form a space-spanning network. Calling it a gel on experimental timescales requires evidence that network relaxation is slow relative to observation. For purely heterotypic association, B-free A cannot bond. Near sticker balance, bonds support many bridges and can drive condensation if association favors a two-phase free energy. Excess B caps A's sites while lowering B's occupied fraction, suppressing bridges. Thus association-driven droplets can appear and then redissolve upon titrating B. At 100:1, p_B<=0.01 in a homogeneous mixture even when A is saturated. The bound constrains bulk connectivity, while equilibrium demixing at that bulk ratio depends on phase-specific composition and free energy. Dense phases can enrich both partners toward balance.",
+          "failure_modes_and_validity_bounds": [
+            "Connectivity gives neither the binodal nor a mechanical relaxation time. Finite loops and compositional fractionation can shift the ideal threshold."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and lifetime, spacer solvent quality, and dense-phase compositions are unspecified. Occupancies are bounded by stoichiometry only."
+            ],
+            "falsifying_experiment_or_test": "Across the titration, measure coexisting compositions, sticker occupancies and cluster spanning after equilibration. C23's proposed use of the dense-phase composition tests the necessary ratio window. Inside that window, the measured occupancies still have to satisfy 9*p_A*p_B>1. A homogeneous spanning network at local r=100 with only the stipulated bonds would falsify the random tree-like model.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether sticker affinity, specificity and spacer solvation support independent-site mean-field behavior."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish a connected transient network from long-lived mechanical arrest through terminal relaxation."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "The first answer used p(c_den) and p_c but left the defining relation for c_perc implicit."
+            ],
+            "transferable_insights": [
+              "C23 states the concentration-path definition explicitly. C23's two-step branching product m2 equals the square of my one-step spectral radius, so the two criteria are equivalent."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "initial",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "One bond per sticker, independent accessible sites, random mixing and no intramolecular rings in the Flory-Stockmayer graph.",
+              "justification_or_bound": "The stated model is a loopless mean field. The heterotypic prediction considers A-B binding as the principal associative drive.",
+              "falsifiable_if": "Measured branching conditional on entering a molecule differs from the independent-site prediction, or either pure component phase separates on its own."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Trace an occupied bond into a monomer. It has f-1 available outgoing sites, each occupied with probability p. The mean offspring number controls connectivity.",
+            "Independently minimize mixture free energy under material balance. Two coexisting densities share a free-energy tangent in the effective one-concentration description (or a common tangent plane in a multicomponent mixture). A homogeneous density is stable against demixing if it lies on the convex envelope.",
+            "For A-B-only binding, every bond consumes one site of each species. At equal valence this gives p_A[A]=p_B[B]. An alternating walk multiplies successive A and B branching factors."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching",
+              "expression": "(f-1)*p",
+              "estimated_value_or_range": "1 at connectivity threshold",
+              "regime_implication": "A giant cluster occurs on the supercritical side, with a threshold distinct from density coexistence."
+            },
+            {
+              "group_name": "Heterotypic stoichiometry and branching",
+              "expression": "r=[B]/[A], m2=9*p_A*p_B",
+              "estimated_value_or_range": "m2 <= 9*min(r,1/r) for r>0. At r=100, m2 <= 0.09.",
+              "regime_implication": "Strong excess caps the two-step branching product well below unity in a homogeneous random graph."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1). For A4+B4, m2=(4-1)^2*p_A*p_B and supercriticality requires m2>1.",
+              "variables_and_units": "f is valence, p and m2 dimensionless. [A], [B] are molecule concentrations in common units.",
+              "validity_regime": "Flory-Stockmayer loopless random-site mean field for the local composition of a homogeneous phase."
+            },
+            {
+              "equation": "g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is free-energy density, c is concentration. c_l=c_sat is the dilute binodal on the chosen one-component path.",
+              "validity_regime": "Effective one-concentration description at phase equilibrium, assuming the common tangent is supporting."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nvalences = (3, 4, 6)\nthresholds = {f: 1.0 / (f - 1) for f in valences}\nfor f in valences:\n    assert isclose((f - 1) * thresholds[f], 1.0)\nr = 100.0\nheterotypic_branching_upper = (4 - 1)**2 * min(r, 1.0 / r)\nassert heterotypic_branching_upper < 1.0\nRESULTS = {f\"p_c_f{f}\": thresholds[f] for f in valences}\nprint(RESULTS)",
+          "proposed_solution": "p_c is 0.5, 1/3 and 0.2 for f=3, 4 and 6. With f=2 every bond can continue at most one chain. p=1 is only a marginal limit and there is no supercritical branched network. c_sat marks dilute-phase coexistence, while c_perc solves the branching threshold along a homogeneous concentration path. Poorer spacer solvation can favor demixing into a dense phase whose local concentration exceeds c_perc and a dilute phase below it. A dense droplet can percolate while remaining a terminal liquid if bonds exchange. Good spacer solvation can suppress demixing while strong enough stickers percolate in one swollen phase. Gel-like mechanics then also require sufficiently slow stress relaxation on the observation timescale. With B=0 there is no heterotypic attraction. Adding B can induce condensation in an intermediate stoichiometric window if attraction is sufficient. Excess B occupies A sites with fewer links per B and can redissolve associative condensates. Reentrance is an expected association-driven scenario, conditional on the free energy. The homogeneous connectivity bound alone cannot determine coexistence with a dense phase of different composition.",
+          "failure_modes_and_validity_bounds": [
+            "Loops, steric crowding, spacer-dependent accessibility and strong occupancy correlations shift the tree threshold. A change in composition can alter both solvent quality and association. Local dense-phase stoichiometry can differ from the feed."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinities, bond lifetimes, spacer solvent quality and phase compositions required for numerical coexistence or gel rheology"
+            ],
+            "falsifying_experiment_or_test": "Independently measure coexistence compositions and test cluster spanning across B:A in a loopless equilibrium model. Spanning at local r=100 under random binding would falsify the stated branching prediction.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Constrain whether sticker accessibility or effective affinity varies with occupancy and spacer environment."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish finite bond-lifetime relaxation from static gel elasticity on the observation timescale."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "One bond per sticker, independent accessible sites, random mixing and no intramolecular rings in the Flory-Stockmayer graph.",
+              "justification_or_bound": "The stated model is a loopless mean field. The heterotypic prediction considers A-B binding as the principal associative drive.",
+              "falsifiable_if": "Measured branching conditional on entering a molecule differs from the independent-site prediction, or either pure component phase separates on its own."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Trace an occupied bond into a monomer. It has f-1 available outgoing sites, each occupied with probability p. The mean offspring number controls connectivity.",
+            "Independently minimize mixture free energy under material balance. Two coexisting densities share a free-energy tangent in the effective one-concentration description (or a common tangent plane in a multicomponent mixture). A homogeneous density is stable against demixing if it lies on the convex envelope.",
+            "For A-B-only binding, every bond consumes one site of each species. At equal valence this gives p_A[A]=p_B[B]. An alternating walk multiplies successive A and B branching factors."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching",
+              "expression": "(f-1)*p",
+              "estimated_value_or_range": "1 at connectivity threshold",
+              "regime_implication": "A giant cluster occurs on the supercritical side, with a threshold distinct from density coexistence."
+            },
+            {
+              "group_name": "Heterotypic stoichiometry and branching",
+              "expression": "r=[B]/[A], m2=9*p_A*p_B",
+              "estimated_value_or_range": "m2 <= 9*min(r,1/r) for r>0. At r=100, m2 <= 0.09.",
+              "regime_implication": "Strong excess caps the two-step branching product well below unity in a homogeneous random graph."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1). For A4+B4, m2=(4-1)^2*p_A*p_B and supercriticality requires m2>1.",
+              "variables_and_units": "f is valence, p and m2 dimensionless. [A], [B] are molecule concentrations in common units.",
+              "validity_regime": "Flory-Stockmayer loopless random-site mean field for the local composition of a homogeneous phase."
+            },
+            {
+              "equation": "g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is free-energy density, c is concentration. c_l=c_sat is the dilute binodal on the chosen one-component path.",
+              "validity_regime": "Effective one-concentration description at phase equilibrium, assuming the common tangent is supporting."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nvalences = (3, 4, 6)\nthresholds = {f: 1.0 / (f - 1) for f in valences}\nfor f in valences:\n    assert isclose((f - 1) * thresholds[f], 1.0)\nr = 100.0\nheterotypic_branching_upper = (4 - 1)**2 * min(r, 1.0 / r)\nassert heterotypic_branching_upper < 1.0\nRESULTS = {f\"p_c_f{f}\": thresholds[f] for f in valences}\nprint(RESULTS)",
+          "proposed_solution": "p_c is 0.5, 1/3 and 0.2 for f=3, 4 and 6. With f=2 every bond can continue at most one chain. p=1 is only a marginal limit and there is no supercritical branched network. c_sat marks dilute-phase coexistence, while c_perc solves the branching threshold along a homogeneous concentration path. Poorer spacer solvation can favor demixing into a dense phase whose local concentration exceeds c_perc and a dilute phase below it. A dense droplet can percolate while remaining a terminal liquid if bonds exchange. Good spacer solvation can suppress demixing while strong enough stickers percolate in one swollen phase. Gel-like mechanics then also require sufficiently slow stress relaxation on the observation timescale. With B=0 there is no heterotypic attraction. Adding B can induce condensation in an intermediate stoichiometric window if attraction is sufficient. Excess B occupies A sites with fewer links per B and can redissolve associative condensates. Reentrance is an expected association-driven scenario, conditional on the free energy. The homogeneous connectivity bound alone cannot determine coexistence with a dense phase of different composition. C29's necessary stoichiometric window follows from the same branching bound. Their spectral radius is the square root of the two-step mean offspring number. This condition uses the local composition of a homogeneous phase. The measured coexistence compositions would determine whether the dense phase stays within the connectivity window as B is added to the feed.",
+          "failure_modes_and_validity_bounds": [
+            "Loops, steric crowding, spacer-dependent accessibility and strong occupancy correlations shift the tree threshold. A change in composition can alter both solvent quality and association. Local dense-phase stoichiometry can differ from the feed."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinities, bond lifetimes, spacer solvent quality and phase compositions required for numerical coexistence or gel rheology"
+            ],
+            "falsifying_experiment_or_test": "Independently measure coexistence compositions and test cluster spanning across B:A in a loopless equilibrium model. Spanning at local r=100 under random binding would falsify the stated branching prediction.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Constrain whether sticker accessibility or effective affinity varies with occupancy and spacer environment."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish finite bond-lifetime relaxation from static gel elasticity on the observation timescale."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M02",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "One bond per sticker, independent accessible sites, random mixing and no intramolecular rings in the Flory-Stockmayer graph.",
+              "justification_or_bound": "The stated model is a loopless mean field. The heterotypic prediction considers A-B binding as the principal associative drive.",
+              "falsifiable_if": "Measured branching conditional on entering a molecule differs from the independent-site prediction, or either pure component phase separates on its own."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Trace an occupied bond into a monomer. It has f-1 available outgoing sites, each occupied with probability p. The mean offspring number controls connectivity.",
+            "Independently minimize mixture free energy under material balance. Two coexisting densities share a free-energy tangent in the effective one-concentration description (or a common tangent plane in a multicomponent mixture). A homogeneous density is stable against demixing if it lies on the convex envelope.",
+            "For A-B-only binding, every bond consumes one site of each species. At equal valence this gives p_A[A]=p_B[B]. An alternating walk multiplies successive A and B branching factors."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching",
+              "expression": "(f-1)*p",
+              "estimated_value_or_range": "1 at connectivity threshold",
+              "regime_implication": "A giant cluster occurs on the supercritical side, with a threshold distinct from density coexistence."
+            },
+            {
+              "group_name": "Heterotypic stoichiometry and branching",
+              "expression": "r=[B]/[A], m2=9*p_A*p_B",
+              "estimated_value_or_range": "m2 <= 9*min(r,1/r) for r>0. At r=100, m2 <= 0.09.",
+              "regime_implication": "Strong excess caps the two-step branching product well below unity in a homogeneous random graph."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1). For A4+B4, m2=(4-1)^2*p_A*p_B and supercriticality requires m2>1.",
+              "variables_and_units": "f is valence, p and m2 dimensionless. [A], [B] are molecule concentrations in common units.",
+              "validity_regime": "Flory-Stockmayer loopless random-site mean field for the local composition of a homogeneous phase."
+            },
+            {
+              "equation": "g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is free-energy density, c is concentration. c_l=c_sat is the dilute binodal on the chosen one-component path.",
+              "validity_regime": "Effective one-concentration description at phase equilibrium, assuming the common tangent is supporting."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nvalences = (3, 4, 6)\nthresholds = {f: 1.0 / (f - 1) for f in valences}\nfor f in valences:\n    assert isclose((f - 1) * thresholds[f], 1.0)\nr = 100.0\nheterotypic_branching_upper = (4 - 1)**2 * min(r, 1.0 / r)\nassert heterotypic_branching_upper < 1.0\nRESULTS = {f\"p_c_f{f}\": thresholds[f] for f in valences}\nprint(RESULTS)",
+          "proposed_solution": "p_c is 0.5, 1/3 and 0.2 for f=3, 4 and 6. With f=2 every bond can continue at most one chain. p=1 is only a marginal limit and there is no supercritical branched network. c_sat marks dilute-phase coexistence, while c_perc solves the branching threshold along a homogeneous concentration path. Poorer spacer solvation can favor demixing into a dense phase whose local concentration exceeds c_perc and a dilute phase below it. A dense droplet can percolate while remaining a terminal liquid if bonds exchange. Good spacer solvation can suppress demixing while strong enough stickers percolate in one swollen phase. Gel-like mechanics then also require sufficiently slow stress relaxation on the observation timescale. With B=0 there is no heterotypic attraction. Adding B can induce condensation in an intermediate stoichiometric window if attraction is sufficient. Excess B occupies A sites with fewer links per B and can redissolve associative condensates. Reentrance is an expected association-driven scenario, conditional on the free energy. The homogeneous connectivity bound alone cannot determine coexistence with a dense phase of different composition. C29 now makes explicit that p(c_perc)=p_c along a homogeneous concentration path. The equivalent branching criteria use local concentrations. Coexistence measurements can show whether the dense phase is inside the necessary stoichiometric window. Within that window, the bond fractions must still satisfy 9*p_A*p_B>1 to establish branching percolation.",
+          "failure_modes_and_validity_bounds": [
+            "Loops, steric crowding, spacer-dependent accessibility and strong occupancy correlations shift the tree threshold. A change in composition can alter both solvent quality and association. Local dense-phase stoichiometry can differ from the feed."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinities, bond lifetimes, spacer solvent quality and phase compositions required for numerical coexistence or gel rheology"
+            ],
+            "falsifying_experiment_or_test": "Independently measure coexistence compositions and test cluster spanning across B:A in a loopless equilibrium model. Spanning at local r=100 under random binding would falsify the stated branching prediction.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Constrain whether sticker accessibility or effective affinity varies with occupancy and spacer environment."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Distinguish finite bond-lifetime relaxation from static gel elasticity on the observation timescale."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2} limiting_bounds [(0.0, 0.0), (1.0, 3.0), (100.0, 0.30000000000000004)] necessary_ratio_window (0.1111111111111111, 9.0)"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n{'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+      }
+    }
+  ]
+}

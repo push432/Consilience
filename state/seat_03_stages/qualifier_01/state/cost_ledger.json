@@ -223,5 +223,221 @@
     "input_tokens": 2599,
     "output_tokens": 1151,
     "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C23:initial",
+    "input_tokens": 5644,
+    "output_tokens": 1127,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C29:initial",
+    "input_tokens": 5632,
+    "output_tokens": 1268,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C23:rebuttal",
+    "input_tokens": 7190,
+    "output_tokens": 1240,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C29:rebuttal",
+    "input_tokens": 7038,
+    "output_tokens": 1407,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C23:rebuttal",
+    "input_tokens": 7340,
+    "output_tokens": 1220,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:seat_03_C29:rebuttal",
+    "input_tokens": 7151,
+    "output_tokens": 1407,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:judge",
+    "input_tokens": 12853,
+    "output_tokens": 448,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T02:judge",
+    "input_tokens": 12853,
+    "output_tokens": 439,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C29:initial",
+    "input_tokens": 5603,
+    "output_tokens": 1199,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:57Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C23:initial",
+    "input_tokens": 5615,
+    "output_tokens": 1097,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C29:rebuttal",
+    "input_tokens": 6995,
+    "output_tokens": 1304,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C23:rebuttal",
+    "input_tokens": 7109,
+    "output_tokens": 1213,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C29:rebuttal",
+    "input_tokens": 7112,
+    "output_tokens": 1304,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:seat_03_C23:rebuttal",
+    "input_tokens": 7225,
+    "output_tokens": 1194,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:judge",
+    "input_tokens": 12354,
+    "output_tokens": 477,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T04:judge",
+    "input_tokens": 12354,
+    "output_tokens": 462,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C29:initial",
+    "input_tokens": 5644,
+    "output_tokens": 1395,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C23:initial",
+    "input_tokens": 5656,
+    "output_tokens": 1311,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C29:rebuttal",
+    "input_tokens": 7203,
+    "output_tokens": 1540,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C23:rebuttal",
+    "input_tokens": 7300,
+    "output_tokens": 1409,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C29:rebuttal",
+    "input_tokens": 7301,
+    "output_tokens": 1577,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:58Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:seat_03_C23:rebuttal",
+    "input_tokens": 7456,
+    "output_tokens": 1406,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:59Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:judge",
+    "input_tokens": 13666,
+    "output_tokens": 416,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:33:59Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M02:S3_T06:judge",
+    "input_tokens": 13666,
+    "output_tokens": 414,
+    "usd": 0.0
   }
 ]
