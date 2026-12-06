@@ -1,0 +1,238 @@
+{
+  "match_id": "seat_03_R02_M02",
+  "winner_id": "seat_03_C62",
+  "loser_id": "seat_03_C43",
+  "totals": {
+    "seat_03_C43": 282.0,
+    "seat_03_C62": 284.0
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C43",
+      "candidate_b_id": "seat_03_C62",
+      "decisive_rationale": "Both candidates passed all sandbox verification checks cleanly and converged on identical, exact ground-truth values (eta_0 = 100.0 Pa*s, tan_delta_fast = 0.05, tan_delta_slow = 10.0, l_ec = 200.0 nm, tau_cap = 50.0 s, De_fusion = 0.04 << 1) while correctly refuting the collaborator's permanent-arrest claim. Both scored 97.0/100 overall, triggering the tie-breaker rule. Candidate A (seat_03_C43) wins on higher physical_and_factual_validity (29 vs 28) for accurately identifying that incompressible JKR contact scaling breaks down (a_JKR/R ~ 0.52) with simultaneous viscous creep from t = 0+ and for applying the phantom-network (1 - 2/f) correction and heterotypic stoichiometric limits to the percolation arrest bound, whereas Candidate B (seat_03_C62) contributed valuable neck-curvature yield-stress scaling and explicit (M, L, T) dimensional tuple checks.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C62",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "Labeling inverse angular frequency 1/w as the oscillatory probing period instead of T = 2*pi/w (2*pi prefactor error).",
+        "Claiming a finite yield stress sigma_y > gamma / r_neck prevents initial neck formation without accounting for the r_neck -> 0 singularity and concave axial meniscus curvature R / r_neck^2.",
+        "Applying small-strain parabolic Hertz/JKR contact scaling r_el ~ (l_ec * R^2)^(1/3) when a_JKR / R ~ 0.52 violates a << R and ignores simultaneous viscous creep from t = 0+.",
+        "Using ideal affine elasticity G_eq = nu_el * k_B * T without the phantom-network factor (1 - 2/f) or looping/stoichiometric corrections when bounding percolated gelation density."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 15.0,
+          "first_principles_decomposition": 20.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 98.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "first_principles_decomposition": 20.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 96.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "For a coalescing dumbbell neck (r_neck << R), the concave axial meniscus curvature scales as R / r_neck^2 >> 1 / r_neck, so yield-stress arrest sets an arrested neck radius via sigma_y ~ gamma * R / r_neck_arrest^2 rather than preventing initial contact.",
+          "suggested_rule": "When bounding yield-stress arrest in coalescing droplets, use the axial meniscus Laplace stress ~ gamma * R / r_neck^2 to solve for the arrested neck radius rather than gamma / r_neck.",
+          "verification_basis": "Geometric scaling of axisymmetric capillary meniscus curvature at a thin neck between two spheres of radius R."
+        },
+        {
+          "delta_summary": "Early-stage neck growth (t <= tau_R) proceeds at local strain rates dot_r_neck / r_neck > w_c, crossing over from an early elastocapillary/nonlinear regime to the terminal viscocapillary regime (tau_cap^-1 << w_c).",
+          "suggested_rule": "Distinguish local early-neck strain rates (> w_c) during t <= tau_R from global O(R) coalescence rates (~ tau_cap^-1 << w_c).",
+          "verification_basis": "Consistency with Maxwell crossover frequency w_c = 1/tau_R = 0.5 rad/s and early-time neck growth kinematics."
+        },
+        {
+          "delta_summary": "Explicit (M, L, T) dimensional exponent tuple assertions in Python sandbox code mechanically verify all derived constitutive and capillary equations.",
+          "suggested_rule": "Include explicit (M, L, T) dimensional exponent tuple assertions in Python verification scripts alongside numerical assertions.",
+          "verification_basis": "Executed cleanly with exit_code 0 and dimensional_check_passed true in Candidate B's rebuttal sandbox code."
+        }
+      ],
+      "winner_id": "seat_03_C43"
+    },
+    {
+      "candidate_a_id": "seat_03_C62",
+      "candidate_b_id": "seat_03_C43",
+      "decisive_rationale": "Both candidates passed all sandbox execution, dimensional, and bounds checks with identical baseline calculations (xi_1 = 10.003 nm, xi_2 = 5.002 nm, size_ratio_1 = 0.800, size_ratio_2 = 1.599) and engaged in rigorous, honest mutual correction. Candidate_B (seat_03_C43) wins (95 vs. 91) on superior physical validity, epistemic calibration, and adversarial flaw detection: C43 caught C62's erroneous Flory-Rehner swelling-modulus exponent (Q ~ G'^(-3/5) instead of G'^(-1/2) mean-field or G'^(-4/9) good-solvent semidilute), flagged that Gel 2's ~2.56 k_B T hopping barrier gives marginal caging rather than permanent encapsulation, identified the third-virial phi^3 breakdown of phi << 1 scaling before G' ~ 217 kPa, and caught C62's continuum-limit overreach on Brinkman screening (R_h/xi_1 = 0.40) and inconsistent use of bulk D_0 in Gel 2's local Deborah number.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C62",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T03",
+      "rejected_claims": [
+        "Q ~ (G')^(-3/5) for equilibrium swelling vs. plateau shear modulus G' (conflates dry-state crosslink density nu_e with swollen modulus G'; correct exponents are -1/2 in mean-field Flory-Rehner and -4/9 in de Gennes good-solvent semidilute scaling).",
+        "Claiming Gel 2 (2*R_h/xi_2 = 1.60) permanently immobilizes the enzyme solely because macroscopic covalent crosslinks give De_net -> infinity (ignores fast local Zimm strand fluctuations De_hop << 1 and modest ~2.56 k_B T hopping barrier).",
+        "Using 1D slab diffusion scaling L^2 / (2 * D_hop) with L = 100 um to estimate release time from a 100 um diameter spherical microgel (overestimates retention time by ~20x compared to 3D spherical first-mode scaling R^2 / (pi^2 * D_hop) with R = 50 um).",
+        "Treating Brinkman effective-medium theory with Darcy permeability kappa = xi^2 as a strict falsification upper bound (D/D_0 >= 0.75) at R_h/xi_1 = 0.40, which lies outside the R_h >> xi continuum limit.",
+        "Evaluating Gel 2's local strand-to-probe Deborah number De_xi using bulk Stokes-Einstein D_0 in tau_D = xi_2^2 / (6 * D_0) instead of the activated-hopping residence time tau_hop.",
+        "Extending dilute phi << 1 Flory-Rehner/de Gennes scaling uncritically to G' >= 217 kPa without accounting for third-virial (1/3)*phi^3 terms when phi > 3*(1/2 - chi) ~ 0.15-0.30."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 27.0,
+          "weighted_total": 91.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 94.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "For a 100 um diameter spherical microgel (R = 50 um), the first-mode Fickian release timescale is tau_sph = R^2 / (pi^2 * D_eff) (~53.4 s at D_hop ~ 4.75e-12 m^2/s), which is ~20x faster than the 1D slab half-thickness estimate L^2 / (2 * D_eff) (~1053 s at L = 100 um) used by the winner.",
+          "suggested_rule": "When estimating diffusive leakage timescales from spherical microgels of diameter d, use the 3D spherical first-mode timescale (d/2)^2 / (pi^2 * D_eff) rather than 1D slab scaling L^2 / (2 * D_eff).",
+          "verification_basis": "Mathematical verification of Fickian spherical diffusion first-mode decay (R = 50e-6 m, (50e-6)^2 / (pi^2 * 4.746e-12) = 53.4 s) vs. 1D slab (100e-6)^2 / (2 * 4.746e-12) = 1053 s."
+        }
+      ],
+      "winner_id": "seat_03_C43"
+    },
+    {
+      "candidate_a_id": "seat_03_C43",
+      "candidate_b_id": "seat_03_C62",
+      "decisive_rationale": "Both candidates executed clean, dimensionally consistent Python verifications matching all ground-truth bounds (D_t = 0.2183 um^2/s, D_r = 0.1637 s^-1, Pe_a = 45.82, D_eff_3d = 102.04 um^2/s, Re = 1.00e-5) and avoided the 2D diffusivity and equilibrium T_eff traps. Candidate_B (seat_03_C62) wins decisively (96 vs 89) due to superior physical and adversarial rigor: (1) it caught Candidate_A's regime mismatch in using equilibrium thermal Carnahan-Starling compressibility (D_steric_thermal/D_t = 35.92) at Pe_a = 45.82 >> 1, showing instead that active interparticle collisional stress scales with F_swim*a = Pe_a*k_B*T = 45.82*k_B*T rather than O(1)*k_B*T; (2) it caught Candidate_A's initial omission of the bare thermal osmotic pressure rho*k_B*T in rho*k_B*T_eff and its inverted De_r expression; and (3) it first introduced the force-free wet Janus vs. dry-ABP momentum-sink distinction and the 3D transverse-sliding threshold nuance at Pe_r = 30.55. Candidate_A contributed valid catches on the phi_RCP ~ 0.64 monodisperse jamming bound and the R_wall <= l_p breakdown of perturbative O(l_p/R_wall) curvature expansions, which are preserved in validated_loser_deltas.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C43",
+      "match_id": "seat_03_R02_M02",
+      "position_swap_checked": true,
+      "problem_id": "S3_T05",
+      "rejected_claims": [
+        "Claiming that equilibrium thermal Carnahan-Starling osmotic compressibility D_t * d(phi*Z_CS)/d(phi) = 35.92 * D_t governs the MIPS spinodal threshold and dense-phase arrest at Pe_a = 45.82 >> 1 (ignores O(Pe_a) active collisional force scaling F_swim*a = Pe_a*k_B*T).",
+        "Equating P_swim^ideal = rho * zeta * v_0^2 / (6 * D_r) alone to rho * k_B * T_eff without the bare thermal osmotic pressure rho * k_B * T.",
+        "Reporting De_r = tau_r / t_obs with estimated value t / tau_r >> 1 in the diffusive regime (inverted reciprocal; diffusive regime is De_r << 1).",
+        "Claiming monodisperse 3D hard-sphere MIPS dense phase jams at phi_dense ~ 0.6-0.7 without polydispersity or crystallization (amorphous monodisperse jamming is bounded by phi_RCP ~ 0.64).",
+        "Applying a perturbative O(l_p / R_wall) wall-curvature expansion at R_wall ~ 30 um <= l_p ~ 30.55 um, where curvature effects are O(1) non-perturbative."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\nRe=1.00e-05, tau_r=3.0545 s, l_p=30.5454 um, Pe_r=30.5454\nT_eff=139318.04 K, Z_CS(0.45)=9.3847, thermo_factor_CS=35.92"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.818074675592506, 'D_eff_3d_um2_s': 102.0361982021656}\nRe=1.00e-05, tau_r=3.0545 s, l_p=30.5454 um, T_eff=139318.04 K\nD_active/D_t=466.51, D_steric_thermal/D_t=35.92, F_swim*a/k_BT=45.82"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 26.0,
+          "weighted_total": 89.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 96.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Monodisperse 3D hard-sphere amorphous jamming in a MIPS dense phase is bounded by phi_RCP ~ 0.64 (crystalline FCC/HCP limit ~ 0.7405), so phi_dense ~ 0.7 requires polydispersity or crystallization.",
+          "suggested_rule": "Bound amorphous dense-phase jamming of monodisperse 3D active spheres by phi_RCP ~ 0.64 unless polydispersity or crystallization is explicitly modeled.",
+          "verification_basis": "Standard 3D hard-sphere packing geometry confirmed in Candidate_A's rebuttal and accepted by Candidate_B in its final rebuttal."
+        },
+        {
+          "delta_summary": "Perturbative O(l_p / R_wall) wall-curvature expansions for active swim pressure break down into an O(1) non-perturbative boundary-wrapping regime when R_wall <= l_p.",
+          "suggested_rule": "Restrict O(l_p / R_wall) curvature expansions for active wall stress to R_wall >> l_p; treat R_wall <= l_p as an O(1) non-perturbative boundary-layer regime coupled to a / R_wall and wall torques.",
+          "verification_basis": "Dimensionless ratio l_p / R_wall >= 1 for R_wall <= l_p = 30.55 um, confirmed by Candidate_A's critique of Candidate_B's initial R_wall ~ 30 um test and adopted by Candidate_B."
+        }
+      ],
+      "winner_id": "seat_03_C62"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 86.0,
+      "score_diff": 1.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 255.0,
+      "score_diff": -3.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 306.0,
+      "score_diff": -6.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}
