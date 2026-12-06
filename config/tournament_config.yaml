@@ -3,9 +3,9 @@ project_name: "consilience"
 
 # Pilot first with bracket_size: 8 on one seat, then scale to 64
 tournament:
-  bracket_size: 8                    # Valid values: 8 | 16 | 64
+  bracket_size: 64                   # Valid values: 8 | 16 | 64
   format: "swiss_elo"                # Valid values: "swiss_elo" | "single_elimination"
-  swiss_rounds: 3                    # Recommended: 3 for N=8, 4 for N=16, 6 for N=64
+  swiss_rounds: 6                    # Recommended: 3 for N=8, 4 for N=16, 6 for N=64
   problems_per_match: 3              # Drawn from train split; holdout split never exposed
   turn_structure:
     max_rebuttal_rounds: 2           # Initial -> Rebuttal 1 -> Rebuttal 2 / Concession

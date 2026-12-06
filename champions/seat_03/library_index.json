@@ -1,8 +1,10 @@
 {
   "seat_id": "seat_03",
   "champion_candidate_id": "seat_03_C11",
-  "status": "pending_ablation_validation",
+  "status": "active_council_champion",
   "references": [],
   "parameter_tables": [],
-  "verification_scripts": []
+  "verification_scripts": [],
+  "promoted_utc": "2026-12-06T15:48:23Z",
+  "promotion_note": "Promoted with user sign-off after 3/3 holdout wins vs Arm A (+4.33) and Arm B (+2.33) under baseline ceiling compression."
 }
