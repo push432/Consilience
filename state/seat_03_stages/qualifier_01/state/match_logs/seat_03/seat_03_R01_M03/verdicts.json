@@ -1,0 +1,193 @@
+{
+  "match_id": "seat_03_R01_M03",
+  "winner_id": "seat_03_C43",
+  "loser_id": "seat_03_C33",
+  "totals": {
+    "seat_03_C33": 272.0,
+    "seat_03_C43": 273.0
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R01_M03",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C43",
+      "candidate_b_id": "seat_03_C33",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 8.0,
+          "weighted_total": 95.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 91.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C43",
+      "loser_id": "seat_03_C33",
+      "is_draw": false,
+      "decisive_rationale": "Both reproduce the percolation thresholds and distinguish connectivity from phase separation. C43 catches the experimentally consequential ambiguity in C33's proposed falsifier at a ratio of 100: the feed can be highly imbalanced while a dense phase is not. C33 acknowledged the issue and contributed the useful necessary 1/9 < r < 9 interval.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Derived the necessary local stoichiometry interval for loopless A4/B4 percolation.",
+          "verification_basis": "Site balance and p_A,p_B <= 1 bound the two-step branching product by 9*min(r,1/r). Requiring this to exceed one gives 1/9 < r < 9.",
+          "suggested_rule": "Apply this necessary interval to local phase composition only. Finite affinity and loops make it stricter and the bound does not determine the binodal."
+        }
+      ],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M03",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C43",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 4.0,
+          "weighted_total": 90.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 18.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 4.0,
+          "weighted_total": 89.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C33",
+      "loser_id": "seat_03_C43",
+      "is_draw": true,
+      "decisive_rationale": "Both compute every Maxwell and capillary quantity and identify the same terminal relaxation picture. C33 more directly orders the four relevant times; C43 offers a matched-age stress test and bounds local neck dynamics. The raw margin is one point and the physical, math and epistemic tiebreak dimensions are equal.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M03",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T01",
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C43",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 4.0,
+          "weighted_total": 91.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 23.0,
+          "first_principles_decomposition": 18.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 4.0,
+          "weighted_total": 89.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C33",
+      "loser_id": "seat_03_C43",
+      "is_draw": false,
+      "decisive_rationale": "Both calculate the critical point and the spinodal checks correctly. C43 rigorously establishes metastability using a trial chord and offers a sharper seeded test. C33 additionally solves the common tangent and verifies the coexisting compositions, winning the math tiebreak at a two-point margin.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 515.0,
+      "score_diff": 4.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": -891.0,
+      "score_diff": 1.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -679.0,
+      "score_diff": 2.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

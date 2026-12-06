@@ -1,0 +1,1340 @@
+{
+  "match_id": "seat_03_R01_M03",
+  "problems": [
+    {
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C43",
+      "candidate_b_id": "seat_03_C33",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Stickers are independently occupied and network branches sample intermolecular partners at random.",
+              "justification_or_bound": "Loop-free Flory\u2013Stockmayer baseline with p in [0,1] and one partner per sticker.",
+              "falsifiable_if": "Intramolecular bonds, clustered valence, or repeated pairing between the same two molecules are appreciable."
+            },
+            {
+              "assumption": "The heterotypic baseline allows A\u2013B bonds only, with four equally accessible sites per molecule.",
+              "justification_or_bound": "This gives an occupancy bound even if binding affinity is unknown.",
+              "falsifiable_if": "A or B self-associates, excess B co-condenses through its spacers, or sticker accessibility changes with stoichiometry."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one occupied bond and count the free branching opportunities at its endpoint. Test whether a branch grows on average.",
+            "Find density coexistence from the free-energy convex envelope and connectivity from local occupancy. Impose separate A and B site balances on any homogeneous branch of the phase diagram."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "b = (f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "A giant cluster emerges above b=1 in the thermodynamic, random-tree limit."
+            },
+            {
+              "group_name": "Heterotypic site stoichiometry and branching",
+              "expression": "r=[B]/[A]; b2=9p_A p_B",
+              "estimated_value_or_range": "r=0\u2013100, with b2\u22649 min(r,1/r) for r>0",
+              "regime_implication": "At r=100 the homogeneous b2 is at most 0.09, even under complete A-site saturation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "(f\u22121)p_c=1",
+              "variables_and_units": "f is a sticker count and p is the fraction of intermolecularly bonded stickers, both dimensionless.",
+              "validity_regime": "Independent random branches with equivalent sites, no loops and macroscopic system size."
+            },
+            {
+              "equation": "4[A]p_A=4[B]p_B=[AB bonds]; 3p_B\u00b73p_A>1",
+              "variables_and_units": "Bracketed terms are molar densities of molecules or bonds, and p_A and p_B are fractions.",
+              "validity_regime": "Single homogeneous phase, random A\u2013B bonding, negligible loops and one bond per site."
+            }
+          ],
+          "python_verification_code": "def threshold(valence):\n    return 1.0 / (valence - 1)\n\nRESULTS = {f\"p_c_f{f}\": threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f\"p_c_f{f}\"]\n    assert 0 < p < 1 and abs((f - 1) * p - 1) < 1e-12\nassert threshold(2) == 1\nvalence, ratio = 4, 100.0\np_a_max = min(1.0, ratio)\np_b_at_bound = p_a_max / ratio\nassert abs(p_a_max - ratio * p_b_at_bound) < 1e-12\nassert (valence - 1)**2 * p_a_max * p_b_at_bound < 1",
+          "proposed_solution": "Arrival uses one sticker. Expected offspring from the remaining f\u22121 sites give thresholds 0.50, 1/3 and 0.20 for f=3,4,6. The bifunctional case forms chains with no branching, is subcritical for every p<1 and reaches the marginal, fully bonded limit at p=1. The equilibrium binodal sets c_sat, the dilute coexistence endpoint on a specified composition path. Connectivity sets c_perc through p(c)=p_c, evaluated within a homogeneous phase or at each coexistence composition. Poor spacer solvation can favor demixing and raise the local dense-phase occupancy above p_c, yielding networked droplets. Finite sticker lifetimes can still permit terminal flow. Good solvation can preserve a globally convex free energy while bond occupancy rises above p_c, yielding a homogeneous spanning network. It behaves as a hydrogel on times shorter than terminal relaxation or as an equilibrium gel if load-bearing connectivity is permanent. With [A] fixed, no heterotypic association occurs at B=0. Near site balance, enough A\u2013B bonds can bridge many molecules and, if the free energy favors coexistence, produce droplets. In strong B excess, A sites fill but bonds spread across many B molecules, suppressing multi-attachment and capping connectivity. This supports a reentrant single phase when this bonding drives demixing. The bulk-ratio bound applies to the homogeneous phase. A dense phase can partition toward balance while excess B stays dilute, so 100x alone leaves dissolution undetermined.",
+          "failure_modes_and_validity_bounds": [
+            "Global coexistence requires phase free energies, including crowding, spacer interactions and salt effects where applicable. Loop formation or unequal site accessibility changes the branching threshold. An elastic plateau at finite frequency can reflect a transient network."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective intermolecular occupancy and sticker lifetime",
+              "Spacer solvent quality, overlap concentration and phase-specific sticker stoichiometry"
+            ],
+            "falsifying_experiment_or_test": "Titrate B at fixed A, solvent and ionic strength. After equilibration measure both coexisting compositions and the relaxation spectrum. Persistent droplets in B excess with locally near-balanced phases would disprove uniform-phase capping as a sufficient dissolution criterion.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Measure effective sticker affinity and competing intra-chain association across compositions."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and phase compositions independently of image morphology."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Stickers are independently occupied and network branches sample intermolecular partners at random.",
+              "justification_or_bound": "Loop-free Flory\u2013Stockmayer baseline with p in [0,1] and one partner per sticker.",
+              "falsifiable_if": "Intramolecular bonds, clustered valence, or repeated pairing between the same two molecules are appreciable."
+            },
+            {
+              "assumption": "The heterotypic baseline allows A\u2013B bonds only, with four equally accessible sites per molecule.",
+              "justification_or_bound": "This gives an occupancy bound even if binding affinity is unknown.",
+              "falsifiable_if": "A or B self-associates, excess B co-condenses through its spacers, or sticker accessibility changes with stoichiometry."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one occupied bond and count the free branching opportunities at its endpoint. Test whether a branch grows on average.",
+            "Find density coexistence from the free-energy convex envelope and connectivity from local occupancy. Impose separate A and B site balances on any homogeneous branch of the phase diagram."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "b = (f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "A giant cluster emerges above b=1 in the thermodynamic, random-tree limit."
+            },
+            {
+              "group_name": "Heterotypic site stoichiometry and branching",
+              "expression": "r=[B]/[A]; b2=9p_A p_B",
+              "estimated_value_or_range": "r=0\u2013100, with b2\u22649 min(r,1/r) for r>0",
+              "regime_implication": "At r=100 the homogeneous b2 is at most 0.09, even under complete A-site saturation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "(f\u22121)p_c=1",
+              "variables_and_units": "f is a sticker count and p is the fraction of intermolecularly bonded stickers, both dimensionless.",
+              "validity_regime": "Independent random branches with equivalent sites, no loops and macroscopic system size."
+            },
+            {
+              "equation": "4[A]p_A=4[B]p_B=[AB bonds]; 3p_B\u00b73p_A>1",
+              "variables_and_units": "Bracketed terms are molar densities of molecules or bonds, and p_A and p_B are fractions.",
+              "validity_regime": "Single homogeneous phase, random A\u2013B bonding, negligible loops and one bond per site."
+            }
+          ],
+          "python_verification_code": "def threshold(valence):\n    return 1.0 / (valence - 1)\n\nRESULTS = {f\"p_c_f{f}\": threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f\"p_c_f{f}\"]\n    assert 0 < p < 1 and abs((f - 1) * p - 1) < 1e-12\nassert threshold(2) == 1\nvalence, ratio = 4, 100.0\np_a_max = min(1.0, ratio)\np_b_at_bound = p_a_max / ratio\nassert abs(p_a_max - ratio * p_b_at_bound) < 1e-12\nassert (valence - 1)**2 * p_a_max * p_b_at_bound < 1\nmax_multiplier = (valence - 1)**2\nfor local_ratio in (1.0 / max_multiplier, float(max_multiplier)):\n    assert abs(max_multiplier * min(local_ratio, 1/local_ratio) - 1) < 1e-12",
+          "proposed_solution": "Arrival uses one sticker. Expected offspring from the remaining f\u22121 sites give thresholds 0.50, 1/3 and 0.20 for f=3,4,6. The bifunctional case forms chains with no branching, is subcritical for every p<1 and reaches the marginal, fully bonded limit at p=1. The equilibrium binodal sets c_sat, the dilute coexistence endpoint on a specified composition path. Connectivity sets c_perc through p(c)=p_c, evaluated within a homogeneous phase or at each coexistence composition. Poor spacer solvation can favor demixing and raise the local dense-phase occupancy above p_c, yielding networked droplets. Finite sticker lifetimes can still permit terminal flow. Good solvation can preserve a globally convex free energy while bond occupancy rises above p_c, yielding a homogeneous spanning network. It behaves as a hydrogel on times shorter than terminal relaxation or as an equilibrium gel if load-bearing connectivity is permanent. With [A] fixed, no heterotypic association occurs at B=0. Near site balance, enough A\u2013B bonds can bridge many molecules and, if the free energy favors coexistence, produce droplets. In strong B excess, A sites fill but bonds spread across many B molecules, suppressing multi-attachment and capping connectivity. This supports a reentrant single phase when this bonding drives demixing. The bulk-ratio bound applies to the homogeneous phase. A dense phase can partition toward balance while excess B stays dilute, so 100x alone leaves dissolution undetermined. C33's 1/9 < r < 9 window is the necessary range for random-tree percolation at the local phase ratio. Finite affinity narrows the accessible range because the occupancy bound assumes maximal binding.",
+          "failure_modes_and_validity_bounds": [
+            "Global coexistence requires phase free energies, including crowding, spacer interactions and salt effects where applicable. Loop formation or unequal site accessibility changes the branching threshold. An elastic plateau at finite frequency can reflect a transient network."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective intermolecular occupancy and sticker lifetime",
+              "Spacer solvent quality, overlap concentration and phase-specific sticker stoichiometry"
+            ],
+            "falsifying_experiment_or_test": "Titrate B at fixed A, solvent and ionic strength. After equilibration measure both coexisting compositions and the relaxation spectrum. Persistent droplets in B excess with locally near-balanced phases would disprove uniform-phase capping as a sufficient dissolution criterion.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Measure effective sticker affinity and competing intra-chain association across compositions."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and phase compositions independently of image morphology."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "regime_mismatch",
+              "quoted_claim": "A spanning phase at r=100 with only random A-B bonds would falsify the occupancy argument.",
+              "physical_or_math_refutation": "This falsifier needs to specify where r is measured. The site balance p_A=r*p_B applies within each bulk phase, so the 0.09 branching bound uses local r=100 in a homogeneous phase. At bulk r=100, a dense phase can have local r near one while the surrounding phase contains excess B. A spanning cluster within a near-balanced dense phase would be consistent with the occupancy argument."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Stickers are independently occupied and network branches sample intermolecular partners at random.",
+              "justification_or_bound": "Loop-free Flory\u2013Stockmayer baseline with p in [0,1] and one partner per sticker.",
+              "falsifiable_if": "Intramolecular bonds, clustered valence, or repeated pairing between the same two molecules are appreciable."
+            },
+            {
+              "assumption": "The heterotypic baseline allows A\u2013B bonds only, with four equally accessible sites per molecule.",
+              "justification_or_bound": "This gives an occupancy bound even if binding affinity is unknown.",
+              "falsifiable_if": "A or B self-associates, excess B co-condenses through its spacers, or sticker accessibility changes with stoichiometry."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow one occupied bond and count the free branching opportunities at its endpoint. Test whether a branch grows on average.",
+            "Find density coexistence from the free-energy convex envelope and connectivity from local occupancy. Impose separate A and B site balances on any homogeneous branch of the phase diagram."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "b = (f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "A giant cluster emerges above b=1 in the thermodynamic, random-tree limit."
+            },
+            {
+              "group_name": "Heterotypic site stoichiometry and branching",
+              "expression": "r=[B]/[A]; b2=9p_A p_B",
+              "estimated_value_or_range": "r=0\u2013100, with b2\u22649 min(r,1/r) for r>0",
+              "regime_implication": "At r=100 the homogeneous b2 is at most 0.09, even under complete A-site saturation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "(f\u22121)p_c=1",
+              "variables_and_units": "f is a sticker count and p is the fraction of intermolecularly bonded stickers, both dimensionless.",
+              "validity_regime": "Independent random branches with equivalent sites, no loops and macroscopic system size."
+            },
+            {
+              "equation": "4[A]p_A=4[B]p_B=[AB bonds]; 3p_B\u00b73p_A>1",
+              "variables_and_units": "Bracketed terms are molar densities of molecules or bonds, and p_A and p_B are fractions.",
+              "validity_regime": "Single homogeneous phase, random A\u2013B bonding, negligible loops and one bond per site."
+            }
+          ],
+          "python_verification_code": "def threshold(valence):\n    return 1.0 / (valence - 1)\n\nRESULTS = {f\"p_c_f{f}\": threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f\"p_c_f{f}\"]\n    assert 0 < p < 1 and abs((f - 1) * p - 1) < 1e-12\nassert threshold(2) == 1\nvalence, ratio = 4, 100.0\np_a_max = min(1.0, ratio)\np_b_at_bound = p_a_max / ratio\nassert abs(p_a_max - ratio * p_b_at_bound) < 1e-12\nassert (valence - 1)**2 * p_a_max * p_b_at_bound < 1\nmax_multiplier = (valence - 1)**2\nfor local_ratio in (1.0 / max_multiplier, float(max_multiplier)):\n    assert abs(max_multiplier * min(local_ratio, 1/local_ratio) - 1) < 1e-12",
+          "proposed_solution": "Arrival uses one sticker. Expected offspring from the remaining f\u22121 sites give thresholds 0.50, 1/3 and 0.20 for f=3,4,6. The bifunctional case forms chains with no branching, is subcritical for every p<1 and reaches the marginal, fully bonded limit at p=1. The equilibrium binodal sets c_sat, the dilute coexistence endpoint on a specified composition path. Connectivity sets c_perc through p(c)=p_c, evaluated within a homogeneous phase or at each coexistence composition. Poor spacer solvation can favor demixing and raise the local dense-phase occupancy above p_c, yielding networked droplets. Finite sticker lifetimes can still permit terminal flow. Good solvation can preserve a globally convex free energy while bond occupancy rises above p_c, yielding a homogeneous spanning network. It behaves as a hydrogel on times shorter than terminal relaxation or as an equilibrium gel if load-bearing connectivity is permanent. With [A] fixed, no heterotypic association occurs at B=0. Near site balance, enough A\u2013B bonds can bridge many molecules and, if the free energy favors coexistence, produce droplets. In strong B excess, A sites fill but bonds spread across many B molecules, suppressing multi-attachment and capping connectivity. This supports a reentrant single phase when this bonding drives demixing. The bulk-ratio bound applies to the homogeneous phase. A dense phase can partition toward balance while excess B stays dilute, so 100x alone leaves dissolution undetermined. C33's 1/9 < r < 9 window is the necessary range for random-tree percolation at the local phase ratio. Finite affinity narrows the accessible range because the occupancy bound assumes maximal binding. C33 now applies the 100x falsifier to a homogeneous phase and requires separate A and B balances in coexistence. For either species i, the feed concentration is the phase-volume-weighted average of its dilute and dense concentrations. Those balances constrain whether a locally near-balanced dense phase can persist along the titration.",
+          "failure_modes_and_validity_bounds": [
+            "Global coexistence requires phase free energies, including crowding, spacer interactions and salt effects where applicable. Loop formation or unequal site accessibility changes the branching threshold. An elastic plateau at finite frequency can reflect a transient network."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective intermolecular occupancy and sticker lifetime",
+              "Spacer solvent quality, overlap concentration and phase-specific sticker stoichiometry"
+            ],
+            "falsifying_experiment_or_test": "Titrate B at fixed A, solvent and ionic strength. After equilibration measure both coexisting compositions and the relaxation spectrum. Persistent droplets in B excess with locally near-balanced phases would disprove uniform-phase capping as a sufficient dissolution criterion.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Measure effective sticker affinity and competing intra-chain association across compositions."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and phase compositions independently of image morphology."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupancies are random and interchain bonds locally tree-like.",
+              "justification_or_bound": "Flory-Stockmayer idealization with loops excluded and one partner per sticker.",
+              "falsifiable_if": "At fixed occupancy, loop formation or correlated bonding shifts the connectivity transition."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond through a monomer and count available new branches.",
+            "Find density coexistence from the free energy and independently assess connectivity in each phase.",
+            "For A4+B4, enforce equal numbers of occupied A and B stickers before evaluating the two-step branching process."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "f-1 available branches times occupancy in [0,1]",
+              "regime_implication": "A spanning branch survives above one."
+            },
+            {
+              "group_name": "Heterotypic branching and stoichiometry",
+              "expression": "9p_A p_B <= 9 min(r,1/r), r=[B]/[A]",
+              "estimated_value_or_range": "Upper bound 9 at r=1 and 0.09 at r=100",
+              "regime_implication": "Either stoichiometric extreme prevents connectivity."
+            },
+            {
+              "group_name": "Mechanical observation window",
+              "expression": "tau_terminal/t_observation",
+              "estimated_value_or_range": "Depends on sticker exchange and collective network relaxation",
+              "regime_implication": "An instantaneous network can flow after terminal relaxation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); 4[A]p_A=4[B]p_B; two-step branching factor=(4-1)^2 p_A p_B",
+              "variables_and_units": "p is fractional occupancy; concentrations use common units",
+              "validity_regime": "Independent stickers, random bond topology, negligible loops."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\ndef threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0 < p < 1 and isclose((f - 1) * p, 1)\nassert threshold(2) == 1\n\ndef branching_upper_bound(r, f):\n    return (f - 1)**2 * min(r, 1/r)\n\nassert branching_upper_bound(1, 4) > 1\nassert isclose(branching_upper_bound(100, 4), 0.09)\nassert isclose(branching_upper_bound(1/9, 4), 1)\nassert isclose(branching_upper_bound(9, 4), 1)",
+          "proposed_solution": "Flory-Stockmayer gives p_c=0.5, 1/3 and 0.2. Bifunctional units lead to linear chains and never grow branches. The fully bonded p=1 endpoint is marginal and yields no finite-conversion branching gel. The dilute binodal c_sat is set by equal chemical potentials and osmotic pressures of coexisting phases. The connectivity threshold c_perc occurs when local occupancy crosses p_c. Poorly solvated spacers can favor density demixing, with c_dense>c_perc>c_sat giving connected droplets and a disconnected dilute phase. Reversible stickers allow the droplets to flow after terminal stress relaxation. Good solvation can favor a single phase at concentrations above c_perc, with strong sticker binding still sustaining connectivity. A transient network shows gel-like mechanics over windows shorter than its terminal relaxation time. Permanent solidity would require persistent elasticity. At zero B the heterotypic bonds vanish. Adding B can produce associative demixing when binding and density are sufficient, often near balance in the strong-binding regime. At excess B, many B units are unoccupied or decorate A with too few bridges to span. Even with tight binding, connectivity requires 1/9<r<9. Redissolution at high B is expected for droplets driven solely by heterotypic association if the path crosses the binodal again. Connectivity alone cannot locate either density boundary.",
+          "failure_modes_and_validity_bounds": [
+            "Loops consume stickers while reducing branching. Independent spacer attraction may sustain demixing outside the heterotypic connectivity window."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange times, spacer solvent quality, coexistence concentrations and loop fraction."
+            ],
+            "falsifying_experiment_or_test": "Map density coexistence and spanning-cluster probability separately across concentration and mixing ratio in a size series of the ideal model. A spanning phase at r=100 with only random A-B bonds would falsify the occupancy argument.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether spacer chemistry changes sticker affinity or favors loops."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Find the terminal relaxation time to distinguish transient gel behavior from an equilibrium modulus."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupancies are random and interchain bonds locally tree-like.",
+              "justification_or_bound": "Flory-Stockmayer idealization with loops excluded and one partner per sticker.",
+              "falsifiable_if": "At fixed occupancy, loop formation or correlated bonding shifts the connectivity transition."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond through a monomer and count available new branches.",
+            "Find density coexistence from the free energy and independently assess connectivity in each phase.",
+            "For A4+B4, enforce equal numbers of occupied A and B stickers before evaluating the two-step branching process."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "f-1 available branches times occupancy in [0,1]",
+              "regime_implication": "A spanning branch survives above one."
+            },
+            {
+              "group_name": "Heterotypic branching and stoichiometry",
+              "expression": "9p_A p_B <= 9 min(r,1/r), with r=[B]/[A] evaluated in one phase",
+              "estimated_value_or_range": "Upper bound 9 at local r=1 and 0.09 at local r=100",
+              "regime_implication": "Stoichiometric imbalance prevents connectivity within a sufficiently imbalanced phase."
+            },
+            {
+              "group_name": "Mechanical observation window",
+              "expression": "tau_terminal/t_observation",
+              "estimated_value_or_range": "Depends on sticker exchange and collective network relaxation",
+              "regime_implication": "An instantaneous network can flow after terminal relaxation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); 4[A]p_A=4[B]p_B; two-step branching factor=(4-1)^2 p_A p_B",
+              "variables_and_units": "p is fractional occupancy; concentrations use common units",
+              "validity_regime": "Independent stickers, random bond topology, negligible loops. Use local site balances for each homogeneous phase."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\ndef threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0 < p < 1 and isclose((f - 1) * p, 1)\nassert threshold(2) == 1\n\ndef branching_upper_bound(r, f):\n    return (f - 1)**2 * min(r, 1/r)\n\nassert branching_upper_bound(1, 4) > 1\nassert isclose(branching_upper_bound(100, 4), 0.09)\nassert isclose(branching_upper_bound(1/9, 4), 1)\nassert isclose(branching_upper_bound(9, 4), 1)",
+          "proposed_solution": "Flory-Stockmayer gives p_c=0.5, 1/3 and 0.2. Bifunctional units lead to linear chains and never grow branches. The fully bonded p=1 endpoint is marginal and yields no finite-conversion branching gel. The dilute binodal c_sat is set by equal chemical potentials and osmotic pressures of coexisting phases. The connectivity threshold c_perc occurs when local occupancy crosses p_c. Poorly solvated spacers can favor density demixing, with c_dense>c_perc>c_sat giving connected droplets and a disconnected dilute phase. Reversible stickers allow the droplets to flow after terminal stress relaxation. Good solvation can favor a single phase at concentrations above c_perc, with strong sticker binding still sustaining connectivity. A transient network shows gel-like mechanics over windows shorter than its terminal relaxation time. Permanent solidity would require persistent elasticity. At zero B the heterotypic bonds vanish. Adding B can produce associative demixing when binding and density are sufficient, often near balance in the strong-binding regime. At excess B, many B units are unoccupied or decorate A with too few bridges to span. Even with tight binding, a homogeneous phase can span only at 1/9<r<9. C43 correctly states, \"The bulk-ratio bound applies to the homogeneous phase.\" In coexistence, each phase can have a different ratio. The dense phase can remain locally near balance with excess B in the dilute phase, provided the phase fractions and compositions conserve A and B separately. High-B redissolution is possible if the titration crosses out of the coexistence region. The feed ratio alone cannot decide this.",
+          "failure_modes_and_validity_bounds": [
+            "Loops consume stickers while reducing branching. Independent spacer attraction may sustain demixing outside the heterotypic connectivity window."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange times, spacer solvent quality, coexistence concentrations and loop fraction."
+            ],
+            "falsifying_experiment_or_test": "Map both equilibrium phase compositions, and assess spanning with a size series at each local ratio. A spanning homogeneous system at r=100 under independent random A-B bonding would falsify this branching model.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether spacer chemistry changes sticker affinity or favors loops."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Find the terminal relaxation time to distinguish transient gel behavior from an equilibrium modulus."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "I left the phase-local scope of the stoichiometric bound implicit. C43's clarification means that the bulk-ratio test only applies at a homogeneous composition."
+            ],
+            "transferable_insights": [
+              "Apply the branching bound to each phase's local sticker ratio and use both material balances for coexistence."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupancies are random and interchain bonds locally tree-like.",
+              "justification_or_bound": "Flory-Stockmayer idealization with loops excluded and one partner per sticker.",
+              "falsifiable_if": "At fixed occupancy, loop formation or correlated bonding shifts the connectivity transition."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond through a monomer and count available new branches.",
+            "Find density coexistence from the free energy and independently assess connectivity in each phase.",
+            "For A4+B4, enforce equal numbers of occupied A and B stickers before evaluating the two-step branching process."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "f-1 available branches times occupancy in [0,1]",
+              "regime_implication": "A spanning branch survives above one."
+            },
+            {
+              "group_name": "Heterotypic branching and stoichiometry",
+              "expression": "9p_A p_B <= 9 min(r,1/r), with r=[B]/[A] evaluated in one phase",
+              "estimated_value_or_range": "Upper bound 9 at local r=1 and 0.09 at local r=100",
+              "regime_implication": "Stoichiometric imbalance prevents connectivity within a sufficiently imbalanced phase."
+            },
+            {
+              "group_name": "Mechanical observation window",
+              "expression": "tau_terminal/t_observation",
+              "estimated_value_or_range": "Depends on sticker exchange and collective network relaxation",
+              "regime_implication": "An instantaneous network can flow after terminal relaxation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c=1/(f-1); 4[A]p_A=4[B]p_B; two-step branching factor=(4-1)^2 p_A p_B",
+              "variables_and_units": "p is fractional occupancy; concentrations use common units",
+              "validity_regime": "Independent stickers, random bond topology, negligible loops. Use local site balances for each homogeneous phase."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\ndef threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0 < p < 1 and isclose((f - 1) * p, 1)\nassert threshold(2) == 1\n\ndef branching_upper_bound(r, f):\n    return (f - 1)**2 * min(r, 1/r)\n\nassert branching_upper_bound(1, 4) > 1\nassert isclose(branching_upper_bound(100, 4), 0.09)\nassert isclose(branching_upper_bound(1/9, 4), 1)\nassert isclose(branching_upper_bound(9, 4), 1)",
+          "proposed_solution": "Flory-Stockmayer gives p_c=0.5, 1/3 and 0.2. Bifunctional units lead to linear chains and never grow branches. The fully bonded p=1 endpoint is marginal and yields no finite-conversion branching gel. The dilute binodal c_sat is set by equal chemical potentials and osmotic pressures of coexisting phases. The connectivity threshold c_perc occurs when local occupancy crosses p_c. Poorly solvated spacers can favor density demixing, with c_dense>c_perc>c_sat giving connected droplets and a disconnected dilute phase. Reversible stickers allow the droplets to flow after terminal stress relaxation. Good solvation can favor a single phase at concentrations above c_perc, with strong sticker binding still sustaining connectivity. A transient network shows gel-like mechanics over windows shorter than its terminal relaxation time. Permanent solidity would require persistent elasticity. At zero B the heterotypic bonds vanish. Adding B can produce associative demixing when binding and density are sufficient, often near balance in the strong-binding regime. At excess B, many B units are unoccupied or decorate A with too few bridges to span. A homogeneous phase can span only at 1/9<r<9. This bound allows maximum occupancy of the limiting sticker type, so finite affinity can narrow the window. C43 correctly states, \"The bulk-ratio bound applies to the homogeneous phase.\" In coexistence, each phase can have a different ratio. The dense phase can remain locally near balance with excess B in the dilute phase, provided the phase fractions and compositions conserve A and B separately. High-B redissolution is possible if the titration crosses out of the coexistence region. The feed ratio alone cannot decide this.",
+          "failure_modes_and_validity_bounds": [
+            "Loops consume stickers while reducing branching. Independent spacer attraction may sustain demixing outside the heterotypic connectivity window."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange times, spacer solvent quality, coexistence concentrations and loop fraction."
+            ],
+            "falsifying_experiment_or_test": "Measure each equilibrium phase composition. In homogeneous samples at verified local r=100, test whether the spanning probability remains nonzero as system size grows, under the stipulated independent random A-B bonding. Such a result would falsify the branching model.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine whether spacer chemistry changes sticker affinity or favors loops."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Find the terminal relaxation time to distinguish transient gel behavior from an equilibrium modulus."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "C43 correctly identified that my initial falsifier left the scope of r implicit. A titration with feed r=100 can still support a percolated droplet with a local ratio near unity. The falsifier requires a homogeneous phase measured at r=100."
+            ],
+            "transferable_insights": [
+              "Apply the branching bound to each phase's local sticker ratio and use both material balances for coexistence."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    },
+    {
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C43",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Drops are passive, incompressible linear Maxwell fluids with constant tension and dominant internal viscous resistance.",
+              "justification_or_bound": "The supplied modulus and relaxation time define one terminal mode. The viscocapillary estimate assumes continuum, negligible inertia and negligible external or interfacial drag.",
+              "falsifiable_if": "A low-frequency elastic plateau or fusion times controlled by external viscosity would require another model."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Rank the imposed observation times against stress relaxation.",
+            "Compare capillary stress with the unrelaxed modulus, then compare the capillary-driven timescale with the terminal relaxation time.",
+            "Assess the minimum-area equilibrium separately from finite-time neck growth."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah numbers",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe; 0.10 at slow probe",
+              "regime_implication": "Fast probing sees mostly stored stress and slow probing mostly dissipation."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap=l_ec/R",
+              "estimated_value_or_range": "0.040",
+              "regime_implication": "Terminal relaxation is fast on the drop-scale fusion time."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; eta0=G0*tau_R",
+              "variables_and_units": "G0 and G', G'' in Pa; eta0 in Pa s; x dimensionless",
+              "validity_regime": "Linear, single-mode Maxwell model."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap=eta0 R/gamma",
+              "variables_and_units": "gamma in N/m; l_ec in m; tau_cap in s",
+              "validity_regime": "Bulk viscous stress balanced with capillary stress at scale R, up to geometry factors."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nomega_fast, omega_slow = 10.0, 0.05\n\ndef moduli(omega):\n    x = omega * tau_R\n    return G0*x*x/(1+x*x), G0*x/(1+x*x)\n\nGp_fast, Gpp_fast = moduli(omega_fast)\nGp_slow, Gpp_slow = moduli(omega_slow)\nomega_c = 1/tau_R\neta0 = G0*tau_R\nl_ec = gamma/G0\ntau_cap = eta0*R/gamma\nde = tau_R/tau_cap\ncapillary_stress = gamma/R\nafter = 2**(2/3)/2  # Final sphere area / initial total area.\nassert isclose(*moduli(omega_c)) and isclose(de, l_ec/R)\nassert isclose(tau_cap*capillary_stress, eta0) and after < 1\nRESULTS = dict(eta_0_Pa_s=eta0, tan_delta_fast=Gpp_fast/Gp_fast,\n    tan_delta_slow=Gpp_slow/Gp_slow, l_ec_nm=l_ec*1e9,\n    tau_cap_s=tau_cap, de_fusion=de)",
+          "proposed_solution": "eta0=100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equality of moduli occurs at omega_c=0.50 rad/s. The elastocapillary length is 200 nm versus R=5000 nm. The time ordering is 0.10 s < 2.0 s < 20 s < 50 s for the fast probe, stress relaxation, slow probe and estimated fusion, respectively. De_fusion=0.04. A Maxwell fluid has G(t)=G0 exp(-t/tau_R), so unrelaxed stresses can affect the early neck and then decay. With positive uniform tension and fixed total volume, one sphere minimizes interfacial area. Permanent arrest would require another mechanical state, for example permanent crosslinking that leaves a nonzero equilibrium shear modulus with enough restoring stress to balance the capillary drive. The drop-scale capillary stress is about 2 Pa, with potentially larger local stresses at the neck. A solid too weak to balance those stresses could still deform or yield.",
+          "failure_modes_and_validity_bounds": [
+            "The bulk viscocapillary estimate is a drop-scale scaling, with no universal prefactor. Small-neck curvature, interface dissipation or nonlinear viscoelasticity can change early dynamics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity, interfacial drag and the full relaxation spectrum are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Track neck growth over multiple estimated fusion times and independently measure late-time stress relaxation. A persistent arrested shape with a sustained equilibrium stress would falsify the terminal-Maxwell description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Check terminal rheology and droplet shape relaxation over overlapping times."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether interfacial mechanics or nonuniform tension alters capillary stress."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Drops are passive, incompressible linear Maxwell fluids with constant tension and dominant internal viscous resistance.",
+              "justification_or_bound": "The supplied modulus and relaxation time define one terminal mode. The viscocapillary estimate assumes continuum, negligible inertia and negligible external or interfacial drag.",
+              "falsifiable_if": "A low-frequency elastic plateau or fusion times controlled by external viscosity would require another model."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Rank the imposed observation times against stress relaxation.",
+            "Compare capillary stress with the unrelaxed modulus, then compare the capillary-driven timescale with the terminal relaxation time.",
+            "Assess the minimum-area equilibrium separately from finite-time neck growth."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah numbers",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe; 0.10 at slow probe",
+              "regime_implication": "Fast probing sees mostly stored stress and slow probing mostly dissipation."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap=l_ec/R",
+              "estimated_value_or_range": "0.040",
+              "regime_implication": "Terminal relaxation is fast on the drop-scale fusion time."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; eta0=G0*tau_R",
+              "variables_and_units": "G0 and G', G'' in Pa; eta0 in Pa s; x dimensionless",
+              "validity_regime": "Linear, single-mode Maxwell model."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap=eta0 R/gamma",
+              "variables_and_units": "gamma in N/m; l_ec in m; tau_cap in s",
+              "validity_regime": "Bulk viscous stress balanced with capillary stress at scale R, up to geometry factors."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nomega_fast, omega_slow = 10.0, 0.05\n\ndef moduli(omega):\n    x = omega * tau_R\n    return G0*x*x/(1+x*x), G0*x/(1+x*x)\n\nGp_fast, Gpp_fast = moduli(omega_fast)\nGp_slow, Gpp_slow = moduli(omega_slow)\nomega_c = 1/tau_R\neta0 = G0*tau_R\nl_ec = gamma/G0\ntau_cap = eta0*R/gamma\nde = tau_R/tau_cap\ncapillary_stress = gamma/R\nafter = 2**(2/3)/2  # Final sphere area / initial total area.\nassert isclose(*moduli(omega_c)) and isclose(de, l_ec/R)\nassert isclose(tau_cap*capillary_stress, eta0) and after < 1\nRESULTS = dict(eta_0_Pa_s=eta0, tan_delta_fast=Gpp_fast/Gp_fast,\n    tan_delta_slow=Gpp_slow/Gp_slow, l_ec_nm=l_ec*1e9,\n    tau_cap_s=tau_cap, de_fusion=de)",
+          "proposed_solution": "eta0=100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equality of moduli occurs at omega_c=0.50 rad/s. The elastocapillary length is 200 nm versus R=5000 nm. The time ordering is 0.10 s < 2.0 s < 20 s < 50 s for the fast probe, stress relaxation, slow probe and estimated fusion, respectively. De_fusion=0.04. A Maxwell fluid has G(t)=G0 exp(-t/tau_R), so unrelaxed stresses can affect the early neck and then decay. With positive uniform tension and fixed total volume, one sphere minimizes interfacial area. Permanent arrest would require another mechanical state, for example permanent crosslinking that leaves a nonzero equilibrium shear modulus with enough restoring stress to balance the capillary drive. The drop-scale capillary stress is about 2 Pa, with potentially larger local stresses at the neck. A solid too weak to balance those stresses could still deform or yield.",
+          "failure_modes_and_validity_bounds": [
+            "The bulk viscocapillary estimate is a drop-scale scaling, with no universal prefactor. Small-neck curvature, interface dissipation or nonlinear viscoelasticity can change early dynamics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity, interfacial drag and the full relaxation spectrum are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Track neck growth over multiple estimated fusion times and independently measure late-time stress relaxation. A persistent arrested shape with a sustained equilibrium stress would falsify the terminal-Maxwell description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Check terminal rheology and droplet shape relaxation over overlapping times."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether interfacial mechanics or nonuniform tension alters capillary stress."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Drops are passive, incompressible linear Maxwell fluids with constant tension and dominant internal viscous resistance.",
+              "justification_or_bound": "The supplied modulus and relaxation time define one terminal mode. The viscocapillary estimate assumes continuum, negligible inertia and negligible external or interfacial drag.",
+              "falsifiable_if": "A low-frequency elastic plateau or fusion times controlled by external viscosity would require another model."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Rank the imposed observation times against stress relaxation.",
+            "Compare capillary stress with the unrelaxed modulus, then compare the capillary-driven timescale with the terminal relaxation time.",
+            "Assess the minimum-area equilibrium separately from finite-time neck growth."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah numbers",
+              "expression": "omega*tau_R",
+              "estimated_value_or_range": "20 at fast probe; 0.10 at slow probe",
+              "regime_implication": "Fast probing sees mostly stored stress and slow probing mostly dissipation."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap=l_ec/R",
+              "estimated_value_or_range": "0.040",
+              "regime_implication": "Terminal relaxation is fast on the drop-scale fusion time."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G'=G0*x^2/(1+x^2); G''=G0*x/(1+x^2); x=omega*tau_R; eta0=G0*tau_R",
+              "variables_and_units": "G0 and G', G'' in Pa; eta0 in Pa s; x dimensionless",
+              "validity_regime": "Linear, single-mode Maxwell model."
+            },
+            {
+              "equation": "l_ec=gamma/G0; tau_cap=eta0 R/gamma",
+              "variables_and_units": "gamma in N/m; l_ec in m; tau_cap in s",
+              "validity_regime": "Bulk viscous stress balanced with capillary stress at scale R, up to geometry factors."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nG0, tau_R, gamma, R = 50.0, 2.0, 1e-5, 5e-6\nomega_fast, omega_slow = 10.0, 0.05\n\ndef moduli(omega):\n    x = omega * tau_R\n    return G0*x*x/(1+x*x), G0*x/(1+x*x)\n\nGp_fast, Gpp_fast = moduli(omega_fast)\nGp_slow, Gpp_slow = moduli(omega_slow)\nomega_c = 1/tau_R\neta0 = G0*tau_R\nl_ec = gamma/G0\ntau_cap = eta0*R/gamma\nde = tau_R/tau_cap\ncapillary_stress = gamma/R\nafter = 2**(2/3)/2  # Final sphere area / initial total area.\nassert isclose(*moduli(omega_c)) and isclose(de, l_ec/R)\nassert isclose(tau_cap*capillary_stress, eta0) and after < 1\nRESULTS = dict(eta_0_Pa_s=eta0, tan_delta_fast=Gpp_fast/Gp_fast,\n    tan_delta_slow=Gpp_slow/Gp_slow, l_ec_nm=l_ec*1e9,\n    tau_cap_s=tau_cap, de_fusion=de)",
+          "proposed_solution": "eta0=100 Pa s. The loss tangent is 0.05 at 10 rad/s and 10 at 0.05 rad/s. Equality of moduli occurs at omega_c=0.50 rad/s. The elastocapillary length is 200 nm versus R=5000 nm. The time ordering is 0.10 s < 2.0 s < 20 s < 50 s for the fast probe, stress relaxation, slow probe and estimated fusion, respectively. De_fusion=0.04. A Maxwell fluid has G(t)=G0 exp(-t/tau_R), so unrelaxed stresses can affect the early neck and then decay. With positive uniform tension and fixed total volume, one sphere minimizes interfacial area. Permanent arrest would require another mechanical state, for example permanent crosslinking that leaves a nonzero equilibrium shear modulus with enough restoring stress to balance the capillary drive. The drop-scale capillary stress is about 2 Pa, with potentially larger local stresses at the neck. A solid too weak to balance those stresses could still deform or yield.",
+          "failure_modes_and_validity_bounds": [
+            "The bulk viscocapillary estimate is a drop-scale scaling, with no universal prefactor. Small-neck curvature, interface dissipation or nonlinear viscoelasticity can change early dynamics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity, interfacial drag and the full relaxation spectrum are unspecified."
+            ],
+            "falsifying_experiment_or_test": "Track neck growth over multiple estimated fusion times and independently measure late-time stress relaxation. A persistent arrested shape with a sustained equilibrium stress would falsify the terminal-Maxwell description.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Check terminal rheology and droplet shape relaxation over overlapping times."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether interfacial mechanics or nonuniform tension alters capillary stress."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "The single-mode linear Maxwell law describes the pre-fusion spectrum with no persistent elastic plateau.",
+              "justification_or_bound": "Given G_0 and tau_R imply one finite relaxation time and G(t) tending to zero.",
+              "falsifiable_if": "Small-strain relaxation reaches a reproducible nonzero plateau or reveals modes comparable to the merger time."
+            },
+            {
+              "assumption": "Use the supplied R and constant gamma for the bulk viscocapillary scale.",
+              "justification_or_bound": "Assume a clean mobile interface, droplets that have made fusion contact, and no dominant exterior drag. Geometric prefactors are unspecified.",
+              "falsifiable_if": "The exterior or an interfacial film controls neck motion, or a continuum constitutive law fails at the neck scale."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Find the Maxwell mechanical crossover and compare the imposed probing rates with terminal stress relaxation.",
+            "Compare capillary and plateau elastic stresses, and separately compute the relaxation-to-fusion time ratio.",
+            "Check whether stress survives at long times and could supply a force balance against surface tension."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "x=omega*tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing, with crossover at 1",
+              "regime_implication": "Transient elasticity dominates at the fast rate, and dissipation dominates at the slow rate."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G_0 R)",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "On the droplet-scale capillary time, the transient elastic stress relaxes. The same number is the ratio of nominal capillary stress to plateau modulus."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "sigma+tau_R*d(sigma)/dt=eta_0*d(strain)/dt; G*=G_0*(x^2+i*x)/(1+x^2); G(t)=G_0 exp(\u2212t/tau_R)",
+              "variables_and_units": "Stress and moduli are Pa, strain is dimensionless, tau_R is s, eta_0 is Pa s, omega is rad/s and x is dimensionless.",
+              "validity_regime": "Single-mode small-amplitude linear shear response under the exp(i*omega*t) convention."
+            },
+            {
+              "equation": "eta_0=G_0*tau_R; l_ec=gamma/G_0; tau_cap=eta_0*R/gamma",
+              "variables_and_units": "gamma is in N/m=Pa m, R and l_ec are in m, and tau_cap is in s.",
+              "validity_regime": "Bulk-dissipative droplet-scale estimate for relaxed viscous flow with capillary stress of order gamma/R."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nmodulus, relaxation = 50.0, 2.0\ntension, radius = 10e-6, 5e-6\neta = modulus * relaxation\nlength = tension / modulus\nfusion_time = eta * radius / tension\nomega_c = 1.0 / relaxation\n\ndef loss_tangent(omega):\n    x = omega * relaxation\n    storage = modulus * x*x / (1 + x*x)\n    loss = modulus * x / (1 + x*x)\n    return loss / storage\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta,\n    \"tan_delta_fast\": loss_tangent(10.0),\n    \"tan_delta_slow\": loss_tangent(0.05),\n    \"l_ec_nm\": length / 1e-9,\n    \"tau_cap_s\": fusion_time,\n    \"de_fusion\": relaxation / fusion_time,\n}\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(RESULTS[\"de_fusion\"], length / radius)\nassert isclose(RESULTS[\"de_fusion\"], (tension / radius) / modulus)",
+          "proposed_solution": "The Maxwell loss tangent is 1/(omega*tau_R). It gives 0.05 at 10 rad/s and 10 at 0.05 rad/s, with crossover omega_c=0.50 rad/s. The zero-shear viscosity is 100 Pa s, l_ec=2\u00d710^\u22127 m=200 nm, and tau_cap=50 s. Capillary stress is of order 2 Pa and initially strains a stress-bearing 50 Pa material weakly. But De_fusion=2/50=0.04, and the zero-frequency shear modulus vanishes. Once fusion contact is established, capillarity can drive flow over many relaxation times. Fast elastic response and small l_ec therefore permit transient resistance, without supporting a permanent dumbbell in this model. A transition to a load-bearing solid such as irreversible network gelation can arrest fusion if the long-time modulus and network integrity suffice against capillary stresses and yielding. An aging glass may arrest it on the observation timescale if its relaxation moves beyond that window.",
+          "failure_modes_and_validity_bounds": [
+            "Neck-scale strain rates and strains can differ from their droplet-scale estimates. Global De_fusion does not exclude transient, nonlinear neck dynamics. A crowded interior may exhibit broad relaxation or spatially heterogeneous rheology that invalidates a single tau_R. The 50 s value is a droplet-scale estimate."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity and interface rheology",
+              "Neck-to-mesh scale ratio, nonlinear response and long-time aging"
+            ],
+            "falsifying_experiment_or_test": "Track neck radius over many 50 s timescales while independently measuring small-strain stress relaxation at matched sample ages. A persistent nonzero stress plateau and arrested neck would contradict the terminal-fluid model. Continued neck growth would reject permanent arrest.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether wetting, interfacial immobilization or contact films control neck formation."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the terminal relaxation spectrum and confirm the linear probing amplitude."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "The single-mode linear Maxwell law describes the pre-fusion spectrum with no persistent elastic plateau.",
+              "justification_or_bound": "Given G_0 and tau_R imply one finite relaxation time and G(t) tending to zero.",
+              "falsifiable_if": "Small-strain relaxation reaches a reproducible nonzero plateau or reveals modes comparable to the merger time."
+            },
+            {
+              "assumption": "Use the supplied R and constant gamma for the bulk viscocapillary scale.",
+              "justification_or_bound": "Assume a clean mobile interface, droplets that have made fusion contact, and no dominant exterior drag. Geometric prefactors are unspecified.",
+              "falsifiable_if": "The exterior or an interfacial film controls neck motion, or a continuum constitutive law fails at the neck scale."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Find the Maxwell mechanical crossover and compare the imposed probing rates with terminal stress relaxation.",
+            "Compare capillary and plateau elastic stresses, and separately compute the relaxation-to-fusion time ratio.",
+            "Check whether stress survives at long times and could supply a force balance against surface tension."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "x=omega*tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing, with crossover at 1",
+              "regime_implication": "Transient elasticity dominates at the fast rate, and dissipation dominates at the slow rate."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G_0 R)",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "On the droplet-scale capillary time, the transient elastic stress relaxes. The same number is the ratio of nominal capillary stress to plateau modulus."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "sigma+tau_R*d(sigma)/dt=eta_0*d(strain)/dt; G*=G_0*(x^2+i*x)/(1+x^2); G(t)=G_0 exp(\u2212t/tau_R)",
+              "variables_and_units": "Stress and moduli are Pa, strain is dimensionless, tau_R is s, eta_0 is Pa s, omega is rad/s and x is dimensionless.",
+              "validity_regime": "Single-mode small-amplitude linear shear response under the exp(i*omega*t) convention."
+            },
+            {
+              "equation": "eta_0=G_0*tau_R; l_ec=gamma/G_0; tau_cap=eta_0*R/gamma",
+              "variables_and_units": "gamma is in N/m=Pa m, R and l_ec are in m, and tau_cap is in s.",
+              "validity_regime": "Bulk-dissipative droplet-scale estimate for relaxed viscous flow with capillary stress of order gamma/R."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nmodulus, relaxation = 50.0, 2.0\ntension, radius = 10e-6, 5e-6\neta = modulus * relaxation\nlength = tension / modulus\nfusion_time = eta * radius / tension\nomega_c = 1.0 / relaxation\n\ndef loss_tangent(omega):\n    x = omega * relaxation\n    storage = modulus * x*x / (1 + x*x)\n    loss = modulus * x / (1 + x*x)\n    return loss / storage\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta,\n    \"tan_delta_fast\": loss_tangent(10.0),\n    \"tan_delta_slow\": loss_tangent(0.05),\n    \"l_ec_nm\": length / 1e-9,\n    \"tau_cap_s\": fusion_time,\n    \"de_fusion\": relaxation / fusion_time,\n}\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(RESULTS[\"de_fusion\"], length / radius)\nassert isclose(RESULTS[\"de_fusion\"], (tension / radius) / modulus)\nmerged_radius = 2**(1.0 / 3.0) * radius\nassert isclose(merged_radius**3 / radius**3, 2.0)\nassert merged_radius**2 / (2 * radius**2) < 1",
+          "proposed_solution": "The Maxwell loss tangent is 1/(omega*tau_R). It gives 0.05 at 10 rad/s and 10 at 0.05 rad/s, with crossover omega_c=0.50 rad/s. The zero-shear viscosity is 100 Pa s, l_ec=2\u00d710^\u22127 m=200 nm, and tau_cap=50 s. Capillary stress is of order 2 Pa and initially strains a stress-bearing 50 Pa material weakly. But De_fusion=2/50=0.04, and the zero-frequency shear modulus vanishes. Once fusion contact is established, capillarity can drive flow over many relaxation times. Fast elastic response and small l_ec therefore permit transient resistance, without supporting a permanent dumbbell in this model. A transition to a load-bearing solid such as irreversible network gelation can arrest fusion if the long-time modulus and network integrity suffice against capillary stresses and yielding. An aging glass may arrest it on the observation timescale if its relaxation moves beyond that window. C33's fixed-volume area argument supplies an equilibrium check. A merged sphere has radius 2^(1/3)R and an area fraction 2^(-1/3) relative to the starting spheres, so positive uniform tension favors merger after the stress has relaxed.",
+          "failure_modes_and_validity_bounds": [
+            "Neck-scale strain rates and strains can differ from their droplet-scale estimates. Global De_fusion does not exclude transient, nonlinear neck dynamics. A crowded interior may exhibit broad relaxation or spatially heterogeneous rheology that invalidates a single tau_R. The 50 s value is a droplet-scale estimate."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity and interface rheology",
+              "Neck-to-mesh scale ratio, nonlinear response and long-time aging"
+            ],
+            "falsifying_experiment_or_test": "Track neck radius over many 50 s timescales while independently measuring small-strain stress relaxation at matched sample ages. A persistent nonzero stress plateau and arrested neck would contradict the terminal-fluid model. Continued neck growth would reject permanent arrest.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether wetting, interfacial immobilization or contact films control neck formation."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the terminal relaxation spectrum and confirm the linear probing amplitude."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "The single-mode linear Maxwell law describes the pre-fusion spectrum with no persistent elastic plateau.",
+              "justification_or_bound": "Given G_0 and tau_R imply one finite relaxation time and G(t) tending to zero.",
+              "falsifiable_if": "Small-strain relaxation reaches a reproducible nonzero plateau or reveals modes comparable to the merger time."
+            },
+            {
+              "assumption": "Use the supplied R and constant gamma for the bulk viscocapillary scale.",
+              "justification_or_bound": "Assume a clean mobile interface, droplets that have made fusion contact, and no dominant exterior drag. Geometric prefactors are unspecified.",
+              "falsifiable_if": "The exterior or an interfacial film controls neck motion, or a continuum constitutive law fails at the neck scale."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Find the Maxwell mechanical crossover and compare the imposed probing rates with terminal stress relaxation.",
+            "Compare capillary and plateau elastic stresses, and separately compute the relaxation-to-fusion time ratio.",
+            "Check whether stress survives at long times and could supply a force balance against surface tension."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "x=omega*tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing, with crossover at 1",
+              "regime_implication": "Transient elasticity dominates at the fast rate, and dissipation dominates at the slow rate."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap = gamma/(G_0 R)",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "On the droplet-scale capillary time, the transient elastic stress relaxes. The same number is the ratio of nominal capillary stress to plateau modulus."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "sigma+tau_R*d(sigma)/dt=eta_0*d(strain)/dt; G*=G_0*(x^2+i*x)/(1+x^2); G(t)=G_0 exp(\u2212t/tau_R)",
+              "variables_and_units": "Stress and moduli are Pa, strain is dimensionless, tau_R is s, eta_0 is Pa s, omega is rad/s and x is dimensionless.",
+              "validity_regime": "Single-mode small-amplitude linear shear response under the exp(i*omega*t) convention."
+            },
+            {
+              "equation": "eta_0=G_0*tau_R; l_ec=gamma/G_0; tau_cap=eta_0*R/gamma",
+              "variables_and_units": "gamma is in N/m=Pa m, R and l_ec are in m, and tau_cap is in s.",
+              "validity_regime": "Bulk-dissipative droplet-scale estimate for relaxed viscous flow with capillary stress of order gamma/R."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nmodulus, relaxation = 50.0, 2.0\ntension, radius = 10e-6, 5e-6\neta = modulus * relaxation\nlength = tension / modulus\nfusion_time = eta * radius / tension\nomega_c = 1.0 / relaxation\n\ndef loss_tangent(omega):\n    x = omega * relaxation\n    storage = modulus * x*x / (1 + x*x)\n    loss = modulus * x / (1 + x*x)\n    return loss / storage\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta,\n    \"tan_delta_fast\": loss_tangent(10.0),\n    \"tan_delta_slow\": loss_tangent(0.05),\n    \"l_ec_nm\": length / 1e-9,\n    \"tau_cap_s\": fusion_time,\n    \"de_fusion\": relaxation / fusion_time,\n}\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(RESULTS[\"de_fusion\"], length / radius)\nassert isclose(RESULTS[\"de_fusion\"], (tension / radius) / modulus)\nmerged_radius = 2**(1.0 / 3.0) * radius\nassert isclose(merged_radius**3 / radius**3, 2.0)\nassert merged_radius**2 / (2 * radius**2) < 1",
+          "proposed_solution": "The Maxwell loss tangent is 1/(omega*tau_R). It gives 0.05 at 10 rad/s and 10 at 0.05 rad/s, with crossover omega_c=0.50 rad/s. The zero-shear viscosity is 100 Pa s, l_ec=2\u00d710^\u22127 m=200 nm, and tau_cap=50 s. Capillary stress is of order 2 Pa and initially strains a stress-bearing 50 Pa material weakly. But De_fusion=2/50=0.04, and the zero-frequency shear modulus vanishes. Once fusion contact is established, capillarity can drive flow over many relaxation times. Fast elastic response and small l_ec therefore permit transient resistance, without supporting a permanent dumbbell in this model. A transition to a load-bearing solid such as irreversible network gelation can arrest fusion if the long-time modulus and network integrity suffice against capillary stresses and yielding. An aging glass may arrest it on the observation timescale if its relaxation moves beyond that window. C33's fixed-volume area argument supplies an equilibrium check. A merged sphere has radius 2^(1/3)R and an area fraction 2^(-1/3) relative to the starting spheres, so positive uniform tension favors merger after the stress has relaxed.",
+          "failure_modes_and_validity_bounds": [
+            "Neck-scale strain rates and strains can differ from their droplet-scale estimates. Global De_fusion does not exclude transient, nonlinear neck dynamics. A crowded interior may exhibit broad relaxation or spatially heterogeneous rheology that invalidates a single tau_R. The 50 s value is a droplet-scale estimate."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exterior viscosity and interface rheology",
+              "Neck-to-mesh scale ratio, nonlinear response and long-time aging"
+            ],
+            "falsifying_experiment_or_test": "Track neck radius over many 50 s timescales while independently measuring small-strain stress relaxation at matched sample ages. A persistent nonzero stress plateau and arrested neck would contradict the terminal-fluid model. Continued neck growth would reject permanent arrest.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check whether wetting, interfacial immobilization or contact films control neck formation."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the terminal relaxation spectrum and confirm the linear probing amplitude."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    },
+    {
+      "problem_id": "S3_T01",
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C43",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Incompressible random mixing with composition-independent chi and N=100, N_s=1.",
+              "justification_or_bound": "The problem specifies homopolymer Flory-Huggins mean field. Equal reference site volume defines dimensionless mixing free energy.",
+              "falsifiable_if": "Measured coexistence or dilute response cannot be fit by one chi across both phases."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Differentiate the dimensionless mixing free energy to evaluate local stability.",
+            "Locate the critical point by requiring zero curvature and zero third derivative.",
+            "Construct the convex envelope for global stability, then classify kinetics separately."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Chain interaction strength",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "Polymer mixing entropy is suppressed by chain length. Local stability also depends on phi."
+            },
+            {
+              "group_name": "Curvature sign",
+              "expression": "chi/chi_s(phi)",
+              "estimated_value_or_range": "Above one at phi=0.05 and below one at phi=0.02",
+              "regime_implication": "Negative and positive free-energy curvature, respectively."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g=phi ln(phi)/N+(1-phi)ln(1-phi)/N_s+chi phi(1-phi); g''=1/(N phi)+1/[N_s(1-phi)]-2chi; g'''=-1/(N phi^2)+1/[N_s(1-phi)^2]",
+              "variables_and_units": "g is per reference site in k_B T units. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary incompressible lattice mixture at uniform temperature."
+            },
+            {
+              "equation": "g'(a)=g'(b)=[g(b)-g(a)]/(b-a)",
+              "variables_and_units": "a,b are coexisting polymer volume fractions",
+              "validity_regime": "Equilibrium common tangent joining low- and high-density convex branches."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nN, Ns, chi = 100.0, 1.0, 0.65\ndef spinodal_chi(p):\n    return (1/(N*p) + 1/(Ns*(1-p)))/2\npc = sqrt(Ns)/(sqrt(N)+sqrt(Ns))\nRESULTS = dict(phi_c=pc, chi_c=spinodal_chi(pc),\n               chi_s_005=spinodal_chi(0.05), chi_s_002=spinodal_chi(0.02))\nassert isclose(1/(N*pc**2), 1/(Ns*(1-pc)**2))\nassert RESULTS['chi_s_005'] < chi < RESULTS['chi_s_002']\n\ndef g(p):\n    return p*log(p)/N+(1-p)*log1p(-p)/Ns+chi*p*(1-p)\ndef mu(p):\n    return (log(p)+1)/N-(log1p(-p)+1)/Ns+chi*(1-2*p)\ndef root(fn, lo, hi):\n    flo = fn(lo)\n    assert flo * fn(hi) <= 0\n    for _ in range(52):\n        mid = (lo+hi)/2\n        if fn(mid)*flo > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo+hi)/2\n\n# Multiply g''=0 by phi*(1-phi) to obtain the quadratic.\nA, B, C = 2*chi, 1/Ns-1/N-2*chi, 1/N\ngap = sqrt(B*B-4*A*C)\ns_lo, s_hi = (-B-gap)/(2*A), (-B+gap)/(2*A)\ndef phases(m):\n    return (root(lambda p:mu(p)-m, 1e-12, s_lo),\n            root(lambda p:mu(p)-m, s_hi, 1-1e-12))\ndef tangent_gap(m):\n    a, b = phases(m)\n    return g(b)-g(a)-m*(b-a)\nm = root(tangent_gap, mu(s_hi), mu(s_lo))\na, b = phases(m)\nassert a < 0.02 < s_lo < 0.05 < s_hi < b\nassert abs(tangent_gap(m)) < 1e-12",
+          "proposed_solution": "Setting g'''=0 gives (1-phi_c)/phi_c=sqrt(N/N_s) and phi_c=0.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. Spinodal chi values are 0.626316 at phi=0.05 and 0.760204 at phi=0.02. At chi=0.65 the former has negative curvature and is unstable to infinitesimal long-wave composition perturbations. The latter has positive curvature. Its global stability requires comparison with the binodal common tangent. This model gives coexistence at approximately 0.00977 and 0.27197, so phi=0.02 is metastable and demixing requires a finite nucleus. The thermodynamics specifies the driving force. Growth and observation times require mobility and interfacial information.",
+          "failure_modes_and_validity_bounds": [
+            "Random mixing and a scalar chi omit sequence-dependent saturable association, sticker connectivity, charge and salt effects, and concentration-dependent interactions. Mean field suppresses fluctuations near criticality. The free energy gives no terminal rheology or arrest criterion."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Composition-specific effective interactions, interfacial free energy and mobility for any real material."
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium compositions and low-amplitude response in the same model. Initiate weak composition waves at 0.05 and 0.02 under positive diffusive mobility. Persistent linear growth at 0.02 would falsify the predicted local stability.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": []
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Incompressible random mixing with composition-independent chi and N=100, N_s=1.",
+              "justification_or_bound": "The problem specifies homopolymer Flory-Huggins mean field. Equal reference site volume defines dimensionless mixing free energy.",
+              "falsifiable_if": "Measured coexistence or dilute response cannot be fit by one chi across both phases."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Differentiate the dimensionless mixing free energy to evaluate local stability.",
+            "Locate the critical point by requiring zero curvature and zero third derivative.",
+            "Construct the convex envelope for global stability, then classify kinetics separately."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Chain interaction strength",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "Polymer mixing entropy is suppressed by chain length. Local stability also depends on phi."
+            },
+            {
+              "group_name": "Curvature sign",
+              "expression": "chi/chi_s(phi)",
+              "estimated_value_or_range": "Above one at phi=0.05 and below one at phi=0.02",
+              "regime_implication": "Negative and positive free-energy curvature, respectively."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g=phi ln(phi)/N+(1-phi)ln(1-phi)/N_s+chi phi(1-phi); g''=1/(N phi)+1/[N_s(1-phi)]-2chi; g'''=-1/(N phi^2)+1/[N_s(1-phi)^2]",
+              "variables_and_units": "g is per reference site in k_B T units. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary incompressible lattice mixture at uniform temperature."
+            },
+            {
+              "equation": "g'(a)=g'(b)=[g(b)-g(a)]/(b-a)",
+              "variables_and_units": "a,b are coexisting polymer volume fractions",
+              "validity_regime": "Equilibrium common tangent joining low- and high-density convex branches."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nN, Ns, chi = 100.0, 1.0, 0.65\ndef spinodal_chi(p):\n    return (1/(N*p) + 1/(Ns*(1-p)))/2\npc = sqrt(Ns)/(sqrt(N)+sqrt(Ns))\nRESULTS = dict(phi_c=pc, chi_c=spinodal_chi(pc),\n               chi_s_005=spinodal_chi(0.05), chi_s_002=spinodal_chi(0.02))\nassert isclose(1/(N*pc**2), 1/(Ns*(1-pc)**2))\nassert RESULTS['chi_s_005'] < chi < RESULTS['chi_s_002']\n\ndef g(p):\n    return p*log(p)/N+(1-p)*log1p(-p)/Ns+chi*p*(1-p)\ndef mu(p):\n    return (log(p)+1)/N-(log1p(-p)+1)/Ns+chi*(1-2*p)\ndef root(fn, lo, hi):\n    flo = fn(lo)\n    assert flo * fn(hi) <= 0\n    for _ in range(52):\n        mid = (lo+hi)/2\n        if fn(mid)*flo > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo+hi)/2\n\n# Multiply g''=0 by phi*(1-phi) to obtain the quadratic.\nA, B, C = 2*chi, 1/Ns-1/N-2*chi, 1/N\ngap = sqrt(B*B-4*A*C)\ns_lo, s_hi = (-B-gap)/(2*A), (-B+gap)/(2*A)\ndef phases(m):\n    return (root(lambda p:mu(p)-m, 1e-12, s_lo),\n            root(lambda p:mu(p)-m, s_hi, 1-1e-12))\ndef tangent_gap(m):\n    a, b = phases(m)\n    return g(b)-g(a)-m*(b-a)\nm = root(tangent_gap, mu(s_hi), mu(s_lo))\na, b = phases(m)\nassert a < 0.02 < s_lo < 0.05 < s_hi < b\nassert abs(tangent_gap(m)) < 1e-12",
+          "proposed_solution": "Setting g'''=0 gives (1-phi_c)/phi_c=sqrt(N/N_s) and phi_c=0.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. Spinodal chi values are 0.626316 at phi=0.05 and 0.760204 at phi=0.02. At chi=0.65 the former has negative curvature and is unstable to infinitesimal long-wave composition perturbations. The latter has positive curvature. Its global stability requires comparison with the binodal common tangent. This model gives coexistence at approximately 0.00977 and 0.27197, so phi=0.02 is metastable and demixing requires a finite nucleus. The thermodynamics specifies the driving force. Growth and observation times require mobility and interfacial information.",
+          "failure_modes_and_validity_bounds": [
+            "Random mixing and a scalar chi omit sequence-dependent saturable association, sticker connectivity, charge and salt effects, and concentration-dependent interactions. Mean field suppresses fluctuations near criticality. The free energy gives no terminal rheology or arrest criterion."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Composition-specific effective interactions, interfacial free energy and mobility for any real material."
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium compositions and low-amplitude response in the same model. Initiate weak composition waves at 0.05 and 0.02 under positive diffusive mobility. Persistent linear growth at 0.02 would falsify the predicted local stability.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C33",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Incompressible random mixing with composition-independent chi and N=100, N_s=1.",
+              "justification_or_bound": "The problem specifies homopolymer Flory-Huggins mean field. Equal reference site volume defines dimensionless mixing free energy.",
+              "falsifiable_if": "Measured coexistence or dilute response cannot be fit by one chi across both phases."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Differentiate the dimensionless mixing free energy to evaluate local stability.",
+            "Locate the critical point by requiring zero curvature and zero third derivative.",
+            "Construct the convex envelope for global stability, then classify kinetics separately."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Chain interaction strength",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "Polymer mixing entropy is suppressed by chain length. Local stability also depends on phi."
+            },
+            {
+              "group_name": "Curvature sign",
+              "expression": "chi/chi_s(phi)",
+              "estimated_value_or_range": "Above one at phi=0.05 and below one at phi=0.02",
+              "regime_implication": "Negative and positive free-energy curvature, respectively."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g=phi ln(phi)/N+(1-phi)ln(1-phi)/N_s+chi phi(1-phi); g''=1/(N phi)+1/[N_s(1-phi)]-2chi; g'''=-1/(N phi^2)+1/[N_s(1-phi)^2]",
+              "variables_and_units": "g is per reference site in k_B T units. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary incompressible lattice mixture at uniform temperature."
+            },
+            {
+              "equation": "g'(a)=g'(b)=[g(b)-g(a)]/(b-a)",
+              "variables_and_units": "a,b are coexisting polymer volume fractions",
+              "validity_regime": "Equilibrium common tangent joining low- and high-density convex branches."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nN, Ns, chi = 100.0, 1.0, 0.65\ndef spinodal_chi(p):\n    return (1/(N*p) + 1/(Ns*(1-p)))/2\npc = sqrt(Ns)/(sqrt(N)+sqrt(Ns))\nRESULTS = dict(phi_c=pc, chi_c=spinodal_chi(pc),\n               chi_s_005=spinodal_chi(0.05), chi_s_002=spinodal_chi(0.02))\nassert isclose(1/(N*pc**2), 1/(Ns*(1-pc)**2))\nassert RESULTS['chi_s_005'] < chi < RESULTS['chi_s_002']\n\ndef g(p):\n    return p*log(p)/N+(1-p)*log1p(-p)/Ns+chi*p*(1-p)\ndef mu(p):\n    return (log(p)+1)/N-(log1p(-p)+1)/Ns+chi*(1-2*p)\ndef root(fn, lo, hi):\n    flo = fn(lo)\n    assert flo * fn(hi) <= 0\n    for _ in range(52):\n        mid = (lo+hi)/2\n        if fn(mid)*flo > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo+hi)/2\n\n# Multiply g''=0 by phi*(1-phi) to obtain the quadratic.\nA, B, C = 2*chi, 1/Ns-1/N-2*chi, 1/N\ngap = sqrt(B*B-4*A*C)\ns_lo, s_hi = (-B-gap)/(2*A), (-B+gap)/(2*A)\ndef phases(m):\n    return (root(lambda p:mu(p)-m, 1e-12, s_lo),\n            root(lambda p:mu(p)-m, s_hi, 1-1e-12))\ndef tangent_gap(m):\n    a, b = phases(m)\n    return g(b)-g(a)-m*(b-a)\nm = root(tangent_gap, mu(s_hi), mu(s_lo))\na, b = phases(m)\nassert a < 0.02 < s_lo < 0.05 < s_hi < b\nassert abs(tangent_gap(m)) < 1e-12",
+          "proposed_solution": "Setting g'''=0 gives (1-phi_c)/phi_c=sqrt(N/N_s) and phi_c=0.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. Spinodal chi values are 0.626316 at phi=0.05 and 0.760204 at phi=0.02. At chi=0.65 the former has negative curvature and is unstable to infinitesimal long-wave composition perturbations. The latter has positive curvature. Its global stability requires comparison with the binodal common tangent. This model gives coexistence at approximately 0.00977 and 0.27197, so phi=0.02 is metastable and demixing requires a finite nucleus. The thermodynamics specifies the driving force. Growth and observation times require mobility and interfacial information.",
+          "failure_modes_and_validity_bounds": [
+            "Random mixing and a scalar chi omit sequence-dependent saturable association, sticker connectivity, charge and salt effects, and concentration-dependent interactions. Mean field suppresses fluctuations near criticality. The free energy gives no terminal rheology or arrest criterion."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Composition-specific effective interactions, interfacial free energy and mobility for any real material."
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium compositions and low-amplitude response in the same model. Initiate weak composition waves at 0.05 and 0.02 under positive diffusive mobility. Persistent linear growth at 0.02 would falsify the predicted local stability.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a homogeneous incompressible lattice with constant chi and segment counting as stipulated.",
+              "justification_or_bound": "N=100, N_s=1 and 0<phi<1, with free energy per site scaled by k_B T.",
+              "falsifiable_if": "Measured osmotic curvature or coexistence at fixed solvent conditions cannot be fit with the same chi."
+            },
+            {
+              "assumption": "Use passive equilibrium thermodynamics for coexistence and a positive gradient penalty with positive mobility for linear demixing.",
+              "justification_or_bound": "The bulk curvature determines the long-wavelength sign under conserved diffusive dynamics.",
+              "falsifiable_if": "Active turnover or arrested transport controls composition dynamics before the liquid reaches coexistence."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute the local free-energy curvature and locate its zero. Locate the critical point at the merger of the curvature zeros.",
+            "Compare local curvature and global convexity independently. Use a mass-conserving phase mixture to test the outside-spinodal sample for metastability."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory interaction scaled by polymerization",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65 versus critical 60.5",
+              "regime_implication": "Coexistence is possible at this chi. Composition must still be compared with the spinodal and binodal."
+            },
+            {
+              "group_name": "Distance to the spinodal",
+              "expression": "chi_s(phi)\u2212chi",
+              "estimated_value_or_range": "\u22120.0236842 at 0.05 and +0.1102041 at 0.02",
+              "regime_implication": "The dimensionless bulk curvature equals twice this offset, and its sign determines long-wavelength linear stability."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g(phi)=phi ln(phi)/N+(1\u2212phi)ln(1\u2212phi)/N_s+chi phi(1\u2212phi); g''=1/(N phi)+1/[N_s(1\u2212phi)]\u22122chi; g'''=\u22121/(N phi^2)+1/[N_s(1\u2212phi)^2]",
+              "variables_and_units": "g is mixing free energy per site divided by k_B T, and phi and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible, random-mixing Flory\u2013Huggins model with composition-independent chi."
+            },
+            {
+              "equation": "g'(phi_a)=g'(phi_b)=[g(phi_b)\u2212g(phi_a)]/(phi_b\u2212phi_a)",
+              "variables_and_units": "phi_a and phi_b are the dimensionless coexistence volume fractions.",
+              "validity_regime": "The common tangent must support the global convex envelope of the equilibrium bulk free energy."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nn, ns, chi = 100.0, 1.0, 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal(phi):\n    return 0.5 * (1 / (n*phi) + 1 / (ns*(1-phi)))\n\ndef energy(phi):\n    return phi*log(phi)/n + (1-phi)*log1p(-phi)/ns + chi*phi*(1-phi)\n\ncritical_phi = sqrt(ns) / (sqrt(n) + sqrt(ns))\ncritical_chi = 0.5 * (1/sqrt(n) + 1/sqrt(ns))**2\nRESULTS = {\n    \"phi_c\": critical_phi,\n    \"chi_c\": critical_chi,\n    \"chi_s_005\": spinodal(phi_1),\n    \"chi_s_002\": spinodal(phi_2),\n}\nassert isclose(1/(n*critical_phi**2), 1/(ns*(1-critical_phi)**2))\nassert isclose(critical_chi, spinodal(critical_phi))\nassert spinodal(phi_1) < chi < spinodal(phi_2)\na, b = 0.01, 0.27\nfraction_b = (phi_2-a)/(b-a)\nassert 0 < fraction_b < 1\nassert isclose((1-fraction_b)*a + fraction_b*b, phi_2)\nassert (1-fraction_b)*energy(a) + fraction_b*energy(b) < energy(phi_2)",
+          "proposed_solution": "Set g'''=0 to get sqrt(N) phi_c = sqrt(N_s)(1\u2212phi_c), giving phi_c=1/11\u22480.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. The fourth derivative is positive. At phi=0.05 the spinodal chi_s\u22480.626316 is below 0.65, so the mixture is unstable to sufficiently long-wavelength fluctuations. At phi=0.02 the spinodal chi_s\u22480.760204 is above 0.65, so the mixture is locally stable. The common-tangent binodal determines whether a lower global free energy is available through two-phase coexistence. Here, even the trial phases at 0.01 and 0.27 have lower bulk free energy when combined at the conserved 0.02 composition. Hence the 0.02 state is metastable within this model, and a positive interfacial cost creates a nucleation barrier.",
+          "failure_modes_and_validity_bounds": [
+            "A single chi averages over sequence-specific contacts, specific and saturable binding, salt-dependent electrostatics and RNA or cosolute partitioning. The lattice model includes incompressible occupancy but misses crowding correlations, connectivity, viscoelastic aging and phase-dependent chain conformations. Mean-field critical fluctuations and gradients require additional treatment."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Experimental composition-dependent interactions, chain overlap and multicomponent phase compositions",
+              "Interfacial cost, mobility and relaxation spectrum for kinetics"
+            ],
+            "falsifying_experiment_or_test": "At fixed temperature and salt, independently measure osmotic response and equilibrium tie-line compositions. For the predicted metastable composition, check whether a sufficiently large seed grows while weak long-wavelength perturbations decay. Inconsistent tie lines or curvature would falsify the constant-chi model.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Quantify interfacial tension if a nucleation barrier or growth prediction is required."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Identify saturable contacts and cosolute interactions that need explicit thermodynamic terms."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a homogeneous incompressible lattice with constant chi and segment counting as stipulated.",
+              "justification_or_bound": "N=100, N_s=1 and 0<phi<1, with free energy per site scaled by k_B T.",
+              "falsifiable_if": "Measured osmotic curvature or coexistence at fixed solvent conditions cannot be fit with the same chi."
+            },
+            {
+              "assumption": "Use passive equilibrium thermodynamics for coexistence and a positive gradient penalty with positive mobility for linear demixing.",
+              "justification_or_bound": "The bulk curvature determines the long-wavelength sign under conserved diffusive dynamics.",
+              "falsifiable_if": "Active turnover or arrested transport controls composition dynamics before the liquid reaches coexistence."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute the local free-energy curvature and locate its zero. Locate the critical point at the merger of the curvature zeros.",
+            "Compare local curvature and global convexity independently. Use a mass-conserving phase mixture to test the outside-spinodal sample for metastability."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory interaction scaled by polymerization",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65 versus critical 60.5",
+              "regime_implication": "Coexistence is possible at this chi. Composition must still be compared with the spinodal and binodal."
+            },
+            {
+              "group_name": "Distance to the spinodal",
+              "expression": "chi_s(phi)\u2212chi",
+              "estimated_value_or_range": "\u22120.0236842 at 0.05 and +0.1102041 at 0.02",
+              "regime_implication": "The dimensionless bulk curvature equals twice this offset, and its sign determines long-wavelength linear stability."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g(phi)=phi ln(phi)/N+(1\u2212phi)ln(1\u2212phi)/N_s+chi phi(1\u2212phi); g''=1/(N phi)+1/[N_s(1\u2212phi)]\u22122chi; g'''=\u22121/(N phi^2)+1/[N_s(1\u2212phi)^2]",
+              "variables_and_units": "g is mixing free energy per site divided by k_B T, and phi and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible, random-mixing Flory\u2013Huggins model with composition-independent chi."
+            },
+            {
+              "equation": "g'(phi_a)=g'(phi_b)=[g(phi_b)\u2212g(phi_a)]/(phi_b\u2212phi_a)",
+              "variables_and_units": "phi_a and phi_b are the dimensionless coexistence volume fractions.",
+              "validity_regime": "The common tangent must support the global convex envelope of the equilibrium bulk free energy."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nn, ns, chi = 100.0, 1.0, 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal(phi):\n    return 0.5 * (1 / (n*phi) + 1 / (ns*(1-phi)))\n\ndef energy(phi):\n    return phi*log(phi)/n + (1-phi)*log1p(-phi)/ns + chi*phi*(1-phi)\n\ncritical_phi = sqrt(ns) / (sqrt(n) + sqrt(ns))\ncritical_chi = 0.5 * (1/sqrt(n) + 1/sqrt(ns))**2\nRESULTS = {\n    \"phi_c\": critical_phi,\n    \"chi_c\": critical_chi,\n    \"chi_s_005\": spinodal(phi_1),\n    \"chi_s_002\": spinodal(phi_2),\n}\nassert isclose(1/(n*critical_phi**2), 1/(ns*(1-critical_phi)**2))\nassert isclose(critical_chi, spinodal(critical_phi))\nassert spinodal(phi_1) < chi < spinodal(phi_2)\na, b = 0.01, 0.27\nfraction_b = (phi_2-a)/(b-a)\nassert 0 < fraction_b < 1\nassert isclose((1-fraction_b)*a + fraction_b*b, phi_2)\nassert (1-fraction_b)*energy(a) + fraction_b*energy(b) < energy(phi_2)",
+          "proposed_solution": "Set g'''=0 to get sqrt(N) phi_c = sqrt(N_s)(1\u2212phi_c), giving phi_c=1/11\u22480.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. The fourth derivative is positive. At phi=0.05 the spinodal chi_s\u22480.626316 is below 0.65, so the mixture is unstable to sufficiently long-wavelength fluctuations. At phi=0.02 the spinodal chi_s\u22480.760204 is above 0.65, so the mixture is locally stable. The common-tangent binodal determines whether a lower global free energy is available through two-phase coexistence. Here, even the trial phases at 0.01 and 0.27 have lower bulk free energy when combined at the conserved 0.02 composition. Hence the 0.02 state is metastable within this model, and a positive interfacial cost creates a nucleation barrier. C33's common-tangent calculation independently confirms the metastable classification.",
+          "failure_modes_and_validity_bounds": [
+            "A single chi averages over sequence-specific contacts, specific and saturable binding, salt-dependent electrostatics and RNA or cosolute partitioning. The lattice model includes incompressible occupancy but misses crowding correlations, connectivity, viscoelastic aging and phase-dependent chain conformations. Mean-field critical fluctuations and gradients require additional treatment."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Experimental composition-dependent interactions, chain overlap and multicomponent phase compositions",
+              "Interfacial cost, mobility and relaxation spectrum for kinetics"
+            ],
+            "falsifying_experiment_or_test": "At fixed temperature and salt, independently measure osmotic response and equilibrium tie-line compositions. For the predicted metastable composition, check whether a sufficiently large seed grows while weak long-wavelength perturbations decay. Inconsistent tie lines or curvature would falsify the constant-chi model.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Quantify interfacial tension if a nucleation barrier or growth prediction is required."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Identify saturable contacts and cosolute interactions that need explicit thermodynamic terms."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C43",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M03",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a homogeneous incompressible lattice with constant chi and segment counting as stipulated.",
+              "justification_or_bound": "N=100, N_s=1 and 0<phi<1, with free energy per site scaled by k_B T.",
+              "falsifiable_if": "Measured osmotic curvature or coexistence at fixed solvent conditions cannot be fit with the same chi."
+            },
+            {
+              "assumption": "Use passive equilibrium thermodynamics for coexistence and a positive gradient penalty with positive mobility for linear demixing.",
+              "justification_or_bound": "The bulk curvature determines the long-wavelength sign under conserved diffusive dynamics.",
+              "falsifiable_if": "Active turnover or arrested transport controls composition dynamics before the liquid reaches coexistence."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute the local free-energy curvature and locate its zero. Locate the critical point at the merger of the curvature zeros.",
+            "Compare local curvature and global convexity independently. Use a mass-conserving phase mixture to test the outside-spinodal sample for metastability."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory interaction scaled by polymerization",
+              "expression": "chi*N",
+              "estimated_value_or_range": "65 versus critical 60.5",
+              "regime_implication": "Coexistence is possible at this chi. Composition must still be compared with the spinodal and binodal."
+            },
+            {
+              "group_name": "Distance to the spinodal",
+              "expression": "chi_s(phi)\u2212chi",
+              "estimated_value_or_range": "\u22120.0236842 at 0.05 and +0.1102041 at 0.02",
+              "regime_implication": "The dimensionless bulk curvature equals twice this offset, and its sign determines long-wavelength linear stability."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "g(phi)=phi ln(phi)/N+(1\u2212phi)ln(1\u2212phi)/N_s+chi phi(1\u2212phi); g''=1/(N phi)+1/[N_s(1\u2212phi)]\u22122chi; g'''=\u22121/(N phi^2)+1/[N_s(1\u2212phi)^2]",
+              "variables_and_units": "g is mixing free energy per site divided by k_B T, and phi and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible, random-mixing Flory\u2013Huggins model with composition-independent chi."
+            },
+            {
+              "equation": "g'(phi_a)=g'(phi_b)=[g(phi_b)\u2212g(phi_a)]/(phi_b\u2212phi_a)",
+              "variables_and_units": "phi_a and phi_b are the dimensionless coexistence volume fractions.",
+              "validity_regime": "The common tangent must support the global convex envelope of the equilibrium bulk free energy."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt, isclose\n\nn, ns, chi = 100.0, 1.0, 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal(phi):\n    return 0.5 * (1 / (n*phi) + 1 / (ns*(1-phi)))\n\ndef energy(phi):\n    return phi*log(phi)/n + (1-phi)*log1p(-phi)/ns + chi*phi*(1-phi)\n\ncritical_phi = sqrt(ns) / (sqrt(n) + sqrt(ns))\ncritical_chi = 0.5 * (1/sqrt(n) + 1/sqrt(ns))**2\nRESULTS = {\n    \"phi_c\": critical_phi,\n    \"chi_c\": critical_chi,\n    \"chi_s_005\": spinodal(phi_1),\n    \"chi_s_002\": spinodal(phi_2),\n}\nassert isclose(1/(n*critical_phi**2), 1/(ns*(1-critical_phi)**2))\nassert isclose(critical_chi, spinodal(critical_phi))\nassert spinodal(phi_1) < chi < spinodal(phi_2)\na, b = 0.01, 0.27\nfraction_b = (phi_2-a)/(b-a)\nassert 0 < fraction_b < 1\nassert isclose((1-fraction_b)*a + fraction_b*b, phi_2)\nassert (1-fraction_b)*energy(a) + fraction_b*energy(b) < energy(phi_2)",
+          "proposed_solution": "Set g'''=0 to get sqrt(N) phi_c = sqrt(N_s)(1\u2212phi_c), giving phi_c=1/11\u22480.090909. Setting g''=0 there gives chi_c=(1/sqrt(N)+1/sqrt(N_s))^2/2=0.605. The fourth derivative is positive. At phi=0.05 the spinodal chi_s\u22480.626316 is below 0.65, so the mixture is unstable to sufficiently long-wavelength fluctuations. At phi=0.02 the spinodal chi_s\u22480.760204 is above 0.65, so the mixture is locally stable. The common-tangent binodal determines whether a lower global free energy is available through two-phase coexistence. Here, even the trial phases at 0.01 and 0.27 have lower bulk free energy when combined at the conserved 0.02 composition. Hence the 0.02 state is metastable within this model, and a positive interfacial cost creates a nucleation barrier. C33's common-tangent calculation independently confirms the metastable classification.",
+          "failure_modes_and_validity_bounds": [
+            "A single chi averages over sequence-specific contacts, specific and saturable binding, salt-dependent electrostatics and RNA or cosolute partitioning. The lattice model includes incompressible occupancy but misses crowding correlations, connectivity, viscoelastic aging and phase-dependent chain conformations. Mean-field critical fluctuations and gradients require additional treatment."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Experimental composition-dependent interactions, chain overlap and multicomponent phase compositions",
+              "Interfacial cost, mobility and relaxation spectrum for kinetics"
+            ],
+            "falsifying_experiment_or_test": "At fixed temperature and salt, independently measure osmotic response and equilibrium tie-line compositions. For the predicted metastable composition, check whether a sufficiently large seed grows while weak long-wavelength perturbations decay. Inconsistent tie lines or curvature would falsify the constant-chi model.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Quantify interfacial tension if a nucleation barrier or growth prediction is required."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Identify saturable contacts and cosolute interactions that need explicit thermodynamic terms."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    }
+  ]
+}

@@ -209,3 +209,10 @@ Each qualifier and the final runs three Swiss rounds of four matches. Start each
 - **Decisive difference:** C23 checked the stability of the tether energy minimum and separated the specified spherical-bud costs from the full pathway and its parent reference state. C29 corrected its initial budding inference in rebuttal. Both correctly distinguished connectivity from phase coexistence.
 - **Handoff:** Two of four matches were recorded when this result was published. Match 3 was in progress. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M02/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M02/judge_passes.json)
 
+### Qualifier 1, Round 1, Match 3
+
+- **Result:** `seat_03_C43` beat `seat_03_C33` 273–272. Their Elo ratings are 1216 and 1184. Both remain active in the Swiss qualifier.
+- **Evidence:** All six final sandbox checks passed with zero instant-death flags. All three close problem verdicts were checked in swapped order with consistent outcomes.
+- **Decisive difference:** C43 identified that the percolation criterion uses the composition inside each phase. Bulk feed imbalance alone does not determine the dense phase's composition. C33 won the Flory–Huggins tiebreak with its numerically solved common tangent and contributed the verified necessary interval for local loopless A4/B4 percolation to C43's playbook.
+- **Handoff:** Three matches were recorded when this result was published. Match 4 was in progress. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M03/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M03/judge_passes.json)
+
