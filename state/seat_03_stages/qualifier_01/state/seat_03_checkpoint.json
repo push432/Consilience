@@ -1,12 +1,12 @@
 {
   "run_id": "seat_03_20261206_201258",
   "seat_id": "seat_03",
-  "status": "in_progress",
-  "timestamp_utc": "2026-12-06T20:56:29Z",
+  "status": "paused_sanity_flag",
+  "timestamp_utc": "2026-12-06T21:20:59Z",
   "rng_seed": 42,
   "bracket_size": 8,
   "format": "swiss_elo",
-  "current_round": 1,
+  "current_round": 2,
   "total_rounds": 3,
   "candidates": [
     {
@@ -21,7 +21,7 @@
       "wins": 2,
       "losses": 0,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C02_playbook.md",
-      "playbook_tokens": 1345,
+      "playbook_tokens": 1036,
       "absorbed_deltas_count": 3
     },
     {
@@ -32,12 +32,12 @@
         "bias": "C4_observable_falsifiability"
       },
       "status": "active",
-      "elo": 1184.0,
-      "wins": 0,
+      "elo": 1208.0,
+      "wins": 1,
       "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C12_playbook.md",
       "playbook_tokens": 1054,
-      "absorbed_deltas_count": 0
+      "absorbed_deltas_count": 3
     },
     {
       "candidate_id": "seat_03_C23",
@@ -62,9 +62,9 @@
         "bias": "C1_thermodynamic_kinetic_separator"
       },
       "status": "active",
-      "elo": 1184.0,
+      "elo": 1176.0,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C29_playbook.md",
       "playbook_tokens": 1025,
       "absorbed_deltas_count": 0
@@ -77,9 +77,9 @@
         "bias": "C1_thermodynamic_kinetic_separator"
       },
       "status": "active",
-      "elo": 1184.0,
+      "elo": 1176.0,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C33_playbook.md",
       "playbook_tokens": 1039,
       "absorbed_deltas_count": 0
@@ -96,7 +96,7 @@
       "wins": 1,
       "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C43_playbook.md",
-      "playbook_tokens": 1132,
+      "playbook_tokens": 1054,
       "absorbed_deltas_count": 1
     },
     {
@@ -107,12 +107,12 @@
         "bias": "C4_observable_falsifiability"
       },
       "status": "active",
-      "elo": 1184.0,
-      "wins": 0,
+      "elo": 1208.0,
+      "wins": 1,
       "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C56_playbook.md",
       "playbook_tokens": 1073,
-      "absorbed_deltas_count": 0
+      "absorbed_deltas_count": 5
     },
     {
       "candidate_id": "seat_03_C62",
@@ -126,7 +126,7 @@
       "wins": 2,
       "losses": 0,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C62_playbook.md",
-      "playbook_tokens": 1587,
+      "playbook_tokens": 1055,
       "absorbed_deltas_count": 7
     }
   ],
@@ -184,6 +184,24 @@
       "winner_id": "seat_03_C62",
       "transcript_path": "state/match_logs/seat_03/seat_03_R02_M02/transcript.json",
       "verdict_path": "state/match_logs/seat_03/seat_03_R02_M02/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R02_M03",
+      "round": 2,
+      "candidate_a": "seat_03_C12",
+      "candidate_b": "seat_03_C29",
+      "winner_id": "seat_03_C12",
+      "transcript_path": "state/match_logs/seat_03/seat_03_R02_M03/transcript.json",
+      "verdict_path": "state/match_logs/seat_03/seat_03_R02_M03/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R02_M04",
+      "round": 2,
+      "candidate_a": "seat_03_C33",
+      "candidate_b": "seat_03_C56",
+      "winner_id": "seat_03_C56",
+      "transcript_path": "state/match_logs/seat_03/seat_03_R02_M04/transcript.json",
+      "verdict_path": "state/match_logs/seat_03/seat_03_R02_M04/verdicts.json"
     }
   ],
   "sanity_reports": [
@@ -193,6 +211,15 @@
       "position_a_win_rate": 0.5,
       "max_playbook_tokens": 1132,
       "flags": []
+    },
+    {
+      "round": 2,
+      "passed": false,
+      "position_a_win_rate": 0.333,
+      "max_playbook_tokens": 1073,
+      "flags": [
+        "HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.33)"
+      ]
     }
   ],
   "cost_summary": {

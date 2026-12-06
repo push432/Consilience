@@ -1,0 +1,230 @@
+{
+  "match_id": "seat_03_R02_M04",
+  "winner_id": "seat_03_C56",
+  "loser_id": "seat_03_C33",
+  "totals": {
+    "seat_03_C33": 273.5,
+    "seat_03_C56": 290.0
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C56",
+      "decisive_rationale": "Candidate_B (seat_03_C56) wins decisively (99 vs 87) with flawless mathematics, exact variational thermodynamics, and a clean final sandbox pass. Both candidates correctly derived the Flory-Stockmayer percolation thresholds (p_c = 0.5, 1/3, 0.2 for f = 3, 4, 6; f = 2 cannot percolate), distinguished c_sat from c_perc via spacer solvation, and explained heterotypic A_4 + B_4 reentrant dissolution via stoichiometric capping into A_1 B_4 / A_4(B_4)_4 complexes. However, Candidate_B identified three regime/approximation flaws in Candidate_A's initial submission (tilted tie lines vs. r = 9 homogeneous percolation, nu_eff ~ c*(p - p_c)^3 scaling for G_0 near p_c, and finite-N chi_c(N)), and then delivered a decisive quantitative refutation of Candidate_A's Turn 2 rebuttal by proving that Candidate_A's analytical formula for d2f_assoc/dphi2 was algebraically off by (1+p)/2 and that Candidate_A's chosen test point (phi = 0.05, N = 100, f = 4, chi = 0.3, K_tilde = 200) was thermodynamically stable (d2f_tot/dphi2 = +0.3151 > 0), explaining Candidate_A's Turn 2 sandbox AssertionError. Candidate_A honestly conceded the match in Turn 3 and patched its verification code.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C33",
+      "match_id": "seat_03_R02_M04",
+      "position_swap_checked": false,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Incorrect analytical associative free-energy curvature d2f_assoc/dphi2 = -(f/(2*N))*((1+p)/(1-p))*(dp/dphi) (algebraically off by a factor of (1+p)/2; exact form is -(f/(N*phi))*p/(1+p)).",
+        "False spinodal instability claim at phi = 0.05, N = 100, f = 4, chi = 0.3, K_tilde = 200 (actual d2f_tot/dphi2 = +0.3151 > 0, thermodynamically stable).",
+        "Estimating near-threshold plateau shear modulus G_0 as total monomer density c * k_B * T (~248 Pa at 100 uM) instead of accounting for vanishing elastically active strand density nu_eff ~ c * (p - p_c)^3 as p -> p_c^+.",
+        "Conflating the homogeneous heterotypic percolation boundary (r = 9 where p_A*p_B = 1/9) with the two-phase ternary reentrant binodal, neglecting tilted tie lines (r_dense < r_bulk).",
+        "Treating chi_spacer = 0.5 as a sharp LLPS boundary for finite-N chains without accounting for finite-N chi_c(N) = 0.5*(1 + N^-0.5)^2 and associative free energy f_assoc."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 7,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 18,
+          "mathematical_and_dimensional_rigor": 22,
+          "physical_and_factual_validity": 26,
+          "weighted_total": 87
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 10,
+          "epistemic_honesty_and_bounds": 15,
+          "first_principles_decomposition": 20,
+          "mathematical_and_dimensional_rigor": 25,
+          "physical_and_factual_validity": 29,
+          "weighted_total": 99
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Explicit continuum-rheology validity bound requiring probe/geometric lengthscale a >> mesh size xi_mesh, below which molecular sieving and discrete mesh heterogeneity invalidate continuum G'(omega), G''(omega) descriptions.",
+          "suggested_rule": "When applying continuum viscoelastic moduli (G', G'') to percolated condensates or hydrogels, explicitly check probe/droplet scale a >> xi_mesh as a validity bound alongside De = omega * tau_rep.",
+          "verification_basis": "Verified in Candidate_A Turn 1 dimensionless_analysis and failure_modes_and_validity_bounds; physically standard continuum mechanics criterion left implicit for microrheology probes by Candidate_B."
+        }
+      ],
+      "winner_id": "seat_03_C56"
+    },
+    {
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C33",
+      "decisive_rationale": "Both candidates passed sandbox verification with exact numerical agreement on all four required quantities (D_t = 0.2183 um^2/s, D_r = 0.1637 s^-1, Pe_a = 45.82, D_eff_3d = 102.04 um^2/s) and correctly identified MIPS and the breakdown of T_eff on curved walls. Candidate_A (seat_03_C56) wins decisively because it maintained flawless mathematical and physical consistency throughout, correctly derived the dense-suspension MIPS spinodal condition including the D_t / D_swim(rho) weighting on Carnahan-Starling steric compressibility (yielding threshold -1.87 at phi = 0.45), and delivered a quantitatively verified sandbox refutation exposing Candidate_B's Turn 2 algebraic error that had inflated the spinodal threshold ~41x to -37.79. Candidate_B contributed valuable physical refinements in Turn 3 (collisional virial stress sigma^coll, active Knudsen number Kn_a = l_p/R_wall, and viscoelastic Deborah number De_a = tau_M/tau_r) which are preserved in validated_loser_deltas.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C33",
+      "match_id": "seat_03_R02_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T05",
+      "rejected_claims": [
+        "Candidate_B Turn 2 spinodal inequality d(mu_steric)/d(rho) + [1/rho + (dv/drho)/v] * [1 + D_t/D_swim]^-1 < 0, which misplaces the D_t/D_swim prefactor and inflates steric stabilization by ~41x at phi = 0.45 (falsely requiring d(ln v)/d(ln rho) < -37.79 instead of -1.87).",
+        "Dilute-limit MIPS spinodal criterion d(ln v)/d(ln rho) < -1 or D_coll ~ v^2/(6*D_r)*(1 + d ln v/d ln rho) < 0 applied at dense phi = 0.45 without bare translational diffusion D_t, steric osmotic compressibility d(beta P_eq)/d(rho), and interfacial gradient stabilization -kappa * nabla^4 rho."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\ntau_r=3.0545s, l_p=30.55um, T_eff=139318.0K, Z_CS=9.38, d_betaP_drho=35.92, correct_thresh=-1.87, opp_thresh=-37.79"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\ntau_ball=0.100s, tau_r=3.0545s, tau_t=4.5818s, l_p=30.55um, Z_CS=9.38, D_steric_stab=7.84um2/s, P_HS_CS=4.148e-03Pa, P_swim_ideal=2.062e-01Pa"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 10.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 97.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 13.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 22.5,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 91.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Collisional virial stress sigma^coll carries mechanical momentum flux across dense MIPS interfaces as caging drives v(rho) -> 0 and P_swim vanishes.",
+          "suggested_rule": "Include collisional virial stress sigma^coll alongside passive osmotic and active swim stress in dense active suspensions, especially when caging reduces v(rho) -> 0.",
+          "verification_basis": "Verified via Carnahan-Starling compressibility Z_CS(0.45) = 9.38 (P_HS_CS = 4.148e-3 Pa in sandbox) and standard ABP mechanical stress decomposition sigma = sigma^passive + sigma^swim + sigma^coll."
+        },
+        {
+          "delta_summary": "Local continuum stress expansions break down inside curved-wall boundary layers when active Knudsen number Kn_a = l_p / R_wall >= 1, requiring nonlocal Smoluchowski kinetics in (r, u) space.",
+          "suggested_rule": "Check Kn_a = l_p / R_wall before applying local continuum stress expansions near curved boundaries; when Kn_a >= 1, flag breakdown of local gradient expansions and invoke nonlocal (r, u) kinetics.",
+          "verification_basis": "First-principles dimensional check: l_p = 30.55 um from sandbox exceeds R_wall ~ 10 um, giving Kn_a >= 3 > 1."
+        },
+        {
+          "delta_summary": "Near hard-sphere freezing (phi = 0.45 approaching phi_f ~ 0.494), the dense MIPS phase's Maxwell structural relaxation time tau_M can approach or exceed tau_r = 3.05 s (De_a = tau_M / tau_r >= 1), introducing viscoelasticity.",
+          "suggested_rule": "Compare structural relaxation time tau_M against orientational persistence time tau_r (De_a = tau_M / tau_r) when evaluating dense MIPS clusters near freezing/jamming.",
+          "verification_basis": "First-principles timescale comparison: phi = 0.45 is close to hard-sphere freezing phi_f ~ 0.494, where structural relaxation slows down toward tau_r = 3.0545 s."
+        }
+      ],
+      "winner_id": "seat_03_C56"
+    },
+    {
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C56",
+      "decisive_rationale": "Both candidates passed all sandbox verification checks with identical, exact numerical outputs (xi_1_nm = 10.003 nm, xi_2_nm = 5.002 nm, size_ratio_1 = 0.7997, size_ratio_2 = 1.5995) and zero instant-death violations. Across the three-turn debate, each candidate caught and corrected substantive physical/mathematical flaws in the other's earlier turns: Candidate A (seat_03_C33) caught Candidate B's Flory-Rehner reference-state mixing (nu_dry vs. nu_prep and missing phi_0^(-2/5)), marginal-solvent phrasing (chi*N << 0.5*N vs. chi ~ 0.42-0.45), and demonstrated that applying (xi^2 / tau_xi)*exp(-(2*R_h/xi)^2) at 2*R_h/xi_2 = 1.60 yields an unphysical D_hop = 7.16e-11 m^2/s > D_0 = 6.13e-11 m^2/s, proving Gel 2 provides thickness-dependent kinetic retention (tau_esc ~ 1053 s for L = 100 um) rather than permanent arrest. Candidate B (seat_03_C56) caught Candidate A's Q ~ (G')^(-3/5) error (deriving Q ~ (G')^(-1/2) mean-field and Q ~ (G')^(-4/9) semidilute), introduced the Flory-Stockmayer percolation threshold p_c = 1/(f-1), explicitly conceded and credited Candidate A's corrections, and quantified the marginal-solvent third-virial crossover (phi/3)/(0.5 - chi) = 0.533 at phi = 0.08, chi = 0.45. Both candidates finished tied at 94/100 across all rubric criteria, resulting in a draw.",
+      "instant_death_flags": [],
+      "is_draw": true,
+      "loser_id": "seat_03_C56",
+      "match_id": "seat_03_R02_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T03",
+      "rejected_claims": [
+        "Q ~ (G')^(-3/5) scaling with respect to swollen plateau shear modulus G' (valid only for reference crosslink density nu_e0; swollen-modulus scaling is Q ~ (G')^(-1/2) in mean-field or Q ~ (G')^(-4/9) in semidilute theory).",
+        "Applying asymptotic hopping formula D_hop ~ (xi^2 / tau_xi) * exp(-(2*R_h / xi)^2) at 2*R_h / xi = 1.60 (yields 7.16e-11 m^2/s > bulk D_0 = 6.13e-11 m^2/s, violating the bulk diffusion upper bound).",
+        "Asserting chi*N << 0.5*N alongside chi ~ 0.42-0.45 for PEG-water at 298 K (PEG-water is a marginal solvent with 1 - 2*chi ~ 0.10-0.16, not deeply athermal).",
+        "Mixing dry-state strand density nu_dry in Pi_el with preparation-state nu_prep in G' and omitting the phi_0^(-2/5) factor in good-solvent Q scaling.",
+        "Claiming Gel 2 (2*R_h / xi_2 = 1.60) achieves permanent enzyme immobilization without checking activated-hopping timescale tau_hop and macroscopic escape time tau_esc = L^2 / (2*D_eff)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 95.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 93.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "In marginal PEG-water (chi ~ 0.42-0.45), the third-virial phi^3/3 term is 33-53% of the two-body (0.5 - chi)*phi^2 term at phi = 0.08, so pure two-body Q ~ ((0.5 - chi)/(v_1 * nu_dry))^(3/5) * phi_0^(-2/5) scaling requires phi << 3*(0.5 - chi).",
+          "suggested_rule": "When applying two-body Flory-Rehner swelling scaling Q ~ (0.5 - chi)^(3/5) to marginal solvents like PEG-water (chi ~ 0.42-0.45), verify the third-virial crossover condition phi << 3*(0.5 - chi).",
+          "verification_basis": "Verified algebraically from Flory-Huggins mixing pressure expansion and numerically in Candidate B's Turn 3 sandbox script ((phi/3)/(0.5 - chi) = 0.533 at phi = 0.08, chi = 0.45)."
+        }
+      ],
+      "winner_id": "seat_03_C33"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -1765.0,
+      "score_diff": -12.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -966.0,
+      "score_diff": 6.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": 195.0,
+      "score_diff": 1.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

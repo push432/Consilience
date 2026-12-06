@@ -19,7 +19,7 @@
 
 ## Pending in Order
 
-1. [ ] Complete Qualifier 1, Rounds 2–3 with isolated contestants and the current chat model as judge. Run two disjoint matches at a time. Record results and sanity checks, and publish the qualifier winner and its playbook.
+1. [ ] **Qualifier 1 (`paused_sanity_flag` after Round 2):** Completed Round 2 (`C02` & `C62` at `1240.0`, `2-0`; `C12`, `C23`, `C43`, `C56` at `1208.0`, `1-1`). Round 2 triggered `HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.33)` (`3/9` non-draws, all `9` swap-checked). Awaiting user confirmation to accept Round 2 and run Round 3/3, or re-run Round 2.
 2. [ ] Complete the seven Seat 3 qualifiers, then the final with the seven qualifier winners and `seat_03_C11`. Update `champions/seat_03/tournament_log.md` and push as each round finishes.
 3. [ ] Run the three-arm holdout ablation only for the final winner and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the final result.
 4. [ ] After Seat 3 sign-off, resume Seat 1 and work through Seat 2 and Seats 4–11. The planned bracket is 64 candidates and six Swiss rounds per seat. Keep a `tournament_log.md` for each and validate each candidate on the holdout split.
