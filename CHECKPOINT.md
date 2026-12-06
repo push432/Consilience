@@ -12,11 +12,12 @@
 
 ## Before Live Execution
 
-- The Windows checkout had a Linux virtual environment. Dependency installation did not resolve PyYAML. The full isolated smoke test remains unverified on this host.
-- Confirm the live model settings and obtain approval for the full Seat 3 run. The configured tournament stop threshold is $120, checked between matches. Confirm the holdout cost separately.
-- Verify mid-round resume and spend tracking on the planned execution path. The current CLI rebuilds pairings on a mid-round resume, which can replay completed matches.
+- **Zero-cost preflight passed.** A temporary Windows Python 3.12 environment installed `requirements.txt` and passed `pip check`. All 11 isolated seat smoke brackets ran three rounds and 12 matches each at $0. All 11 checkpoints passed schema validation. The Seat 3 mock ablation wrote its report for all three holdouts, and the full-council mock produced 11 briefs. The temporary outputs belong to the smoke run.
+- **Resume bug reproduced.** A simulated Seat 3 interruption after one match caused the CLI to reuse `seat_03_R01_M01` for a different pairing. Fix and verify safe checkpoint recovery and round-boundary handoffs before launching live work.
+- **Ablation blinding gap.** The current CLI sends arm names to the judge. Verify neutral labels before the full-run holdout evaluation.
+- **Live settings and approval pending.** `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `JUDGE_LLM_MODEL`, and `DISTILLER_LLM_MODEL` were unset in the checked shell. Obtain approval for the full Seat 3 run once the settings and budget coverage are confirmed. The configured $120 tournament threshold is checked between matches. Estimate and track holdout costs separately.
 
 ## Next Action on Resume
 1. Use [MASTER_PROMPT.md](MASTER_PROMPT.md) to sync with GitHub and confirm the active work.
-2. Set up a compatible environment and run the zero-cost tests in an isolated copy. Verify a separate full-run checkout and publish its launch checkpoint after approval.
+2. Verify safe mid-round recovery and round-boundary handoffs, confirm live settings and budget coverage, and obtain approval. Prepare a separate full-run checkout and publish its launch checkpoint before live calls.
 3. Execute and log the full `seat_03` bracket one match at a time. Publish each round and any halt. Run the existing holdout evaluation once the tournament completes, record the promotion decision, and request review before proceeding to Seat 1.

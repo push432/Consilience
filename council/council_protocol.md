@@ -4,17 +4,17 @@ Once champions are promoted into `champions/seat_01..11/playbook.md`, do **not**
 
 ---
 
-## 0. Intake & Split-Brain Context Loading
+## 0. Intake and Playbook Loading
 1. **Problem Brief (Human PI -> Orchestrator):** User supplies the scientific objective, experimental or computational constraints, target scales, and any attached data/scripts.
 2. **Seat Activation Mode:**
    - **Full Council (11 Seats):** Used for grand-challenge system design (e.g., designing an autonomous synthetic cell, active condensate organelle, or responsive biomaterial implant).
    - **Targeted Squad (4–6 Seats + Mandatory Red-Team):** Used for focused sub-problems—always include the 2–3 primary seats PLUS at least 2 natural adversarial seats (typically **Seat 4** or **Seat 11** for physical/bench reality checks).
-3. **Split-Brain Loading:** Load each active champion's `playbook.md` (5k–10k tokens) in its system prompt. Keep heavy reference tables, papers, and code templates inside `champions/<seat_id>/library_index.json` and retrieve specific entries **only** when an agent emits an explicit parameter lookup request.
+3. **Playbook Loading:** The v1 CLI loads each active champion's `playbook.md` in its system prompt. `library_index.json` records promotion metadata. On-demand reference retrieval is in the [post-v1 roadmap](../docs/FUTURE_ROADMAP_AND_OPTIMIZATION.md).
 
 ---
 
-## Phase 1 — Independent Lens Translation (Parallel & Blind)
-All active champions receive the exact same Problem Brief **in parallel, with zero visibility into each other's outputs**.
+## Phase 1 — Independent Lens Translation
+All active champions receive the same Problem Brief without seeing each other's Phase 1 responses. The v1 CLI makes these calls sequentially.
 
 Each champion outputs a strict **1-Page Domain Brief** (max `1200` tokens) containing exactly 5 blocks:
 1. **Dimensionless Regime Map:** Compute the governing dimensionless groups for their seat (with Python sandbox check where quantitative).
