@@ -216,3 +216,10 @@ Each qualifier and the final runs three Swiss rounds of four matches. Start each
 - **Decisive difference:** C43 identified that the percolation criterion uses the composition inside each phase. Bulk feed imbalance alone does not determine the dense phase's composition. C33 won the Flory–Huggins tiebreak with its numerically solved common tangent and contributed the verified necessary interval for local loopless A4/B4 percolation to C43's playbook.
 - **Handoff:** Three matches were recorded when this result was published. Match 4 was in progress. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M03/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M03/judge_passes.json)
 
+### Qualifier 1, Round 1, Match 4
+
+- **Result:** `seat_03_C62` beat `seat_03_C56` 282–281. Their Elo ratings are 1216 and 1184. Both remain active in the Swiss qualifier.
+- **Evidence:** All six final sandbox checks passed with zero instant-death flags. All three close problem verdicts were checked in swapped order with consistent outcomes.
+- **Decisive difference:** C62 distinguished a finite-affinity optimum from a mixture that actually reaches percolation. The active-particle problem drew, and C56 won the hydrogel tiebreak by better qualifying what the moduli establish. C56's verified rule about the location of the homogeneous branching peak entered C62's playbook.
+- **Round 1 sanity:** Passed after four matches, with a Position A win rate of 0.500, maximum playbook size of 1132 estimated tokens, and zero flags. `seat_03_C02`, `seat_03_C23`, `seat_03_C43`, and `seat_03_C62` tied at Elo 1216, one win each. All eight candidates advance to Round 2. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M04/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M04/judge_passes.json) · [Round checkpoint](../../state/seat_03_stages/qualifier_01/state/seat_03_checkpoint.json)
+

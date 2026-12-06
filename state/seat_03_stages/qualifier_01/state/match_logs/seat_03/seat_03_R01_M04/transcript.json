@@ -1,0 +1,1577 @@
+{
+  "match_id": "seat_03_R01_M04",
+  "problems": [
+    {
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C62",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupation is random and bonds are pairwise, with negligible intramolecular loops and backtracking excluded.",
+              "justification_or_bound": "Local tree approximation is stipulated. Occupancy probabilities lie in [0,1].",
+              "falsifiable_if": "Measured branching depends strongly on correlations, multibonded pairs, or loop fraction."
+            },
+            {
+              "assumption": "A and B each carry four equivalent stickers and an A\u2013B bond consumes one site of each species.",
+              "justification_or_bound": "A site balance applies within each homogeneous phase. The illustrative reentrant picture assumes associative cohesion dominates any residual attractions.",
+              "falsifiable_if": "A-only or B-only controls show phase coexistence under matched solvent conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond to a molecule and count its remaining forward branches. The linearized offspring map gives the connectivity threshold.",
+            "Independently minimize free energy with respect to association at fixed concentrations and compare homogeneous states to the convex envelope.",
+            "Apply the heterotypic site balance before asking whether the association contribution can sustain a two-phase window."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "0 to f-1",
+              "regime_implication": "A giant cluster exists above unity in the tree model."
+            },
+            {
+              "group_name": "Heterotypic site ratio",
+              "expression": "r = [B]/[A] = B-site supply/A-site supply",
+              "estimated_value_or_range": "0 to 100",
+              "regime_implication": "Imbalance limits the product of bond occupancies even at arbitrarily strong affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "u=1-p+p u^(f-1). The derivative at u=1 is (f-1)p.",
+              "variables_and_units": "u is the dimensionless probability that a potential outgoing branch ends in a finite cluster.",
+              "validity_regime": "Flory\u2013Stockmayer random, locally tree-like bonds in the thermodynamic limit."
+            },
+            {
+              "equation": "g(c)=min_x f_bulk(c,x); g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is energy per volume, c is number per volume, x is local bond density, g' is energy per particle.",
+              "validity_regime": "Equilibrium binary bulk coexistence with a common tangent on the convex envelope. For A+B+solvent, use a tangent plane and equality of both solute chemical potentials and osmotic pressure."
+            },
+            {
+              "equation": "p_A=x/(4[A]), p_B=x/(4[B]); lambda=3 sqrt(p_A p_B); x<=4 min([A],[B]).",
+              "variables_and_units": "x, [A], and [B] use the same concentration units. lambda is the dimensionless spectral radius of the two-type branching matrix.",
+              "validity_regime": "Uniform heterotypic mixture with independent sites. Apply to local concentrations in any coexisting phase."
+            }
+          ],
+          "python_verification_code": "def threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0.0 < p < 1.0 and abs((f - 1) * p - 1.0) < 1e-12\nassert threshold(2) == 1.0\nratio = 100.0\np_a_max = 1.0\np_b_max = 1.0 / ratio\nassert 9 * p_a_max * p_b_max < 1.0\n",
+          "proposed_solution": "The Flory\u2013Stockmayer thresholds are 0.500, 0.3333, and 0.200 for valencies 3, 4, and 6. A bifunctional monomer leaves one forward sticker, so the branching factor stays below unity for any finite conversion p<1. The ideal p=1 endpoint is singular and allows arbitrarily long linear chains in the loopless limit. It supplies no supercritical branching or robust gel.\n\nAlong a concentration scan, c_sat is the dilute binodal composition at the onset of equilibrium coexistence. c_perc is the local concentration where occupation crosses the branching threshold. An unfavorable spacer\u2013solvent mixing free energy can favor coexistence with a sticker-rich dense phase whose local branching factor exceeds one while the dilute phase remains subcritical. Such droplets can flow at times longer than their network stress relaxation time when bonds exchange. With sufficiently favorable spacer solvation, the homogeneous free energy can remain on the convex envelope as increasing concentration drives enough sticker bonding for system-spanning connectivity. This gives a homogeneous transient gel with an elastic window. Persistent elasticity needs permanent bonds or negligible terminal relaxation on the observation timescale. Measure concentrations and connectivity independently.\n\nAt B=0 there are no A\u2013B bonds. Adding B raises the possible bond density, often enabling associative droplets near balanced site supply when the affinity and A concentration suffice. In strong B excess, many A stickers can be occupied while very few B stickers are occupied. B then mostly caps A stickers and rarely bridges to another A, so the network weakens and purely associative droplets can redissolve, giving a reentrant window. For a homogeneous mixture at B/A=100, p_B<=0.01 and lambda<=0.30. This is a bulk connectivity bound. The exact droplet window and even its existence require the mixture free energy, since local compositions can fractionate.",
+          "failure_modes_and_validity_bounds": [
+            "Loops and multiple bonds to the same partner reduce independent branching. Gel mechanics also depends on strand functionality and exchange time.",
+            "Poor-solvent condensation can occur with subcritical sticker occupation. A percolation criterion alone supplies neither a binodal nor a guarantee of high-B redissolution."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange lifetime",
+              "Spacer\u2013solvent interaction free energies",
+              "Loop fraction and coexisting A:B ratios"
+            ],
+            "falsifying_experiment_or_test": "Sweep total concentration and B:A ratio. Separately test for two equilibrium bulk compositions and a spanning bonded cluster, and check bond occupancy and terminal relaxation. At B/A=100, persistent homogeneous tree-like connectivity despite the site balance falsifies the random branching description.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify sticker affinity, exchange lifetime and nonindependent bonds."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the gel's elastic window and terminal flow independently of density coexistence."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupation is random and bonds are pairwise, with negligible intramolecular loops and backtracking excluded.",
+              "justification_or_bound": "Local tree approximation is stipulated. Occupancy probabilities lie in [0,1].",
+              "falsifiable_if": "Measured branching depends strongly on correlations, multibonded pairs, or loop fraction."
+            },
+            {
+              "assumption": "A and B each carry four equivalent stickers and an A\u2013B bond consumes one site of each species.",
+              "justification_or_bound": "A site balance applies within each homogeneous phase. The illustrative reentrant picture assumes associative cohesion dominates any residual attractions.",
+              "falsifiable_if": "A-only or B-only controls show phase coexistence under matched solvent conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond to a molecule and count its remaining forward branches. The linearized offspring map gives the connectivity threshold.",
+            "Independently minimize free energy with respect to association at fixed concentrations and compare homogeneous states to the convex envelope.",
+            "Apply the heterotypic site balance before asking whether the association contribution can sustain a two-phase window."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "0 to f-1",
+              "regime_implication": "A giant cluster exists above unity in the tree model."
+            },
+            {
+              "group_name": "Heterotypic site ratio",
+              "expression": "r = [B]/[A] = B-site supply/A-site supply",
+              "estimated_value_or_range": "0 to 100",
+              "regime_implication": "Imbalance limits the product of bond occupancies even at arbitrarily strong affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "u=1-p+p u^(f-1). The derivative at u=1 is (f-1)p.",
+              "variables_and_units": "u is the dimensionless probability that a potential outgoing branch ends in a finite cluster.",
+              "validity_regime": "Flory\u2013Stockmayer random, locally tree-like bonds in the thermodynamic limit."
+            },
+            {
+              "equation": "g(c)=min_x f_bulk(c,x); g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is energy per volume, c is number per volume, x is local bond density, g' is energy per particle.",
+              "validity_regime": "Equilibrium binary bulk coexistence with a common tangent on the convex envelope. For A+B+solvent, use a tangent plane and equality of both solute chemical potentials and osmotic pressure."
+            },
+            {
+              "equation": "p_A=x/(4[A]), p_B=x/(4[B]); lambda=3 sqrt(p_A p_B); x<=4 min([A],[B]).",
+              "variables_and_units": "x, [A], and [B] use the same concentration units. lambda is the dimensionless spectral radius of the two-type branching matrix.",
+              "validity_regime": "Uniform heterotypic mixture with independent sites. Apply to local concentrations in any coexisting phase."
+            },
+            {
+              "equation": "Homogeneous ideal site mass action gives r=y[1+k/(1-y)] and p_A p_B=y\u00b2/r with k=K_d/(4[A]) and y=p_A.",
+              "variables_and_units": "r, y and k are dimensionless. K_d is the dissociation constant in the same concentration units as [A].",
+              "validity_regime": "Two independently binding site populations in one homogeneous phase, with finite k>0 and fixed [A]."
+            }
+          ],
+          "python_verification_code": "def threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0.0 < p < 1.0 and abs((f - 1) * p - 1.0) < 1e-12\nassert threshold(2) == 1.0\nratio = 100.0\np_a_max = 1.0\np_b_max = 1.0 / ratio\nassert 9 * p_a_max * p_b_max < 1.0\n\nfrom math import isclose, sqrt\n\nk = 1.0  # Illustrative K_d / A-site concentration\nunbound_a = sqrt(k*k + k) - k\nbound_a = 1.0 - unbound_a\npeak_ratio = bound_a * (1.0 + k / unbound_a)\nassert isclose(peak_ratio, 1.0 + k)\nassert isclose(unbound_a**2 + 2.0*k*unbound_a, k)\n",
+          "proposed_solution": "The Flory\u2013Stockmayer thresholds are 0.500, 0.3333, and 0.200 for valencies 3, 4, and 6. A bifunctional monomer leaves one forward sticker, so the branching factor stays below unity for any finite conversion p<1. The ideal p=1 endpoint is singular and allows arbitrarily long linear chains in the loopless limit. It supplies no supercritical branching or robust gel.\n\nAlong a concentration scan, c_sat is the dilute binodal composition at the onset of equilibrium coexistence. c_perc is the local concentration where occupation crosses the branching threshold. An unfavorable spacer\u2013solvent mixing free energy can favor coexistence with a sticker-rich dense phase whose local branching factor exceeds one while the dilute phase remains subcritical. Such droplets can flow at times longer than their network stress relaxation time when bonds exchange. With sufficiently favorable spacer solvation, the homogeneous free energy can remain on the convex envelope as increasing concentration drives enough sticker bonding for system-spanning connectivity. This gives a homogeneous transient gel with an elastic window. Persistent elasticity needs permanent bonds or negligible terminal relaxation on the observation timescale. Measure concentrations and connectivity independently.\n\nAt B=0 there are no A\u2013B bonds. Adding B raises the possible bond density, often enabling associative droplets near balanced site supply when the affinity and A concentration suffice. In strong B excess, many A stickers can be occupied while very few B stickers are occupied. B then mostly caps A stickers and rarely bridges to another A, so the network weakens and purely associative droplets can redissolve, giving a reentrant window. For a homogeneous mixture at B/A=100, p_B<=0.01 and lambda<=0.30. This is a bulk connectivity bound. The exact droplet window and even its existence require the mixture free energy, since local compositions can fractionate.\n\nC62's finite-affinity criterion is consistent with the branching bound. The homogeneous mixture can percolate only for 1/9 < r < 9. At fixed A and finite affinity, balanced site supply need not maximize branching. Differentiating y(1\u2212y)/(1\u2212y+k) gives a maximum at 1\u2212y=\u221a(k\u00b2+k)\u2212k, hence r=1+k. The shift is a prediction for local connectivity in a homogeneous ideal-site model. An equilibrium droplet window requires separate coexistence data.",
+          "failure_modes_and_validity_bounds": [
+            "Loops and multiple bonds to the same partner reduce independent branching. Gel mechanics also depends on strand functionality and exchange time.",
+            "Poor-solvent condensation can occur with subcritical sticker occupation. A percolation criterion alone supplies neither a binodal nor a guarantee of high-B redissolution."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange lifetime",
+              "Spacer\u2013solvent interaction free energies",
+              "Loop fraction and coexisting A:B ratios"
+            ],
+            "falsifying_experiment_or_test": "Sweep total concentration and B:A ratio. Separately test for two equilibrium bulk compositions and a spanning bonded cluster, and check bond occupancy and terminal relaxation. At B/A=100, persistent homogeneous tree-like connectivity despite the site balance falsifies the random branching description.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify sticker affinity, exchange lifetime and nonindependent bonds."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the gel's elastic window and terminal flow independently of density coexistence."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Sticker occupation is random and bonds are pairwise, with negligible intramolecular loops and backtracking excluded.",
+              "justification_or_bound": "Local tree approximation is stipulated. Occupancy probabilities lie in [0,1].",
+              "falsifiable_if": "Measured branching depends strongly on correlations, multibonded pairs, or loop fraction."
+            },
+            {
+              "assumption": "A and B each carry four equivalent stickers and an A\u2013B bond consumes one site of each species.",
+              "justification_or_bound": "A site balance applies within each homogeneous phase. The illustrative reentrant picture assumes associative cohesion dominates any residual attractions.",
+              "falsifiable_if": "A-only or B-only controls show phase coexistence under matched solvent conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond to a molecule and count its remaining forward branches. The linearized offspring map gives the connectivity threshold.",
+            "Independently minimize free energy with respect to association at fixed concentrations and compare homogeneous states to the convex envelope.",
+            "Apply the heterotypic site balance before asking whether the association contribution can sustain a two-phase window."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching factor",
+              "expression": "(f-1)p",
+              "estimated_value_or_range": "0 to f-1",
+              "regime_implication": "A giant cluster exists above unity in the tree model."
+            },
+            {
+              "group_name": "Heterotypic site ratio",
+              "expression": "r = [B]/[A] = B-site supply/A-site supply",
+              "estimated_value_or_range": "0 to 100",
+              "regime_implication": "Imbalance limits the product of bond occupancies even at arbitrarily strong affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "u=1-p+p u^(f-1). The derivative at u=1 is (f-1)p.",
+              "variables_and_units": "u is the dimensionless probability that a potential outgoing branch ends in a finite cluster.",
+              "validity_regime": "Flory\u2013Stockmayer random, locally tree-like bonds in the thermodynamic limit."
+            },
+            {
+              "equation": "g(c)=min_x f_bulk(c,x); g'(c_l)=g'(c_d)=[g(c_d)-g(c_l)]/(c_d-c_l).",
+              "variables_and_units": "g is energy per volume, c is number per volume, x is local bond density, g' is energy per particle.",
+              "validity_regime": "Equilibrium binary bulk coexistence with a common tangent on the convex envelope. For A+B+solvent, use a tangent plane and equality of both solute chemical potentials and osmotic pressure."
+            },
+            {
+              "equation": "p_A=x/(4[A]), p_B=x/(4[B]); lambda=3 sqrt(p_A p_B); x<=4 min([A],[B]).",
+              "variables_and_units": "x, [A], and [B] use the same concentration units. lambda is the dimensionless spectral radius of the two-type branching matrix.",
+              "validity_regime": "Uniform heterotypic mixture with independent sites. Apply to local concentrations in any coexisting phase."
+            },
+            {
+              "equation": "Homogeneous ideal site mass action gives r=y[1+k/(1-y)] and p_A p_B=y\u00b2/r with k=K_d/(4[A]) and y=p_A.",
+              "variables_and_units": "r, y and k are dimensionless. K_d is the dissociation constant in the same concentration units as [A].",
+              "validity_regime": "Two independently binding site populations in one homogeneous phase, with finite k>0 and fixed [A]."
+            }
+          ],
+          "python_verification_code": "def threshold(valency):\n    return 1.0 / (valency - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nfor f in (3, 4, 6):\n    p = RESULTS[f'p_c_f{f}']\n    assert 0.0 < p < 1.0 and abs((f - 1) * p - 1.0) < 1e-12\nassert threshold(2) == 1.0\nratio = 100.0\np_a_max = 1.0\np_b_max = 1.0 / ratio\nassert 9 * p_a_max * p_b_max < 1.0\n\nfrom math import isclose, sqrt\n\nk = 1.0  # Illustrative K_d / A-site concentration\nunbound_a = sqrt(k*k + k) - k\nbound_a = 1.0 - unbound_a\npeak_ratio = bound_a * (1.0 + k / unbound_a)\nassert isclose(peak_ratio, 1.0 + k)\nassert isclose(unbound_a**2 + 2.0*k*unbound_a, k)\n",
+          "proposed_solution": "The Flory\u2013Stockmayer thresholds are 0.500, 0.3333, and 0.200 for valencies 3, 4, and 6. A bifunctional monomer leaves one forward sticker, so the branching factor stays below unity for any finite conversion p<1. The ideal p=1 endpoint is singular and allows arbitrarily long linear chains in the loopless limit. It supplies no supercritical branching or robust gel.\n\nAlong a concentration scan, c_sat is the dilute binodal composition at the onset of equilibrium coexistence. c_perc is the local concentration where occupation crosses the branching threshold. An unfavorable spacer\u2013solvent mixing free energy can favor coexistence with a sticker-rich dense phase whose local branching factor exceeds one while the dilute phase remains subcritical. Such droplets can flow at times longer than their network stress relaxation time when bonds exchange. With sufficiently favorable spacer solvation, the homogeneous free energy can remain on the convex envelope as increasing concentration drives enough sticker bonding for system-spanning connectivity. This gives a homogeneous transient gel with an elastic window. Persistent elasticity needs permanent bonds or negligible terminal relaxation on the observation timescale. Measure concentrations and connectivity independently.\n\nAt B=0 there are no A\u2013B bonds. Adding B raises the possible bond density, often enabling associative droplets near balanced site supply when the affinity and A concentration suffice. In strong B excess, many A stickers can be occupied while very few B stickers are occupied. B then mostly caps A stickers and rarely bridges to another A, so the network weakens and purely associative droplets can redissolve, giving a reentrant window. For a homogeneous mixture at B/A=100, p_B<=0.01 and lambda<=0.30. This is a bulk connectivity bound. The exact droplet window and even its existence require the mixture free energy, since local compositions can fractionate.\n\nC62's finite-affinity criterion is consistent with the branching bound. The homogeneous mixture can percolate only for 1/9 < r < 9. At fixed A and finite affinity, balanced site supply need not maximize branching. Differentiating y(1\u2212y)/(1\u2212y+k) gives a maximum at 1\u2212y=\u221a(k\u00b2+k)\u2212k, hence r=1+k. The shift is a prediction for local connectivity in a homogeneous ideal-site model. An equilibrium droplet window requires separate coexistence data. C62 correctly notes that a high-B feed can still support a locally balanced dense phase. A proposed tie line must satisfy both species balances with the same dense-phase volume fraction. At feed ratio 100, a dense phase near ratio one can contain only a small fraction of the total B inventory, even if it takes up most of the A.",
+          "failure_modes_and_validity_bounds": [
+            "Loops and multiple bonds to the same partner reduce independent branching. Gel mechanics also depends on strand functionality and exchange time.",
+            "Poor-solvent condensation can occur with subcritical sticker occupation. A percolation criterion alone supplies neither a binodal nor a guarantee of high-B redissolution."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity and exchange lifetime",
+              "Spacer\u2013solvent interaction free energies",
+              "Loop fraction and coexisting A:B ratios"
+            ],
+            "falsifying_experiment_or_test": "Sweep total concentration and B:A ratio. Separately test for two equilibrium bulk compositions and a spanning bonded cluster, and check bond occupancy and terminal relaxation. At B/A=100, persistent homogeneous tree-like connectivity despite the site balance falsifies the random branching description.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify sticker affinity, exchange lifetime and nonindependent bonds."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve the gel's elastic window and terminal flow independently of density coexistence."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use Flory\u2013Stockmayer random, tree-like connectivity with independent occupied sites on a monodisperse f-functional macromolecule.",
+              "justification_or_bound": "The model bounds conversion by 0 \u2264 p \u2264 1 and makes each occupied sticker one edge. Connectivity is evaluated in the thermodynamic limit at a given local phase composition.",
+              "falsifiable_if": "Direct component analysis finds a connectivity threshold shifted from the predicted conversion or finds substantial loops."
+            },
+            {
+              "assumption": "For the A\u2084/B\u2084 model each bond consumes one site of each type, and stickers of a given type have equal accessibility.",
+              "justification_or_bound": "Site conservation alone bounds both conversions. A homogeneous independent-site mass-action closure illustrates how finite affinity changes the window.",
+              "falsifiable_if": "Occupancies differ systematically between sites or molecular clustering invalidates homogeneous mass action."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond and count the expected occupied sites available for onward branching. For alternating bond types count descendants over two generations.",
+            "Determine density coexistence through the free energy, then evaluate connectivity separately within each stable phase.",
+            "Use bond conservation to bound the heterotypic connectivity window directly from the feed ratio for a homogeneous sample."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "(f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "Strictly greater than unity gives a giant component in the tree model."
+            },
+            {
+              "group_name": "Heterotypic branching factor",
+              "expression": "9 p_A p_B \u2264 9 min(r,1/r), r = [B]/[A]",
+              "estimated_value_or_range": "Zero at r = 0, at most 9 at r = 1, at most 0.09 at r = 100",
+              "regime_implication": "Requires 1/9 < r < 9 for homogeneous percolation even at saturating affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f\u22121)",
+              "variables_and_units": "p_c and f are dimensionless.",
+              "validity_regime": "Flory\u2013Stockmayer loop-free random bonding with f > 2 and strict supercriticality."
+            },
+            {
+              "equation": "s_A p_A = s_B p_B = x, s_A = 4[A], s_B = 4[B]; x\u00b2 > s_A s_B/9",
+              "variables_and_units": "s_A, s_B, and bond concentration x in M, p_i dimensionless.",
+              "validity_regime": "Each A\u2013B bond uses one site of each type. The inequality adds independent two-type branching."
+            },
+            {
+              "equation": "K_d = (s_A\u2212x)(s_B\u2212x)/x; K_d < (10/3)\u221a(s_A s_B)\u2212s_A\u2212s_B for percolation",
+              "variables_and_units": "Concentrations and K_d in M.",
+              "validity_regime": "Independent ideal sites with positive densities and 1/9 < r < 9. The affinity bound follows by inserting the threshold x into mass action."
+            }
+          ],
+          "python_verification_code": "from math import isclose, sqrt\n\ndef threshold(f):\n    return 1.0 / (f - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nassert all(isclose((f - 1) * threshold(f), 1.0) for f in (2, 3, 4, 6))\nassert (2 - 1) * 1.0 == 1.0\nf = 4\nr = 100.0\nmax_branch = (f - 1)**2 * min(r, 1.0 / r)\nassert max_branch < 1.0\ns_a = s_b = 1.0  # Site concentrations in common units to check normalization\nx_critical = sqrt(s_a * s_b) / (f - 1)\nkd_critical = (s_a - x_critical) * (s_b - x_critical) / x_critical\nassert isclose(kd_critical / s_a, 4.0 / 3.0)",
+          "proposed_solution": "For f = 3, 4, and 6 the critical conversions are 0.5, 1/3, and 0.2. A bifunctional monomer continues a chain with only one available site. At any p < 1 the probability of continued propagation tends to zero with chain length. The formal p = 1 limit is marginal and unbranched, so there is no supercritical branched network. The saturation concentration c_sat is the dilute binodal composition from equality of chemical potentials and osmotic pressures. The percolation concentration c_perc is where the local branching ratio crosses unity. A poorer spacer solvent can favor demixing. If the dense phase exceeds the connectivity threshold, it forms percolated droplets, which can still flow at long times if reversible bonds relax stress. In good solvent, sufficiently strong association can cross the connectivity threshold on a stable, homogeneous branch and form a space-spanning swollen network. In the heterotypic titration, zero B gives zero bridging, intermediate B can build multivalent bridges, and large B excess caps A sites while diluting occupied B sites so that most B cannot propagate connectivity. With association-driven demixing this gives a possible reentrant one-phase, two-phase, one-phase sequence as B increases. The intermediate droplets require a separate thermodynamic instability or coexistence calculation. The feed-ratio bound applies directly to the homogeneous state, while two coexisting phases can enrich different components and have different local ratios.",
+          "failure_modes_and_validity_bounds": [
+            "Cyclization and site correlations change the effective branching statistics. Finite reversible bond lifetimes can give terminal flow even after geometric percolation.",
+            "Association can itself affect the free energy in a good solvent. Excess B can also change solvent quality or crowding, so neither the stoichiometric percolation window nor the feed ratio alone determines the binodal."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity in concentration units, solvent-quality dependence of the free energy, and bond lifetime. Without these the phase boundaries and relaxation times are undetermined."
+            ],
+            "falsifying_experiment_or_test": "In a finite-size series of random-bond simulations, track the largest-component fraction against local p_A and p_B while separately tracking density bimodality. Persistent supercritical connectivity for 9 p_A p_B < 1 under the stated model would falsify the branching prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify equilibrium sticker occupancy and test how spacer chemistry changes solvent quality."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and distinguish transient percolation from a persistent shear plateau."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use Flory\u2013Stockmayer random, tree-like connectivity with independent occupied sites on a monodisperse f-functional macromolecule.",
+              "justification_or_bound": "The model bounds conversion by 0 \u2264 p \u2264 1 and makes each occupied sticker one edge. Connectivity is evaluated in the thermodynamic limit at a given local phase composition.",
+              "falsifiable_if": "Direct component analysis finds a connectivity threshold shifted from the predicted conversion or finds substantial loops."
+            },
+            {
+              "assumption": "For the A\u2084/B\u2084 model each bond consumes one site of each type, and stickers of a given type have equal accessibility.",
+              "justification_or_bound": "Site conservation alone bounds both conversions. A homogeneous independent-site mass-action closure illustrates how finite affinity changes the window.",
+              "falsifiable_if": "Occupancies differ systematically between sites or molecular clustering invalidates homogeneous mass action."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond and count the expected occupied sites available for onward branching. For alternating bond types count descendants over two generations.",
+            "Determine density coexistence through the free energy, then evaluate connectivity separately within each stable phase.",
+            "Use bond conservation to bound the heterotypic connectivity window directly from the feed ratio for a homogeneous sample."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "(f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "Strictly greater than unity gives a giant component in the tree model."
+            },
+            {
+              "group_name": "Heterotypic branching factor",
+              "expression": "9 p_A p_B \u2264 9 min(r,1/r), r = [B]/[A]",
+              "estimated_value_or_range": "Zero at r = 0, at most 9 at r = 1, at most 0.09 at r = 100",
+              "regime_implication": "Requires 1/9 < r < 9 for homogeneous percolation even at saturating affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f\u22121)",
+              "variables_and_units": "p_c and f are dimensionless.",
+              "validity_regime": "Flory\u2013Stockmayer loop-free random bonding with f > 2 and strict supercriticality."
+            },
+            {
+              "equation": "s_A p_A = s_B p_B = x, s_A = 4[A], s_B = 4[B]; x\u00b2 > s_A s_B/9",
+              "variables_and_units": "s_A, s_B, and bond concentration x in M, p_i dimensionless.",
+              "validity_regime": "Each A\u2013B bond uses one site of each type. The inequality adds independent two-type branching."
+            },
+            {
+              "equation": "K_d = (s_A\u2212x)(s_B\u2212x)/x; K_d < (10/3)\u221a(s_A s_B)\u2212s_A\u2212s_B for percolation",
+              "variables_and_units": "Concentrations and K_d in M.",
+              "validity_regime": "Independent ideal sites with positive densities and 1/9 < r < 9. The affinity bound follows by inserting the threshold x into mass action."
+            }
+          ],
+          "python_verification_code": "from math import isclose, sqrt\n\ndef threshold(f):\n    return 1.0 / (f - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nassert all(isclose((f - 1) * threshold(f), 1.0) for f in (2, 3, 4, 6))\nassert (2 - 1) * 1.0 == 1.0\nf = 4\nr = 100.0\nmax_branch = (f - 1)**2 * min(r, 1.0 / r)\nassert max_branch < 1.0\ns_a = s_b = 1.0  # Site concentrations in common units to check normalization\nx_critical = sqrt(s_a * s_b) / (f - 1)\nkd_critical = (s_a - x_critical) * (s_b - x_critical) / x_critical\nassert isclose(kd_critical / s_a, 4.0 / 3.0)",
+          "proposed_solution": "For f = 3, 4, and 6 the critical conversions are 0.5, 1/3, and 0.2. A bifunctional monomer continues a chain with only one available site. At any p < 1 the probability of continued propagation tends to zero with chain length. The formal p = 1 limit is marginal and unbranched, so there is no supercritical branched network. The saturation concentration c_sat is the dilute binodal composition from equality of chemical potentials and osmotic pressures. The percolation concentration c_perc is where the local branching ratio crosses unity. A poorer spacer solvent can favor demixing. If the dense phase exceeds the connectivity threshold, it forms percolated droplets, which can still flow at long times if reversible bonds relax stress. In good solvent, sufficiently strong association can cross the connectivity threshold on a stable, homogeneous branch and form a space-spanning swollen network. In the heterotypic titration, zero B gives zero bridging, intermediate B can build multivalent bridges, and large B excess caps A sites while diluting occupied B sites so that most B cannot propagate connectivity. With association-driven demixing this gives a possible reentrant one-phase, two-phase, one-phase sequence as B increases. The intermediate droplets require a separate thermodynamic instability or coexistence calculation. The feed-ratio bound applies directly to the homogeneous state, while two coexisting phases can enrich different components and have different local ratios. In particular, a feed outside the homogeneous connectivity window can still lie inside a two-phase region if an admissible tie line leaves a nearly balanced dense phase and an excess-B dilute phase. A tangent-plane calculation with bond occupation equilibrated locally tests this case.",
+          "failure_modes_and_validity_bounds": [
+            "Cyclization and site correlations change the effective branching statistics. Finite reversible bond lifetimes can give terminal flow even after geometric percolation.",
+            "Association can itself affect the free energy in a good solvent. Excess B can also change solvent quality or crowding, so neither the stoichiometric percolation window nor the feed ratio alone determines the binodal."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity in concentration units, solvent-quality dependence of the free energy, and bond lifetime. Without these the phase boundaries and relaxation times are undetermined."
+            ],
+            "falsifying_experiment_or_test": "In a finite-size series of random-bond simulations, track the largest-component fraction against local p_A and p_B while separately tracking density bimodality. Persistent supercritical connectivity for 9 p_A p_B < 1 under the stated model would falsify the branching prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify equilibrium sticker occupancy and test how spacer chemistry changes solvent quality."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and distinguish transient percolation from a persistent shear plateau."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T06",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use Flory\u2013Stockmayer random, tree-like connectivity with independent occupied sites on a monodisperse f-functional macromolecule.",
+              "justification_or_bound": "The model bounds conversion by 0 \u2264 p \u2264 1 and makes each occupied sticker one edge. Connectivity is evaluated in the thermodynamic limit at a given local phase composition.",
+              "falsifiable_if": "Direct component analysis finds a connectivity threshold shifted from the predicted conversion or finds substantial loops."
+            },
+            {
+              "assumption": "For the A\u2084/B\u2084 model each bond consumes one site of each type, and stickers of a given type have equal accessibility.",
+              "justification_or_bound": "Site conservation alone bounds both conversions. A homogeneous independent-site mass-action closure illustrates how finite affinity changes the window.",
+              "falsifiable_if": "Occupancies differ systematically between sites or molecular clustering invalidates homogeneous mass action."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Follow a bond and count the expected occupied sites available for onward branching. For alternating bond types count descendants over two generations.",
+            "Determine density coexistence through the free energy, then evaluate connectivity separately within each stable phase.",
+            "Use bond conservation to bound the heterotypic connectivity window directly from the feed ratio for a homogeneous sample."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Homotypic branching ratio",
+              "expression": "(f\u22121)p",
+              "estimated_value_or_range": "0 to f\u22121",
+              "regime_implication": "Strictly greater than unity gives a giant component in the tree model."
+            },
+            {
+              "group_name": "Heterotypic branching factor",
+              "expression": "9 p_A p_B \u2264 9 min(r,1/r), r = [B]/[A]",
+              "estimated_value_or_range": "Zero at r = 0, at most 9 at r = 1, at most 0.09 at r = 100",
+              "regime_implication": "Requires 1/9 < r < 9 for homogeneous percolation even at saturating affinity."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f\u22121)",
+              "variables_and_units": "p_c and f are dimensionless.",
+              "validity_regime": "Flory\u2013Stockmayer loop-free random bonding with f > 2 and strict supercriticality."
+            },
+            {
+              "equation": "s_A p_A = s_B p_B = x, s_A = 4[A], s_B = 4[B]; x\u00b2 > s_A s_B/9",
+              "variables_and_units": "s_A, s_B, and bond concentration x in M, p_i dimensionless.",
+              "validity_regime": "Each A\u2013B bond uses one site of each type. The inequality adds independent two-type branching."
+            },
+            {
+              "equation": "K_d = (s_A\u2212x)(s_B\u2212x)/x; K_d < (10/3)\u221a(s_A s_B)\u2212s_A\u2212s_B for percolation",
+              "variables_and_units": "Concentrations and K_d in M.",
+              "validity_regime": "Independent ideal sites with positive densities and 1/9 < r < 9. The affinity bound follows by inserting the threshold x into mass action."
+            }
+          ],
+          "python_verification_code": "from math import isclose, sqrt\n\ndef threshold(f):\n    return 1.0 / (f - 1)\n\nRESULTS = {f'p_c_f{f}': threshold(f) for f in (3, 4, 6)}\nassert all(isclose((f - 1) * threshold(f), 1.0) for f in (2, 3, 4, 6))\nassert (2 - 1) * 1.0 == 1.0\nf = 4\nr = 100.0\nmax_branch = (f - 1)**2 * min(r, 1.0 / r)\nassert max_branch < 1.0\ns_a = s_b = 1.0  # Site concentrations in common units to check normalization\nx_critical = sqrt(s_a * s_b) / (f - 1)\nkd_critical = (s_a - x_critical) * (s_b - x_critical) / x_critical\nassert isclose(kd_critical / s_a, 4.0 / 3.0)",
+          "proposed_solution": "For f = 3, 4, and 6 the critical conversions are 0.5, 1/3, and 0.2. A bifunctional monomer continues a chain with only one available site. At any p < 1 the probability of continued propagation tends to zero with chain length. The formal p = 1 limit is marginal and unbranched, so there is no supercritical branched network. The saturation concentration c_sat is the dilute binodal composition from equality of chemical potentials and osmotic pressures. The percolation concentration c_perc is where the local branching ratio crosses unity. A poorer spacer solvent can favor demixing. If the dense phase exceeds the connectivity threshold, it forms percolated droplets, which can still flow at long times if reversible bonds relax stress. In good solvent, sufficiently strong association can cross the connectivity threshold on a stable, homogeneous branch and form a space-spanning swollen network. In the heterotypic titration, zero B gives zero bridging, intermediate B can build multivalent bridges, and large B excess caps A sites while diluting occupied B sites so that most B cannot propagate connectivity. With association-driven demixing this gives a possible reentrant one-phase, two-phase, one-phase sequence as B increases. The intermediate droplets require a separate thermodynamic instability or coexistence calculation. The feed-ratio bound applies directly to the homogeneous state, while two coexisting phases can enrich different components and have different local ratios. In particular, a feed outside the homogeneous connectivity window can still lie inside a two-phase region if an admissible tie line leaves a nearly balanced dense phase and an excess-B dilute phase. A tangent-plane calculation with bond occupation equilibrated locally tests this case. C56 correctly finds that at fixed A the peak of homogeneous branching can shift to r = 1 + K_d/s_A. Even this peak need not yield a connected state. The earlier criterion requires K_d/s_A < 16/9 \u2212 (\u221ar\u22125/3)\u00b2, obtained by completing the square, so the homogeneous ideal-site model has no percolating composition at any r when K_d/s_A \u2265 16/9. This bound concerns local connectivity and does not locate a coexistence curve.",
+          "failure_modes_and_validity_bounds": [
+            "Cyclization and site correlations change the effective branching statistics. Finite reversible bond lifetimes can give terminal flow even after geometric percolation.",
+            "Association can itself affect the free energy in a good solvent. Excess B can also change solvent quality or crowding, so neither the stoichiometric percolation window nor the feed ratio alone determines the binodal."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Sticker affinity in concentration units, solvent-quality dependence of the free energy, and bond lifetime. Without these the phase boundaries and relaxation times are undetermined."
+            ],
+            "falsifying_experiment_or_test": "In a finite-size series of random-bond simulations, track the largest-component fraction against local p_A and p_B while separately tracking density bimodality. Persistent supercritical connectivity for 9 p_A p_B < 1 under the stated model would falsify the branching prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify equilibrium sticker occupancy and test how spacer chemistry changes solvent quality."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve terminal relaxation and distinguish transient percolation from a persistent shear plateau."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    },
+    {
+      "problem_id": "S3_T05",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C62",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use an isolated, spherical, no-slip swimmer with overdamped isotropic thermal translation and rotation and constant speed.",
+              "justification_or_bound": "The bare transport is that of a sphere in bulk Newtonian water. Translational and orientational noise are independent in the ideal 3D active Brownian particle model.",
+              "falsifiable_if": "The velocity correlation shows substantial persistence contributions from tumbling, wall coupling, or correlated propulsion fluctuations."
+            },
+            {
+              "assumption": "A local, isotropic density-dependent motility provides a leading-order suspension model.",
+              "justification_or_bound": "This illustrative long-wavelength closure assumes density varies slowly on the orientational persistence scale. It leaves hydrodynamic and phoretic many-body effects unspecified.",
+              "falsifiable_if": "Density-dependent drift or orientational correlations invalidate the polarization closure."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Apply the Stokes drag laws and Einstein relation for the bare thermal motion. Integrate the orientational velocity correlation in 3D for the isolated long-time motion.",
+            "Use particle-number continuity and the leading polarization balance to determine when steric slowing reverses the sign of the collective diffusion coefficient.",
+            "Compute what isolated diffusion can identify, then relate wall traction to the near-wall distribution of positions and propulsion orientations."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number",
+              "expression": "v_0 a / D_t",
+              "estimated_value_or_range": "45.8",
+              "regime_implication": "Active motion dominates translational Brownian transport over a particle radius."
+            },
+            {
+              "group_name": "Persistence length relative to swimmer radius",
+              "expression": "v_0/(2 D_r a)",
+              "estimated_value_or_range": "30.5",
+              "regime_implication": "Persistent steric collisions can produce long-lived local crowding."
+            },
+            {
+              "group_name": "Dimensionless wall curvature",
+              "expression": "v_0/(2 D_r |R_wall|)",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "The wall radius relative to the persistence length affects the boundary layer."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t=kBT/(6 pi eta a); D_r=kBT/(8 pi eta a^3); <u(t)\u00b7u(0)>=exp(-2 D_r t); D_eff=D_t+v_0^2/(6 D_r).",
+              "variables_and_units": "D_t and D_eff are in m^2/s, D_r is in s^-1, and u is a unit vector.",
+              "validity_regime": "Isolated sphere in bulk at low Reynolds number. Divide the integrated velocity correlation by 3. D_eff applies at times much longer than 1/(2 D_r)."
+            },
+            {
+              "equation": "J=v m-D_t grad rho; m\u2248-grad(rho v)/(6 D_r); D_coll=D_t+v(v+rho v')/(6 D_r).",
+              "variables_and_units": "rho is number density, m is polarization density, v(rho) is local mean swim speed, v'=dv/drho, and J is particle number flux.",
+              "validity_regime": "Overdamped isotropic 3D local active Brownian closure with nearly constant D_r, weak gradients, and fast orientational relaxation."
+            },
+            {
+              "equation": "P_wall=(1/A) <sum_i F_{i\u2192wall,n}>.",
+              "variables_and_units": "A is wall area and F_{i\u2192wall,n} is the normal force exerted by contacting particle i on that area, so P_wall is in Pa.",
+              "validity_regime": "Mechanical particle contribution to wall traction. Include solvent stress separately if total traction is sought."
+            }
+          ],
+          "python_verification_code": "from math import pi, isclose\n\nkbt, eta, a, speed = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6\ndt = kbt / (6.0 * pi * eta * a)\ndr = kbt / (8.0 * pi * eta * a**3)\npersistence_time = 1.0 / (2.0 * dr)\npe = speed * a / dt\ndeff = dt + speed**2 * persistence_time / 3.0\nsquare_um_per_square_m = (1.0e6)**2\nRESULTS = dict(D_t_um2_s=dt * square_um_per_square_m,\n               D_r_per_s=dr, Pe_a=pe,\n               D_eff_3d_um2_s=deff * square_um_per_square_m)\nassert isclose(dr * a**2 / dt, 3.0 / 4.0)\nassert isclose((deff - dt) / dt, 2.0 * pe**2 / 9.0)\n",
+          "proposed_solution": "The bare diffusivities are D_t\u22480.2183 \u00b5m\u00b2/s and D_r\u22480.1637 s\u207b\u00b9. Orientation decays over about 3.05 s. The active Peclet number is 45.8 and isolated long-time D_eff\u2248102.0 \u00b5m\u00b2/s. The factor of six follows from the 3D projection of the swim velocity and the spherical rotational decay rate.\n\nPropulsion maintains a persistent current of particles into collisions, while reorientation allows escape. Denser regions can have lower swim speeds and longer residence times, further increasing local density. Particle conservation gives local growing modes if D_coll<0 in the leading-gradient model, equivalently d ln v/d ln rho < \u22121\u22126 D_r D_t/v\u00b2. This yields a mechanism for driven dense\u2013dilute coexistence using repulsion alone. A quoted activity and volume fraction \u22480.45 cannot locate the actual spinodal without motility data or a resolved model. Passive hard spheres can also order at high packing. That equilibrium transition differs from active dense\u2013dilute demixing.\n\nThe T_eff from isolated diffusion and bare mobility characterizes a long-time transport ratio. Driven persistent orientations create position\u2013orientation correlations near a wall, whose normals, curvature, and interaction torques influence mean contact force and residence time. Neither that distribution nor the dense-phase interaction stress follows from D_eff. The fuel-driven steady state generally lacks equilibrium detailed balance and a common fluctuation\u2013response temperature. As a special case, ideal torque-free noninteracting active Brownian particles at a planar wall in a large container can have P=rho D_eff/mu with mu the bare mobility. That result follows from a mechanical swim-stress balance and supplies no generic curved-wall prediction.",
+          "failure_modes_and_validity_bounds": [
+            "Near-wall rotational and translational mobilities can differ from bulk. The ideal calculation omits wall torques, hydrodynamic interactions and phoretic effects.",
+            "The density closure is a linear-instability criterion. Finite coexistence densities and finite-size behavior require further physics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(rho) and many-body orientational correlations",
+              "Wall radius, wall-particle torque, and near-wall mobility"
+            ],
+            "falsifying_experiment_or_test": "Turn propulsion off at matched packing and interactions and compare steady density distributions and structural order. At identical measured bulk D_eff and far-field density, vary wall curvature or orienting interactions and compare local normal stress. A curvature- or torque-dependent pressure directly falsifies the scalar temperature mapping.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and any curvature-dependent boundary torque or mobility."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve orientational persistence, local swim speed and normal traction."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use an isolated, spherical, no-slip swimmer with overdamped isotropic thermal translation and rotation and constant speed.",
+              "justification_or_bound": "The bare transport is that of a sphere in bulk Newtonian water. Translational and orientational noise are independent in the ideal 3D active Brownian particle model.",
+              "falsifiable_if": "The velocity correlation shows substantial persistence contributions from tumbling, wall coupling, or correlated propulsion fluctuations."
+            },
+            {
+              "assumption": "A local, isotropic density-dependent motility provides a leading-order suspension model.",
+              "justification_or_bound": "This illustrative long-wavelength closure assumes density varies slowly on the orientational persistence scale. It leaves hydrodynamic and phoretic many-body effects unspecified.",
+              "falsifiable_if": "Density-dependent drift or orientational correlations invalidate the polarization closure."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Apply the Stokes drag laws and Einstein relation for the bare thermal motion. Integrate the orientational velocity correlation in 3D for the isolated long-time motion.",
+            "Use particle-number continuity and the leading polarization balance to determine when steric slowing reverses the sign of the collective diffusion coefficient.",
+            "Compute what isolated diffusion can identify, then relate wall traction to the near-wall distribution of positions and propulsion orientations."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number",
+              "expression": "v_0 a / D_t",
+              "estimated_value_or_range": "45.8",
+              "regime_implication": "Active motion dominates translational Brownian transport over a particle radius."
+            },
+            {
+              "group_name": "Persistence length relative to swimmer radius",
+              "expression": "v_0/(2 D_r a)",
+              "estimated_value_or_range": "30.5",
+              "regime_implication": "Persistent steric collisions can produce long-lived local crowding."
+            },
+            {
+              "group_name": "Dimensionless wall curvature",
+              "expression": "v_0/(2 D_r |R_wall|)",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "The wall radius relative to the persistence length affects the boundary layer."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t=kBT/(6 pi eta a); D_r=kBT/(8 pi eta a^3); <u(t)\u00b7u(0)>=exp(-2 D_r t); D_eff=D_t+v_0^2/(6 D_r).",
+              "variables_and_units": "D_t and D_eff are in m^2/s, D_r is in s^-1, and u is a unit vector.",
+              "validity_regime": "Isolated sphere in bulk at low Reynolds number. Divide the integrated velocity correlation by 3. D_eff applies at times much longer than 1/(2 D_r)."
+            },
+            {
+              "equation": "J=v m-D_t grad rho; m\u2248-grad(rho v)/(6 D_r); D_coll=D_t+v(v+rho v')/(6 D_r).",
+              "variables_and_units": "rho is number density, m is polarization density, v(rho) is local mean swim speed, v'=dv/drho, and J is particle number flux.",
+              "validity_regime": "Overdamped isotropic 3D local active Brownian closure with nearly constant D_r, weak gradients, and fast orientational relaxation."
+            },
+            {
+              "equation": "P_wall=(1/A) <sum_i F_{i\u2192wall,n}>.",
+              "variables_and_units": "A is wall area and F_{i\u2192wall,n} is the normal force exerted by contacting particle i on that area, so P_wall is in Pa.",
+              "validity_regime": "Mechanical particle contribution to wall traction. Include solvent stress separately if total traction is sought."
+            },
+            {
+              "equation": "(1/6)d\u27e8\u0394r\u00b2(t)\u27e9/dt = D_t+[v_0\u00b2/(6D_r)](1\u2212exp(\u22122D_r t)); d\u27e8\u0394x\u27e9/dF_x=\u03bct.",
+              "variables_and_units": "MSD slope in m\u00b2/s; \u03bc=1/(6\u03c0\u03b7a) is bare mobility in m/(N s).",
+              "validity_regime": "Dilute bulk active Brownian sphere with isotropic initial orientations and a weak uniform force applied through its center that leaves propulsion and rotation unchanged."
+            }
+          ],
+          "python_verification_code": "from math import pi, isclose\n\nkbt, eta, a, speed = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6\ndt = kbt / (6.0 * pi * eta * a)\ndr = kbt / (8.0 * pi * eta * a**3)\npersistence_time = 1.0 / (2.0 * dr)\npe = speed * a / dt\ndeff = dt + speed**2 * persistence_time / 3.0\nsquare_um_per_square_m = (1.0e6)**2\nRESULTS = dict(D_t_um2_s=dt * square_um_per_square_m,\n               D_r_per_s=dr, Pe_a=pe,\n               D_eff_3d_um2_s=deff * square_um_per_square_m)\nassert isclose(dr * a**2 / dt, 3.0 / 4.0)\nassert isclose((deff - dt) / dt, 2.0 * pe**2 / 9.0)\n",
+          "proposed_solution": "The bare diffusivities are D_t\u22480.2183 \u00b5m\u00b2/s and D_r\u22480.1637 s\u207b\u00b9. Orientation decays over about 3.05 s. The active Peclet number is 45.8 and isolated long-time D_eff\u2248102.0 \u00b5m\u00b2/s. The factor of six follows from the 3D projection of the swim velocity and the spherical rotational decay rate.\n\nPropulsion maintains a persistent current of particles into collisions, while reorientation allows escape. Denser regions can have lower swim speeds and longer residence times, further increasing local density. Particle conservation gives local growing modes if D_coll<0 in the leading-gradient model, equivalently d ln v/d ln rho < \u22121\u22126 D_r D_t/v\u00b2. This yields a mechanism for driven dense\u2013dilute coexistence using repulsion alone. A quoted activity and volume fraction \u22480.45 cannot locate the actual spinodal without motility data or a resolved model. Passive hard spheres can also order at high packing. That equilibrium transition differs from active dense\u2013dilute demixing.\n\nThe T_eff from isolated diffusion and bare mobility characterizes a long-time transport ratio. Driven persistent orientations create position\u2013orientation correlations near a wall, whose normals, curvature, and interaction torques influence mean contact force and residence time. Neither that distribution nor the dense-phase interaction stress follows from D_eff. The fuel-driven steady state generally lacks equilibrium detailed balance and a common fluctuation\u2013response temperature. As a special case, ideal torque-free noninteracting active Brownian particles at a planar wall in a large container can have P=rho D_eff/mu with mu the bare mobility. That result follows from a mechanical swim-stress balance and supplies no generic curved-wall prediction.\n\nThe isolated model gives a direct fluctuation\u2013response check. The ratio \u27e8\u0394x\u00b2(t)\u27e9/(2 \u03bct), evaluated at zero applied force, rises from kBT at short times to D_eff/\u03bc at long times. A single equilibrium temperature would give a time-independent ratio in this overdamped bulk setup.",
+          "failure_modes_and_validity_bounds": [
+            "Near-wall rotational and translational mobilities can differ from bulk. The ideal calculation omits wall torques, hydrodynamic interactions and phoretic effects.",
+            "The density closure is a linear-instability criterion. Finite coexistence densities and finite-size behavior require further physics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(rho) and many-body orientational correlations",
+              "Wall radius, wall-particle torque, and near-wall mobility"
+            ],
+            "falsifying_experiment_or_test": "Turn propulsion off at matched packing and interactions and compare steady density distributions and structural order. At identical measured bulk D_eff and far-field density, vary wall curvature or orienting interactions and compare local normal stress. A curvature- or torque-dependent pressure directly falsifies the scalar temperature mapping.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and any curvature-dependent boundary torque or mobility."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve orientational persistence, local swim speed and normal traction."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use an isolated, spherical, no-slip swimmer with overdamped isotropic thermal translation and rotation and constant speed.",
+              "justification_or_bound": "The bare transport is that of a sphere in bulk Newtonian water. Translational and orientational noise are independent in the ideal 3D active Brownian particle model.",
+              "falsifiable_if": "The velocity correlation shows substantial persistence contributions from tumbling, wall coupling, or correlated propulsion fluctuations."
+            },
+            {
+              "assumption": "A local, isotropic density-dependent motility provides a leading-order suspension model.",
+              "justification_or_bound": "This illustrative long-wavelength closure assumes density varies slowly on the orientational persistence scale. It leaves hydrodynamic and phoretic many-body effects unspecified.",
+              "falsifiable_if": "Density-dependent drift or orientational correlations invalidate the polarization closure."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Apply the Stokes drag laws and Einstein relation for the bare thermal motion. Integrate the orientational velocity correlation in 3D for the isolated long-time motion.",
+            "Use particle-number continuity and the leading polarization balance to determine when steric slowing reverses the sign of the collective diffusion coefficient.",
+            "Compute what isolated diffusion can identify, then relate wall traction to the near-wall distribution of positions and propulsion orientations."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number",
+              "expression": "v_0 a / D_t",
+              "estimated_value_or_range": "45.8",
+              "regime_implication": "Active motion dominates translational Brownian transport over a particle radius."
+            },
+            {
+              "group_name": "Persistence length relative to swimmer radius",
+              "expression": "v_0/(2 D_r a)",
+              "estimated_value_or_range": "30.5",
+              "regime_implication": "Persistent steric collisions can produce long-lived local crowding."
+            },
+            {
+              "group_name": "Dimensionless wall curvature",
+              "expression": "v_0/(2 D_r |R_wall|)",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "The wall radius relative to the persistence length affects the boundary layer."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t=kBT/(6 pi eta a); D_r=kBT/(8 pi eta a^3); <u(t)\u00b7u(0)>=exp(-2 D_r t); D_eff=D_t+v_0^2/(6 D_r).",
+              "variables_and_units": "D_t and D_eff are in m^2/s, D_r is in s^-1, and u is a unit vector.",
+              "validity_regime": "Isolated sphere in bulk at low Reynolds number. Divide the integrated velocity correlation by 3. D_eff applies at times much longer than 1/(2 D_r)."
+            },
+            {
+              "equation": "J=v m-D_t grad rho; m\u2248-grad(rho v)/(6 D_r); D_coll=D_t+v(v+rho v')/(6 D_r).",
+              "variables_and_units": "rho is number density, m is polarization density, v(rho) is local mean swim speed, v'=dv/drho, and J is particle number flux.",
+              "validity_regime": "Overdamped isotropic 3D local active Brownian closure with nearly constant D_r, weak gradients, and fast orientational relaxation."
+            },
+            {
+              "equation": "P_wall=(1/A) <sum_i F_{i\u2192wall,n}>.",
+              "variables_and_units": "A is wall area and F_{i\u2192wall,n} is the normal force exerted by contacting particle i on that area, so P_wall is in Pa.",
+              "validity_regime": "Mechanical particle contribution to wall traction. Include solvent stress separately if total traction is sought."
+            },
+            {
+              "equation": "(1/6)d\u27e8\u0394r\u00b2(t)\u27e9/dt = D_t+[v_0\u00b2/(6D_r)](1\u2212exp(\u22122D_r t)); d\u27e8\u0394x\u27e9/dF_x=\u03bct.",
+              "variables_and_units": "MSD slope in m\u00b2/s; \u03bc=1/(6\u03c0\u03b7a) is bare mobility in m/(N s).",
+              "validity_regime": "Dilute bulk active Brownian sphere with isotropic initial orientations and a weak uniform force applied through its center that leaves propulsion and rotation unchanged."
+            }
+          ],
+          "python_verification_code": "from math import pi, isclose\n\nkbt, eta, a, speed = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6\ndt = kbt / (6.0 * pi * eta * a)\ndr = kbt / (8.0 * pi * eta * a**3)\npersistence_time = 1.0 / (2.0 * dr)\npe = speed * a / dt\ndeff = dt + speed**2 * persistence_time / 3.0\nsquare_um_per_square_m = (1.0e6)**2\nRESULTS = dict(D_t_um2_s=dt * square_um_per_square_m,\n               D_r_per_s=dr, Pe_a=pe,\n               D_eff_3d_um2_s=deff * square_um_per_square_m)\nassert isclose(dr * a**2 / dt, 3.0 / 4.0)\nassert isclose((deff - dt) / dt, 2.0 * pe**2 / 9.0)\n",
+          "proposed_solution": "The bare diffusivities are D_t\u22480.2183 \u00b5m\u00b2/s and D_r\u22480.1637 s\u207b\u00b9. Orientation decays over about 3.05 s. The active Peclet number is 45.8 and isolated long-time D_eff\u2248102.0 \u00b5m\u00b2/s. The factor of six follows from the 3D projection of the swim velocity and the spherical rotational decay rate.\n\nPropulsion maintains a persistent current of particles into collisions, while reorientation allows escape. Denser regions can have lower swim speeds and longer residence times, further increasing local density. Particle conservation gives local growing modes if D_coll<0 in the leading-gradient model, equivalently d ln v/d ln rho < \u22121\u22126 D_r D_t/v\u00b2. This yields a mechanism for driven dense\u2013dilute coexistence using repulsion alone. A quoted activity and volume fraction \u22480.45 cannot locate the actual spinodal without motility data or a resolved model. Passive hard spheres can also order at high packing. That equilibrium transition differs from active dense\u2013dilute demixing.\n\nThe T_eff from isolated diffusion and bare mobility characterizes a long-time transport ratio. Driven persistent orientations create position\u2013orientation correlations near a wall, whose normals, curvature, and interaction torques influence mean contact force and residence time. Neither that distribution nor the dense-phase interaction stress follows from D_eff. The fuel-driven steady state generally lacks equilibrium detailed balance and a common fluctuation\u2013response temperature. As a special case, ideal torque-free noninteracting active Brownian particles at a planar wall in a large container can have P=rho D_eff/mu with mu the bare mobility. That result follows from a mechanical swim-stress balance and supplies no generic curved-wall prediction.\n\nThe isolated model gives a direct fluctuation\u2013response check. The ratio \u27e8\u0394x\u00b2(t)\u27e9/(2 \u03bct), evaluated at zero applied force, rises from kBT at short times to D_eff/\u03bc at long times. A single equilibrium temperature would give a time-independent ratio in this overdamped bulk setup. C62's fixed-v\u2080\u00b2/D_r comparison shows that the same diffusion ratio can accompany different persistence lengths and wall curvature parameters. This is a comparison across active Brownian models with independently adjustable reorientation. The bare thermal D_r of the given sphere is fixed by its radius, viscosity and temperature.",
+          "failure_modes_and_validity_bounds": [
+            "Near-wall rotational and translational mobilities can differ from bulk. The ideal calculation omits wall torques, hydrodynamic interactions and phoretic effects.",
+            "The density closure is a linear-instability criterion. Finite coexistence densities and finite-size behavior require further physics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(rho) and many-body orientational correlations",
+              "Wall radius, wall-particle torque, and near-wall mobility"
+            ],
+            "falsifying_experiment_or_test": "Turn propulsion off at matched packing and interactions and compare steady density distributions and structural order. At identical measured bulk D_eff and far-field density, vary wall curvature or orienting interactions and compare local normal stress. A curvature- or torque-dependent pressure directly falsifies the scalar temperature mapping.",
+            "confidence_score": 0.96
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and any curvature-dependent boundary torque or mobility."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve orientational persistence, local swim speed and normal traction."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Treat the isolated swimmer as a no-slip sphere in an unbounded Newtonian liquid with Stokes drag, freely diffusing orientation, and constant body-axis propulsion.",
+              "justification_or_bound": "These assumptions define the bare Stokes\u2013Einstein and Stokes\u2013Einstein\u2013Debye coefficients. The bare model excludes fuel gradients, hydrodynamic interactions, and walls.",
+              "falsifiable_if": "Single-swimmer orientation and displacement data are incompatible with exponential orientational decorrelation and the predicted short- and long-time diffusion."
+            },
+            {
+              "assumption": "Use a local speed v(\u03c1) in a 3D, slowly varying isotropic active Brownian particle closure to identify a possible MIPS instability.",
+              "justification_or_bound": "The leading-gradient result is a criterion for the model. The isolated speed and packing fraction provide no slope v\u2032(\u03c1).",
+              "falsifiable_if": "Density-dependent changes in orientational dynamics, nonlocality, or interaction forces dominate the inferred current."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use translational and rotational viscous drag to calculate thermal diffusion. Integrate the swimming velocity correlation to obtain the isolated long-time limit.",
+            "Determine whether the density dependence of motility can reverse the collective diffusive current. Separate a transport instability from the equilibrium free energy.",
+            "Compute wall pressure from the normal mechanical force per area, with the wall setting the near-boundary density and orientation distributions."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number",
+              "expression": "v\u2080a/D_t",
+              "estimated_value_or_range": "45.82",
+              "regime_implication": "Propulsion dominates bare translational diffusion at the scale of a."
+            },
+            {
+              "group_name": "Persistence length divided by radius",
+              "expression": "v\u2080/(2D_r a)",
+              "estimated_value_or_range": "30.55",
+              "regime_implication": "A swimmer can persist in pushing against a neighbor or wall. Local curvature can matter when the wall radius is comparable to the 30.55 \u00b5m persistence length."
+            },
+            {
+              "group_name": "Observation time relative to orientational correlation time",
+              "expression": "2D_r t",
+              "estimated_value_or_range": "Much greater than one for D_eff",
+              "regime_implication": "The active contribution to the mean-square displacement is ballistic at short times and diffusive after reorientation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_BT/(6\u03c0\u03b7a); D_r = k_BT/(8\u03c0\u03b7a\u00b3)",
+              "variables_and_units": "k_BT in J, \u03b7 in Pa\u00b7s, a in m, D_t in m\u00b2/s, D_r in 1/s.",
+              "validity_regime": "Unbounded no-slip sphere in the low-Reynolds-number continuum limit."
+            },
+            {
+              "equation": "\u27e8u(t)\u00b7u(0)\u27e9 = exp(\u22122D_r t); D_eff = D_t + (1/3)\u222b\u2080\u221e v\u2080\u00b2 exp(\u22122D_r t)dt",
+              "variables_and_units": "u is the unit orientation; t in s; v\u2080 in m/s.",
+              "validity_regime": "3D active Brownian motion. The l = 1 spherical Laplacian eigenvalue gives the factor 2 and isotropy gives 1/3."
+            },
+            {
+              "equation": "J \u2248 \u2212D_coll \u2207\u03c1; D_coll = D_t + v(\u03c1)[v(\u03c1)+\u03c1v\u2032(\u03c1)]/(6D_r)",
+              "variables_and_units": "\u03c1 is number per m\u00b3, J in number per m\u00b2 per s, D_coll in m\u00b2/s.",
+              "validity_regime": "Leading-gradient 3D active Brownian moment closure around a homogeneous isotropic state with local v and constant D_r."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nkbt, eta, radius, speed, temperature = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6, 298.0\ndt = kbt / (6.0 * pi * eta * radius)\ndr = kbt / (8.0 * pi * eta * radius**3)\ntau = 1.0 / (2.0 * dr)\ndeff = dt + speed**2 * tau / 3.0\num = 1.0e-6  # m\nRESULTS = dict(D_t_um2_s=dt / um**2, D_r_per_s=dr,\n               Pe_a=speed * radius / dt, D_eff_3d_um2_s=deff / um**2)\nassert isclose(dr * radius**2 / dt, 3.0 / 4.0)\nassert isclose(speed * tau / radius, 2.0 * RESULTS['Pe_a'] / 3.0)\nassert isclose(deff, dt + speed**2 / (6.0 * dr))\nprint(tau, speed * tau / um, temperature * deff / dt)",
+          "proposed_solution": "The isolated coefficients are D_t = 0.21825 \u00b5m\u00b2/s and D_r = 0.16369 s\u207b\u00b9, giving Pe_a = 45.82 and D_eff,3d = 102.04 \u00b5m\u00b2/s at times much longer than 3.055 s. Persistent collisions slow swimmers in dense patches and increase residence times, which further raises density. In the closure, the first orientational moment relaxes at 2D_r and is driven by \u2212\u2207(v\u03c1)/3, so D_coll < 0 permits long-wavelength density growth. This uses continuous active drive and dissipation. The supplied Pe_a and \u03c6 \u2248 0.45 alone leave the phase boundary undetermined. Equilibrium hard spheres can also order entropically, a distinct mechanism from active dense\u2013dilute coexistence. The single-particle ratio gives a numerical diffusion temperature near 1.39 \u00d7 10\u2075 K because persistent self-propulsion adds diffusion without a corresponding viscous mobility. The equilibrium fluctuation\u2013dissipation relation cannot then predict the full response or distribution. Persistent swimmers accumulate and orient at a wall, curved surfaces change encounter and escape geometry, and wall torques where present change reorientation. The wall force requires the orientation-resolved boundary layer and interparticle stresses. In the ideal torque-free planar-wall limit, P = \u03c1(D_t + v\u2080\u00b2/(6D_r))/\u03bc with \u03bc = 1/(6\u03c0\u03b7a) does coincide with \u03c1k_B T_eff. That limiting equality supplies no general pressure law for an interacting suspension at a curved wall.",
+          "failure_modes_and_validity_bounds": [
+            "A steep local speed decrease is only a criterion within the stated closure. Packing, hydrodynamics, changes in reorientation, and finite size can change coexistence. Finite dense clusters alone do not establish bulk MIPS.",
+            "Curvature matters through the boundary conditions, with planar behavior recovered locally when curvature is sufficiently weak. Torque-free active spheres can have a bulk pressure equation of state under restricted planar conditions even while the suspension lacks equilibrium detailed balance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(\u03c1) and its slope, wall radius and torque, and interaction-specific transport and stress correlations."
+            ],
+            "falsifying_experiment_or_test": "In 3D periodic active Brownian simulations measure growth of long-wavelength density perturbations at fixed density and compare with D_coll inferred from v(\u03c1). In separate containers at matched bulk density and persistence, vary curvature and wall torque and compare normal wall stresses with the diffusion-temperature prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and radius to resolve wall accumulation and the mechanical boundary stress."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Treat the isolated swimmer as a no-slip sphere in an unbounded Newtonian liquid with Stokes drag, freely diffusing orientation, and constant body-axis propulsion.",
+              "justification_or_bound": "These assumptions define the bare Stokes\u2013Einstein and Stokes\u2013Einstein\u2013Debye coefficients. The bare model excludes fuel gradients, hydrodynamic interactions, and walls.",
+              "falsifiable_if": "Single-swimmer orientation and displacement data are incompatible with exponential orientational decorrelation and the predicted short- and long-time diffusion."
+            },
+            {
+              "assumption": "Use a local speed v(\u03c1) in a 3D, slowly varying isotropic active Brownian particle closure to identify a possible MIPS instability.",
+              "justification_or_bound": "The leading-gradient result is a criterion for the model. The isolated speed and packing fraction provide no slope v\u2032(\u03c1).",
+              "falsifiable_if": "Density-dependent changes in orientational dynamics, nonlocality, or interaction forces dominate the inferred current."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use translational and rotational viscous drag to calculate thermal diffusion. Integrate the swimming velocity correlation to obtain the isolated long-time limit.",
+            "Determine whether the density dependence of motility can reverse the collective diffusive current. Separate a transport instability from the equilibrium free energy.",
+            "Compute wall pressure from the normal mechanical force per area, with the wall setting the near-boundary density and orientation distributions."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number",
+              "expression": "v\u2080a/D_t",
+              "estimated_value_or_range": "45.82",
+              "regime_implication": "Propulsion dominates bare translational diffusion at the scale of a."
+            },
+            {
+              "group_name": "Persistence length divided by radius",
+              "expression": "v\u2080/(2D_r a)",
+              "estimated_value_or_range": "30.55",
+              "regime_implication": "A swimmer can persist in pushing against a neighbor or wall. Local curvature can matter when the wall radius is comparable to the 30.55 \u00b5m persistence length."
+            },
+            {
+              "group_name": "Observation time relative to orientational correlation time",
+              "expression": "2D_r t",
+              "estimated_value_or_range": "Much greater than one for D_eff",
+              "regime_implication": "The active contribution to the mean-square displacement is ballistic at short times and diffusive after reorientation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_BT/(6\u03c0\u03b7a); D_r = k_BT/(8\u03c0\u03b7a\u00b3)",
+              "variables_and_units": "k_BT in J, \u03b7 in Pa\u00b7s, a in m, D_t in m\u00b2/s, D_r in 1/s.",
+              "validity_regime": "Unbounded no-slip sphere in the low-Reynolds-number continuum limit."
+            },
+            {
+              "equation": "\u27e8u(t)\u00b7u(0)\u27e9 = exp(\u22122D_r t); D_eff = D_t + (1/3)\u222b\u2080\u221e v\u2080\u00b2 exp(\u22122D_r t)dt",
+              "variables_and_units": "u is the unit orientation; t in s; v\u2080 in m/s.",
+              "validity_regime": "3D active Brownian motion. The l = 1 spherical Laplacian eigenvalue gives the factor 2 and isotropy gives 1/3."
+            },
+            {
+              "equation": "J \u2248 \u2212D_coll \u2207\u03c1; D_coll = D_t + v(\u03c1)[v(\u03c1)+\u03c1v\u2032(\u03c1)]/(6D_r)",
+              "variables_and_units": "\u03c1 is number per m\u00b3, J in number per m\u00b2 per s, D_coll in m\u00b2/s.",
+              "validity_regime": "Leading-gradient 3D active Brownian moment closure around a homogeneous isotropic state with local v and constant D_r."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nkbt, eta, radius, speed, temperature = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6, 298.0\ndt = kbt / (6.0 * pi * eta * radius)\ndr = kbt / (8.0 * pi * eta * radius**3)\ntau = 1.0 / (2.0 * dr)\ndeff = dt + speed**2 * tau / 3.0\num = 1.0e-6  # m\nRESULTS = dict(D_t_um2_s=dt / um**2, D_r_per_s=dr,\n               Pe_a=speed * radius / dt, D_eff_3d_um2_s=deff / um**2)\nassert isclose(dr * radius**2 / dt, 3.0 / 4.0)\nassert isclose(speed * tau / radius, 2.0 * RESULTS['Pe_a'] / 3.0)\nassert isclose(deff, dt + speed**2 / (6.0 * dr))\nprint(tau, speed * tau / um, temperature * deff / dt)",
+          "proposed_solution": "The isolated coefficients are D_t = 0.21825 \u00b5m\u00b2/s and D_r = 0.16369 s\u207b\u00b9, giving Pe_a = 45.82 and D_eff,3d = 102.04 \u00b5m\u00b2/s at times much longer than 3.055 s. Persistent collisions slow swimmers in dense patches and increase residence times, which further raises density. In the closure, the first orientational moment relaxes at 2D_r and is driven by \u2212\u2207(v\u03c1)/3, so D_coll < 0 permits long-wavelength density growth. This uses continuous active drive and dissipation. The supplied Pe_a and \u03c6 \u2248 0.45 alone leave the phase boundary undetermined. Equilibrium hard spheres can also order entropically, a distinct mechanism from active dense\u2013dilute coexistence. The single-particle ratio gives a numerical diffusion temperature near 1.39 \u00d7 10\u2075 K because persistent self-propulsion adds diffusion without a corresponding viscous mobility. The equilibrium fluctuation\u2013dissipation relation cannot then predict the full response or distribution. Persistent swimmers accumulate and orient at a wall, curved surfaces change encounter and escape geometry, and wall torques where present change reorientation. The wall force requires the orientation-resolved boundary layer and interparticle stresses. In the ideal torque-free planar-wall limit, P = \u03c1(D_t + v\u2080\u00b2/(6D_r))/\u03bc with \u03bc = 1/(6\u03c0\u03b7a) does coincide with \u03c1k_B T_eff. That limiting equality supplies no general pressure law for an interacting suspension at a curved wall. One can also hold v\u2080\u00b2/D_r fixed in the idealized active Brownian model while varying D_r and v\u2080 independently. This preserves D_eff at fixed D_t while the run length v\u2080/(2D_r) varies as D_r^(\u22121/2), so the ratio of run length to wall radius is not identified by the diffusion-temperature ratio.",
+          "failure_modes_and_validity_bounds": [
+            "A steep local speed decrease is only a criterion within the stated closure. Packing, hydrodynamics, changes in reorientation, and finite size can change coexistence. Finite dense clusters alone do not establish bulk MIPS.",
+            "Curvature matters through the boundary conditions, with planar behavior recovered locally when curvature is sufficiently weak. Torque-free active spheres can have a bulk pressure equation of state under restricted planar conditions even while the suspension lacks equilibrium detailed balance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(\u03c1) and its slope, wall radius and torque, and interaction-specific transport and stress correlations."
+            ],
+            "falsifying_experiment_or_test": "In 3D periodic active Brownian simulations measure growth of long-wavelength density perturbations at fixed density and compare with D_coll inferred from v(\u03c1). In separate containers at matched bulk density and persistence, vary curvature and wall torque and compare normal wall stresses with the diffusion-temperature prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and radius to resolve wall accumulation and the mechanical boundary stress."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T05",
+          "explicit_assumptions": [
+            {
+              "assumption": "Treat the isolated swimmer as a no-slip sphere in an unbounded Newtonian liquid with Stokes drag, freely diffusing orientation, and constant body-axis propulsion.",
+              "justification_or_bound": "These assumptions define the bare Stokes\u2013Einstein and Stokes\u2013Einstein\u2013Debye coefficients. The bare model excludes fuel gradients, hydrodynamic interactions, and walls.",
+              "falsifiable_if": "Single-swimmer orientation and displacement data are incompatible with exponential orientational decorrelation and the predicted short- and long-time diffusion."
+            },
+            {
+              "assumption": "Use a local speed v(\u03c1) in a 3D, slowly varying isotropic active Brownian particle closure to identify a possible MIPS instability.",
+              "justification_or_bound": "The leading-gradient result is a criterion for the model. The isolated speed and packing fraction provide no slope v\u2032(\u03c1).",
+              "falsifiable_if": "Density-dependent changes in orientational dynamics, nonlocality, or interaction forces dominate the inferred current."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use translational and rotational viscous drag to calculate thermal diffusion. Integrate the swimming velocity correlation to obtain the isolated long-time limit.",
+            "Determine whether the density dependence of motility can reverse the collective diffusive current. Separate a transport instability from the equilibrium free energy.",
+            "Compute wall pressure from the normal mechanical force per area, with the wall setting the near-boundary density and orientation distributions."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number",
+              "expression": "v\u2080a/D_t",
+              "estimated_value_or_range": "45.82",
+              "regime_implication": "Propulsion dominates bare translational diffusion at the scale of a."
+            },
+            {
+              "group_name": "Persistence length divided by radius",
+              "expression": "v\u2080/(2D_r a)",
+              "estimated_value_or_range": "30.55",
+              "regime_implication": "A swimmer can persist in pushing against a neighbor or wall. Local curvature can matter when the wall radius is comparable to the 30.55 \u00b5m persistence length."
+            },
+            {
+              "group_name": "Observation time relative to orientational correlation time",
+              "expression": "2D_r t",
+              "estimated_value_or_range": "Much greater than one for D_eff",
+              "regime_implication": "The active contribution to the mean-square displacement is ballistic at short times and diffusive after reorientation."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_BT/(6\u03c0\u03b7a); D_r = k_BT/(8\u03c0\u03b7a\u00b3)",
+              "variables_and_units": "k_BT in J, \u03b7 in Pa\u00b7s, a in m, D_t in m\u00b2/s, D_r in 1/s.",
+              "validity_regime": "Unbounded no-slip sphere in the low-Reynolds-number continuum limit."
+            },
+            {
+              "equation": "\u27e8u(t)\u00b7u(0)\u27e9 = exp(\u22122D_r t); D_eff = D_t + (1/3)\u222b\u2080\u221e v\u2080\u00b2 exp(\u22122D_r t)dt",
+              "variables_and_units": "u is the unit orientation; t in s; v\u2080 in m/s.",
+              "validity_regime": "3D active Brownian motion. The l = 1 spherical Laplacian eigenvalue gives the factor 2 and isotropy gives 1/3."
+            },
+            {
+              "equation": "J \u2248 \u2212D_coll \u2207\u03c1; D_coll = D_t + v(\u03c1)[v(\u03c1)+\u03c1v\u2032(\u03c1)]/(6D_r)",
+              "variables_and_units": "\u03c1 is number per m\u00b3, J in number per m\u00b2 per s, D_coll in m\u00b2/s.",
+              "validity_regime": "Leading-gradient 3D active Brownian moment closure around a homogeneous isotropic state with local v and constant D_r."
+            }
+          ],
+          "python_verification_code": "from math import isclose, pi\nkbt, eta, radius, speed, temperature = 4.114e-21, 1.0e-3, 1.0e-6, 10.0e-6, 298.0\ndt = kbt / (6.0 * pi * eta * radius)\ndr = kbt / (8.0 * pi * eta * radius**3)\ntau = 1.0 / (2.0 * dr)\ndeff = dt + speed**2 * tau / 3.0\num = 1.0e-6  # m\nRESULTS = dict(D_t_um2_s=dt / um**2, D_r_per_s=dr,\n               Pe_a=speed * radius / dt, D_eff_3d_um2_s=deff / um**2)\nassert isclose(dr * radius**2 / dt, 3.0 / 4.0)\nassert isclose(speed * tau / radius, 2.0 * RESULTS['Pe_a'] / 3.0)\nassert isclose(deff, dt + speed**2 / (6.0 * dr))\nprint(tau, speed * tau / um, temperature * deff / dt)",
+          "proposed_solution": "The isolated coefficients are D_t = 0.21825 \u00b5m\u00b2/s and D_r = 0.16369 s\u207b\u00b9, giving Pe_a = 45.82 and D_eff,3d = 102.04 \u00b5m\u00b2/s at times much longer than 3.055 s. Persistent collisions slow swimmers in dense patches and increase residence times, which further raises density. In the closure, the first orientational moment relaxes at 2D_r and is driven by \u2212\u2207(v\u03c1)/3, so D_coll < 0 permits long-wavelength density growth. This uses continuous active drive and dissipation. The supplied Pe_a and \u03c6 \u2248 0.45 alone leave the phase boundary undetermined. Equilibrium hard spheres can also order entropically, a distinct mechanism from active dense\u2013dilute coexistence. The single-particle ratio gives a numerical diffusion temperature near 1.39 \u00d7 10\u2075 K because persistent self-propulsion adds diffusion without a corresponding viscous mobility. The equilibrium fluctuation\u2013dissipation relation cannot then predict the full response or distribution. Persistent swimmers accumulate and orient at a wall, curved surfaces change encounter and escape geometry, and wall torques where present change reorientation. The wall force requires the orientation-resolved boundary layer and interparticle stresses. In the ideal torque-free planar-wall limit, P = \u03c1(D_t + v\u2080\u00b2/(6D_r))/\u03bc with \u03bc = 1/(6\u03c0\u03b7a) does coincide with \u03c1k_B T_eff. That limiting equality supplies no general pressure law for an interacting suspension at a curved wall. One can also hold v\u2080\u00b2/D_r fixed in the idealized active Brownian model while varying D_r and v\u2080 independently. This preserves D_eff at fixed D_t while the run length v\u2080/(2D_r) varies as D_r^(\u22121/2), so the ratio of run length to wall radius is not identified by the diffusion-temperature ratio. C56's finite-time fluctuation\u2013response check confirms that the apparent temperature depends on the observation time even in the dilute bulk model. The same center-applied weak force probes a constant bare mobility while orientational memory increases the diffusivity inferred over longer observation times.",
+          "failure_modes_and_validity_bounds": [
+            "A steep local speed decrease is only a criterion within the stated closure. Packing, hydrodynamics, changes in reorientation, and finite size can change coexistence. Finite dense clusters alone do not establish bulk MIPS.",
+            "Curvature matters through the boundary conditions, with planar behavior recovered locally when curvature is sufficiently weak. Torque-free active spheres can have a bulk pressure equation of state under restricted planar conditions even while the suspension lacks equilibrium detailed balance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "v(\u03c1) and its slope, wall radius and torque, and interaction-specific transport and stress correlations."
+            ],
+            "falsifying_experiment_or_test": "In 3D periodic active Brownian simulations measure growth of long-wavelength density perturbations at fixed density and compare with D_coll inferred from v(\u03c1). In separate containers at matched bulk density and persistence, vary curvature and wall torque and compare normal wall stresses with the diffusion-temperature prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Specify the wall interaction and radius to resolve wall accumulation and the mechanical boundary stress."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n3.054538311706167 30.545383117061675 139318.0440354434"
+      }
+    },
+    {
+      "problem_id": "S3_T03",
+      "candidate_a_id": "seat_03_C62",
+      "candidate_b_id": "seat_03_C56",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the swollen small-strain shear plateau in the rubber-elasticity mesh estimate. Compare both gels at the supplied temperature and moduli.",
+              "justification_or_bound": "The scaling assigns order k_BT of elastic energy to an effective mesh volume. It estimates the spacing associated with elastically active strands.",
+              "falsifiable_if": "A plateau that depends on frequency, strain, or hydration indicates the stipulated equilibrium elastic interpretation needs revision."
+            },
+            {
+              "assumption": "Compare the supplied hydrodynamic diameters with the effective mesh and use a homogeneous neutral network as the starting model.",
+              "justification_or_bound": "Diameter divided by mesh orders the expected steric constraint. Partition and mobility also depend on interactions and network geometry.",
+              "falsifiable_if": "Size-matched nonadsorbing probes show a different mobility ordering, or direct structural measurements find percolating voids much larger than the inferred mesh."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Infer the characteristic elastic volume from thermal energy divided by swollen shear modulus and compare its cube root with probe diameters.",
+            "Use Flory\u2013Rehner osmotic balance to determine how effective crosslinking changes the swollen polymer fraction.",
+            "Separate equilibrium partitioning from motion of the tracer that is already inside the gel."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Diameter relative to mesh",
+              "expression": "2R_h/\u03be",
+              "estimated_value_or_range": "Enzyme 0.800 and 1.599. Substrate 0.100 and 0.200.",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and strongly confined in Gel 2. For the substrate, size exclusion is weak by this estimate in both."
+            },
+            {
+              "group_name": "Stiffness ratio",
+              "expression": "G\u2032\u2082/G\u2032\u2081",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed T an eightfold rise in plateau stiffness halves the elastic mesh estimate."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_BT/G\u2032)^(1/3); (2R_h)/\u03be = 2R_h(G\u2032/k_BT)^(1/3)",
+              "variables_and_units": "k_BT in J, G\u2032 in Pa = J/m\u00b3, \u03be and R_h in m.",
+              "validity_regime": "Entropic elasticity scaling at small strain in a swollen network. The mesh is an effective length with an order-unity prefactor."
+            },
+            {
+              "equation": "\u03a0_mix = \u2212(k_BT/v_s)[ln(1\u2212\u03c6)+\u03c6+\u03c7\u03c6\u00b2]; \u03a0_el = \u2212\u03bd_e k_BT(\u03c6^(1/3)\u2212\u03c6/2); \u03a0_mix + \u03a0_el = 0",
+              "variables_and_units": "\u03c6 is swollen polymer volume fraction, Q = 1/\u03c6 is volume swelling relative to dry polymer, \u03c7 dimensionless, v_s in m\u00b3 per solvent molecule, \u03bd_e in effective strands/m\u00b3 of dry reference polymer, and \u03a0 in Pa.",
+              "validity_regime": "Illustrative Flory\u2013Rehner form for Gaussian affine strands referenced to the dry state in a neutral gel exchanging solvent with a pure bath. Preparation in a swollen reference state changes the elastic term."
+            },
+            {
+              "equation": "D_bulk = k_BT/(6\u03c0\u03b7R_h)",
+              "variables_and_units": "\u03b7 in Pa\u00b7s, D_bulk in m\u00b2/s.",
+              "validity_regime": "Stokes\u2013Einstein for an isolated effective sphere in a homogeneous unbounded Newtonian liquid with continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nkbt = 4.114e-21  # J\nmoduli = (4110.0, 32880.0)  # Pa = J/m^3\nnm = 1.0e-9  # m\nxi = tuple((kbt / modulus)**(1.0 / 3.0) for modulus in moduli)\nenzyme = tuple(2.0 * 4.0 * nm / mesh for mesh in xi)\nsubstrate = tuple(2.0 * 0.5 * nm / mesh for mesh in xi)\nRESULTS = dict(xi_1_nm=xi[0] / nm, xi_2_nm=xi[1] / nm,\n               size_ratio_1=enzyme[0], size_ratio_2=enzyme[1])\nassert all(isclose(g * mesh**3 / kbt, 1.0) for g, mesh in zip(moduli, xi))\nassert isclose(xi[0] / xi[1], (moduli[1] / moduli[0])**(1.0 / 3.0))\nassert substrate[0] < substrate[1] < enzyme[0] < 1.0 < enzyme[1]\nprint(substrate)",
+          "proposed_solution": "The supplied scaling gives \u03be\u2081 = 10.003 nm and \u03be\u2082 = 5.002 nm. The 8 nm enzyme has diameter-to-mesh ratios 0.800 and 1.599. Gel 1 is near the sieving crossover, so enzyme diffusion is hindered and leakage remains plausible. Gel 2 gives strong steric confinement, favoring retention of pre-encapsulated enzyme and limited entry from outside. A 1 nm substrate has ratios 0.100 and 0.200, consistent with comparatively facile diffusion in both gels if interactions and tortuosity are weak. At fixed swollen \u03c6, raising effective crosslink density makes \u03a0_el more negative, increasing elastic resistance to solvent uptake. For otherwise identical gels at the same solvent chemical potential, the stable swelling balance typically moves to higher \u03c6 and lower Q. The two measured swollen moduli alone cannot give a swelling ratio. Bulk Stokes\u2013Einstein gives a solvent reference diffusivity. Inside the network, steric obstruction, distorted hydrodynamic drag and tortuous or intermittently open paths govern the mobility of the enzyme. Equilibrium entry can also be suppressed through a separate partition coefficient. A mean mesh comparable to the enzyme diameter calls for a transport measurement because the inferred elastic length does not resolve the distribution or connectivity of transport openings.",
+          "failure_modes_and_validity_bounds": [
+            "Elastic defects, entanglements, prestrain, and swelling history can change the relation between the shear plateau and the geometric mesh. A ratio above unity is a confinement indicator and does not prove complete exclusion or infinite retention.",
+            "A size-only argument cannot give transport times, binding-related retardation, or a numerical estimate of Q. A distinct solvent reference and gel preparation state are needed for a quantitative swelling model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective strand density in the preparation reference state, polymer\u2013solvent \u03c7, mesh distribution, solute affinity, and probe partition and diffusion coefficients."
+            ],
+            "falsifying_experiment_or_test": "Compare independently prepared gels at the same bath conditions using neutral probes of the two stated sizes. Measure equilibrium gel-to-bath partition and mobile-probe diffusivity separately with calibrated fluorescence. Similar bulk-like diffusion and partitioning for the larger probe in Gel 2 would falsify the simple steric retention prediction for those gels.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and use calibrated tracer diffusivity and equilibrium partitioning to test steric retention."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify how network preparation changes elastically active crosslinks and the defect population."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the swollen small-strain shear plateau in the rubber-elasticity mesh estimate. Compare both gels at the supplied temperature and moduli.",
+              "justification_or_bound": "The scaling assigns order k_BT of elastic energy to an effective mesh volume. It estimates the spacing associated with elastically active strands.",
+              "falsifiable_if": "A plateau that depends on frequency, strain, or hydration indicates the stipulated equilibrium elastic interpretation needs revision."
+            },
+            {
+              "assumption": "Compare the supplied hydrodynamic diameters with the effective mesh and use a homogeneous neutral network as the starting model.",
+              "justification_or_bound": "Diameter divided by mesh orders the expected steric constraint. Partition and mobility also depend on interactions and network geometry.",
+              "falsifiable_if": "Size-matched nonadsorbing probes show a different mobility ordering, or direct structural measurements find percolating voids much larger than the inferred mesh."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Infer the characteristic elastic volume from thermal energy divided by swollen shear modulus and compare its cube root with probe diameters.",
+            "Use Flory\u2013Rehner osmotic balance to determine how effective crosslinking changes the swollen polymer fraction.",
+            "Separate equilibrium partitioning from motion of the tracer that is already inside the gel."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Diameter relative to mesh",
+              "expression": "2R_h/\u03be",
+              "estimated_value_or_range": "Enzyme 0.800 and 1.599. Substrate 0.100 and 0.200.",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and strongly confined in Gel 2. For the substrate, size exclusion is weak by this estimate in both."
+            },
+            {
+              "group_name": "Stiffness ratio",
+              "expression": "G\u2032\u2082/G\u2032\u2081",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed T an eightfold rise in plateau stiffness halves the elastic mesh estimate."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_BT/G\u2032)^(1/3); (2R_h)/\u03be = 2R_h(G\u2032/k_BT)^(1/3)",
+              "variables_and_units": "k_BT in J, G\u2032 in Pa = J/m\u00b3, \u03be and R_h in m.",
+              "validity_regime": "Entropic elasticity scaling at small strain in a swollen network. The mesh is an effective length with an order-unity prefactor."
+            },
+            {
+              "equation": "\u03a0_mix = \u2212(k_BT/v_s)[ln(1\u2212\u03c6)+\u03c6+\u03c7\u03c6\u00b2]; \u03a0_el = \u2212\u03bd_e k_BT(\u03c6^(1/3)\u2212\u03c6/2); \u03a0_mix + \u03a0_el = 0",
+              "variables_and_units": "\u03c6 is swollen polymer volume fraction, Q = 1/\u03c6 is volume swelling relative to dry polymer, \u03c7 dimensionless, v_s in m\u00b3 per solvent molecule, \u03bd_e in effective strands/m\u00b3 of dry reference polymer, and \u03a0 in Pa.",
+              "validity_regime": "Illustrative Flory\u2013Rehner form for Gaussian affine strands referenced to the dry state in a neutral gel exchanging solvent with a pure bath. Preparation in a swollen reference state changes the elastic term."
+            },
+            {
+              "equation": "D_bulk = k_BT/(6\u03c0\u03b7R_h)",
+              "variables_and_units": "\u03b7 in Pa\u00b7s, D_bulk in m\u00b2/s.",
+              "validity_regime": "Stokes\u2013Einstein for an isolated effective sphere in a homogeneous unbounded Newtonian liquid with continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nkbt = 4.114e-21  # J\nmoduli = (4110.0, 32880.0)  # Pa = J/m^3\nnm = 1.0e-9  # m\nxi = tuple((kbt / modulus)**(1.0 / 3.0) for modulus in moduli)\nenzyme = tuple(2.0 * 4.0 * nm / mesh for mesh in xi)\nsubstrate = tuple(2.0 * 0.5 * nm / mesh for mesh in xi)\nRESULTS = dict(xi_1_nm=xi[0] / nm, xi_2_nm=xi[1] / nm,\n               size_ratio_1=enzyme[0], size_ratio_2=enzyme[1])\nassert all(isclose(g * mesh**3 / kbt, 1.0) for g, mesh in zip(moduli, xi))\nassert isclose(xi[0] / xi[1], (moduli[1] / moduli[0])**(1.0 / 3.0))\nassert substrate[0] < substrate[1] < enzyme[0] < 1.0 < enzyme[1]\nprint(substrate)",
+          "proposed_solution": "The supplied scaling gives \u03be\u2081 = 10.003 nm and \u03be\u2082 = 5.002 nm. The 8 nm enzyme has diameter-to-mesh ratios 0.800 and 1.599. Gel 1 is near the sieving crossover, so enzyme diffusion is hindered and leakage remains plausible. Gel 2 gives strong steric confinement, favoring retention of pre-encapsulated enzyme and limited entry from outside. A 1 nm substrate has ratios 0.100 and 0.200, consistent with comparatively facile diffusion in both gels if interactions and tortuosity are weak. At fixed swollen \u03c6, raising effective crosslink density makes \u03a0_el more negative, increasing elastic resistance to solvent uptake. For otherwise identical gels at the same solvent chemical potential, the stable swelling balance typically moves to higher \u03c6 and lower Q. The two measured swollen moduli alone cannot give a swelling ratio. Bulk Stokes\u2013Einstein gives a solvent reference diffusivity. Inside the network, steric obstruction, distorted hydrodynamic drag and tortuous or intermittently open paths govern the mobility of the enzyme. Equilibrium entry can also be suppressed through a separate partition coefficient. A mean mesh comparable to the enzyme diameter calls for a transport measurement because the inferred elastic length does not resolve the distribution or connectivity of transport openings. The active-strand density that appears in the swollen shear modulus is per swollen volume. The dry-reference density in the quoted swelling model uses a different reference volume, so the modulus ratio cannot by itself determine the ratio of dry-reference crosslink densities.",
+          "failure_modes_and_validity_bounds": [
+            "Elastic defects, entanglements, prestrain, and swelling history can change the relation between the shear plateau and the geometric mesh. A ratio above unity is a confinement indicator and does not prove complete exclusion or infinite retention.",
+            "A size-only argument cannot give transport times, binding-related retardation, or a numerical estimate of Q. A distinct solvent reference and gel preparation state are needed for a quantitative swelling model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective strand density in the preparation reference state, polymer\u2013solvent \u03c7, mesh distribution, solute affinity, and probe partition and diffusion coefficients."
+            ],
+            "falsifying_experiment_or_test": "Compare independently prepared gels at the same bath conditions using neutral probes of the two stated sizes. Measure equilibrium gel-to-bath partition and mobile-probe diffusivity separately with calibrated fluorescence. Similar bulk-like diffusion and partitioning for the larger probe in Gel 2 would falsify the simple steric retention prediction for those gels.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and use calibrated tracer diffusivity and equilibrium partitioning to test steric retention."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify how network preparation changes elastically active crosslinks and the defect population."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C62",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the swollen small-strain shear plateau in the rubber-elasticity mesh estimate. Compare both gels at the supplied temperature and moduli.",
+              "justification_or_bound": "The scaling assigns order k_BT of elastic energy to an effective mesh volume. It estimates the spacing associated with elastically active strands.",
+              "falsifiable_if": "A plateau that depends on frequency, strain, or hydration indicates the stipulated equilibrium elastic interpretation needs revision."
+            },
+            {
+              "assumption": "Compare the supplied hydrodynamic diameters with the effective mesh and use a homogeneous neutral network as the starting model.",
+              "justification_or_bound": "Diameter divided by mesh orders the expected steric constraint. Partition and mobility also depend on interactions and network geometry.",
+              "falsifiable_if": "Size-matched nonadsorbing probes show a different mobility ordering, or direct structural measurements find percolating voids much larger than the inferred mesh."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Infer the characteristic elastic volume from thermal energy divided by swollen shear modulus and compare its cube root with probe diameters.",
+            "Use Flory\u2013Rehner osmotic balance to determine how effective crosslinking changes the swollen polymer fraction.",
+            "Separate equilibrium partitioning from motion of the tracer that is already inside the gel."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Diameter relative to mesh",
+              "expression": "2R_h/\u03be",
+              "estimated_value_or_range": "Enzyme 0.800 and 1.599. Substrate 0.100 and 0.200.",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and strongly confined in Gel 2. For the substrate, size exclusion is weak by this estimate in both."
+            },
+            {
+              "group_name": "Stiffness ratio",
+              "expression": "G\u2032\u2082/G\u2032\u2081",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed T an eightfold rise in plateau stiffness halves the elastic mesh estimate."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_BT/G\u2032)^(1/3); (2R_h)/\u03be = 2R_h(G\u2032/k_BT)^(1/3)",
+              "variables_and_units": "k_BT in J, G\u2032 in Pa = J/m\u00b3, \u03be and R_h in m.",
+              "validity_regime": "Entropic elasticity scaling at small strain in a swollen network. The mesh is an effective length with an order-unity prefactor."
+            },
+            {
+              "equation": "\u03a0_mix = \u2212(k_BT/v_s)[ln(1\u2212\u03c6)+\u03c6+\u03c7\u03c6\u00b2]; \u03a0_el = \u2212\u03bd_e k_BT(\u03c6^(1/3)\u2212\u03c6/2); \u03a0_mix + \u03a0_el = 0",
+              "variables_and_units": "\u03c6 is swollen polymer volume fraction, Q = 1/\u03c6 is volume swelling relative to dry polymer, \u03c7 dimensionless, v_s in m\u00b3 per solvent molecule, \u03bd_e in effective strands/m\u00b3 of dry reference polymer, and \u03a0 in Pa.",
+              "validity_regime": "Illustrative Flory\u2013Rehner form for Gaussian affine strands referenced to the dry state in a neutral gel exchanging solvent with a pure bath. Preparation in a swollen reference state changes the elastic term."
+            },
+            {
+              "equation": "D_bulk = k_BT/(6\u03c0\u03b7R_h)",
+              "variables_and_units": "\u03b7 in Pa\u00b7s, D_bulk in m\u00b2/s.",
+              "validity_regime": "Stokes\u2013Einstein for an isolated effective sphere in a homogeneous unbounded Newtonian liquid with continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\nkbt = 4.114e-21  # J\nmoduli = (4110.0, 32880.0)  # Pa = J/m^3\nnm = 1.0e-9  # m\nxi = tuple((kbt / modulus)**(1.0 / 3.0) for modulus in moduli)\nenzyme = tuple(2.0 * 4.0 * nm / mesh for mesh in xi)\nsubstrate = tuple(2.0 * 0.5 * nm / mesh for mesh in xi)\nRESULTS = dict(xi_1_nm=xi[0] / nm, xi_2_nm=xi[1] / nm,\n               size_ratio_1=enzyme[0], size_ratio_2=enzyme[1])\nassert all(isclose(g * mesh**3 / kbt, 1.0) for g, mesh in zip(moduli, xi))\nassert isclose(xi[0] / xi[1], (moduli[1] / moduli[0])**(1.0 / 3.0))\nassert substrate[0] < substrate[1] < enzyme[0] < 1.0 < enzyme[1]\nprint(substrate)",
+          "proposed_solution": "The supplied scaling gives \u03be\u2081 = 10.003 nm and \u03be\u2082 = 5.002 nm. The 8 nm enzyme has diameter-to-mesh ratios 0.800 and 1.599. Gel 1 is near the sieving crossover, so enzyme diffusion is hindered and leakage remains plausible. Gel 2 gives strong steric confinement, favoring retention of pre-encapsulated enzyme and limited entry from outside. A 1 nm substrate has ratios 0.100 and 0.200, consistent with comparatively facile diffusion in both gels if interactions and tortuosity are weak. At fixed swollen \u03c6, raising effective crosslink density makes \u03a0_el more negative, increasing elastic resistance to solvent uptake. For otherwise identical gels at the same solvent chemical potential, the stable swelling balance typically moves to higher \u03c6 and lower Q. The two measured swollen moduli alone cannot give a swelling ratio. Bulk Stokes\u2013Einstein gives a solvent reference diffusivity. Inside the network, steric obstruction, distorted hydrodynamic drag and tortuous or intermittently open paths govern the mobility of the enzyme. Equilibrium entry can also be suppressed through a separate partition coefficient. A mean mesh comparable to the enzyme diameter calls for a transport measurement because the inferred elastic length does not resolve the distribution or connectivity of transport openings. The active-strand density that appears in the swollen shear modulus is per swollen volume. The dry-reference density in the quoted swelling model uses a different reference volume, so the modulus ratio cannot by itself determine the ratio of dry-reference crosslink densities. C56's implicit derivative confirms the contraction on a stable swelling branch when bath and network reference state are held fixed. The sign follows because adding active strands lowers the total swelling pressure at fixed polymer fraction, and restoring zero pressure requires increasing that fraction.",
+          "failure_modes_and_validity_bounds": [
+            "Elastic defects, entanglements, prestrain, and swelling history can change the relation between the shear plateau and the geometric mesh. A ratio above unity is a confinement indicator and does not prove complete exclusion or infinite retention.",
+            "A size-only argument cannot give transport times, binding-related retardation, or a numerical estimate of Q. A distinct solvent reference and gel preparation state are needed for a quantitative swelling model."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Effective strand density in the preparation reference state, polymer\u2013solvent \u03c7, mesh distribution, solute affinity, and probe partition and diffusion coefficients."
+            ],
+            "falsifying_experiment_or_test": "Compare independently prepared gels at the same bath conditions using neutral probes of the two stated sizes. Measure equilibrium gel-to-bath partition and mobile-probe diffusivity separately with calibrated fluorescence. Similar bulk-like diffusion and partitioning for the larger probe in Gel 2 would falsify the simple steric retention prediction for those gels.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and use calibrated tracer diffusivity and equilibrium partitioning to test steric retention."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Quantify how network preparation changes elastically active crosslinks and the defect population."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "initial",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The measured equilibrium plateau is the swollen network's rubber-elastic shear modulus.",
+              "justification_or_bound": "An order-one prefactor is set to unity for the prescribed scaling. Uniform neutral PEG, flexible elastically active strands, and small strains are assumed.",
+              "falsifiable_if": "Independent structural measurements resolve heterogeneous mesh sizes or identify a non-entropic source of the modulus."
+            },
+            {
+              "assumption": "The solute size comparison uses hydrated diameters and excludes specific adsorption in the first estimate.",
+              "justification_or_bound": "The substrate is 1.0 nm across and the enzyme is 8.0 nm across. Partitioning and drag remain independent variables.",
+              "falsifiable_if": "Matched-size inert tracers and the enzyme show different partitioning or mobility under otherwise matched conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use the quadratic strain free-energy density to relate the equilibrium shear modulus to thermally active strand density and estimate an elastic mesh scale.",
+            "Compare hydrated diameters to the elastic mesh, then separate probe accessibility from mobility through accessible regions.",
+            "Treat equilibrium swelling as stationarity with respect to solvent uptake, balancing mixing osmotic pressure and elastic restoring pressure."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.800 (Gel 1), 1.60 (Gel 2)",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than it in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.100 (Gel 1), 0.200 (Gel 2)",
+              "regime_implication": "Pure steric sieving is expected to be minor in both, subject to hydration, interactions and mesh distribution."
+            },
+            {
+              "group_name": "Polymer volume fraction",
+              "expression": "phi=V_dry/V_swollen=1/Q",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "Mixing pressure and elastic restoring stress in the swollen state depend on phi."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Delta F/V\u2248G' gamma^2/2; G'\u2248nu_e kBT; xi\u2248nu_e^(-1/3).",
+              "variables_and_units": "gamma is simple shear strain, G' is in Pa, nu_e in m^-3, kBT in J, and xi in m.",
+              "validity_regime": "Small-strain entropic rubber elasticity and a homogeneous effective network scale. The elastic mesh can differ from actual constriction sizes."
+            },
+            {
+              "equation": "Pi_mix+Pi_el=0; Pi_mix=-(kBT/v_s)[ln(1-phi)+phi+chi phi^2]; Pi_el=-partial F_el/partial V.",
+              "variables_and_units": "Pi is osmotic pressure relative to a pure solvent reservoir, v_s is solvent molecular volume, chi is dimensionless, and F_el is the stretching free energy at fixed dry polymer content.",
+              "validity_regime": "Neutral Flory\u2013Rehner mean-field gel with no external excess osmotic pressure, formulation-dependent elastic reference state, and fixed solvent quality. The root must minimize the total free energy."
+            },
+            {
+              "equation": "D_water=kBT/(6 pi eta_w R_h).",
+              "variables_and_units": "D_water is in m\u00b2/s, eta_w in Pa s, R_h in m.",
+              "validity_regime": "Dilute sphere diffusing through unbounded homogeneous Newtonian water, with no confining network."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nkbt = 4.114e-21\ng1 = 4110.0\ng2 = 8.0 * g1\nnm_per_m = 1.0e9\nenzyme_diameter_nm = 2.0 * 4.0\nsubstrate_diameter_nm = 2.0 * 0.5\nxi1 = (kbt / g1)**(1.0 / 3.0)\nxi2 = (kbt / g2)**(1.0 / 3.0)\nxi1_nm, xi2_nm = xi1 * nm_per_m, xi2 * nm_per_m\nRESULTS = dict(xi_1_nm=xi1_nm, xi_2_nm=xi2_nm,\n               size_ratio_1=enzyme_diameter_nm / xi1_nm,\n               size_ratio_2=enzyme_diameter_nm / xi2_nm)\nassert isclose(g1 * xi1**3, kbt) and isclose(g2 * xi2**3, kbt)\nassert isclose(xi1_nm / xi2_nm, (g2 / g1)**(1.0 / 3.0))\nassert substrate_diameter_nm < xi2_nm < enzyme_diameter_nm < xi1_nm\n",
+          "proposed_solution": "Since Pa=J/m\u00b3, kBT/G' is an elastic volume. The 4110 Pa gel has xi\u224810.0 nm and the 32880 Pa gel has xi\u22485.00 nm. The eightfold modulus increase halves the mesh estimate. Gel 1 gives an enzyme diameter-to-mesh ratio of 0.800, so passage is plausible but hindered by confinement and tortuous trajectories. Gel 2 gives 1.60, so strong sieving, reduced equilibrium uptake and near trapping of any enzyme already encapsulated are plausible. Mesh fluctuations and heterogeneous pathways can permit hopping. The 1.0 nm substrate has ratios 0.100 and 0.200, consistent with relatively free steric access in both and possible network drag.\n\nMixing favors solvent uptake for a compatible solvent. Network stretching builds an opposing pressure as a gel swells. Increasing elastically active crosslink density at matched formulation and reference state raises the elastic cost at a given degree of swelling. Balancing the two pressures generally yields larger equilibrium polymer fraction and smaller Q. The two measured shear moduli alone cannot identify Q or isolate a change in crosslink density, since strand activity and swollen polymer fraction both affect G'.\n\nBulk Stokes\u2013Einstein sets a reference for free aqueous motion. The enzyme samples pore walls and a distribution of local gaps. An apparent in-gel diffusion coefficient therefore includes steric and hydrodynamic hindrance, path geometry, and any reversible binding. Probe partitioning determines how much enters and must be distinguished from the mobility of the fraction inside. Substituting a single bulk viscosity cannot recover those effects.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic mesh is a scaling estimate with an unspecified prefactor. The enzyme's Gel 1 classification is especially sensitive to that prefactor and heterogeneity near a ratio of one.",
+            "Strong exclusion at the mean mesh gives no universal hard cutoff for permeability. No quantitative Q or in-gel enzyme diffusivity follows from G' alone."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Mesh-size distribution and elastic prefactor",
+              "Solvent quality, preparation reference state and active strand density",
+              "Tracer interactions and connectivity of accessible voids"
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium partition coefficients and long-time mobility separately for inert tracers of 8.0 and 1.0 nm diameter in both gels and in bulk water. If the 8.0 nm tracer has bulk-like motion and uptake in Gel 2, the modulus-derived mesh fails as an effective confinement proxy.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine crosslink chemistry or network defects affecting strand activity and probe binding."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and independently resolve partitioning and mobility."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The measured equilibrium plateau is the swollen network's rubber-elastic shear modulus.",
+              "justification_or_bound": "An order-one prefactor is set to unity for the prescribed scaling. Uniform neutral PEG, flexible elastically active strands, and small strains are assumed.",
+              "falsifiable_if": "Independent structural measurements resolve heterogeneous mesh sizes or identify a non-entropic source of the modulus."
+            },
+            {
+              "assumption": "The solute size comparison uses hydrated diameters and excludes specific adsorption in the first estimate.",
+              "justification_or_bound": "The substrate is 1.0 nm across and the enzyme is 8.0 nm across. Partitioning and drag remain independent variables.",
+              "falsifiable_if": "Matched-size inert tracers and the enzyme show different partitioning or mobility under otherwise matched conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use the quadratic strain free-energy density to relate the equilibrium shear modulus to thermally active strand density and estimate an elastic mesh scale.",
+            "Compare hydrated diameters to the elastic mesh, then separate probe accessibility from mobility through accessible regions.",
+            "Treat equilibrium swelling as stationarity with respect to solvent uptake, balancing mixing osmotic pressure and elastic restoring pressure."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.800 (Gel 1), 1.60 (Gel 2)",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than it in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.100 (Gel 1), 0.200 (Gel 2)",
+              "regime_implication": "Pure steric sieving is expected to be minor in both, subject to hydration, interactions and mesh distribution."
+            },
+            {
+              "group_name": "Polymer volume fraction",
+              "expression": "phi=V_dry/V_swollen=1/Q",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "Mixing pressure and elastic restoring stress in the swollen state depend on phi."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Delta F/V\u2248G' gamma^2/2; G'\u2248nu_e kBT; xi\u2248nu_e^(-1/3).",
+              "variables_and_units": "gamma is simple shear strain, G' is in Pa, nu_e in m^-3, kBT in J, and xi in m.",
+              "validity_regime": "Small-strain entropic rubber elasticity and a homogeneous effective network scale. The elastic mesh can differ from actual constriction sizes."
+            },
+            {
+              "equation": "Pi_mix+Pi_el=0; Pi_mix=-(kBT/v_s)[ln(1-phi)+phi+chi phi^2]; Pi_el=-partial F_el/partial V.",
+              "variables_and_units": "Pi is osmotic pressure relative to a pure solvent reservoir, v_s is solvent molecular volume, chi is dimensionless, and F_el is the stretching free energy at fixed dry polymer content.",
+              "validity_regime": "Neutral Flory\u2013Rehner mean-field gel with no external excess osmotic pressure, formulation-dependent elastic reference state, and fixed solvent quality. The root must minimize the total free energy."
+            },
+            {
+              "equation": "D_water=kBT/(6 pi eta_w R_h).",
+              "variables_and_units": "D_water is in m\u00b2/s, eta_w in Pa s, R_h in m.",
+              "validity_regime": "Dilute sphere diffusing through unbounded homogeneous Newtonian water, with no confining network."
+            },
+            {
+              "equation": "If Pi_el=\u2212nu_ref kBT b(phi) with b(phi)>0, d phi_eq/d nu_ref = kBT b(phi_eq)/(partial Pi_total/partial phi)>0 on a stable swelling branch.",
+              "variables_and_units": "nu_ref is the strand density per reference volume in m^-3; b and phi are dimensionless.",
+              "validity_regime": "Vary strand density while holding bath, composition, and deformation reference fixed. Local stability gives partial Pi_total/partial V<0 and thus partial Pi_total/partial phi>0."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nkbt = 4.114e-21\ng1 = 4110.0\ng2 = 8.0 * g1\nnm_per_m = 1.0e9\nenzyme_diameter_nm = 2.0 * 4.0\nsubstrate_diameter_nm = 2.0 * 0.5\nxi1 = (kbt / g1)**(1.0 / 3.0)\nxi2 = (kbt / g2)**(1.0 / 3.0)\nxi1_nm, xi2_nm = xi1 * nm_per_m, xi2 * nm_per_m\nRESULTS = dict(xi_1_nm=xi1_nm, xi_2_nm=xi2_nm,\n               size_ratio_1=enzyme_diameter_nm / xi1_nm,\n               size_ratio_2=enzyme_diameter_nm / xi2_nm)\nassert isclose(g1 * xi1**3, kbt) and isclose(g2 * xi2**3, kbt)\nassert isclose(xi1_nm / xi2_nm, (g2 / g1)**(1.0 / 3.0))\nassert substrate_diameter_nm < xi2_nm < enzyme_diameter_nm < xi1_nm\n",
+          "proposed_solution": "Since Pa=J/m\u00b3, kBT/G' is an elastic volume. The 4110 Pa gel has xi\u224810.0 nm and the 32880 Pa gel has xi\u22485.00 nm. The eightfold modulus increase halves the mesh estimate. Gel 1 gives an enzyme diameter-to-mesh ratio of 0.800, so passage is plausible but hindered by confinement and tortuous trajectories. Gel 2 gives 1.60, so strong sieving, reduced equilibrium uptake and near trapping of any enzyme already encapsulated are plausible. Mesh fluctuations and heterogeneous pathways can permit hopping. The 1.0 nm substrate has ratios 0.100 and 0.200, consistent with relatively free steric access in both and possible network drag.\n\nMixing favors solvent uptake for a compatible solvent. Network stretching builds an opposing pressure as a gel swells. Increasing elastically active crosslink density at matched formulation and reference state raises the elastic cost at a given degree of swelling. Balancing the two pressures generally yields larger equilibrium polymer fraction and smaller Q. The two measured shear moduli alone cannot identify Q or isolate a change in crosslink density, since strand activity and swollen polymer fraction both affect G'.\n\nBulk Stokes\u2013Einstein sets a reference for free aqueous motion. The enzyme samples pore walls and a distribution of local gaps. An apparent in-gel diffusion coefficient therefore includes steric and hydrodynamic hindrance, path geometry, and any reversible binding. Probe partitioning determines how much enters and must be distinguished from the mobility of the fraction inside. Substituting a single bulk viscosity cannot recover those effects.\n\nThe derivative of the osmotic balance makes the swelling comparison quantitative in sign. At fixed reference state, extra active crosslinks lower total osmotic pressure at the original volume. The stable response is contraction. Comparing gels made under different solvent or preparation conditions requires those reference inputs.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic mesh is a scaling estimate with an unspecified prefactor. The enzyme's Gel 1 classification is especially sensitive to that prefactor and heterogeneity near a ratio of one.",
+            "Strong exclusion at the mean mesh gives no universal hard cutoff for permeability. No quantitative Q or in-gel enzyme diffusivity follows from G' alone."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Mesh-size distribution and elastic prefactor",
+              "Solvent quality, preparation reference state and active strand density",
+              "Tracer interactions and connectivity of accessible voids"
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium partition coefficients and long-time mobility separately for inert tracers of 8.0 and 1.0 nm diameter in both gels and in bulk water. If the 8.0 nm tracer has bulk-like motion and uptake in Gel 2, the modulus-derived mesh fails as an effective confinement proxy.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine crosslink chemistry or network defects affecting strand activity and probe binding."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and independently resolve partitioning and mobility."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C56",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M04",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The measured equilibrium plateau is the swollen network's rubber-elastic shear modulus.",
+              "justification_or_bound": "An order-one prefactor is set to unity for the prescribed scaling. Uniform neutral PEG, flexible elastically active strands, and small strains are assumed.",
+              "falsifiable_if": "Independent structural measurements resolve heterogeneous mesh sizes or identify a non-entropic source of the modulus."
+            },
+            {
+              "assumption": "The solute size comparison uses hydrated diameters and excludes specific adsorption in the first estimate.",
+              "justification_or_bound": "The substrate is 1.0 nm across and the enzyme is 8.0 nm across. Partitioning and drag remain independent variables.",
+              "falsifiable_if": "Matched-size inert tracers and the enzyme show different partitioning or mobility under otherwise matched conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use the quadratic strain free-energy density to relate the equilibrium shear modulus to thermally active strand density and estimate an elastic mesh scale.",
+            "Compare hydrated diameters to the elastic mesh, then separate probe accessibility from mobility through accessible regions.",
+            "Treat equilibrium swelling as stationarity with respect to solvent uptake, balancing mixing osmotic pressure and elastic restoring pressure."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.800 (Gel 1), 1.60 (Gel 2)",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than it in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.100 (Gel 1), 0.200 (Gel 2)",
+              "regime_implication": "Pure steric sieving is expected to be minor in both, subject to hydration, interactions and mesh distribution."
+            },
+            {
+              "group_name": "Polymer volume fraction",
+              "expression": "phi=V_dry/V_swollen=1/Q",
+              "estimated_value_or_range": "Undetermined",
+              "regime_implication": "Mixing pressure and elastic restoring stress in the swollen state depend on phi."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Delta F/V\u2248G' gamma^2/2; G'\u2248nu_e kBT; xi\u2248nu_e^(-1/3).",
+              "variables_and_units": "gamma is simple shear strain, G' is in Pa, nu_e in m^-3, kBT in J, and xi in m.",
+              "validity_regime": "Small-strain entropic rubber elasticity and a homogeneous effective network scale. The elastic mesh can differ from actual constriction sizes."
+            },
+            {
+              "equation": "Pi_mix+Pi_el=0; Pi_mix=-(kBT/v_s)[ln(1-phi)+phi+chi phi^2]; Pi_el=-partial F_el/partial V.",
+              "variables_and_units": "Pi is osmotic pressure relative to a pure solvent reservoir, v_s is solvent molecular volume, chi is dimensionless, and F_el is the stretching free energy at fixed dry polymer content.",
+              "validity_regime": "Neutral Flory\u2013Rehner mean-field gel with no external excess osmotic pressure, formulation-dependent elastic reference state, and fixed solvent quality. The root must minimize the total free energy."
+            },
+            {
+              "equation": "D_water=kBT/(6 pi eta_w R_h).",
+              "variables_and_units": "D_water is in m\u00b2/s, eta_w in Pa s, R_h in m.",
+              "validity_regime": "Dilute sphere diffusing through unbounded homogeneous Newtonian water, with no confining network."
+            },
+            {
+              "equation": "If Pi_el=\u2212nu_ref kBT b(phi) with b(phi)>0, d phi_eq/d nu_ref = kBT b(phi_eq)/(partial Pi_total/partial phi)>0 on a stable swelling branch.",
+              "variables_and_units": "nu_ref is the strand density per reference volume in m^-3; b and phi are dimensionless.",
+              "validity_regime": "Vary strand density while holding bath, composition, and deformation reference fixed. Local stability gives partial Pi_total/partial V<0 and thus partial Pi_total/partial phi>0."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nkbt = 4.114e-21\ng1 = 4110.0\ng2 = 8.0 * g1\nnm_per_m = 1.0e9\nenzyme_diameter_nm = 2.0 * 4.0\nsubstrate_diameter_nm = 2.0 * 0.5\nxi1 = (kbt / g1)**(1.0 / 3.0)\nxi2 = (kbt / g2)**(1.0 / 3.0)\nxi1_nm, xi2_nm = xi1 * nm_per_m, xi2 * nm_per_m\nRESULTS = dict(xi_1_nm=xi1_nm, xi_2_nm=xi2_nm,\n               size_ratio_1=enzyme_diameter_nm / xi1_nm,\n               size_ratio_2=enzyme_diameter_nm / xi2_nm)\nassert isclose(g1 * xi1**3, kbt) and isclose(g2 * xi2**3, kbt)\nassert isclose(xi1_nm / xi2_nm, (g2 / g1)**(1.0 / 3.0))\nassert substrate_diameter_nm < xi2_nm < enzyme_diameter_nm < xi1_nm\n",
+          "proposed_solution": "Since Pa=J/m\u00b3, kBT/G' is an elastic volume. The 4110 Pa gel has xi\u224810.0 nm and the 32880 Pa gel has xi\u22485.00 nm. The eightfold modulus increase halves the mesh estimate. Gel 1 gives an enzyme diameter-to-mesh ratio of 0.800, so passage is plausible but hindered by confinement and tortuous trajectories. Gel 2 gives 1.60, so strong sieving, reduced equilibrium uptake and near trapping of any enzyme already encapsulated are plausible. Mesh fluctuations and heterogeneous pathways can permit hopping. The 1.0 nm substrate has ratios 0.100 and 0.200, consistent with relatively free steric access in both and possible network drag.\n\nMixing favors solvent uptake for a compatible solvent. Network stretching builds an opposing pressure as a gel swells. Increasing elastically active crosslink density at matched formulation and reference state raises the elastic cost at a given degree of swelling. Balancing the two pressures generally yields larger equilibrium polymer fraction and smaller Q. The two measured shear moduli alone cannot identify Q or isolate a change in crosslink density, since strand activity and swollen polymer fraction both affect G'.\n\nBulk Stokes\u2013Einstein sets a reference for free aqueous motion. The enzyme samples pore walls and a distribution of local gaps. An apparent in-gel diffusion coefficient therefore includes steric and hydrodynamic hindrance, path geometry, and any reversible binding. Probe partitioning determines how much enters and must be distinguished from the mobility of the fraction inside. Substituting a single bulk viscosity cannot recover those effects.\n\nThe derivative of the osmotic balance makes the swelling comparison quantitative in sign. At fixed reference state, extra active crosslinks lower total osmotic pressure at the original volume. The stable response is contraction. Comparing gels made under different solvent or preparation conditions requires those reference inputs. C62 correctly distinguishes swollen and dry reference volumes. At fixed strand count, the strand count per swollen volume is \u03c6 times the count per dry volume. The measured elasticity can also depend on strand prestretch and topology, so this geometric conversion alone cannot recover dry-reference crosslink density from G\u2032.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic mesh is a scaling estimate with an unspecified prefactor. The enzyme's Gel 1 classification is especially sensitive to that prefactor and heterogeneity near a ratio of one.",
+            "Strong exclusion at the mean mesh gives no universal hard cutoff for permeability. No quantitative Q or in-gel enzyme diffusivity follows from G' alone."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Mesh-size distribution and elastic prefactor",
+              "Solvent quality, preparation reference state and active strand density",
+              "Tracer interactions and connectivity of accessible voids"
+            ],
+            "falsifying_experiment_or_test": "Compare equilibrium partition coefficients and long-time mobility separately for inert tracers of 8.0 and 1.0 nm diameter in both gels and in bulk water. If the 8.0 nm tracer has bulk-like motion and uptake in Gel 2, the modulus-derived mesh fails as an effective confinement proxy.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Determine crosslink chemistry or network defects affecting strand activity and probe binding."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen plateau modulus and independently resolve partitioning and mobility."
+            }
+          ],
+          "opponent_critique": []
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\n(0.09996757983238497, 0.19993515966476993)"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    }
+  ]
+}

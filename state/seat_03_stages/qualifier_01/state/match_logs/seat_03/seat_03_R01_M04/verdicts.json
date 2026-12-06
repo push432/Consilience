@@ -1,0 +1,193 @@
+{
+  "match_id": "seat_03_R01_M04",
+  "winner_id": "seat_03_C62",
+  "loser_id": "seat_03_C56",
+  "totals": {
+    "seat_03_C56": 281.0,
+    "seat_03_C62": 282.0
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R01_M04",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C62",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 6.0,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 6.0,
+          "weighted_total": 96.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C62",
+      "loser_id": "seat_03_C56",
+      "is_draw": false,
+      "decisive_rationale": "Both pass the loopless thresholds and distinguish the local connectivity bound from global demixing. C56 verified the shifted peak for the ideal homogeneous system. C62 more completely separates a possible peak from actual spanning via the finite-affinity threshold and proposes a finite-size, phase-local falsifier. That epistemic difference resolves the two-point margin.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Distinguished the strongest homogeneous branching ratio from balanced site supply when varying B at fixed A and finite affinity.",
+          "verification_basis": "For k=Kd/s_A and y occupied A fraction, the branching product is proportional to y(1-y)/(1-y+k). Its stationary maximum and mass balance give r=1+k.",
+          "suggested_rule": "When applying the ideal-site homogeneous model at fixed A, check the finite-affinity branching optimum separately from stoichiometric balance and from the equilibrium coexistence window."
+        }
+      ],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M04",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T05",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C62",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n3.054538311706167 30.545383117061675 139318.0440354434"
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 94.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C56",
+      "loser_id": "seat_03_C62",
+      "is_draw": true,
+      "decisive_rationale": "Both use the 3D orientation decay and get the correct isolated transport values. C56 gives a short-to-long time fluctuation-response comparison, while C62 keeps the same diffusion ratio while varying run length. Both distinguish the restricted planar pressure result from curved interacting walls. No rubric tiebreak separates the two.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M04",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T03",
+      "candidate_a_id": "seat_03_C62",
+      "candidate_b_id": "seat_03_C56",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "STDOUT:\n(0.09996757983238497, 0.19993515966476993)"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 92.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 93.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C56",
+      "loser_id": "seat_03_C62",
+      "is_draw": false,
+      "decisive_rationale": "Both obtain the same mesh values and use solute diameter. C62 explains the dry versus swollen reference volume, and C56 additionally verifies the sign of the stable swelling response and identifies that two moduli cannot isolate changes in active strand count, swollen fraction or prestretch. C56 earns the epistemic tiebreak.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 497.0,
+      "score_diff": -2.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": 365.0,
+      "score_diff": 0.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -443.0,
+      "score_diff": -1.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

@@ -2,11 +2,11 @@
   "run_id": "seat_03_20261206_201258",
   "seat_id": "seat_03",
   "status": "in_progress",
-  "timestamp_utc": "2026-12-06T20:37:51Z",
+  "timestamp_utc": "2026-12-06T20:42:26Z",
   "rng_seed": 42,
   "bracket_size": 8,
   "format": "swiss_elo",
-  "current_round": 0,
+  "current_round": 1,
   "total_rounds": 3,
   "candidates": [
     {
@@ -107,9 +107,9 @@
         "bias": "C4_observable_falsifiability"
       },
       "status": "active",
-      "elo": 1200.0,
+      "elo": 1184.0,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C56_playbook.md",
       "playbook_tokens": 1073,
       "absorbed_deltas_count": 0
@@ -122,12 +122,12 @@
         "bias": "C2_dimensionless_exactness"
       },
       "status": "active",
-      "elo": 1200.0,
-      "wins": 0,
+      "elo": 1216.0,
+      "wins": 1,
       "losses": 0,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C62_playbook.md",
-      "playbook_tokens": 1055,
-      "absorbed_deltas_count": 0
+      "playbook_tokens": 1129,
+      "absorbed_deltas_count": 1
     }
   ],
   "completed_matches": [
@@ -157,12 +157,29 @@
       "winner_id": "seat_03_C43",
       "transcript_path": "state/match_logs/seat_03/seat_03_R01_M03/transcript.json",
       "verdict_path": "state/match_logs/seat_03/seat_03_R01_M03/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R01_M04",
+      "round": 1,
+      "candidate_a": "seat_03_C56",
+      "candidate_b": "seat_03_C62",
+      "winner_id": "seat_03_C62",
+      "transcript_path": "state/match_logs/seat_03/seat_03_R01_M04/transcript.json",
+      "verdict_path": "state/match_logs/seat_03/seat_03_R01_M04/verdicts.json"
     }
   ],
-  "sanity_reports": [],
+  "sanity_reports": [
+    {
+      "round": 1,
+      "passed": true,
+      "position_a_win_rate": 0.5,
+      "max_playbook_tokens": 1132,
+      "flags": []
+    }
+  ],
   "cost_summary": {
-    "total_input_tokens": 633854,
-    "total_output_tokens": 94187,
+    "total_input_tokens": 859274,
+    "total_output_tokens": 130151,
     "estimated_usd": 0.0
   }
 }
