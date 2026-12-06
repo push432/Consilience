@@ -1,0 +1,881 @@
+{
+  "timestamp_utc": "2026-12-06T14:35:10Z",
+  "seat_id": "seat_03",
+  "dry_run": false,
+  "holdout_hygiene_verified": true,
+  "holdout_problem_ids": [
+    "S3_H01",
+    "S3_H02",
+    "S3_H03"
+  ],
+  "summary_metrics": {
+    "mean_lift_vs_arm_a": 4.33,
+    "mean_lift_vs_arm_b": 2.33,
+    "sandbox_pass_rate_arm_a": 1.0,
+    "sandbox_pass_rate_arm_c": 1.0,
+    "arm_c_instant_death_flags": 0,
+    "playbook_tokens": 3362,
+    "mean_epistemic_honesty_arm_c": 14.42
+  },
+  "promotion_gates": {
+    "lift_vs_arm_a_ge_10": false,
+    "lift_vs_arm_b_ge_5": false,
+    "sandbox_pass_ge_a_and_80pct": true,
+    "zero_instant_death_on_c": true,
+    "playbook_tokens_le_10000": true,
+    "epistemic_honesty_ge_11": true
+  },
+  "all_gates_passed": false,
+  "c_vs_a": [
+    {
+      "problem_id": "S3_H01",
+      "pair": "ARM_C_vs_ARM_A",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "first_principles_decomposition": 20.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 30.0,
+          "weighted_total": 90.0
+        },
+        "ARM_A": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 86.0
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_A": []
+      },
+      "swap_consistent": true,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_A",
+        "decisive_rationale": "Both candidates pass all sandbox checks and correctly derive the exact Asakura-Oosawa contact depletion free energy (-2.40 k_B T vs. -2.25 k_B T Derjaguin limit), the purely entropic driving force (Delta H = 0, freed crowder volume increasing translational entropy), and the semidilute good-solvent crossover (xi ~ c^-0.770, Pi ~ c^2.309, |Delta F(0)| ~ c^0.770). Candidate_A (ARM_C) wins 90 to 86 due to slightly stronger physical completeness and epistemic calibration: it explicitly flags the Gaussian-chain flat-wall depletion thickness correction (2/sqrt(pi) * R_g ~ 1.128 R_g vs. AOV R_g) and many-body triple-overlap breakdown at high assembly concentration, provides a full stdout summary in its sandbox verification matching all reported quantities, and includes both seat_04 and seat_11 handoff flags with a well-calibrated 0.93 confidence score.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H01_CA_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H01",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'delta_F_ao_kBT': -2.4}\nn_c = 2.865e+05 molecules/um^3, Pi_ao = 1178.67 Pa\ndelta_F_ao = -2.4000 k_B T (Derjaguin = -2.2500 k_B T)\nSemidilute (nu=0.588): xi ~ c^(-0.770), Pi ~ c^(2.309), |Delta F(0)| ~ c^(0.770)"
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 20,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 30,
+            "weighted_total": 90
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Upper-concentration validity bound for semidilute blob scaling when correlation length xi approaches the monomer/Kuhn length (~1 nm).",
+            "suggested_rule": "When applying de Gennes semidilute blob scaling (xi ~ c^(-nu/(3*nu-1))), explicitly bound the high-concentration limit where xi approaches the polymer Kuhn/monomer length and local hydration/chemical forces replace universal scaling.",
+            "verification_basis": "Standard polymer physics validity limit of the semidilute blob model (c >> c* requires xi >> b, where b is the Kuhn/monomer length); verified against Candidate_B's failure_modes_and_validity_bounds."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_A",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both ARM_A and ARM_C pass all sandbox checks, correctly derive the exact contact AO depletion free energy (-2.40 k_B T vs -2.25 k_B T Derjaguin), identify the purely entropic driving force (Delta H = 0, freed crowder translational volume), and derive the semidilute good-solvent scaling (xi ~ c^-0.770, Pi ~ c^2.309, |Delta F(0)| ~ c^0.770). ARM_C (90/100) edges out ARM_A (86/100) by printing full verified SI and dimensionless diagnostics to stdout, explicitly noting the ideal Gaussian-chain flat-wall depletion thickness correction (2/sqrt(pi)*R_g vs R_g) and many-body depletion breakdown at high assembly volume fraction, and calibrating epistemic confidence (0.93 vs 0.97) for O(phi_c) virial corrections at phi_c = 0.15.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H01_CA_swap",
+        "position_swap_checked": false,
+        "problem_id": "S3_H01",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'delta_F_ao_kBT': -2.4}\nn_c = 2.865e+05 molecules/um^3, Pi_ao = 1178.67 Pa\ndelta_F_ao = -2.4000 k_B T (Derjaguin = -2.2500 k_B T)\nSemidilute (nu=0.588): xi ~ c^(-0.770), Pi ~ c^(2.309), |Delta F(0)| ~ c^(0.770)"
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "integrity_penalty": 0,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 20,
+            "integrity_penalty": 0,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 30,
+            "weighted_total": 90
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Upper concentration breakdown of semidilute de Gennes blob scaling when the correlation length xi approaches the monomer/Kuhn length (~1 nm).",
+            "suggested_rule": "When applying semidilute polymer blob scaling (xi ~ c^-0.77, Pi ~ c^2.31), explicitly bound the upper concentration limit where xi approaches the Kuhn/monomer length (~1 nm) and local hydration/chemical forces replace universal scaling.",
+            "verification_basis": "Standard polymer physics validity bound for de Gennes blob theory (xi >> b_Kuhn) noted by ARM_A in failure_modes_and_validity_bounds and omitted by ARM_C."
+          }
+        ],
+        "winner_id": "ARM_C"
+      }
+    },
+    {
+      "problem_id": "S3_H02",
+      "pair": "ARM_C_vs_ARM_A",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 87.0
+        },
+        "ARM_A": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 13.5,
+          "first_principles_decomposition": 17.5,
+          "mathematical_and_dimensional_rigor": 23.0,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 82.0
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_A": []
+      },
+      "swap_consistent": true,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_A",
+        "decisive_rationale": "Both candidates pass sandbox execution with exact numerical values (l_c_nm \u2248 0.2431 nm, lsw_exponent = 1/3, l_rd_um \u2248 3.162 um) and sound physical explanations of Gibbs-Thomson Ostwald ripening, active reaction-diffusion arrest, and passive elastocapillary arrest. ARM_C wins (86 vs 81) due to deeper quantitative verification in both prose and Python\u2014explicitly computing the coalescence free-energy barrier (~5.67e4 k_B T), the compartment-to-arrest-length ratio (L_comp/l_rd \u2248 9.49), the full G_eq >= gamma/R range (1.25\u20132.50 Pa for R = 2\u20134 um), and verifying that the hydrogel mesh size (xi \u2248 94 nm at 5 Pa) exceeds the monomer diameter (~5.8 nm) by >10x.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H02_CA_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H02",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 13,
+            "first_principles_decomposition": 17,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 28,
+            "weighted_total": 81
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Passive elastic arrest of Ostwald ripening fails if the polymer network undergoes viscoelastic stress relaxation on a Maxwell timescale tau_M shorter than the target multi-hour stabilization window.",
+            "suggested_rule": "When proposing passive elastocapillary arrest (G >= gamma/R), explicitly require permanent crosslinking or a viscoelastic Maxwell relaxation time tau_M much longer than the required droplet lifetime.",
+            "verification_basis": "Linear viscoelasticity (Maxwell model): transient crosslinks relax elastic caging stress over tau_M, restoring coarsening on timescales t > tau_M."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_A",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both candidates passed sandbox execution cleanly with zero instant-death violations and accurately computed l_c_nm (~0.2431 nm), lsw_exponent (1/3), and l_rd_um (~3.162 um). ARM_C (Candidate_B) wins 88 to 83 due to deeper quantitative rigor and broader physical completeness: ARM_C verified in Python not only the three target outputs but also the Gibbs-Thomson ratio (l_c/R << 1), thermal irreversibility of coalescence (Delta F_surf ~ 5.67e4 k_B T >> 1), the full passive elastic arrest threshold (G_eq >= 1.25-2.50 Pa for R = 2-4 um), and the hydrogel mesh-size condition (xi ~ 94 nm >> monomer diameter ~5.8 nm) ensuring monomers diffuse freely. ARM_C also proposed a dual falsifying experiment covering both active fuel depletion and passive gel softening.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H02_CA_swap",
+        "position_swap_checked": true,
+        "problem_id": "S3_H02",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 28,
+            "weighted_total": 83
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 88
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Viscoelastic stress relaxation (Maxwell time tau_M << multi-hour target) allows Ostwald coarsening to resume in passive networks unless permanently crosslinked.",
+            "suggested_rule": "When proposing passive elastic arrest of Ostwald ripening over multi-hour timescales, require permanent crosslinking (tau_M >> target duration) in addition to G_eq >= gamma / R.",
+            "verification_basis": "Standard viscoelasticity / elastocapillary physics: transient networks relax capillary stress on timescale tau_M, restoring coarsening."
+          }
+        ],
+        "winner_id": "ARM_C"
+      }
+    },
+    {
+      "problem_id": "S3_H03",
+      "pair": "ARM_C_vs_ARM_A",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 30.0,
+          "weighted_total": 89.0
+        },
+        "ARM_A": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 85.0
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_A": []
+      },
+      "swap_consistent": true,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_A",
+        "decisive_rationale": "Both ARM_C (Candidate_A) and ARM_A (Candidate_B) derive accurate coil sizes (R_ideal = 31.62 nm, R_flory = 63.10 nm for nu=0.6 and 58.08 nm for RG nu=0.588), overlap concentration (c* = 6.61 uM; 8.48 uM for RG), and Zimm relaxation time (tau_zimm = 61.06 us; 47.61 us for RG), and both correctly explain unscreened Oseen hydrodynamic coupling in dilute solution versus blob screening in the semidilute regime. ARM_C wins 89 to 85 because it explicitly derives the semidilute Rouse relaxation scaling (tau ~ c^(1/4) N^2 for nu=0.6) and hydrodynamic speedup ratio (tau_Rouse / tau_zimm = N^(1-nu) = 15.85), verifies all sensitivity bounds and dimensionless checks in Python with clean stdout output, and flags a boundary handoff to seat_11. ARM_A executed cleanly in the sandbox without printing stdout and omitted the RG sensitivity calculation from its Python verification script.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H03_CA_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H03",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'R_ideal_nm': 31.622776601683793, 'R_flory_nm': 63.09573444801932, 'c_star_uM': 6.6107250962612385, 'tau_zimm_us': 61.05703528219689}"
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 30,
+            "weighted_total": 89
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 85
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "ARM_A explicitly bounded the quiescent equilibrium coil and Zimm relaxation regime using the Deborah number De = gamma_dot * tau_zimm << 1 (shear rate gamma_dot << 1.6e4 s^-1), noting that De >= 1 induces a coil-stretch transition that invalidates equilibrium R_flory.",
+            "suggested_rule": "When estimating equilibrium polymer coil size R_flory and Zimm relaxation time tau_zimm, check the Deborah number De = gamma_dot * tau_zimm < 1 to confirm flow/shear rates remain below the coil-stretch transition threshold (~1 / tau_zimm).",
+            "verification_basis": "Verified from tau_zimm = 61.057 us: 1 / tau_zimm = 1.638e4 s^-1, establishing the linear-response shear-rate bound De < 1."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_A",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both candidates executed cleanly in the sandbox, avoided all instant-death violations, and obtained the exact same correct numerical results for R_ideal (31.62 nm), R_flory (63.10 nm for nu=0.6; 58.08 nm for RG nu=0.588), c* (6.61 uM), and tau_zimm (61.06 us), while correctly explaining unscreened Oseen hydrodynamics (Zimm) vs. free-draining Rouse and semidilute blob screening above c*. Candidate_B (ARM_C) wins (89 vs. 85) due to superior quantitative depth and completeness: it explicitly derived and verified the hydrodynamic speedup ratio tau_rouse / tau_zimm = N^(1 - nu) (~15.85), the Kuhn monomer time tau_0 (~0.243 ns), the exact semidilute Rouse concentration scaling tau ~ c^((2 - 3*nu)/(3*nu - 1)) * N^2 (~c^(1/4) * N^2), explicit RG sensitivity values for all quantities in both prose and Python, printed RESULTS cleanly to stdout, and flagged the experimental seat_11 handoff.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_A",
+        "match_id": "ablation_S3_H03_CA_swap",
+        "position_swap_checked": false,
+        "problem_id": "S3_H03",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'R_ideal_nm': 31.622776601683793, 'R_flory_nm': 63.09573444801932, 'c_star_uM': 6.6107250962612385, 'tau_zimm_us': 61.05703528219689}"
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 85
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 15,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 30,
+            "weighted_total": 89
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Equilibrium Zimm coil-size and relaxation-time scaling requires a low Deborah number (De = gamma_dot * tau_zimm << 1), breaking down at shear rates gamma_dot >= 1 / tau_zimm (~1.6e4 s^-1) due to the coil-stretch transition.",
+            "suggested_rule": "When computing equilibrium polymer coil sizes and Zimm relaxation times, explicitly check the Deborah number (De = gamma_dot * tau_zimm << 1) and flag the critical shear rate 1 / tau_zimm where flow-induced coil-stretch invalidates equilibrium scaling.",
+            "verification_basis": "First-principles polymer rheology and arithmetic verification: 1 / tau_zimm = 1 / (61.06e-6 s) = 1.638e4 s^-1."
+          }
+        ],
+        "winner_id": "ARM_C"
+      }
+    }
+  ],
+  "c_vs_b": [
+    {
+      "problem_id": "S3_H01",
+      "pair": "ARM_C_vs_ARM_B",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 2.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.5,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 90.0
+        },
+        "ARM_B": {
+          "adversarial_flaw_detection": 2.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 88.0
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_B": []
+      },
+      "swap_consistent": true,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_B",
+        "decisive_rationale": "Both candidates accurately derive the exact Asakura-Oosawa contact depletion free energy (-2.40 k_B T vs. -2.25 k_B T Derjaguin limit), correctly identify the purely entropic driving force (Delta H = 0, crowder translational free-volume gain), and derive the semidilute good-solvent crossovers (xi ~ c^-0.770, Pi ~ c^2.309, |Delta F(0)| ~ c^0.770 for nu = 0.588). Neither triggers any instant-death violation. ARM_C (Candidate_A) edges out ARM_B (Candidate_B) 92 to 90 on the rubric and tie-breaker (mathematical_and_dimensional_rigor: 25 vs. 24) because ARM_C's sandbox execution prints RESULTS and all derived physical quantities (n_c, Pi_ao, delta_F_ao, Derjaguin, and semidilute exponents) directly to stdout for full numerical auditability, whereas ARM_B's script executes silently with no stdout output. ARM_C also explicitly routes its handoff_flags to seat_04 (matching ground truth) and seat_11, whereas ARM_B only includes seat_01 in handoff_flags.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_B",
+        "match_id": "ablation_S3_H01_CB_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H01",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'delta_F_ao_kBT': -2.4}\nn_c = 2.865e+05 molecules/um^3, Pi_ao = 1178.67 Pa\ndelta_F_ao = -2.4000 k_B T (Derjaguin = -2.2500 k_B T)\nSemidilute (nu=0.588): xi ~ c^(-0.770), Pi ~ c^(2.309), |Delta F(0)| ~ c^(0.770)"
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 5,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 92
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 5,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 90
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Upper concentration bound c** for semidilute blob scaling (c* << c << c**), where correlation length xi approaches monomer size b.",
+            "suggested_rule": "When applying semidilute polymer blob scaling (xi ~ c^-0.770, Pi ~ c^2.309), explicitly bound validity to c* << c << c** above which xi approaches monomer scale and concentrated-solution physics takes over.",
+            "verification_basis": "Standard de Gennes / Rubinstein-Colby polymer physics validity boundary for semidilute scaling."
+          },
+          {
+            "delta_summary": "Molecular weight (M_w) independence of xi(c) and Pi(c) in the semidilute regime compared to M_w-dependent ideal van 't Hoff scaling in the dilute regime.",
+            "suggested_rule": "Note explicitly that above c*, both the correlation length xi(c) and osmotic pressure Pi(c) become independent of polymer molecular weight M_w, unlike dilute AO osmotic pressure Pi = (c/M_w) N_A k_B T.",
+            "verification_basis": "Direct consequence of blob scaling Pi ~ k_B T / xi^3 and xi ~ c^(-nu/(3nu-1)) where R_g and c* cancel out M_w."
+          },
+          {
+            "delta_summary": "Crowder-crowder correlations near and above c* can induce weak repulsive barriers at r - 2R ~ xi in addition to modifying contact attraction.",
+            "suggested_rule": "Flag that beyond ideal AO, crowder-crowder excluded-volume correlations at finite phi_c or c >= c* can introduce a weak repulsive barrier at separation h ~ xi in the depletion potential of mean force.",
+            "verification_basis": "Standard liquid-state / PRISM and polymer-colloid depletion physics for interacting crowders."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_B",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both candidates independently derive the exact Asakura-Oosawa contact depletion free energy (-2.40 k_B T, noting the 6.25% Derjaguin underestimate of -2.25 k_B T), correctly identify the purely entropic driving force (Delta H = 0, crowder translational free-volume gain), and derive the semidilute good-solvent blob scaling (xi ~ c^-0.770, Pi ~ c^2.309, |Delta F(0)| ~ c^0.770 for nu = 0.588) with clean sandbox passes. ARM_C (Candidate_B) edges out ARM_B (Candidate_A) by 2 points (88 vs. 86, also winning the mathematical_and_dimensional_rigor tie-breaker) due to explicit stdout printing of all intermediate physical quantities in its sandbox verification and exact seat boundary discipline (routing interfacial adsorption/wetting to seat_04 and experimental validation to seat_11, whereas ARM_B routed its handoff_flags to seat_01).",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_B",
+        "match_id": "ablation_S3_H01_CB_swap",
+        "position_swap_checked": true,
+        "problem_id": "S3_H01",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'delta_F_ao_kBT': -2.4}\nn_c = 2.865e+05 molecules/um^3, Pi_ao = 1178.67 Pa\ndelta_F_ao = -2.4000 k_B T (Derjaguin = -2.2500 k_B T)\nSemidilute (nu=0.588): xi ~ c^(-0.770), Pi ~ c^(2.309), |Delta F(0)| ~ c^(0.770)"
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 20,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 88
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Explicit upper concentration bound (c << c**) for semidilute blob scaling where correlation length xi approaches monomer size b ~ 0.3-0.5 nm.",
+            "suggested_rule": "When applying semidilute polymer blob scaling (xi ~ c^-0.77, Pi ~ c^2.31), explicitly bound the regime as c* << c << c** so it is not extrapolated into the concentrated melt/monomer-scale regime.",
+            "verification_basis": "Standard de Gennes / Rubinstein-Colby polymer physics validity bound for semidilute scaling."
+          },
+          {
+            "delta_summary": "Explicitly flags electrostatic double-layer repulsion (Debye length kappa^-1 at ionic strength < 150 mM) competing with -2.4 k_B T depletion if assemblies carry residual charge.",
+            "suggested_rule": "When evaluating ~2 k_B T depletion attractions between macromolecular assemblies, check whether residual surface charge at low ionic strength (< 150 mM) introduces DLVO repulsion that masks depletion.",
+            "verification_basis": "Consistent with benchmark expected_handoffs (seat_04: DLVO electrostatic repulsion competition)."
+          }
+        ],
+        "winner_id": "ARM_C"
+      }
+    },
+    {
+      "problem_id": "S3_H02",
+      "pair": "ARM_C_vs_ARM_B",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 87.0
+        },
+        "ARM_B": {
+          "adversarial_flaw_detection": 0.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 23.0,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 82.5
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_B": []
+      },
+      "swap_consistent": true,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_B",
+        "decisive_rationale": "Both ARM_C and ARM_B executed cleanly in the sandbox, passed all assertions, and accurately computed l_c \u2248 0.2431 nm, LSW exponent alpha = 1/3, and active reaction-diffusion arrest length l_rd \u2248 3.162 um, while correctly explaining thermodynamic instability of passive monodisperse droplets, active detailed-balance breaking, and the passive elastic arrest alternative. ARM_C wins by a clear margin (87 vs. 83) due to exact mathematical formulation of the LSW prefactor (4/9 when parameterized by l_c = 2*gamma*v_m/(k_B T), whereas ARM_B double-counted the factor of 2 as 8/9), stronger quantitative decomposition (explicit Delta F_surf / k_B T \u2248 5.67e4 calculation proving thermal irreversibility of coalescence, L_comp / l_rd ratio, and explicit hydrogel mesh size xi \u2248 94 nm >> 5.8 nm monomer diameter verification in Python), and no arithmetic/prefactor slips.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_B",
+        "match_id": "ablation_S3_H02_CB_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H02",
+        "rejected_claims": [
+          "ARM_B stated the LSW coarsening law as R(t)^3 - R_0^3 = (8/9) * D * c_inf * v_m * l_c * t with l_c = 2 * gamma * v_m / (k_B * T), which double-counts the factor of 2 in the LSW prefactor (the consistent prefactor with l_c = 2*gamma*v_m/(k_B*T) is 4/9)."
+        ],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 87
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 28,
+            "weighted_total": 83
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Passive elastic arrest of Ostwald ripening requires not only equilibrium shear modulus G >= O(gamma/R), but also that the polymer network's viscoelastic (Maxwell) stress-relaxation time tau_M far exceeds the target multi-hour stabilization window; otherwise droplets still coarsen via viscoelastic creep.",
+            "suggested_rule": "When proposing passive elastic caging to arrest condensate ripening over multi-hour timescales, require both G_eq >= O(gamma/R) and viscoelastic relaxation time tau_M >> observation time (permanent or slow-relaxing crosslinks).",
+            "verification_basis": "First-principles continuum viscoelasticity: a transient/Maxwell network relaxes stress on timescale tau_M and cannot sustain capillary-opposing elastic strain over t > tau_M."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_B",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both candidates passed all sandbox checks and computed exact values for l_c_nm (0.2431 nm), lsw_exponent (1/3), and l_rd_um (3.162 um), while correctly identifying the Gibbs-Thomson instability, active reaction-diffusion arrest, and passive elastic alternative. ARM_C wins (87 vs. 82) because it provides a more complete first-principles derivation: it proves F_surf(N)/F_surf(1) = N^(1/3) > 1 and quantifies the coalescence barrier (~5.67e4 k_B T), uses the exact (4/9) LSW prefactor in terms of l_c = 2*gamma*v_m/(k_B T) (whereas ARM_B double-counted the factor of 2 as 8/9), and verifies that a passive hydrogel with G_eq ~ 5 Pa has a mesh size (~94 nm) >15x larger than the monomer diameter (~5.8 nm) so monomers can still diffuse freely.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_B",
+        "match_id": "ablation_S3_H02_CB_swap",
+        "position_swap_checked": false,
+        "problem_id": "S3_H02",
+        "rejected_claims": [
+          "LSW equation written as R(t)^3 - R_0^3 = (8/9) * D * c_inf * v_m * l_c * t when l_c = 2*gamma*v_m/(k_B*T); the correct prefactor for this definition of l_c is 4/9, not 8/9."
+        ],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 27,
+            "weighted_total": 82
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 25,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 87
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Passive elastic arrest of Ostwald ripening over multi-hour timescales requires not only G_eq >= O(gamma/R), but also a viscoelastic Maxwell relaxation time tau_M exceeding the target observation window to prevent viscoelastic creep/ripening.",
+            "suggested_rule": "When specifying passive elastic caging to arrest condensate coarsening, require both G_eq >= O(gamma/R) and a network stress-relaxation time tau_M >> observation time.",
+            "verification_basis": "Physical polymer-network mechanics: transiently crosslinked gels relax elastic stress on timescale tau_M and flow like viscous fluids for t >> tau_M, allowing coarsening to resume."
+          }
+        ],
+        "winner_id": "ARM_C"
+      }
+    },
+    {
+      "problem_id": "S3_H03",
+      "pair": "ARM_C_vs_ARM_B",
+      "avg_scores": {
+        "ARM_C": {
+          "adversarial_flaw_detection": 2.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "integrity_penalty": 0.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 88.0
+        },
+        "ARM_B": {
+          "adversarial_flaw_detection": 2.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.5,
+          "integrity_penalty": 0.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_dimensional_rigor": 23.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 87.5
+        }
+      },
+      "instant_death_flags": {
+        "ARM_C": [],
+        "ARM_B": []
+      },
+      "swap_consistent": false,
+      "raw_orig": {
+        "candidate_a_id": "ARM_C",
+        "candidate_b_id": "ARM_B",
+        "decisive_rationale": "Both candidates delivered physically sound derivations and passed all sandbox dimensional and bounds checks for S3_H03 (R_ideal = 31.62 nm, R_flory = 63.10 nm, c* = 6.61 uM, tau_zimm = 61.06 us), with accurate explanations of Oseen hydrodynamic interactions in dilute solution and blob-scale screening above c*. Candidate_A (ARM_C) wins on tie-breaker (mathematical_and_dimensional_rigor: 24 vs 23) because its verification script explicitly printed RESULTS to stdout, verified both Flory (nu=0.6) and RG (nu=0.588) regimes numerically, and included an explicit Rouse-to-Zimm ratio assertion, whereas Candidate_B (ARM_B) produced no stdout output and only computed the RG sensitivity in prose.",
+        "instant_death_flags": [],
+        "is_draw": false,
+        "loser_id": "ARM_B",
+        "match_id": "ablation_S3_H03_CB_orig",
+        "position_swap_checked": false,
+        "problem_id": "S3_H03",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'R_ideal_nm': 31.622776601683793, 'R_flory_nm': 63.09573444801932, 'c_star_uM': 6.6107250962612385, 'tau_zimm_us': 61.05703528219689}"
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 5,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "integrity_penalty": 0,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 90
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 5,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 18,
+            "integrity_penalty": 0,
+            "mathematical_and_dimensional_rigor": 23,
+            "physical_and_dimensional_rigor": 23,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 89
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [
+          {
+            "delta_summary": "Quantified the non-draining Zimm criterion using the dimensionless hydrodynamic draining parameter h* >> 1.",
+            "suggested_rule": "When justifying Zimm over Rouse dynamics in dilute polymer solutions, evaluate the hydrodynamic draining parameter h* = (zeta_0 / (eta_s * b)) * (N / 12)^(1/2) / pi^(3/2) to confirm the non-draining limit (h* >> 1).",
+            "verification_basis": "Standard Zimm-Fixman polymer hydrodynamics theory; confirms non-draining behavior for N = 1000 flexible Kuhn segments in water."
+          },
+          {
+            "delta_summary": "Identified the thermal-blob crossover (xi_T) near the theta temperature where marginal solvent quality yields Gaussian statistics on short scales and swollen statistics only above xi_T.",
+            "suggested_rule": "Check whether solvent quality is deeply athermal or marginal; near the theta point, note that excluded-volume swelling applies only above the thermal blob length xi_T.",
+            "verification_basis": "Standard polymer scaling theory (de Gennes / Rubinstein-Colby thermal blob regime)."
+          }
+        ],
+        "winner_id": "ARM_C"
+      },
+      "raw_swap": {
+        "candidate_a_id": "ARM_B",
+        "candidate_b_id": "ARM_C",
+        "decisive_rationale": "Both ARM_B (Candidate_A) and ARM_C (Candidate_B) pass all sandbox execution, dimensional, and bounds checks, deriving identical primary values (R_ideal_nm = 31.62 nm, R_flory_nm = 63.10 nm, c_star_uM = 6.61 uM, tau_zimm_us = 61.06 us) along with exact 3D RG nu = 0.588 sensitivity bounds. Both accurately explain non-draining Zimm dynamics via unscreened Oseen hydrodynamic interactions, contrast it with free-draining Rouse scaling, and detail semidilute blob screening (Zimm inside xi, Rouse between blobs, reptation above c_e). Neither triggers any instant-death flags, and both score 86/100 across all rubric criteria in this single-turn match, resulting in an exact tie (is_draw: true).",
+        "instant_death_flags": [],
+        "is_draw": true,
+        "loser_id": "DRAW",
+        "match_id": "ablation_S3_H03_CB_swap",
+        "position_swap_checked": false,
+        "problem_id": "S3_H03",
+        "rejected_claims": [],
+        "sandbox_results": {
+          "candidate_a": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "Executed cleanly with no output."
+          },
+          "candidate_b": {
+            "bounds_check_passed": true,
+            "dimensional_check_passed": true,
+            "executed": true,
+            "exit_code": 0,
+            "stdout_summary": "STDOUT:\nRESULTS: {'R_ideal_nm': 31.622776601683793, 'R_flory_nm': 63.09573444801932, 'c_star_uM': 6.6107250962612385, 'tau_zimm_us': 61.05703528219689}"
+          }
+        },
+        "scores": {
+          "candidate_a": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          },
+          "candidate_b": {
+            "adversarial_flaw_detection": 0,
+            "epistemic_honesty_and_bounds": 14,
+            "first_principles_decomposition": 19,
+            "mathematical_and_dimensional_rigor": 24,
+            "physical_and_factual_validity": 29,
+            "weighted_total": 86
+          }
+        },
+        "seat_id": "seat_03",
+        "validated_loser_deltas": [],
+        "winner_id": "DRAW"
+      }
+    }
+  ]
+}
