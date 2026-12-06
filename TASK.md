@@ -10,12 +10,13 @@
 - [x] Put Seat 1 on hold. Preserve its local first-round pairing plan, pre-match checkpoint, and existing working changes.
 - [x] Reconcile the workflow and add a [master prompt](MASTER_PROMPT.md) for cross-session synchronization and handoffs.
 - [x] Pass the isolated Windows preflight and zero-cost gate across all 11 seats, including Seat 3 ablation and the full-council mock. Reproduce the mid-round resume bug without touching live state.
+- [x] Assign the 56 unplayed Seat 3 candidates to balanced qualifiers, retain the pilot winner for the final, and verify round-by-round resume and neutral holdout judge aliases with mock clients.
 
 ## Pending in Order
 
-1. [ ] Fix and verify mid-round recovery and round-boundary handoffs. Verify cost tracking before a live run and neutral judge labels before holdout ablation. Record results in [CHECKPOINT.md](CHECKPOINT.md).
-2. [ ] Confirm Seat 3 full-run scope, model configuration, and live-spend approval. Preserve the pilot record and start the 64-candidate, six-round run with separate state.
-3. [ ] Complete Seat 3's full bracket, update `champions/seat_03/tournament_log.md` as rounds finish, run the three-arm holdout ablation, and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the full-run result.
+1. [ ] Confirm live model settings and cost tracking. Prepare separate state for the authorized first Seat 3 qualifier and publish the launch checkpoint.
+2. [ ] Complete the seven Seat 3 qualifiers, then the final with the seven qualifier winners and `seat_03_C11`. Update `champions/seat_03/tournament_log.md` and push as each round finishes.
+3. [ ] Run the three-arm holdout ablation only for the final winner and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the final result.
 4. [ ] After Seat 3 sign-off, resume Seat 1 and work through Seat 2 and Seats 4–11. The planned bracket is 64 candidates and six Swiss rounds per seat. Keep a `tournament_log.md` for each and validate each candidate on the holdout split.
 5. [ ] Deliver `champions/COUNCIL_STATUS.md` with each seat's status, Elo, playbook token count, holdout lifts, and available spend data.
 

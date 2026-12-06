@@ -28,9 +28,8 @@ For each holdout problem, run **two blind pairwise Judge evaluations** (`Arm C v
 2. **Mandatory Position Swap:** Run *every* holdout comparison twice (`A/B` and `B/A`) regardless of margin and average the rubric scores.
 3. Log all verdicts under `state/match_logs/<seat_id>/ablation_eval/`.
 
-**Current CLI gap:** `run_ablation.py` swaps positions and replaces original candidate IDs,
-but its judge calls still expose `ARM_A`, `ARM_B`, and `ARM_C`. Verify neutral labels before
-describing a live evaluation as blinded.
+Live judge requests use neutral solver aliases in both orientations. The report maps the
+scores and flags back to their experimental arms after judging.
 
 ---
 

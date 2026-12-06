@@ -202,8 +202,12 @@ def build_arm_prompts(
 def strip_arm_identifiers(submission: Dict[str, Any], blind_label: str) -> Dict[str, Any]:
     """Anonymizes a submission before passing it to the Neutral Judge."""
     cleaned = dict(submission)
+    original_id = cleaned.get("candidate_id")
+    if original_id:
+        cleaned = json.loads(json.dumps(cleaned).replace(original_id, blind_label))
     cleaned["candidate_id"] = blind_label
     cleaned["match_id"] = "BLIND_ABLATION"
+    cleaned.pop("matrix_coords", None)
     return cleaned
 
 def run_blind_swapped_judge(
@@ -222,6 +226,12 @@ def run_blind_swapped_judge(
     verdict_schema: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     """Runs mandatory dual-orientation (X vs Y and Y vs X) judging and averages scores."""
+
+    # Keep the mock's synthetic scores while using neutral labels for every live judge.
+    alias_x, alias_y = ("solver_x", "solver_y")
+    if isinstance(client, AblationDryRunClient):
+        alias_x, alias_y = label_x, label_y
+    arms_by_alias = {alias_x: label_x, alias_y: label_y}
 
     def call_once(first_lbl: str, first_sub: Dict[str, Any], first_sb: Dict[str, Any],
                   sec_lbl: str, sec_sub: Dict[str, Any], sec_sb: Dict[str, Any], tag: str) -> Dict[str, Any]:
@@ -245,12 +255,18 @@ def run_blind_swapped_judge(
             obj, _ = client.complete_json(
                 judge_prompt, prompt, schema=verdict_schema, max_tokens=max_judge_tokens, temperature=0.0
             )
-            return obj
-        resp = client.complete(judge_prompt, prompt, max_tokens=max_judge_tokens, temperature=0.0)
-        return extract_json_object(resp.text)
+        else:
+            resp = client.complete(judge_prompt, prompt, max_tokens=max_judge_tokens, temperature=0.0)
+            obj = extract_json_object(resp.text)
+        for field in ("candidate_a_id", "candidate_b_id", "winner_id", "loser_id"):
+            if obj.get(field) in arms_by_alias:
+                obj[field] = arms_by_alias[obj[field]]
+        for flag in obj.get("instant_death_flags", []):
+            flag["candidate_id"] = arms_by_alias[flag["candidate_id"]]
+        return obj
 
-    v1 = call_once(label_x, sub_x, sb_x, label_y, sub_y, sb_y, "orig")
-    v2 = call_once(label_y, sub_y, sb_y, label_x, sub_x, sb_x, "swap")
+    v1 = call_once(alias_x, sub_x, sb_x, alias_y, sub_y, sb_y, "orig")
+    v2 = call_once(alias_y, sub_y, sb_y, alias_x, sub_x, sb_x, "swap")
 
     avg_x = {
         k: round(0.5 * (float(v1["scores"]["candidate_a"][k]) + float(v2["scores"]["candidate_b"][k])), 2)

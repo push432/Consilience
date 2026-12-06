@@ -70,15 +70,24 @@ Proceed from the shared checkpoint.
 
 ## Phase 5 — Full 11-Seat Tournament Execution
 
-Finish the 64-candidate, six-round `seat_03` run first in a separate run checkout. Retain the
-pilot checkpoint, round logs, ablation, playbook, and library index. Start the new bracket
-with fresh run state in the isolated checkout. Publish a launch checkpoint with the owner,
-run configuration, and output locations before live calls. Review the completed full Seat 3
-playbook and holdout result with the user before resuming the remaining ten seats.
+Finish `seat_03` first. Keep its pilot winner and run the [seven qualifier rosters](../../../champions/seat_03/qualifier_rosters.json)
+in order. Use a separate run root for each qualifier and for the final. Each starts with
+eight candidates, three Swiss rounds, and fresh Elo standings. Copy the declared candidate
+IDs into that root's `selected_candidate_ids` and set `active_bracket_size` to `8`. Keep the
+original pilot roster, checkpoint and evidence in the shared repository. Populate the
+final roster with the seven qualifier winners and the pilot winner, carrying forward
+their winning playbooks. Publish each round checkpoint, match evidence, log and run
+costs before resuming. Run holdout ablation only for the final winner and review the
+result before resuming the remaining ten seats.
+
+For the first round in a fresh stage root, run `python tournament/runner.py --seat seat_03 --repo-root <stage-root> --through-round 1`.
+For the next round in that same root, add `--resume` and set `--through-round` to the
+next round number. Archive run state and changed playbooks together under a stage-specific
+path so the checkpoint still resolves in another session.
 
 1. Generate the active roster at the approved `bracket_size` with `python agents/matrix_generator.py --seat <seat> --bracket-size <N>` for a fresh run. Preserve the existing roster and checkpoint when resuming Seat 1.
 2. Run `python tournament/runner.py --seat <seat>` with one match in flight by default. For an interrupted run, verify the resume path and use `--resume` with the matching checkpoint. Treat budget and sanity halts as review gates.
-3. Update the seat's `tournament_log.md`, `CHECKPOINT.md`, `TASK.md`, and `PROGRESS.md` at each material milestone. Commit, push, and verify on GitHub before the next step. The current CLI runs continuously, so verify that the chosen execution path can stop and hand off at round boundaries before using it unattended.
+3. Use `--through-round <round-number>` to stop at the current round boundary. Update the seat's `tournament_log.md`, `CHECKPOINT.md`, `TASK.md`, and `PROGRESS.md` at each material milestone. Commit, push, and verify on GitHub before proceeding.
 4. Run `python validation/run_ablation.py --seat <seat>` once the tournament completes. Record `PROMOTED` or `HELD`, the quantitative results, available tournament costs, and separately tracked holdout spend. Retain any existing active playbook if the new candidate is held. An override requires explicit user approval.
 
 ## Phase 6 — Final v1 Delivery Report

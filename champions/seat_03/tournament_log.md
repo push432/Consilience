@@ -186,5 +186,11 @@
 
 ## 6. Pilot Promotion Decision
 
-The user approved promotion of `seat_03_C11` after reviewing the pilot evidence. [The library index](library_index.json) records the approval, and [the ablation report](ablation_report.json) retains the automated `HELD` result. This log covers the eight-candidate pilot. The next planned milestone is a separate 64-candidate Seat 3 run before the other seats resume. See the [current checkpoint](../../CHECKPOINT.md).
+The user approved promotion of `seat_03_C11` after reviewing the pilot evidence. [The library index](library_index.json) records the approval, and [the ablation report](ablation_report.json) retains the automated `HELD` result. This decision applies to the eight-candidate pilot. See the [current checkpoint](../../CHECKPOINT.md) for the next stage.
+
+## 7. Qualifiers and Final
+
+`seat_03_C11` advances directly to the final with its pilot playbook. The 56 candidates who sat out the pilot enter seven balanced qualifiers of eight candidates each. The [roster file](qualifier_rosters.json) assigns every remaining candidate exactly once and gives each matrix level two representatives per axis in each qualifier.
+
+Each qualifier and the final runs three Swiss rounds of four matches. Start each stage at the configured initial Elo so entrants within the stage use the same starting rating. The top qualifier by runner standings advances with its evolved playbook. The seven qualifiers and the final schedule 96 matches total, one in flight at a time. Only the final winner enters holdout validation. The pilot playbook remains active pending that result and the recorded promotion decision.
 

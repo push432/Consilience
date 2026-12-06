@@ -1,0 +1,14 @@
+{
+  "seat_id": "seat_03",
+  "pilot_finalist": "seat_03_C11",
+  "rounds_per_stage": 3,
+  "qualifiers": {
+    "qualifier_01": ["seat_03_C02", "seat_03_C12", "seat_03_C23", "seat_03_C29", "seat_03_C33", "seat_03_C43", "seat_03_C56", "seat_03_C62"],
+    "qualifier_02": ["seat_03_C03", "seat_03_C09", "seat_03_C24", "seat_03_C30", "seat_03_C34", "seat_03_C44", "seat_03_C53", "seat_03_C63"],
+    "qualifier_03": ["seat_03_C04", "seat_03_C10", "seat_03_C21", "seat_03_C31", "seat_03_C35", "seat_03_C41", "seat_03_C54", "seat_03_C64"],
+    "qualifier_04": ["seat_03_C05", "seat_03_C15", "seat_03_C20", "seat_03_C26", "seat_03_C40", "seat_03_C46", "seat_03_C49", "seat_03_C59"],
+    "qualifier_05": ["seat_03_C06", "seat_03_C16", "seat_03_C17", "seat_03_C27", "seat_03_C37", "seat_03_C47", "seat_03_C50", "seat_03_C60"],
+    "qualifier_06": ["seat_03_C07", "seat_03_C13", "seat_03_C18", "seat_03_C28", "seat_03_C38", "seat_03_C48", "seat_03_C51", "seat_03_C57"],
+    "qualifier_07": ["seat_03_C08", "seat_03_C14", "seat_03_C19", "seat_03_C25", "seat_03_C39", "seat_03_C45", "seat_03_C52", "seat_03_C58"]
+  }
+}

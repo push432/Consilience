@@ -441,10 +441,14 @@ class TournamentRunner:
         self.rng = random.Random(int(self.cfg["runtime"]["rng_seed"]))
         self.rejected_claims_ledger: List[str] = []
 
-        if resume and self.checkpoint_path.exists():
+        if resume:
+            if not self.checkpoint_path.exists():
+                raise FileNotFoundError(f"No checkpoint to resume at {self.checkpoint_path}.")
             self.state = json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
             print(f"[RESUME] Loaded checkpoint {self.checkpoint_path} (round {self.state['current_round']})")
         else:
+            if self.checkpoint_path.exists():
+                raise FileExistsError(f"Checkpoint already exists at {self.checkpoint_path}. Use --resume or a new run directory.")
             self.state = self._init_checkpoint()
             self._save_checkpoint()
 
@@ -1031,25 +1035,70 @@ class TournamentRunner:
         self.state["sanity_reports"].append(report)
         return report
 
-    def run(self) -> None:
-        self.state["status"] = "in_progress"
-        self._save_checkpoint()
+    def run(self, through_round: Optional[int] = None) -> None:
+        status = self.state["status"]
+        if status == "completed":
+            print(f"[COMPLETED] Existing tournament at {self.checkpoint_path}.")
+            return
+        if status == "paused_sanity_flag":
+            print(f"[HALT] Resolve the recorded sanity flags before resuming {self.checkpoint_path}.")
+            return
+        if status == "paused_budget_cap" and self._budget_exceeded():
+            print(f"[HALT] Budget cap still reached at {self.checkpoint_path}.")
+            return
 
         start_round = int(self.state["current_round"]) + 1
         total_rounds = int(self.state["total_rounds"])
+        if through_round is not None and not start_round <= through_round <= total_rounds:
+            raise ValueError(f"Requested round must be between {start_round} and {total_rounds}.")
+
+        completed = {m["match_id"]: m for m in self.state["completed_matches"]}
+        saved_verdicts = {}
+        candidates = {c["candidate_id"]: c for c in self.state["candidates"]}
+        first_round_path = self.match_logs_dir / "round_01_pairs.json"
+        if self.state["format"] == "single_elimination" and first_round_path.exists():
+            self.rng.shuffle(list(candidates))
+        for match_id, match in completed.items():
+            saved = json.loads((self.repo_root / match["verdict_path"]).read_text(encoding="utf-8"))
+            saved_verdicts[match_id] = saved
+            for verdict in saved["verdicts"]:
+                self.rng.random()
+                self.rejected_claims_ledger.extend(verdict.get("rejected_claims", []))
+
+        self.state["status"] = "in_progress"
+        self._save_checkpoint()
 
         for rnd in range(start_round, total_rounds + 1):
             print(f"\n=== {self.seat_id} | Round {rnd}/{total_rounds} ({self.state['format']}) ===")
-            pairs = self._pair_round(rnd)
+            pair_path = self.match_logs_dir / f"round_{rnd:02d}_pairs.json"
+            if pair_path.exists():
+                plan = json.loads(pair_path.read_text(encoding="utf-8"))
+                pairs = plan if isinstance(plan, list) else plan["pairs"]
+            else:
+                if any(match["round"] == rnd for match in completed.values()):
+                    raise RuntimeError(f"Round {rnd} has completed matches but no saved pairings at {pair_path}.")
+                pairs = [(a["candidate_id"], b["candidate_id"]) for a, b in self._pair_round(rnd)]
+                atomic_write_json(pair_path, {"pairs": pairs})
             round_telemetry: List[Dict[str, Any]] = []
 
-            for m_idx, (c1, c2) in enumerate(pairs, start=1):
+            for m_idx, (left, right) in enumerate(pairs, start=1):
+                match_id = f"{self.seat_id}_R{rnd:02d}_M{m_idx:02d}"
+                if match_id in completed:
+                    match = completed[match_id]
+                    if (left, right) != (match["candidate_a"], match["candidate_b"]):
+                        raise RuntimeError(f"Saved pairings disagree with checkpoint for {match_id}.")
+                    round_telemetry.extend(saved_verdicts[match_id]["telemetry"])
+                    continue
                 if self._budget_exceeded():
                     self.state["status"] = "paused_budget_cap"
                     self._save_checkpoint()
                     print("[HALT] Budget cap reached. Checkpoint saved.")
                     return
-                res = self._run_match(rnd, m_idx, c1, c2)
+                match_dir = self.match_logs_dir / match_id
+                if match_dir.exists():
+                    raise RuntimeError(f"Uncheckpointed match at {match_dir}. Review its state before replaying it.")
+                match_dir.mkdir()
+                res = self._run_match(rnd, m_idx, candidates[left], candidates[right])
                 round_telemetry.extend(res["telemetry"])
 
             self.state["current_round"] = rnd
@@ -1067,6 +1116,9 @@ class TournamentRunner:
                     return
 
             self._save_checkpoint()
+            if rnd == through_round and rnd < total_rounds:
+                print(f"[CHECKPOINT] Round {rnd} complete. Resume from {self.checkpoint_path}.")
+                return
 
         # Crown provisional champion (must pass validation/ablation_eval.md before final promotion)
         ranked = sorted(
@@ -1076,7 +1128,6 @@ class TournamentRunner:
         champ = ranked[0]
         champ["status"] = "champion"
         self.state["status"] = "completed"
-        self._save_checkpoint()
 
         champ_dir = self.repo_root / "champions" / self.seat_id
         champ_dir.mkdir(parents=True, exist_ok=True)
@@ -1098,6 +1149,7 @@ class TournamentRunner:
                     "verification_scripts": [],
                 },
             )
+        self._save_checkpoint()
 
         print(
             f"\n[COMPLETED] Provisional Champion: {champ['candidate_id']} "
@@ -1110,6 +1162,7 @@ def main() -> None:
     parser.add_argument("--seat", required=True, help="Seat ID (e.g., seat_03)")
     parser.add_argument("--dry-run", action="store_true", help="Run locally with zero-cost mock client")
     parser.add_argument("--resume", action="store_true", help="Resume from existing seat checkpoint")
+    parser.add_argument("--through-round", type=int, help="Stop after checkpointing this round")
     parser.add_argument("--repo-root", type=Path, default=REPO_ROOT_DEFAULT)
     args = parser.parse_args()
 
@@ -1134,7 +1187,7 @@ def main() -> None:
         judge_client=judge_client,
         distiller_client=distiller_client,
     )
-    runner.run()
+    runner.run(through_round=args.through_round)
 
 if __name__ == "__main__":
     main()
