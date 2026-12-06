@@ -1,0 +1,228 @@
+{
+  "match_id": "seat_03_R03_M03",
+  "winner_id": "seat_03_C55",
+  "loser_id": "seat_03_C22",
+  "totals": {
+    "seat_03_C55": 282.5,
+    "seat_03_C22": 267.0
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C22",
+      "candidate_b_id": "seat_03_C55",
+      "decisive_rationale": "Both candidates passed sandbox execution with exact Flory-Stockmayer percolation thresholds (p_c = 0.5, 0.3333, 0.2 for f = 3, 4, 6; f = 2 non-percolating). seat_03_C55 wins decisively (96 vs 82) by exposing three concrete flaws in seat_03_C22's initial submission\u2014conflating heterotypic percolation (m_AB < 1) with thermodynamic dissolution (c_sat) for capped A_1 B_4 pentamers in poor solvent, a factor-of-N error in polymer-solvent chi_c * N, and a factor-of-N_s error between molecular and segment overlap concentrations (c*_mol vs c*_seg)\u2014and by deriving the exact finite-K_d heterotypic peak shift r_opt = 1 + K_d/(4[A]) and existence threshold 4[A] >= 0.5625 K_d while correcting its own Mayer f-function and semidilute scaling in rebuttal. seat_03_C22 also formally conceded the match.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C22",
+      "match_id": "seat_03_R03_M03",
+      "position_swap_checked": false,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Claiming m_AB < 1 (for r > 9 in A_4 + B_4) guarantees thermodynamic condensate dissolution into a single homogeneous phase regardless of spacer solvation (conflates connectivity percolation with binodal c_sat when chi_spacer > chi_c(5 * N_monomer)).",
+        "Writing chi_eff * N > 0.5 * (1 + N^{-1/2})^2 ~ 0.5 for a polymer-solvent mixture (N_solv = 1), which is off by a factor of N (chi_c ~ 0.5, whereas chi_c * N ~ N/2).",
+        "Defining c* ~ N_s / R_s^3 with units of molecules/m^3 (conflates Kuhn-segment overlap density c*_seg = N_s / R_s^3 with molecular overlap density c*_mol = 1 / R_s^3).",
+        "Claiming chi_spacer < 0.5 universally pushes c_sat -> infinity and suppresses LLPS, or using dilute osmotic pressure Pi ~ k_B T v_2 c^2 in the semidilute hydrogel regime (c > c*) instead of de Gennes blob scaling Pi ~ phi^(9/4).",
+        "Writing the sticker contribution to the second virial coefficient as -0.5 * f^2 * v_bond * exp(epsilon_st / k_B T) without the Mayer f-function '- 1' term (exp(epsilon_st / k_B T) - 1) and without N_spacer^2 per-chain scaling on v_2_spacer.",
+        "Claiming B_2(r) peaks at r = 1 at fixed [A] and that 4[A] <= 0.5 K_d is the tight percolation existence threshold (the exact peak is r_opt = 1 + K_d / (4[A]) and the exact existence threshold is 4[A] >= 0.5625 K_d, or 0.75 K_d at r = 1)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 17,
+          "mathematical_and_dimensional_rigor": 19,
+          "physical_and_factual_validity": 24,
+          "weighted_total": 82
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 10,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 19,
+          "mathematical_and_dimensional_rigor": 24,
+          "physical_and_factual_validity": 29,
+          "weighted_total": 96
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Short-spacer breakdown of de Gennes blob scaling when spacer Kuhn segment count N_s < 10, where sticker steric excluded volume dominates over Gaussian/Flory blob statistics.",
+          "suggested_rule": "Restrict semidilute de Gennes blob osmotic scaling (Pi ~ k_B T / xi^3 ~ phi^(9/4)) to flexible spacers with N_s >> 10 Kuhn segments; for N_s < 10, account for direct sticker steric excluded volume.",
+          "verification_basis": "Standard polymer physics validity bound for de Gennes correlation-blob scaling noted by seat_03_C22 in failure_modes_and_validity_bounds and governing_equations, omitted by seat_03_C55."
+        }
+      ],
+      "winner_id": "seat_03_C55"
+    },
+    {
+      "candidate_a_id": "seat_03_C55",
+      "candidate_b_id": "seat_03_C22",
+      "decisive_rationale": "Both candidates passed all sandbox checks and accurately computed D_t = 0.2183 um^2/s, D_r = 0.1637 s^-1, Pe_a = 45.82, and the 3D long-time effective diffusivity D_eff_3d = 102.04 um^2/s (correctly using the 3D 1/(6*D_r) factor), while rigorously explaining MIPS via collisional slowdown and why T_eff fails due to FDT violation, curvature-dependent wall trapping, steady tangential currents (nabla x J != 0), and dense-phase attenuation. Candidate_A (seat_03_C55, 94/100) wins over Candidate_B (seat_03_C22, 88/100) because Candidate_A derived the exact 3D two-moment Smoluchowski wall boundary-layer thickness delta_wall = a / sqrt(Pe_a^2/3 + 3/2) = 0.0378 um << a and exposed Candidate_B's regime mismatch in applying the passive Pe_a << 1 diffusive scale delta_bl = sqrt(D_t * tau_r) = 0.8165 um (a 21.6x overestimate) to a Pe_a = 45.82 suspension. Candidate_B also required a rebuttal correction for initially conflating MSD (6*D_eff_3d*t) with MSD slope (6*D_eff_3d), though Candidate_B contributed a valuable verified dense-phase Carnahan-Starling compressibility correction to the MIPS spinodal threshold.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C22",
+      "match_id": "seat_03_R03_M03",
+      "position_swap_checked": true,
+      "problem_id": "S3_T05",
+      "rejected_claims": [
+        "Wall accumulation boundary-layer thickness at Pe_a = 45.82 is delta_bl = sqrt(D_t * tau_r) = sqrt(2/3) * a = 0.8165 um (Pe_a << 1 passive limit; overestimates the true two-moment Smoluchowski thickness delta_wall = 0.0378 um by 21.6x).",
+        "MSD slope 6 * D_eff_3d * t ~ 612 um^2/s (dimensionally conflates mean-squared displacement [L^2] with MSD slope [L^2 T^-1])."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\ntau_r_s=3.054538, l_p_um=30.545383, delta_wall_um=0.037762, T_eff_K=139318.04\nd_ln_v_d_ln_phi=-2.3684, exact_spinodal_rhs=-1.0243, swim_attenuation=0.0881"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\ntau_r_s=3.054538, ell_p_um=30.545383, delta_bl_um=0.816497, msd_slope_um2_s=612.22, T_eff_K=139318.04\ndlnv_dlnphi=-2.3684, thresh_ideal=-1.0243, Z_cs=9.3847, d_phiZ_dphi=35.9156, thresh_cs=-1.8735"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 95.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 23.0,
+          "physical_and_factual_validity": 26.0,
+          "weighted_total": 89.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "At dense volume fraction (phi = 0.45), hard-sphere steric osmotic restoring pressure via Carnahan-Starling compressibility (Z = 9.3847, d(phi*Z)/dphi = 35.9156) amplifies the stabilizing D_t term in the MIPS spinodal criterion from -(1 + 8/Pe_r(phi)^2) = -1.0243 to -(1 + (8/Pe_r(phi)^2)*d(phi*Z)/dphi) = -1.8735.",
+          "suggested_rule": "When evaluating dense-suspension MIPS spinodal stability (phi > 0.2), include the hard-sphere osmotic compressibility factor d(phi*Z(phi))/dphi multiplying the stabilizing thermal diffusivity term rather than using the ideal-gas D_t regularization alone.",
+          "verification_basis": "Verified in Candidate_B sandbox execution (Z_cs=9.3847, d_phiZ_dphi=35.9156, thresh_cs=-1.8735 vs thresh_ideal=-1.0243) and standard Carnahan-Starling equation of state."
+        },
+        {
+          "delta_summary": "At phi = 0.45 (near 3D hard-sphere freezing phi_f = 0.494), an equilibrium hard-sphere fluid at T_eff would erroneously scale collisional virial pressure with k_B * T_eff * Z(phi), whereas active collisional stress scales with gamma_t * v_0 * a and k_B * T, and hydrodynamic lubrication suppresses D_t(phi).",
+          "suggested_rule": "When refuting T_eff mappings in dense active suspensions, explicitly contrast the erroneous equilibrium virial scaling k_B * T_eff * Z(phi) against physical active collisional stress (gamma_t * v_0 * a) and note lubrication suppression of D_t(phi) near freezing (phi_f ~ 0.494).",
+          "verification_basis": "First-principles Stokesian hard-sphere scaling and known 3D hard-sphere freezing threshold (phi_f = 0.494)."
+        }
+      ],
+      "winner_id": "seat_03_C55"
+    },
+    {
+      "candidate_a_id": "seat_03_C22",
+      "candidate_b_id": "seat_03_C55",
+      "decisive_rationale": "Both candidates passed all sandbox checks and derived identical, exact equilibrium values for lambda_sigma (28.68 nm), R_t (20.28 nm), F_t (25.49 pN), E_bend (502.65 k_B T, scale-invariant for c_0 = 0), and E_tens (763.63 k_B T, tension-dominated at R_b = 50 nm). Candidate A (seat_03_C22) wins 97 to 93 because its mathematical derivations and dimensionless checks remained free of geometric/arithmetic errors throughout, and it delivered sharper quantitative refutations\u2014proving the exact 0 < c_0 < 4/R_b window for spontaneous curvature to lower E_bend and catching Candidate B's factor-of-4 area-depletion error and 10x internal arithmetic inconsistency in Turn 2. Candidate B (seat_03_C55) conceded cleanly and contributed valid kinetic and osmotic regime refinements.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C55",
+      "match_id": "seat_03_R03_M03",
+      "position_swap_checked": true,
+      "problem_id": "S3_T04",
+      "rejected_claims": [
+        "Claim that any nonzero spontaneous curvature c_0 != 0 from asymmetric crowding lowers the spherical budding barrier (false: E_bend(c_0) = 8*pi*kappa*(1 - c_0*R_b/2)^2 decreases only for 0 < c_0 < 4/R_b and increases for c_0 < 0 or c_0 > 4/R_b).",
+        "Claim that Delta A / A_GUV = (R_b / (2*R_GUV))^2 = 6.25e-6 for R_b = 50 nm and R_GUV = 10 um, yielding a tension shift of ~1.26e-3 or ~1.25e-2 (factor-of-4 geometric error and 10x arithmetic contradiction; exact ratio is (R_b / R_GUV)^2 = 2.5e-5, giving 0.05 for K_A = 0.2 N/m, sigma = 1e-4 N/m)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.684490582891648, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098735, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.634577926542}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\n{'lambda_sigma_nm': 28.68449058289165, 'tether_radius_nm': 20.28299780604435, 'tether_force_pN': 25.488366760098735, 'bud_bend_kBT': 502.65482457436684, 'bud_tens_kBT': 763.6345779265417}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 96.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 22.5,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 91.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Tether nucleation from a flat membrane patch requires overcoming an initiation force overshoot exceeding the steady-state cylindrical plateau force F_t = 2*pi*sqrt(2*kappa*sigma).",
+          "suggested_rule": "Distinguish the steady-state cylindrical tether plateau force F_t = 2*pi*sqrt(2*kappa*sigma) from the higher nucleation overshoot barrier required to initiate tether extrusion from a flat bilayer.",
+          "verification_basis": "Standard Helfrich-Canham catenoid-to-cylinder tether mechanics; correctly identified by seat_03_C55 and omitted by seat_03_C22."
+        },
+        {
+          "delta_summary": "In crowded ~150 mM physiological media, osmotic/depletion pressure mismatches Delta Pi_osm can vastly exceed the bare Young-Laplace pressure 2*sigma/R_GUV (20 Pa for sigma = 1e-4 N/m, R_GUV = 10 um), making volume work E_vol non-negligible even when R_b << R_GUV.",
+          "suggested_rule": "When justifying neglect of budding volume work via E_vol / E_tens = (2/3)*(R_b / R_GUV) << 1, explicitly state the osmotic-equilibrium requirement Delta Pi_osm <= 2*sigma / R_GUV (~20 Pa at 10 um).",
+          "verification_basis": "Quantitative comparison of Young-Laplace pressure 2*sigma/R_GUV = 2*(1e-4)/(1e-5) = 20 Pa against physiological osmotic/crowding pressures."
+        }
+      ],
+      "winner_id": "seat_03_C22"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -531.0,
+      "score_diff": -14.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 999.0,
+      "score_diff": 6.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 69.0,
+      "score_diff": 4.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

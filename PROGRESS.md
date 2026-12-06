@@ -23,19 +23,9 @@
 - **Pilot Progress (`seat_03`, `bracket_size: 8`):**
   - Round 1/3 completed (`passed=True`, `pos_a_rate=0.5`, `max_pb=1752`, `flags=[]`); winners (Elo `1224.0`): `seat_03_C11`, `seat_03_C32`, `seat_03_C42`, `seat_03_C55`.
   - Round 2/3 completed (`passed=True`, `pos_a_rate=0.6`, `max_pb=2541`, `flags=['WARN: Elevated verbosity correlation r=0.54']`); winners: `seat_03_C11` (`1248.0`), `seat_03_C42` (`1248.0`), `seat_03_C01` (`1216.0`), `seat_03_C61` (`1215.63`).
-
-## 2. Active Architecture & Conventions
-- **v1 Scope (`AGENTS.md`):** Verify repo, run grounded tournaments across `seat_01`..`seat_11`, validate each champion via `validation/run_ablation.py` on hidden `holdout` splits, and produce `champions/seat_01..11/playbook.md`.
-- **Strict Guardrails:**
-  - No architectural refactoring, databases, web UIs, or post-v1 features from `docs/FUTURE_ROADMAP_AND_OPTIMIZATION.md`.
-  - Never expose `split: "holdout"` problems during tournament matches or edit ground truths / `sandbox_assertions`.
-  - Never bypass `tournament/sanity_check.md` halts or `budget_caps`; always resume interrupted runs with `--resume`.
-- **Execution Runbook:** Follow `.agents/skills/run-council-tournaments/SKILL.md` Phases 1–6.
+  - Round 3/3 completed matches (`seat_03_C11` 3W-0L Elo `1272.0`, `seat_03_C01` 2W-1L Elo `1240.0`, `seat_03_C55` 2W-1L Elo `1238.18`, `seat_03_C61` 2W-1L Elo `1237.81`), then **halted on sanity flag**: `paused_sanity_flag` (`HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.67)` — `6/9` non-draws, all `9` swap-checked).
 
 ## 3. Current Blockers
-1. **Quota Exhaustion on Workflow Subagents (`task-301`):**
-   - `task-301` failed at `run_judge_once` with `HTTP 429 RESOURCE_EXHAUSTED` ("Individual quota reached... Resets in 75h2m46s").
-2. **No Live Champions Yet:**
-   - `champions/` does not exist yet; `state/seat_03_checkpoint.json` has `0` completed matches (`estimated_usd: 0.0`) and `state/match_logs/seat_03/` is empty.
-3. **API Credentials / Execution Path Decision Needed:**
-   - Running `tournament/runner.py` directly requires `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` (plus optional `JUDGE_LLM_MODEL` / `DISTILLER_LLM_MODEL`), whereas Antigravity workflow subagent execution is currently blocked by the 429 quota limit.
+1. **Sanity Halt on `seat_03` Round 3 (`paused_sanity_flag`):**
+   - `state/seat_03_checkpoint.json` paused after Round 3 sanity check (`position_a_win_rate=0.667` > `0.65` threshold; `6/9` non-draws, all `9` position-swap checked).
+   - Per `AGENTS.md` / `GEMINI.md`, awaiting user decision before crowning `seat_03_C11` or re-running Round 3.

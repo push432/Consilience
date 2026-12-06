@@ -1,0 +1,227 @@
+{
+  "match_id": "seat_03_R03_M04",
+  "winner_id": "seat_03_C61",
+  "loser_id": "seat_03_C36",
+  "totals": {
+    "seat_03_C61": 286.5,
+    "seat_03_C36": 272.5
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C61",
+      "candidate_b_id": "seat_03_C36",
+      "decisive_rationale": "Both candidates passed sandbox execution with exit_code=0, dimensional_check_passed=true, and bounds_check_passed=true, and both produced exact, consistent values for all six required outputs (eta_0_Pa_s=100.0, tan_delta_fast=0.05, tan_delta_slow=10.0, l_ec_nm=200.0, tau_cap_s=50.0, de_fusion=0.04) as well as w_c=0.5 rad/s. Both rigorously refuted the collaborator's permanent-arrest claim using De_fusion = 0.04 << 1 and converged by their final rebuttals to the exact incompressible JKR dumbbell arrest bound (G_eq >= 9*pi*gamma/R ~ 56.5 Pa for a_0/R <= 0.5), overdamped Stokesian checks (Oh ~ 4.3e5-4.5e5 >> 1, Re_cap ~ 5e-12 << 1), and thermodynamic-vs-kinetic separation (Delta F_surf ~ -3.15e5 k_B T). Scores tie at 96.0 vs 96.0 across all criteria and tie-breakers, resulting in is_draw: true. [POSITION_SWAP_CONFLICT: declared draw]",
+      "instant_death_flags": [],
+      "is_draw": true,
+      "loser_id": "seat_03_C36",
+      "match_id": "seat_03_R03_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "Initial elastic neck deformation at t < tau_R is uniformly small (delta/R ~ 0.04): ignores early-neck meniscus stress singularity for r_neck < sqrt(l_ec*R) = 1.0 um and JKR contact scaling.",
+        "Static modulus G_eq >= gamma/R = 2 Pa or G_inf >= 8*gamma/R = 16 Pa suffices to arrest a dumbbell with a_0/R <= 0.5: exact incompressible JKR contact balance gives a_0/R = 1.52 at 2 Pa and 0.762 at 16 Pa, requiring G_eq >= 56.5 Pa.",
+        "Any finite tau_R >> tau_cap causes permanent fusion arrest: finite tau_R only produces transient kinetic arrest for t_obs << tau_R; permanent arrest requires G_inf > 0 or diverging tau_R -> infinity (e.g., aging with d(tau_R)/dt >= 1)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}\nOh=447213.6, Re_cap=5.00e-12, tau_inert=1.12e-04 s, xi=43.49 nm, r_neck_ec=1.00 um, a_0/R(2Pa)=1.52, G_eq(a_0/R=0.5)=56.5 Pa"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 200.00000000000003, 'tau_cap_s': 50.0, 'de_fusion': 0.04}\nw_c=0.500 rad/s, sigma_cap=2.00 Pa, a/R_JKR_exact=0.521, G_inf_exact=56.55 Pa, a/R_at_16Pa=0.762, dF_surf=-3.15e+05 k_BT"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 95.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.5,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 97.5
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Explicitly distinguishes transient kinetic arrest (finite tau_R >> tau_cap, which still relaxes for t >> tau_R) from permanent arrest (G_inf > 0 or diverging tau_R -> infinity), and evaluates the short-time JKR contact neck a_0/R = 0.521 at G_0 = 50 Pa.",
+          "suggested_rule": "When assessing kinetic arrest in viscoelastic condensates, distinguish finite tau_R >> tau_cap (transient arrest on t_obs << tau_R) from true ergodicity-breaking divergence (tau_R -> infinity) or static percolation (G_inf > 0).",
+          "verification_basis": "Verified by exact JKR formula (a_0/R)^3 = (9*pi/8)*(l_ec/R) in sandbox stdout (a/R_JKR_exact=0.521) and linear Maxwell constitutive limit lim_{t>>tau_R} G(t) = 0."
+        }
+      ],
+      "winner_id": "seat_03_C61"
+    },
+    {
+      "candidate_a_id": "seat_03_C36",
+      "candidate_b_id": "seat_03_C61",
+      "decisive_rationale": "Both candidates executed valid, non-faked sandbox verification returning exact Flory-Stockmayer thresholds (p_c_f3 = 0.5, p_c_f4 = 0.3333333333333333, p_c_f6 = 0.2), explained why f = 2 cannot form a 3D percolated network, separated c_sat from c_perc across spacer solvation regimes, and predicted reentrant dissolution of A_4 + B_4 at 100x excess [B] via A_1 B_4 capping. Candidate_B (seat_03_C61) wins decisively (96 vs. 84) due to superior physical and adversarial rigor: it identified multiple genuine regime errors in Candidate_A's submissions\u2014including applying the symmetric-blend threshold chi_eff * N > 2 to an asymmetric polymer-solvent Flory-Huggins model (true chi_c * N = N/2 + sqrt(N) + 1/2 = 60.5 at N = 100), treating chi_spacer = 0.5 as a binary switch without B_2^tot = B_2^spacer + B_2^assoc, omitting the percolation scaling (p - p_c)^t in G_0, treating B_2^tot * c < 0 as sufficient for spinodal instability, and omitting kinetic arrest (De >> 1) during [B] titration. Candidate_A (seat_03_C36) caught Candidate_B's initial unnormalized B_2^tot in dimensionless_analysis and c*_mol bound on c_perc, and demonstrated strong epistemic honesty by conceding the match and patching its own errors.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C36",
+      "match_id": "seat_03_R03_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Using the symmetric binary polymer-blend threshold chi_eff * N > 2 for an asymmetric polymer-solvent Flory-Huggins solution (N_solvent = 1), where the true critical point is chi_c * N = N/2 + sqrt(N) + 1/2.",
+        "Treating chi_spacer = 0.5 as a standalone binary switch between percolated droplets and single-phase hydrogels without evaluating B_2^tot = B_2^spacer + B_2^assoc and verifying c_dense > c_perc.",
+        "Listing unnormalized dimensional second virial coefficients B_2^tot = B_2^spacer + B_2^assoc (units m^3 or M^-1) as a dimensionless group without multiplying by concentration c or normalizing by molecular volume.",
+        "Stating c_perc = p_c / (2 * f * K_a * (1 - p_c)^2) as universally valid without bounding it against molecular overlap c*_mol where intramolecular looping dominates.",
+        "Treating B_2^tot * c < 0 alone as sufficient for LLPS spinodal instability (ignoring 1 + 2 * B_2^tot * c + 3 * B_3 * c^2 <= 0) and writing G_0 ~ c * k_B * T near c_perc without the percolation scaling factor (p - p_c)^t.",
+        "Conflating the infinite-affinity heterotypic percolation window r in [1/9, 9] with finite-K_d percolation or the two-component LLPS binodal without checking tie-line partitioning, homotypic B_4 spacer solvation, or dissolution kinetics (De = tau_bond / tau_obs < 1)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 7,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 17,
+          "mathematical_and_dimensional_rigor": 22,
+          "physical_and_factual_validity": 24,
+          "weighted_total": 84
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 10,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 19,
+          "mathematical_and_dimensional_rigor": 24,
+          "physical_and_factual_validity": 29,
+          "weighted_total": 96
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Elastocapillary lengthscale l_ec = gamma / G_0 and dimensionless elastocapillary ratio R / l_ec = R * G_0 / gamma governing whether percolated droplets round via surface tension (R << l_ec) or resist capillary coalescence/rounding due to bulk network elasticity (R >> l_ec).",
+          "suggested_rule": "When evaluating percolated droplets, compute the elastocapillary ratio R / l_ec = R * G_0 / gamma (with l_ec = gamma / G_0) alongside De = tau_bond / tau_obs to bound capillary rounding versus elastic shape arrest.",
+          "verification_basis": "Dimensionally verified in Candidate_A's initial Python sandbox (gamma / G_0 in (N/m)/Pa = m) and physically sound continuum mechanics."
+        }
+      ],
+      "winner_id": "seat_03_C61"
+    },
+    {
+      "candidate_a_id": "seat_03_C61",
+      "candidate_b_id": "seat_03_C36",
+      "decisive_rationale": "Both candidates passed sandbox verification and derived the exact Flory-Huggins critical point (phi_c = 1/11 = 0.090909, chi_c = 0.605), spinodal boundaries (chi_s(0.05) = 0.626316, chi_s(0.02) = 0.760204), and common-tangent binodal (phi_dil = 0.009768, phi_den = 0.271968) at chi = 0.65. Both also demonstrated strong epistemic honesty by acknowledging and correcting initial-turn errors (C61's Turn 1 good-solvent nu=0.588 error; C36's Turn 1 strong-segregation chi*N>50 claim, phi_s_dil=0.0365 typo, and ideal-theta overlap claim). Candidate A (seat_03_C61) wins decisively because it correctly derived and sandbox-verified the asymmetric polymer-solution Ginzburg scaling Gi_sol ~ N^(-1/2) = 0.1000 (showing quench_depth = 0.0744 < Gi_sol, so the system remains near the 3D-Ising fluctuation crossover), whereas Candidate B (seat_03_C36) misapplied the symmetric-blend scaling Gi ~ 1/N = 0.0100 and imposed a flawed universal lengthscale ordering (xi ~ b*phi^(-1) < R_g < l_ec < R).",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C36",
+      "match_id": "seat_03_R03_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T01",
+      "rejected_claims": [
+        "Applying symmetric polymer-blend Ginzburg scaling Gi ~ 1/N = 0.010 to an asymmetric polymer solution (N_s = 1), where true Gi_sol ~ N^(-1/2) = 0.10.",
+        "Claiming a universal lengthscale ordering xi ~ b*phi^(-1) < R_g < l_ec < R and labeling theta-solvent xi ~ b*phi^(-1) as a poor/semidilute melt mesh size.",
+        "Claiming chi*N > 50 places N = 100, N_s = 1 polymer solutions near strong segregation (true critical threshold is (chi*N)_c = 60.5).",
+        "Unverified prose spinodal root phi_s,dil \u2248 0.0365 (exact root is 1/26 = 0.038462).",
+        "Applying good-solvent swollen-coil scaling (nu = 0.588) at chi = 0.65 > 0.5 (poor-solvent regime where g_T = 11.11 < N = 100) and reporting inconsistent phi/phi*_mol = 0.15 - 0.50."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'phi_c': 0.09090909090909091, 'chi_c': 0.605, 'chi_s_005': 0.6263157894736842, 'chi_s_002': 0.7602040816326531}\nBinodal: phi_dil=0.009768, phi_den=0.271968; Spinodal: phi_s_dil=0.038462, phi_s_den=0.200000\nquench_depth=0.0744 < Gi_sol=0.1000 (vs Gi_blend=0.0100); g_T=11.11"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'phi_c': 0.09090909090909091, 'chi_c': 0.6050000000000001, 'chi_s_005': 0.6263157894736842, 'chi_s_002': 0.7602040816326531}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 95.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 27.0,
+          "weighted_total": 91.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "In percolated multivalent sticker networks (p >= p_c), the terminal Maxwell relaxation time follows Rubinstein-Semenov sticky-Rouse scaling tau_M ~ tau_bond * S^2 (for S stickers per chain) rather than single-sticker lifetime tau_bond, so De = tau_bond / tau_obs underestimates De by ~S^2.",
+          "suggested_rule": "When modeling viscoelastic arrest in percolated sticker-spacer condensates (p >= p_c), set the Deborah number using the sticky-Rouse terminal time tau_M ~ tau_bond * S^2 rather than single-bond lifetime tau_bond.",
+          "verification_basis": "Standard Rubinstein-Semenov sticky-Rouse polymer network theory cited in C36's Turn 3 rebuttal."
+        },
+        {
+          "delta_summary": "Explicitly separate size-dependent capillary fusion / elastocapillary arrest (tau_cap ~ eta*R/gamma and R < l_ec = gamma/G_0) from intrinsic frequency-dependent linear viscoelasticity (tan delta = G''(omega)/G'(omega) = 1/(omega*tau_M)), and check a/xi >> 1 for continuum microrheology.",
+          "suggested_rule": "Pair thermodynamic phase boundaries with continuum Maxwell observables G*(omega), tan(delta) = 1/(omega*tau_M), elastocapillary length l_ec = gamma/G_0, and probe-to-mesh validity bound a/xi >> 1.",
+          "verification_basis": "Continuum viscoelasticity and elastocapillary mechanics verified in C36's Turn 2-3 and conceded by C61 in Turn 3."
+        }
+      ],
+      "winner_id": "seat_03_C61"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": -1826.0,
+      "score_diff": -2.0,
+      "swap_checked": true,
+      "swap_flipped": true,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 87.0,
+      "score_diff": -12.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -322.0,
+      "score_diff": 4.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}
