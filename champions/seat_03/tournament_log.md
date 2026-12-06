@@ -175,7 +175,7 @@
 4. **Scale Bracket Size After Pilot:** Once `seat_03` passes `validation/run_ablation.py`, scale to `bracket_size: 16` or `64` for deeper coverage of the 4x4x4 orthogonal space.
 5. **Post-v1 Empirical Loop & Reference Library:** After all 11 baseline champions exist, implement `tournament/empirical_update.py` and populate `library_index.json` per `docs/FUTURE_ROADMAP_AND_OPTIMIZATION.md`.
 
-## 5. Holdout Ablation Validation (`S3_H01`–`S3_H03`) — Status: `HELD`
+## 5. Holdout Ablation Validation (`S3_H01`–`S3_H03`) — Automated Result `HELD`
 
 - **Result:** Arm C (`seat_03_C11`, `3362` tokens) **outperformed both Arm A and Arm B on all 3 holdout problems** (`1.0` sandbox pass rate, `0` instant-death flags, `14.42` mean epistemic honesty), but was marked **`HELD`** because raw point lifts fell below the `+10.0` / `+5.0` gates due to **baseline ceiling compression** (Arm A already scored `82.0–86.0/100` and Arm B scored `82.5–88.0/100`):
   - `S3_H01`: `C=90.0` vs `A=86.0` (`+4.0`) | `C=90.0` vs `B=88.0` (`+2.0`)
@@ -183,4 +183,8 @@
   - `S3_H03`: `C=89.0` vs `A=85.0` (`+4.0`) | `C=88.0` vs `B=87.5` (`+0.5`)
 - **Aggregate Metrics:** `mean_lift_vs_arm_a = +4.33` (`>= 10.0` FAIL), `mean_lift_vs_arm_b = +2.33` (`>= 5.0` FAIL), `sandbox_pass_rate_arm_c = 1.0` (PASS), `arm_c_instant_death_flags = 0` (PASS), `playbook_tokens = 3362` (PASS), `mean_epistemic_honesty_arm_c = 14.42` (PASS).
 - **Additional v2 Recommendation:** Harden holdout benchmarks (`S3_H01`–`S3_H03` and other seats) with multi-physics trap problems where bare baselines score `<70/100` (or measure relative error-reduction / win-rate alongside raw point lift) so ceiling compression does not mask genuine champion gains.
+
+## 6. Pilot Promotion Decision
+
+The user approved promotion of `seat_03_C11` after reviewing the pilot evidence. [The library index](library_index.json) records the approval, and [the ablation report](ablation_report.json) retains the automated `HELD` result. This log covers the eight-candidate pilot. The next planned milestone is a separate 64-candidate Seat 3 run before the other seats resume. See the [current checkpoint](../../CHECKPOINT.md).
 

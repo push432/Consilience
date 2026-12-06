@@ -18,7 +18,11 @@ holdout set, and produce promoted playbooks in `champions/seat_01..11/playbook.m
    loaded context.
 
 ## Mandatory Execution Order
-Follow the workspace skill `run-council-tournaments` (`.agents/skills/run-council-tournaments/SKILL.md`):
+Start each session with [MASTER_PROMPT.md](MASTER_PROMPT.md). GitHub `main` and its latest
+[CHECKPOINT.md](CHECKPOINT.md) define the shared handoff. Follow the workspace skill
+[`run-council-tournaments`](.agents/skills/run-council-tournaments/SKILL.md) from the current
+phase.
+
 1. **Preflight Audit:** Verify all 11 seat matrices, 11 benchmark YAMLs, schemas, and zero
    context-leakage terms; install `requirements.txt`.
 2. **Wire Resilient Client & Constitution (Small Patch Only):** Ensure `runner.py` and
@@ -27,21 +31,37 @@ Follow the workspace skill `run-council-tournaments` (`.agents/skills/run-counci
    `project_context`.
 3. **Zero-Cost Dry-Run Gate:** Run `matrix_generator.py --bracket-size 8` and
    `runner.py --dry-run` across all 11 seats, plus `run_ablation.py --seat seat_03 --dry-run`
-   and `run_council.py --squad full_council --allow-candidate --dry-run`. Fix any import,
-   schema, or path error before making any paid API call.
+   and `run_council.py --squad full_council --allow-candidate --dry-run` in an isolated copy
+   configured for three Swiss rounds. Fix import, schema, and path errors before live spend.
 4. **Human Approval Gate Before Live Spend:** Before running live paid API tournaments,
    confirm that `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` (and optional `JUDGE_LLM_MODEL`)
-   are configured, state the estimated USD ceiling from `config/tournament_config.yaml`,
-   and ask the user whether to start with the **Seat 3 Pilot (`bracket_size: 8`)**.
-5. **Pilot First -> Then Scale:** Complete live `seat_03` (`bracket_size: 8`) + live
-   `validation/run_ablation.py --seat seat_03`. Present the ablation report and
-   `champions/seat_03/playbook.md` to the user for review. Only after user sign-off, scale
-   across the remaining 10 seats (`seat_01..seat_11`) at the user's chosen `bracket_size`
-   (`8`, `16`, or `64`).
+   are configured, state the configured tournament limit and the coverage of the cost
+   estimate, and get approval for the specific seat and bracket before spending.
+5. **Pilot, Full Seat 3, Then Scale:** The initial `seat_03` pilot used eight candidates.
+   Retain its evidence and recorded promotion decision. Finish the full `seat_03` bracket
+   and its holdout ablation first. Present the playbook and report for review before the
+   remaining ten seats proceed. Use the bracket size and rounds recorded in the handoff.
+
+## Execution and Shared Handoffs
+
+- Run one seat and **one match in flight** by default. Change the match limit only when
+  explicitly approved and supported by the runner. Finish the current match and checkpoint
+  it before launching another. Complete inter-round sanity checks before the next round.
+- After each material milestone, including a completed round, holdout decision, halt, or
+  handoff, update `CHECKPOINT.md`, `TASK.md`, and `PROGRESS.md`. Maintain
+  `champions/<seat_id>/tournament_log.md` as the seat progresses. Record round results,
+  validated playbook changes, flags, ablation metrics, and spend where measured.
+- Commit only the verified changes and approved run artifacts for that milestone. Push to
+  GitHub `main` and verify the published commit before advancing. Preserve collaborators'
+  uncommitted changes and never force-push or overwrite another contributor's checkpoint.
+- Coordinate ownership of the active run in `CHECKPOINT.md` before launching it. Every
+  session reads the latest GitHub handoff and checks for concurrent work.
 
 ## Scientific Integrity & Checkpoint Hygiene
 - Never bypass `tournament/sanity_check.md` halts (`paused_sanity_flag`) or `budget_caps`.
   If a seat pauses, report the exact flag and checkpoint path to the user.
-- Always resume interrupted seats with `--resume` rather than wiping `state/`.
+- Resume an interrupted run with `--resume` once the resume path is verified for its
+  checkpoint. A separate bracket needs its own run state and outputs. Preserve the earlier
+  run before starting a new bracket for the same seat.
 - Never fabricate test results, skip failed holdout gates, or manually promote a champion
   that failed `validation/run_ablation.py` without explicit user instruction.

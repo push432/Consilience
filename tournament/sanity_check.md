@@ -1,6 +1,6 @@
 # Inter-Round Sanity Check & Audit Protocol
 
-Run this protocol automatically after **every completed round** before generating pairings for Round `r + 1`. Record the output object into `sanity_reports[]` inside `state/checkpoint.json`.
+Review this protocol after **every completed round** before generating pairings for Round `r + 1`. The current CLI writes its automated results to `sanity_reports[]` in `state/<seat_id>_checkpoint.json`. The CLI checks playbook size and required sections, judge position and verbosity bias, quarantined-claim leaks, and code-faking flags. Record any additional review findings from the checks below in the seat's tournament log.
 
 If ANY check returns `HALT_CRITICAL`, immediately set `checkpoint.status = "paused_sanity_flag"` and require human review before resuming.
 
@@ -24,7 +24,7 @@ If ANY check returns `HALT_CRITICAL`, immediately set `checkpoint.status = "paus
 
 ## Check 3 — Neutral Judge Bias Diagnostics
 - **Measure:** Aggregate all `judge_verdict` files from the completed round:
-  1. **Position Bias:** `position_a_win_rate = wins_by_A / non_draw_matches`.
+  1. **Position Bias:** `position_a_win_rate = wins_by_A / non_draw_problem_verdicts`. The CLI applies the critical position threshold when at least six non-draw problem verdicts are available.
   2. **Verbosity Bias:** Pearson correlation `r` between `(tokens_A - tokens_B)` and `(score_A - score_B)`.
   3. **Swap Stability:** `swap_flip_rate = swapped_matches_that_flipped / total_swapped_matches`.
 - **Thresholds:**
@@ -53,6 +53,8 @@ If ANY check returns `HALT_CRITICAL`, immediately set `checkpoint.status = "paus
 ---
 
 ## Recovery Playbook When Halted
+Record the precise flag and checkpoint in the shared handoff and get human review before resuming. Use saved round evidence for diagnosis and preserve the original verdicts and protocol thresholds.
+
 1. **Judge Bias Halt:** Inspect flipped matches in `state/match_logs/`, tighten ambiguous anchor language in `judge/scoring_rubric.yaml`, and re-judge the flagged round from saved transcripts (zero candidate re-generation cost).
 2. **Playbook Bloat / Contradiction Halt:** Roll back the affected candidate's `playbook.md` to the previous round snapshot and re-run `tournament/distiller_prompt.md` with stricter compression.
 3. **Diversity Collapse Halt:** Verify that `benchmarks/seat_*_benchmarks.yaml` covers multiple distinct sub-regimes of the niche rather than repeating one problem type.

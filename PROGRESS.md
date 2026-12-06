@@ -1,33 +1,20 @@
-# Project Progress — Consilience
+# Consilience Project Progress
 
-**Last Updated:** 2026-12-05  
-**Git HEAD:** `0702fd2` (`main` -> `https://github.com/push432/Consilience.git`)
+**Last updated:** 2026-12-06. See [CHECKPOINT.md](CHECKPOINT.md) for the next executable step and [GitHub history](https://github.com/push432/Consilience/commits/main/) for published milestones.
 
-## 1. Implemented So Far
-- **Core Repository Structure (v1):**
-  - `config/`: `project_context.md`, `scientific_integrity_constitution.md` (including Article 7 safety guardrails), `niches_registry.yaml` (11 seats, de-biased), `tournament_config.yaml` (`bracket_size: 8`, `swiss_rounds: 3`, `problems_per_match: 3`, `budget_caps`: \$15 pilot / \$120 full 64).
-  - `schemas/`: `agent_submission.schema.json`, `judge_verdict.schema.json`, `checkpoint.schema.json`.
-  - `judge/`: `judge_prompt.md`, `scoring_rubric.yaml`, `verifier_sandbox.py` (isolated Python subprocess with Windows runtime env preservation).
-  - `agents/`: `subagent_base_template.md`, `matrix_generator.py`, and all 11 `orthogonal_matrix.yaml` files (`seat_01`..`seat_11`).
-  - `benchmarks/`: `benchmark_template.yaml` and all 11 benchmark suites (`seat_01_benchmarks.yaml`..`seat_11_benchmarks.yaml`, 6 `train` + 3 `holdout` each, sanitized).
-  - `tournament/`: `match_protocol.md`, `distiller_prompt.md`, `sanity_check.md`, `llm_client.py` (exponential backoff retries, `jsonschema` validation + 1-shot JSON repair, cross-family `JUDGE_LLM_MODEL` / `DISTILLER_LLM_MODEL` overrides), `runner.py`.
-  - `validation/`: `ablation_eval.md`, `run_ablation.py`.
-  - `council/`: `council_protocol.md`, `orchestrator_prompt.md`, `expert_council.yaml`, `project_brief_template.md`, `run_council.py`.
-  - `docs/`: `FUTURE_ROADMAP_AND_OPTIMIZATION.md` (post-v1 only; do not implement during v1).
-  - Workspace governance: `AGENTS.md`, `.agents/skills/run-council-tournaments/SKILL.md`, `requirements.txt`, `.gitignore`.
-- **Environment & Wiring:**
-  - `.venv/` created and dependencies installed.
-  - `load_project_context()` in `agents/matrix_generator.py` concatenates `config/project_context.md` + `config/scientific_integrity_constitution.md`, and is used by `runner.py`, `run_ablation.py`, and `run_council.py`.
-  - `build_role_client()` from `tournament/llm_client.py` is wired into `runner.py`, `run_ablation.py`, and `run_council.py`.
-  - Candidate rosters generated under `agents/seats/seat_01..11/candidates/` (193 files per seat: 64 candidates × 3 files + `roster_manifest.json`).
-- **Pilot Progress (`seat_03`, `bracket_size: 8`):**
-  - Round 1/3 completed (`passed=True`, `pos_a_rate=0.5`, `max_pb=1752`, `flags=[]`); winners (Elo `1224.0`): `seat_03_C11`, `seat_03_C32`, `seat_03_C42`, `seat_03_C55`.
-  - Round 2/3 completed (`passed=True`, `pos_a_rate=0.6`, `max_pb=2541`, `flags=['WARN: Elevated verbosity correlation r=0.54']`); winners: `seat_03_C11` (`1248.0`), `seat_03_C42` (`1248.0`), `seat_03_C01` (`1216.0`), `seat_03_C61` (`1215.63`).
-  - Round 3/3 completed matches (`seat_03_C11` 3W-0L Elo `1272.0`, `seat_03_C01` 2W-1L Elo `1240.0`, `seat_03_C55` 2W-1L Elo `1238.18`, `seat_03_C61` 2W-1L Elo `1237.81`). Per user approval after reviewing `paused_sanity_flag` (`6/9` non-draws, all `9` swap-checked), crowned `seat_03_C11` as provisional champion (`champions/seat_03/playbook_candidate.md`) and logged full tournament progression, transferred deltas, limitations, and v2 suggestions in `champions/seat_03/tournament_log.md`.
-  - Holdout ablation (`S3_H01`–`S3_H03`) completed (`champions/seat_03/ablation_report.json`): Arm C beat Arm A (`+4.33`, 3/3 wins) and Arm B (`+2.33`, 3/3 wins) with `1.0` sandbox pass rate, `0` instant-death flags, `3362` tokens, and `14.42` epistemic honesty. Promoted `champions/seat_03/playbook.md` with user sign-off (`active_council_champion`).
-- **Phase 5 Scaling (`bracket_size: 64`, `swiss_rounds: 6`):**
-  - Updated `config/tournament_config.yaml` to `bracket_size: 64`, `swiss_rounds: 6`.
-  - Generated 64-candidate bracket for `seat_01` (`Statistical Mechanics & Non-Equilibrium Thermodynamics`) and starting Round 1/6.
+## Implemented and Verified
 
-## 3. Current Blockers
-- None.
+- The repository has 11 seat matrices, 11 benchmark suites with six training and three holdout problems each, three JSON schemas, and candidate generation, tournament, ablation, and council entry points. The existing runner and validation load shared context and the scientific integrity constitution and use the resilient role-based client for live calls.
+- Static checks on Windows verified the 11 matrix and benchmark structures and found zero holdout ID occurrences in the scanned shared context, seat sources, and training logs. The recorded pilot dry-run covered Seat 3. The full isolated dry-run gate is still pending on the current host.
+- All 11 seats have 64 generated profiles. The active manifest sizes observed at handoff were 64 for Seat 1 and eight for all other seats. The shared configuration targets 64 candidates and six rounds for full brackets.
+
+## Seat 3 Pilot and Full Run
+
+- Eight selected candidates competed in 12 matches over three Swiss rounds. `seat_03_C11` finished 3–0 at Elo 1272. Round 2 recorded `WARN: Elevated verbosity correlation r=0.54`. Round 3 recorded `HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.67)`. The tournament log records the human review and the pilot continuation.
+- The pilot beat both baselines on all three holdouts. Mean lifts of +4.33 and +2.33 missed the +10 and +5 thresholds. The sandbox pass rate was 100%, with zero instant-death flags. The result was `HELD` by automated gates. The user separately approved promotion, recorded in the [library index](champions/seat_03/library_index.json).
+- The full 64-candidate Seat 3 bracket is the priority and has no recorded matches. Its holdout decision is pending. The [pilot evidence](champions/seat_03/tournament_log.md) remains available.
+
+## Seat 1 and Collaboration
+
+- Seat 1 is on hold at the start of Round 1 of 6. The originating checkout has 32 planned pairings and zero completed matches. The local checkpoint and working changes were preserved.
+- Shared workflow rules are in [AGENTS.md](AGENTS.md), session startup and handoff in [MASTER_PROMPT.md](MASTER_PROMPT.md), and current work in [CHECKPOINT.md](CHECKPOINT.md). The host-specific runtime, resume verification, and live approval requirements are recorded in the checkpoint.

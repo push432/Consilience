@@ -35,7 +35,8 @@ council_of_experts/
 
 ## Quickstart Workflow
 
-1. Lock global rules in `config/project_context.md` and `config/tournament_config.yaml`.
-2. Run a **pilot bracket (`bracket_size: 8`)** on one seat before scaling to `bracket_size: 64`.
-3. Inspect automated outputs from `tournament/sanity_check.md` after every round.
-4. Validate each champion against an unprompted baseline on the hidden holdout set (`validation/ablation_eval.md`) before promoting it to `champions/`.
+1. Start with the [master prompt](MASTER_PROMPT.md) to sync with GitHub and identify the current step in [CHECKPOINT.md](CHECKPOINT.md).
+2. Follow [AGENTS.md](AGENTS.md) and the [tournament runbook](.agents/skills/run-council-tournaments/SKILL.md) for preflight, isolated dry-runs, and live-spend approval.
+3. Run one match at a time by default and review the [sanity checks](tournament/sanity_check.md) after every round.
+4. Evaluate the champion against both baselines on the hidden holdout set using the [ablation protocol](validation/ablation_eval.md). Record the automated holdout result and any explicit promotion decision in the seat's tournament log.
+5. Update the shared records and verify the milestone commit on GitHub before proceeding.

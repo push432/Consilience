@@ -5,7 +5,10 @@ description: Audits the Council of Experts repository, runs zero-cost dry-run ve
 
 # Run Council of Experts Tournaments (v1 Delivery Runbook)
 
-Execute these 6 phases strictly in order. Do not refactor unrelated code or add post-v1 features.
+Start with [MASTER_PROMPT.md](../../../MASTER_PROMPT.md) and follow
+[AGENTS.md](../../../AGENTS.md). Use the latest [checkpoint](../../../CHECKPOINT.md) to
+identify the active phase and preserve evidence from completed phases. Keep post-v1 work
+in the roadmap.
 
 ## Phase 1 — Repository & Integrity Preflight
 1. Verify repository structure contains:
@@ -22,7 +25,10 @@ Execute these 6 phases strictly in order. Do not refactor unrelated code or add 
 4. Verify `agents/matrix_generator.py`, `tournament/runner.py`, `validation/run_ablation.py`, and `council/run_council.py` load BOTH `config/project_context.md` AND `config/scientific_integrity_constitution.md`, and wire `tournament/llm_client.py` (`build_role_client` + `complete_json` against `schemas/*.schema.json`) for live API runs.
 
 ## Phase 2 — Zero-Cost Full-Stack Smoke Test (`$0` API Spend)
-Run all commands below and confirm exit code `0` with zero tracebacks:
+Use a disposable full copy of the repository with working Python dependencies. In that copy
+set `swiss_rounds: 3` and start with empty runtime output directories. Run all commands below,
+check exit codes and tracebacks, and record any halt or missing artifact. The tournament
+must produce the provisional Seat 3 playbook for the ablation test.
 ```bash
 for s in seat_01 seat_02 seat_03 seat_04 seat_05 seat_06 seat_07 seat_08 seat_09 seat_10 seat_11; do
   python agents/matrix_generator.py --seat "$s" --bracket-size 8
@@ -30,11 +36,12 @@ for s in seat_01 seat_02 seat_03 seat_04 seat_05 seat_06 seat_07 seat_08 seat_09
 done
 python validation/run_ablation.py --seat seat_03 --dry-run
 python council/run_council.py --squad full_council --allow-candidate --dry-run \
-  --problem "Design a fuel-driven, micron-scale synthetic compartment sustaining stable condensates for 12 h."
+  --problem "Estimate diffusion and settling times in a sealed inert particle suspension."
 ```
 
 *(On Windows PowerShell, use a `foreach ($s in ...)` loop.)*
-Clean dry-run artifacts from `state/` and `champions/` once verified so dry-run mock playbooks are never mistaken for live champions.
+Keep mock artifacts in the disposable copy. The live checkout's checkpoints and champions
+are working records.
 
 ## Phase 3 — Live Spend Approval Gate (HALT & CONFIRM)
 
@@ -42,9 +49,11 @@ Before any paid API call:
 
 1. Check that `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL` are set (and report whether `JUDGE_LLM_MODEL` / `DISTILLER_LLM_MODEL` are configured).
 2. Report the active `bracket_size`, `swiss_rounds`, and `budget_caps` from `config/tournament_config.yaml`.
-3. **HALT and ask the user to confirm:** *"Dry-run passed across all 11 seats. Proceed with live pilot tournament on `seat_03` (`bracket_size: 8`)?"*
+3. State which calls the estimate covers and how holdout costs will be measured. Get
+   approval for the specific live seat and bracket before spending. A completed pilot does
+   not authorize spending on a full bracket.
 
-## Phase 4 — Live Pilot (`seat_03`, `bracket_size: 8`)
+## Phase 4 — Pilot Record (`seat_03`, `bracket_size: 8`)
 
 1. Run `python agents/matrix_generator.py --seat seat_03 --bracket-size 8`.
 2. Run `python tournament/runner.py --seat seat_03`. If paused on budget or sanity flag, stop and present `state/seat_03_checkpoint.json` to the user.
@@ -53,16 +62,24 @@ Before any paid API call:
   - Mean rubric lift vs. Arm A and Arm B,
   - Sandbox pass rate & zero instant-death check,
   - Token count of `champions/seat_03/playbook.md` (or `playbook_candidate.md` if held).
-  - Ask the user whether to proceed to all remaining seats at `bracket_size: 8`, `16`, or `64`.
+  - Record the automated holdout outcome and any explicit promotion decision separately.
+
+The initial pilot is complete. Its evidence is pinned in the
+[pilot promotion commit](https://github.com/push432/Consilience/commit/0f13913d290771b169104f41c0fdb319d07de695).
+Proceed from the shared checkpoint.
 
 ## Phase 5 — Full 11-Seat Tournament Execution
 
-For each remaining seat `seat_01..seat_11` (skipping already-promoted seats):
+Finish the 64-candidate, six-round `seat_03` run first in a separate run checkout. Retain the
+pilot checkpoint, round logs, ablation, playbook, and library index. Start the new bracket
+with fresh run state in the isolated checkout. Publish a launch checkpoint with the owner,
+run configuration, and output locations before live calls. Review the completed full Seat 3
+playbook and holdout result with the user before resuming the remaining ten seats.
 
-1. Generate roster at the user-approved `bracket_size` (`python agents/matrix_generator.py --seat <seat> --bracket-size <N>`).
-2. Run `python tournament/runner.py --seat <seat>` (use `--resume` if continuing an interrupted seat).
-3. Run `python validation/run_ablation.py --seat <seat>`.
-4. Log seat status (`PROMOTED` vs. `HELD`) and cumulative spend from `state/cost_ledger.json`. Never manually override a failed promotion gate without user approval.
+1. Generate the active roster at the approved `bracket_size` with `python agents/matrix_generator.py --seat <seat> --bracket-size <N>` for a fresh run. Preserve the existing roster and checkpoint when resuming Seat 1.
+2. Run `python tournament/runner.py --seat <seat>` with one match in flight by default. For an interrupted run, verify the resume path and use `--resume` with the matching checkpoint. Treat budget and sanity halts as review gates.
+3. Update the seat's `tournament_log.md`, `CHECKPOINT.md`, `TASK.md`, and `PROGRESS.md` at each material milestone. Commit, push, and verify on GitHub before the next step. The current CLI runs continuously, so verify that the chosen execution path can stop and hand off at round boundaries before using it unattended.
+4. Run `python validation/run_ablation.py --seat <seat>` once the tournament completes. Record `PROMOTED` or `HELD`, the quantitative results, available tournament costs, and separately tracked holdout spend. Retain any existing active playbook if the new candidate is held. An override requires explicit user approval.
 
 ## Phase 6 — Final v1 Delivery Report
 

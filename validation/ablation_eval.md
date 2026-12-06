@@ -1,13 +1,13 @@
 # Anti-Overfitting Ablation & Champion Promotion Protocol
 
-Winning a tournament on `train` problems only proves the Champion mastered the training bracket—it does **not** prove generalization. Before promoting `champions/<seat_id>/playbook_candidate.md` to active Council duty (`champions/<seat_id>/playbook.md`), it MUST pass this blind holdout evaluation.
+Use this holdout evaluation to test whether a winning playbook generalizes beyond the training bracket. Automatic promotion from `playbook_candidate.md` to `playbook.md` requires all gates below. An explicit user-approved promotion after a failed gate is a separate decision and must preserve the original `HELD` report and the reason for the exception.
 
 ---
 
 ## 1. Strict Data Hygiene
 - Evaluate **exclusively** on problems marked `split: "holdout"` inside `benchmarks/<seat_id>_benchmarks.yaml` (e.g., `S3_H01`, `S3_H02`, `S3_H03`).
 - Confirm via `state/match_logs/<seat_id>/` that zero holdout problem IDs ever appeared in tournament transcripts or distillation inputs.
-- Use the **exact same base LLM model and temperature** across all three experimental arms so the only independent variable is the distilled Playbook.
+- Use the **same base LLM model and temperature** across all three experimental arms to compare the prompt configurations below.
 
 ---
 
@@ -16,7 +16,7 @@ Run every holdout problem independently (single-shot initial turn, no opponent h
 
 | Arm | System Configuration | Purpose |
 | :--- | :--- | :--- |
-| **Arm A — Bare Baseline** | `config/project_context.md` + `schemas/agent_submission.schema.json` only | Measures raw frontier-model capability without niche engineering. |
+| **Arm A — Bare Baseline** | `config/project_context.md` + `config/scientific_integrity_constitution.md` + `schemas/agent_submission.schema.json` | Measures capability without a specialist prompt. |
 | **Arm B — Naive PhD Prompt** | Arm A + a standard 1-paragraph role prompt (*"You are a world-renowned professor of [Seat Name]..."*) + `niches_registry.yaml` summary | Controls for generic persona prompting (proves whether the tournament beat a 5-minute prompt). |
 | **Arm C — Tournament Champion** | `agents/subagent_base_template.md` + `champions/<seat_id>/playbook_candidate.md` | Tests the distilled tournament artifact. |
 
@@ -45,9 +45,7 @@ For each holdout problem, run **two blind pairwise Judge evaluations** (`Arm C v
 
 ## 5. Promotion or Remediation Action
 - **ALL GATES PASSED:**
-  1. Rename `champions/<seat_id>/playbook_candidate.md` to `champions/<seat_id>/playbook.md`.
+  1. Copy `champions/<seat_id>/playbook_candidate.md` to `champions/<seat_id>/playbook.md` and retain the candidate record.
   2. Update `champions/<seat_id>/library_index.json` `"status": "active_council_champion"`.
   3. Record ablation deltas in `champions/<seat_id>/ablation_report.json`.
-- **ANY GATE FAILED:**
-  - **Overfitting (high train score, low holdout score):** Inspect `playbook_candidate.md` for problem-specific numbers or brittle rules tied to `train` prompts. Re-run `tournament/distiller_prompt.md` instructing it to generalize rules into dimensionless physical laws, then re-test on a fresh holdout problem.
-  - **Underperforming Arm B:** Expand `train` benchmark diversity (add traps covering missed subtopics) and re-run a higher-bracket tournament (`bracket_size: 16` or `64`).
+- **ANY GATE FAILED:** Record `HELD` and preserve the report. Review the failure using training evidence. Keep benchmark ground truths, assertions, splits, and scoring thresholds fixed during v1. Keep holdout prompts and results out of candidate training and distillation.

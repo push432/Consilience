@@ -1,11 +1,12 @@
 # Match Protocol: Grounded Adversarial Debate & Knowledge Transfer
 
-Every match pits two candidates (`Candidate_A` and `Candidate_B`) from the same Council seat against each other on **`problems_per_match` (default: 3)** concrete benchmark problems drawn exclusively from that seat's `train` split.
+Every match pits two candidates (`Candidate_A` and `Candidate_B`) from the same Council seat against each other on **`problems_per_match` (default: 3)** concrete benchmark problems drawn exclusively from that seat's `train` split. The default v1 schedule runs one match in flight under [AGENTS.md](../AGENTS.md).
 
 ## 1. Pre-Match Setup
 1. **Blind Assignment:** Assign randomized labels `Candidate_A` and `Candidate_B` per problem using `rng_seed` from `config/tournament_config.yaml` to prevent position bias.
 2. **Context Loaded per Candidate:**
    - `config/project_context.md`
+   - `config/scientific_integrity_constitution.md`
    - Their seat definition from `config/niches_registry.yaml`
    - Their own current `playbook.md` (base persona + distilled rules won in prior rounds)
    - The problem prompt ONLY (never the ground-truth bounds or traps)
@@ -13,7 +14,7 @@ Every match pits two candidates (`Candidate_A` and `Candidate_B`) from the same 
 ## 2. Per-Problem Turn Structure
 
 ### Turn 1 — Independent Initial Solution (Blind)
-- `Candidate_A` and `Candidate_B` solve Problem `k` in parallel without seeing each other's output.
+- `Candidate_A` and `Candidate_B` solve Problem `k` independently without seeing each other's initial output. The CLI makes the calls sequentially.
 - Both MUST output strict JSON matching `schemas/agent_submission.schema.json` with `turn_type: "initial"` (max `3500` tokens).
 - **Mandatory Sandbox Execution:** Immediately execute both candidates' `python_verification_code` via `judge/verifier_sandbox.py`. Attach each candidate's own execution trace (and their opponent's trace) to Turn 2 so neither can bluff about broken arithmetic.
 
@@ -47,4 +48,4 @@ Every match pits two candidates (`Candidate_A` and `Candidate_B`) from the same 
 1. Collect all `validated_loser_deltas` and `rejected_claims` across the 3 Judge verdicts.
 2. If `validated_loser_deltas` is non-empty, invoke the Distiller (`tournament/distiller_prompt.md`) to update ONLY the match winner's `playbook.md`.
 3. Never modify the loser's playbook during a match (in `single_elimination`, the loser is marked `eliminated`; in `swiss_elo`, the loser retains their existing playbook for the next round to preserve methodological diversity).
-4. Write updated state atomically to `state/checkpoint.json` and append token usage to `state/cost_ledger.json`.
+4. Write updated state atomically to `state/<seat_id>_checkpoint.json` and record tournament token usage in `state/cost_ledger.json`.
