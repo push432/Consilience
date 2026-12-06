@@ -23,9 +23,7 @@
 - **Pilot Progress (`seat_03`, `bracket_size: 8`):**
   - Round 1/3 completed (`passed=True`, `pos_a_rate=0.5`, `max_pb=1752`, `flags=[]`); winners (Elo `1224.0`): `seat_03_C11`, `seat_03_C32`, `seat_03_C42`, `seat_03_C55`.
   - Round 2/3 completed (`passed=True`, `pos_a_rate=0.6`, `max_pb=2541`, `flags=['WARN: Elevated verbosity correlation r=0.54']`); winners: `seat_03_C11` (`1248.0`), `seat_03_C42` (`1248.0`), `seat_03_C01` (`1216.0`), `seat_03_C61` (`1215.63`).
-  - Round 3/3 completed matches (`seat_03_C11` 3W-0L Elo `1272.0`, `seat_03_C01` 2W-1L Elo `1240.0`, `seat_03_C55` 2W-1L Elo `1238.18`, `seat_03_C61` 2W-1L Elo `1237.81`), then **halted on sanity flag**: `paused_sanity_flag` (`HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.67)` — `6/9` non-draws, all `9` swap-checked).
+  - Round 3/3 completed matches (`seat_03_C11` 3W-0L Elo `1272.0`, `seat_03_C01` 2W-1L Elo `1240.0`, `seat_03_C55` 2W-1L Elo `1238.18`, `seat_03_C61` 2W-1L Elo `1237.81`). Per user approval after reviewing `paused_sanity_flag` (`6/9` non-draws, all `9` swap-checked), crowned `seat_03_C11` as provisional champion (`champions/seat_03/playbook_candidate.md`) and logged full tournament progression, transferred deltas, limitations, and v2 suggestions in `champions/seat_03/tournament_log.md`.
 
 ## 3. Current Blockers
-1. **Sanity Halt on `seat_03` Round 3 (`paused_sanity_flag`):**
-   - `state/seat_03_checkpoint.json` paused after Round 3 sanity check (`position_a_win_rate=0.667` > `0.65` threshold; `6/9` non-draws, all `9` position-swap checked).
-   - Per `AGENTS.md` / `GEMINI.md`, awaiting user decision before crowning `seat_03_C11` or re-running Round 3.
+- None (running holdout ablation validation for `seat_03`).

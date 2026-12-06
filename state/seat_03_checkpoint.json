@@ -1,7 +1,7 @@
 {
   "run_id": "seat_03_20261205_162946",
   "seat_id": "seat_03",
-  "status": "paused_sanity_flag",
+  "status": "completed",
   "timestamp_utc": "2026-12-06T09:21:45Z",
   "rng_seed": 42,
   "bracket_size": 8,
@@ -31,7 +31,7 @@
         "decomposition": "S3_failure_mode_adversarial",
         "bias": "C3_crowded_physiological_realism"
       },
-      "status": "active",
+      "status": "champion",
       "elo": 1272.0,
       "wins": 3,
       "losses": 0,
