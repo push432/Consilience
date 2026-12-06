@@ -1,0 +1,193 @@
+{
+  "match_id": "seat_03_R01_M01",
+  "winner_id": "seat_03_C02",
+  "loser_id": "seat_03_C12",
+  "totals": {
+    "seat_03_C02": 284.0,
+    "seat_03_C12": 283.0
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T03",
+      "candidate_a_id": "seat_03_C12",
+      "candidate_b_id": "seat_03_C02",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 18.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 8.0,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 8.0,
+          "weighted_total": 94.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C12",
+      "loser_id": "seat_03_C02",
+      "is_draw": false,
+      "decisive_rationale": "Both derived the correct meshes and confinement ratios, distinguished bulk from gel transport, and bounded the Flory-Rehner inference. C02 more clearly separated loading and timed release; C12 specified an equivalence test for an independently meaningful mobility reduction. Equal totals resolve on epistemic calibration after equal physical and math scores.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T01",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C12",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 18.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 7.0,
+          "weighted_total": 93.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 29.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 8.0,
+          "weighted_total": 95.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C12",
+      "loser_id": "seat_03_C02",
+      "is_draw": true,
+      "decisive_rationale": "Both obtained the curvature, exact critical point and numerical coexistence, and distinguished tentative kinetic predictions from equilibrium. C12 made the allowed-mode versus growth-rate separation more explicit; C02 supplied the finite sample check. The two-point margin and identical physical, mathematical and epistemic tiebreak scores leave a draw.",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C12",
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "position_swap_checked": true,
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 8.0,
+          "weighted_total": 97.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 18.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "adversarial_flaw_detection": 7.0,
+          "weighted_total": 94.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C02",
+      "loser_id": "seat_03_C12",
+      "is_draw": false,
+      "decisive_rationale": "Both reproduced the Maxwell and capillary scales, and both distinguished long-time elastic arrest from a finite observation window. C02 more precisely distinguished vanishing step-strain memory from ongoing strain-rate-dependent stress, with a dimensional, quantitative stress comparison. C12 independently quantified the surface-energy drive and correctly qualified the nominal capillary time.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Quantified the capillary free-energy drive from the equal-volume sphere's surface area.",
+          "verification_basis": "At fixed total volume, the ratio of final sphere area to the two equal starting spheres is 2^(-1/3); both contestants verified the geometry in their final turn.",
+          "suggested_rule": "For a connected, freely suspended drop at constant positive interfacial tension, compare measured surface area against the equal-volume sphere at fixed total volume to separate capillary driving from kinetic limitations."
+        }
+      ],
+      "rejected_claims": []
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -279.0,
+      "score_diff": 0.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": -158.0,
+      "score_diff": -2.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 19.0,
+      "score_diff": 3.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

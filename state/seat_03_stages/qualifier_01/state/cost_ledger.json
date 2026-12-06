@@ -1,0 +1,227 @@
+[
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C12:initial",
+    "input_tokens": 5618,
+    "output_tokens": 1898,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C02:initial",
+    "input_tokens": 5592,
+    "output_tokens": 2048,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C12:rebuttal",
+    "input_tokens": 7894,
+    "output_tokens": 1895,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C02:rebuttal",
+    "input_tokens": 7714,
+    "output_tokens": 1991,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C12:rebuttal",
+    "input_tokens": 7841,
+    "output_tokens": 1943,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:02Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:seat_03_C02:rebuttal",
+    "input_tokens": 7711,
+    "output_tokens": 1976,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:judge",
+    "input_tokens": 16871,
+    "output_tokens": 382,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T03:judge",
+    "input_tokens": 16871,
+    "output_tokens": 366,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C02:initial",
+    "input_tokens": 5601,
+    "output_tokens": 2503,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C12:initial",
+    "input_tokens": 5627,
+    "output_tokens": 2243,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C02:rebuttal",
+    "input_tokens": 8068,
+    "output_tokens": 1935,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C12:rebuttal",
+    "input_tokens": 8349,
+    "output_tokens": 2141,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C02:rebuttal",
+    "input_tokens": 7982,
+    "output_tokens": 1939,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:seat_03_C12:rebuttal",
+    "input_tokens": 7798,
+    "output_tokens": 2151,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:judge",
+    "input_tokens": 17995,
+    "output_tokens": 381,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T01:judge",
+    "input_tokens": 17995,
+    "output_tokens": 352,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C02:initial",
+    "input_tokens": 5642,
+    "output_tokens": 1993,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:03Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C12:initial",
+    "input_tokens": 5668,
+    "output_tokens": 1784,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C02:rebuttal",
+    "input_tokens": 7643,
+    "output_tokens": 1985,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C12:rebuttal",
+    "input_tokens": 7886,
+    "output_tokens": 2079,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C02:rebuttal",
+    "input_tokens": 7952,
+    "output_tokens": 2068,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:seat_03_C12:rebuttal",
+    "input_tokens": 7879,
+    "output_tokens": 2164,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:judge",
+    "input_tokens": 17294,
+    "output_tokens": 525,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:S3_T02:judge",
+    "input_tokens": 17294,
+    "output_tokens": 495,
+    "usd": 0.0
+  },
+  {
+    "timestamp_utc": "2026-12-06T20:24:04Z",
+    "run_id": "seat_03_20261206_201258",
+    "seat_id": "seat_03",
+    "tag": "seat_03_R01_M01:distill:seat_03_C02",
+    "input_tokens": 2599,
+    "output_tokens": 1151,
+    "usd": 0.0
+  }
+]

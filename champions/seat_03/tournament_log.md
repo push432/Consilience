@@ -194,3 +194,11 @@ The user approved promotion of `seat_03_C11` after reviewing the pilot evidence.
 
 Each qualifier and the final runs three Swiss rounds of four matches. Start each stage at the configured initial Elo so entrants within the stage use the same starting rating. The top qualifier by runner standings advances with its evolved playbook. The seven qualifiers and the final schedule 96 matches total, one in flight at a time. Only the final winner enters holdout validation. The pilot playbook remains active pending that result and the recorded promotion decision.
 
+### Qualifier 1, Round 1, Match 1
+
+- **Result:** `seat_03_C02` beat `seat_03_C12` 284–283. Elo after Match 1 was 1216 and 1184. Both candidates remain active in the Swiss qualifier.
+- **Evidence:** The two isolated contestants completed an initial turn and two rebuttals on three training problems. All six final sandbox checks passed, with zero instant-death flags. The current chat model judged both orientations for each problem. The original and swapped passes agreed on the verdicts.
+- **Decisive difference:** C02's Maxwell-fluid reasoning distinguished the decay of stress inherited from earlier strains from ongoing viscous stress during deformation. C12 led the raw Flory–Huggins score, and the hydrogel problem's raw totals tied. C12's verified fixed-volume surface-area comparison entered C02's playbook as one transferable rule.
+- **Usage:** The runner estimated 235,384 input and 40,388 output tokens from the recorded prompts and responses. These counts describe the replay inputs and outputs. Codex platform billing was unavailable, and no external LLM endpoint was called.
+- **Handoff:** Round 1 has one of four matches recorded. Match 2 is `seat_03_C23` vs `seat_03_C29`. The round sanity check follows Match 4. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M01/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M01/judge_passes.json)
+

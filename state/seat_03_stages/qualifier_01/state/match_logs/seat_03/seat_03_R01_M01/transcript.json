@@ -1,0 +1,1683 @@
+{
+  "match_id": "seat_03_R01_M01",
+  "problems": [
+    {
+      "problem_id": "S3_T03",
+      "candidate_a_id": "seat_03_C12",
+      "candidate_b_id": "seat_03_C02",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "initial",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The reported moduli are small-strain equilibrium shear plateaus measured in the swollen state.",
+              "justification_or_bound": "Use G' as the entropic network modulus with the unit prefactor specified by the mesh-size scaling.",
+              "falsifiable_if": "A frequency-dependent or strain-dependent modulus, additional load-bearing interactions, or modulus data taken in a different swelling state invalidate this interpretation."
+            },
+            {
+              "assumption": "The stated hydrodynamic diameters approximate the solutes' effective exclusion diameters.",
+              "justification_or_bound": "The ratios are order-of-magnitude sieving indicators for a neutral, sufficiently homogeneous network.",
+              "falsifiable_if": "A size-matched nonbinding tracer and the enzyme show materially different behavior, or a broad distribution of connected pore sizes controls transport."
+            },
+            {
+              "assumption": "The Flory-Rehner comparison holds polymer-solvent chemistry, bath conditions and network reference state fixed.",
+              "justification_or_bound": "Increasing the density of elastically effective strands strengthens the elastic contribution at a given polymer volume fraction.",
+              "falsifiable_if": "A synthesis change also alters solvent affinity, charge, reference polymer fraction or the fraction of elastically ineffective strands enough to control swelling."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate the rubber-elastic correlation length from a geometric pore diameter, then compare each solute diameter with that length.",
+            "Use the zero net osmotic pressure condition to separate mixing-driven swelling from the network's elastic retraction.",
+            "Distinguish equilibrium partitioning from internal mobility and use matched controls to test steric confinement against binding or network heterogeneity."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than the characteristic mesh in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate is smaller than the characteristic mesh in both gels, so the steric penalty should be weaker than for the enzyme."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ k_B T / xi^3",
+              "variables_and_units": "G' in Pa = J/m^3, k_B T in J, and xi in m",
+              "validity_regime": "Entropic elasticity in a swollen network, using the specified prefactor of one as a scaling estimate."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0, with Pi_mix = -(k_B T/v_s)[ln(1-phi) + phi + chi phi^2] and Pi_el = -nu_e k_B T(phi^(1/3) - phi/2) for the illustrative dry-reference Gaussian-network convention.",
+              "variables_and_units": "Pi in Pa, v_s in m^3 per solvent molecule, nu_e in active strands per m^3 of dry reference volume, and Q = 1/phi on a volume basis.",
+              "validity_regime": "Flory-Rehner mean-field mixing and Gaussian elasticity for a neutral network in a pure-solvent bath. The explicit elastic term presumes the dry reference state."
+            },
+            {
+              "equation": "D_bulk = k_B T/(6 pi eta_water R_h)",
+              "variables_and_units": "D_bulk in m^2/s, eta_water in Pa s, R_h in m.",
+              "validity_regime": "Stokes-Einstein for an isolated spherical solute in an unbounded homogeneous Newtonian liquid with a no-slip hydrodynamic boundary."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmodulus_1_pa = 4110.0\nmodulus_2_pa = 32880.0\nenzyme_radius_nm = 4.0\nsubstrate_radius_nm = 0.5\nnm_per_m = 1e9\n\n# A pascal is J/m^3, so thermal energy divided by modulus is a volume.\nxi_1_m = (thermal_energy_j / modulus_1_pa) ** (1.0 / 3.0)\nxi_2_m = (thermal_energy_j / modulus_2_pa) ** (1.0 / 3.0)\nxi_1_nm = xi_1_m * nm_per_m\nxi_2_nm = xi_2_m * nm_per_m\nenzyme_ratio_1 = 2.0 * enzyme_radius_nm / xi_1_nm\nenzyme_ratio_2 = 2.0 * enzyme_radius_nm / xi_2_nm\nsubstrate_ratio_1 = 2.0 * substrate_radius_nm / xi_1_nm\nsubstrate_ratio_2 = 2.0 * substrate_radius_nm / xi_2_nm\n\nassert isclose(modulus_1_pa * xi_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(modulus_2_pa * xi_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose((xi_1_nm / xi_2_nm)**3, modulus_2_pa / modulus_1_pa, rel_tol=1e-12)\nassert 0.0 < substrate_ratio_1 < substrate_ratio_2 < enzyme_ratio_1 < 1.0 < enzyme_ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": xi_1_nm,\n    \"xi_2_nm\": xi_2_nm,\n    \"size_ratio_1\": enzyme_ratio_1,\n    \"size_ratio_2\": enzyme_ratio_2,\n}",
+          "proposed_solution": "The estimated meshes are 10.003 nm and 5.002 nm. The eightfold modulus increase halves the mesh. The enzyme diameter-to-mesh ratios are 0.800 and 1.599. Gel 1 should permit some enzyme transport with appreciable hindrance. In Gel 2, the enzyme is larger than the characteristic mesh and should show stronger confinement and lower mobility. Connected larger pores and network fluctuations can still allow leakage. Both gels give relatively small substrate ratios, 0.100 and 0.200, consistent with comparatively facile diffusion. The numerical estimates do not establish equality to the aqueous diffusivity. For a stable swollen branch at fixed chemistry, increasing the effective strand density makes the elastic osmotic pressure more negative at fixed phi. The new zero-pressure balance is at higher polymer fraction and lower volumetric Q. The bulk aqueous Stokes-Einstein value supplies a reference diffusivity. It omits network obstruction, hydrodynamic drag from the polymer, connectivity and any enzyme-polymer interactions or partition penalty. Gel 2 is the stronger retention candidate if swelling, substrate flux and enzyme activity meet the design targets.",
+          "failure_modes_and_validity_bounds": [
+            "A rubber-elastic mesh is a correlation length with an uncertain prefactor. At a diameter-to-mesh ratio near unity, it cannot establish a sharp permeability or retention threshold.",
+            "PEG neutrality alone does not quantify solute affinity. Adsorption, enzyme size changes, and broad network heterogeneity can each mimic mesh-controlled transport.",
+            "The plateau modulus alone cannot provide equilibrium Q or a diffusivity. Network reference state and solvent quality remain independent inputs."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "PEG-solvent interaction parameter, strand density in the reference state, and measured swelling ratio.",
+              "Mesh-size distribution and connectivity, enzyme and substrate partition coefficients, and intragel mobilities."
+            ],
+            "falsifying_experiment_or_test": "At fixed solvent conditions, compare equilibrated swelling and independently monitor enzyme release, in-gel enzyme mobility and substrate uptake in the two gels. Use minimally interacting tracers spanning the two solute sizes and a gel-free diffusion reference. Comparable enzyme and enzyme-sized tracer mobility across the two gels despite confirmed swollen-state mechanics would falsify the simple mesh-control prediction.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which network chemistry and reference-state changes accompany the increase in elastically effective strand density?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen-state plateau modulus, equilibrium partitioning and internal mobility separately, with size-matched tracer and gel-free controls."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The reported moduli are small-strain equilibrium shear plateaus measured in the swollen state.",
+              "justification_or_bound": "Use G' as the entropic network modulus with the unit prefactor specified by the mesh-size scaling.",
+              "falsifiable_if": "A frequency-dependent or strain-dependent modulus, additional load-bearing interactions, or modulus data taken in a different swelling state invalidate this interpretation."
+            },
+            {
+              "assumption": "The Flory-Rehner comparison holds polymer-solvent chemistry, bath conditions and network reference state fixed.",
+              "justification_or_bound": "Increasing the density of elastically effective strands strengthens the elastic contribution at a given polymer volume fraction.",
+              "falsifiable_if": "A synthesis change also alters solvent affinity, charge, reference polymer fraction or the fraction of elastically ineffective strands enough to control swelling."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use the supplied rubber-elasticity scaling to rank the diameters against the meshes and treat connectivity as a separate condition for transit.",
+            "Use the osmotic-pressure balance to determine the direction of the swelling response at fixed chemistry. Separate in-gel mobility, equilibrium partitioning and retention of preloaded enzyme."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than the characteristic mesh in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate is smaller than the characteristic mesh in both gels, so the steric penalty should be weaker than for the enzyme."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ k_B T / xi^3",
+              "variables_and_units": "G' in Pa = J/m^3, k_B T in J, and xi in m",
+              "validity_regime": "Entropic elasticity in a swollen network, using the specified prefactor of one as a scaling estimate."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0, with Pi_mix = -(k_B T/v_s)[ln(1-phi) + phi + chi phi^2] and Pi_el = -nu_e k_B T(phi^(1/3) - phi/2) for the illustrative dry-reference Gaussian-network convention.",
+              "variables_and_units": "Pi in Pa, v_s in m^3 per solvent molecule, nu_e in active strands per m^3 of dry reference volume, and Q = 1/phi on a volume basis.",
+              "validity_regime": "Flory-Rehner mean-field mixing and Gaussian elasticity for a neutral network in a pure-solvent bath. The explicit elastic term presumes the dry reference state."
+            },
+            {
+              "equation": "D_bulk = k_B T/(6 pi eta_water R_h)",
+              "variables_and_units": "D_bulk in m^2/s, eta_water in Pa s, R_h in m.",
+              "validity_regime": "Stokes-Einstein for an isolated spherical solute in an unbounded homogeneous Newtonian liquid with a no-slip hydrodynamic boundary."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmodulus_1_pa = 4110.0\nmodulus_2_pa = 32880.0\nenzyme_radius_nm = 4.0\nsubstrate_radius_nm = 0.5\nnm_per_m = 1e9\n\n# A pascal is J/m^3, so thermal energy divided by modulus is a volume.\nxi_1_m = (thermal_energy_j / modulus_1_pa) ** (1.0 / 3.0)\nxi_2_m = (thermal_energy_j / modulus_2_pa) ** (1.0 / 3.0)\nxi_1_nm = xi_1_m * nm_per_m\nxi_2_nm = xi_2_m * nm_per_m\nenzyme_ratio_1 = 2.0 * enzyme_radius_nm / xi_1_nm\nenzyme_ratio_2 = 2.0 * enzyme_radius_nm / xi_2_nm\nsubstrate_ratio_1 = 2.0 * substrate_radius_nm / xi_1_nm\nsubstrate_ratio_2 = 2.0 * substrate_radius_nm / xi_2_nm\n\nassert isclose(modulus_1_pa * xi_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(modulus_2_pa * xi_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose((xi_1_nm / xi_2_nm)**3, modulus_2_pa / modulus_1_pa, rel_tol=1e-12)\nassert 0.0 < substrate_ratio_1 < substrate_ratio_2 < enzyme_ratio_1 < 1.0 < enzyme_ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": xi_1_nm,\n    \"xi_2_nm\": xi_2_nm,\n    \"size_ratio_1\": enzyme_ratio_1,\n    \"size_ratio_2\": enzyme_ratio_2,\n}",
+          "proposed_solution": "Both submissions reproduce meshes of 10.003 and 5.002 nm and enzyme ratios of 0.800 and 1.599. Gel 1 is at the hindrance crossover and has potential enzyme mobility if accessible paths connect. Gel 2 should impose stronger confinement under the representative-mesh assumption. Substrate ratios of 0.100 and 0.200 favor accessibility under weak affinity, without imposing a gel diffusivity equal to the water value. C02 usefully distinguishes release of pre-encapsulated enzyme from entry of enzyme added after gelation. Measure them separately to avoid mistaking partitioning for internal diffusion. In the stated Flory-Rehner convention, raising active strand density at fixed solvent quality makes Pi_el more negative at fixed phi. Mechanical stability gives dPi_total/dphi > 0 on the swollen branch, so implicit differentiation yields dphi/dnu_e > 0 and dQ/dnu_e < 0 for Q = 1/phi. Bulk-water Stokes-Einstein includes solvent drag but excludes network hindrance and cannot predict either gel diffusivity from radius and water viscosity alone.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic length has no unique mapping to the distribution and connectivity of openings. Binding, loops and spatially heterogeneous loading may affect mobility and partitioning.",
+            "Swelling direction presumes fixed chemistry and a common preparation reference. Absolute Q requires solvent and reference-network parameters."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "PEG-solvent interaction parameter, strand density in the reference state, and measured swelling ratio.",
+              "Mesh-size distribution and connectivity, enzyme and substrate partition coefficients, and intragel mobilities."
+            ],
+            "falsifying_experiment_or_test": "Set the minimum mobility reduction required by the enzyme-retention design before measurement. Compare intragel mobility of an enzyme-sized nonbinding tracer across the two gels and measure substrate-range mobility as a separate test. Independently measure equilibrium partition and preloaded-enzyme release. An equivalence interval ruling out the prespecified mobility reduction despite confirmed mechanics would challenge the elastic-mesh prediction for retention.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which network chemistry and reference-state changes accompany the increase in elastically effective strand density?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen-state plateau modulus, equilibrium partitioning and internal mobility separately, with size-matched tracer and gel-free controls."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "If after accounting for partitioning the large tracer has comparable long-range mobility in both gels and the small tracer shows stronger suppression, the steric-dominance hypothesis is falsified.",
+              "physical_or_math_refutation": "That joint outcome is sufficient, but a reversal for the small tracer is unnecessary to challenge the specific predicted enzyme-retention gain. An equivalence test that excludes a meaningful mobility reduction for the nonbinding enzyme-sized tracer in Gel 2 directly tests that prediction. Gel 1 and Gel 2 could show similar large-tracer mobilities while both still pass the small tracer more readily."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T03",
+          "explicit_assumptions": [
+            {
+              "assumption": "The reported moduli are small-strain equilibrium shear plateaus measured in the swollen state.",
+              "justification_or_bound": "Use G' as the entropic network modulus with the unit prefactor specified by the mesh-size scaling.",
+              "falsifiable_if": "A frequency-dependent or strain-dependent modulus, additional load-bearing interactions, or modulus data taken in a different swelling state invalidate this interpretation."
+            },
+            {
+              "assumption": "The Flory-Rehner comparison holds polymer-solvent chemistry, bath conditions and network reference state fixed.",
+              "justification_or_bound": "Increasing the density of elastically effective strands strengthens the elastic contribution at a given polymer volume fraction.",
+              "falsifiable_if": "A synthesis change also alters solvent affinity, charge, reference polymer fraction or the fraction of elastically ineffective strands enough to control swelling."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use the supplied rubber-elasticity scaling to rank the diameters against the meshes and treat connectivity as a separate condition for transit.",
+            "Use the osmotic-pressure balance to determine the direction of the swelling response at fixed chemistry. Separate in-gel mobility, equilibrium partitioning and retention of preloaded enzyme."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h / xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "The enzyme is near the mesh scale in Gel 1 and larger than the characteristic mesh in Gel 2."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub / xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate is smaller than the characteristic mesh in both gels, so the steric penalty should be weaker than for the enzyme."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ k_B T / xi^3",
+              "variables_and_units": "G' in Pa = J/m^3, k_B T in J, and xi in m",
+              "validity_regime": "Entropic elasticity in a swollen network, using the specified prefactor of one as a scaling estimate."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0, with Pi_mix = -(k_B T/v_s)[ln(1-phi) + phi + chi phi^2] and Pi_el = -nu_e k_B T(phi^(1/3) - phi/2) for the illustrative dry-reference Gaussian-network convention.",
+              "variables_and_units": "Pi in Pa, v_s in m^3 per solvent molecule, nu_e in active strands per m^3 of dry reference volume, and Q = 1/phi on a volume basis.",
+              "validity_regime": "Flory-Rehner mean-field mixing and Gaussian elasticity for a neutral network in a pure-solvent bath. The explicit elastic term presumes the dry reference state."
+            },
+            {
+              "equation": "D_bulk = k_B T/(6 pi eta_water R_h)",
+              "variables_and_units": "D_bulk in m^2/s, eta_water in Pa s, R_h in m.",
+              "validity_regime": "Stokes-Einstein for an isolated spherical solute in an unbounded homogeneous Newtonian liquid with a no-slip hydrodynamic boundary."
+            },
+            {
+              "equation": "t_escape = 4 L^2/(pi^2 D_gel) for the slowest mode of ideal slab release.",
+              "variables_and_units": "L is slab half-thickness in m, D_gel is in m^2/s and t_escape is in s.",
+              "validity_regime": "Homogeneous one-dimensional Fickian diffusion through a slab with perfect sinks at both faces. Finite bath volume and interfacial resistance change the boundary condition."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmodulus_1_pa = 4110.0\nmodulus_2_pa = 32880.0\nenzyme_radius_nm = 4.0\nsubstrate_radius_nm = 0.5\nnm_per_m = 1e9\n\n# A pascal is J/m^3, so thermal energy divided by modulus is a volume.\nxi_1_m = (thermal_energy_j / modulus_1_pa) ** (1.0 / 3.0)\nxi_2_m = (thermal_energy_j / modulus_2_pa) ** (1.0 / 3.0)\nxi_1_nm = xi_1_m * nm_per_m\nxi_2_nm = xi_2_m * nm_per_m\nenzyme_ratio_1 = 2.0 * enzyme_radius_nm / xi_1_nm\nenzyme_ratio_2 = 2.0 * enzyme_radius_nm / xi_2_nm\nsubstrate_ratio_1 = 2.0 * substrate_radius_nm / xi_1_nm\nsubstrate_ratio_2 = 2.0 * substrate_radius_nm / xi_2_nm\n\nassert isclose(modulus_1_pa * xi_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(modulus_2_pa * xi_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose((xi_1_nm / xi_2_nm)**3, modulus_2_pa / modulus_1_pa, rel_tol=1e-12)\nassert 0.0 < substrate_ratio_1 < substrate_ratio_2 < enzyme_ratio_1 < 1.0 < enzyme_ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": xi_1_nm,\n    \"xi_2_nm\": xi_2_nm,\n    \"size_ratio_1\": enzyme_ratio_1,\n    \"size_ratio_2\": enzyme_ratio_2,\n}",
+          "proposed_solution": "Both submissions passed the supplied checks. The given rubber-elastic scaling yields meshes of 10.003 and 5.002 nm, enzyme diameter ratios of 0.800 and 1.599, and substrate ratios of 0.100 and 0.200. Gel 1 is near the hindrance crossover, while Gel 2 is the stronger steric confinement candidate if connected openings track the mesh. The substrate should have greater access than the enzyme in both gels if affinity is weak. At a mechanically stable swollen state, dPi_total/dphi > 0. A higher effective strand density depresses Pi_el at fixed phi, so the Flory-Rehner root shifts to higher phi and lower Q = 1/phi at fixed chemistry and reference state. Aqueous Stokes-Einstein is a free-solution reference. Network obstruction and coupled drag change effective transport, and connected openings can control long-range escape. I accept C02's retention caveat. Compare the allowed fractional loss over the intended duration for the actual preloading history, sample thickness and bath condition. Even low equilibrium gel uptake does not guarantee slow escape from a preloaded gel.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic length has no unique mapping to the distribution and connectivity of openings. Binding, loops and spatially heterogeneous loading may affect mobility and partitioning.",
+            "Swelling direction presumes fixed chemistry and a common preparation reference. Absolute Q requires solvent and reference-network parameters."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "PEG-solvent interaction parameter, strand density in the reference state, and measured swelling ratio.",
+              "Mesh-size distribution and connectivity, enzyme and substrate partition coefficients, and intragel mobilities.",
+              "Gel thickness and geometry, loading history, bath capacity, target duration and permitted enzyme loss."
+            ],
+            "falsifying_experiment_or_test": "Set an allowable loss over the intended duration. At the intended sample thickness and bath condition, compare release from both preloaded gels with independent tracer diffusivity and equilibrium partitioning. If equivalent large-tracer mobilities rule out the design-relevant improvement despite verified stiffness, the mesh-based retention ranking lacks support regardless of substrate recovery.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which network chemistry and reference-state changes accompany the increase in elastically effective strand density?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure swollen-state plateau modulus, equilibrium partitioning and internal mobility separately, with size-matched tracer and gel-free controls."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "C02 correctly points out that my initial design conditions omitted the target retention time and loading history. The size ratios support a steric ranking, which needs a separate time-dependent retention test."
+            ],
+            "transferable_insights": [
+              "Separate entry after gelation, transport within the gel, and escape of initially encapsulated enzyme."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T03",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the equilibrium plateau for the thermally elastic contribution, with the supplied unit prefactor in the mesh estimate.",
+              "justification_or_bound": "The input specifies neutral, permanently linked gels and equilibrium plateau moduli. The mesh estimate assumes Gaussian strand elasticity in the swollen state and relates the number density of elastically effective strands to G'/kBT.",
+              "falsifiable_if": "Low-frequency stress relaxation shows no equilibrium plateau, or an independent structural measurement shows that the elastic length fails to track the accessible pore scale."
+            },
+            {
+              "assumption": "Use hydrodynamic diameter as the transport-relevant size and use sterics to rank accessibility.",
+              "justification_or_bound": "This treats the enzyme as roughly globular and assumes weak specific affinity for PEG. The steric estimate does not require assigning an unknown pore-size distribution.",
+              "falsifiable_if": "Size-matched probes of different surface chemistry show different partitioning or mobility under otherwise matched conditions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Convert both plateau moduli to Pa. Model the effective elastic strand density as G'/kBT and take its inverse cube root to obtain a length.",
+            "Rank the length scales in each gel. Gel 1 has substrate diameter 1 nm < enzyme diameter 8 nm < mesh 10.003 nm. Gel 2 has substrate diameter 1 nm < mesh 5.002 nm < enzyme diameter 8 nm. The small separation between enzyme diameter and mesh in each gel places the enzyme near the sieving crossover.",
+            "Separate equilibrium swelling from transport. Solve a mixing and network elasticity balance to predict the direction of the swelling change, then use size ratios to assess steric hindrance."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Relative modulus",
+              "expression": "G'_2/G'_1",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed temperature the effective elastic length decreases by a factor of 2."
+            },
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h/xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "Gel 1 lies in the hindered crossover and Gel 2 has stronger steric confinement."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub/xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate should remain mobile in both gels when nonspecific interactions and local crowding are weak."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ kBT/xi^3, giving xi = (kBT/G')^(1/3) under the specified prefactor.",
+              "variables_and_units": "kBT is in J, G' is in Pa = J m^-3, and xi is in m.",
+              "validity_regime": "Rubber elasticity estimate for an equilibrium, thermally elastic network with a representative strand density. The elastic length is an effective scale."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0. Pi_mix = -(kBT/v_s)[ln(1-phi)+phi+chi phi^2]. One dry-reference affine Flory-Rehner convention gives Pi_el = -nu_e kBT[phi^(1/3)-phi/2].",
+              "variables_and_units": "phi and chi are dimensionless, v_s is the solvent molecular volume in m^3, and nu_e is the number of active strands per m^3 of dry reference. Both pressures are in Pa.",
+              "validity_regime": "Neutral, incompressible polymer and solvent with a Gaussian network, constant chi and zero external osmotic pressure relative to pure solvent. The elastic expression depends on the preparation reference."
+            },
+            {
+              "equation": "D_bulk = kBT/(6 pi eta R_h).",
+              "variables_and_units": "D_bulk is in m^2/s, eta is the solvent viscosity in Pa s and R_h is in m.",
+              "validity_regime": "Stokes-Einstein diffusion of a dilute particle in a homogeneous unbounded Newtonian solvent under continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmoduli_pa = (4110.0, 32880.0)\nnm_in_m = 1e-9\nenzyme_diameter_m = 2 * 4.0 * nm_in_m\nsubstrate_diameter_m = 2 * 0.5 * nm_in_m\nmesh_1_m, mesh_2_m = [(thermal_energy_j / g)**(1 / 3) for g in moduli_pa]\nratio_1, ratio_2 = [enzyme_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)]\nsubstrate_ratio_1, substrate_ratio_2 = [\n    substrate_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)\n]\n\n# Dimensions are exponents of (kg, m, s). Pa = J/m^3.\nenergy_dimension = (1, 2, -2)\npressure_dimension = (1, -1, -2)\nvolume_dimension = tuple(e - p for e, p in zip(energy_dimension, pressure_dimension))\nassert volume_dimension == (0, 3, 0)\nassert isclose(mesh_1_m / mesh_2_m, (moduli_pa[1] / moduli_pa[0])**(1 / 3))\nassert isclose(moduli_pa[0] * mesh_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(moduli_pa[1] * mesh_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert substrate_ratio_1 < substrate_ratio_2 < ratio_1 < 1 < ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": mesh_1_m / nm_in_m,\n    \"xi_2_nm\": mesh_2_m / nm_in_m,\n    \"size_ratio_1\": ratio_1,\n    \"size_ratio_2\": ratio_2,\n}",
+          "proposed_solution": "With the stated prefactor, the meshes are 10.003 nm and 5.002 nm, giving enzyme confinement ratios of 0.79974 and 1.59948. The enzyme is comparable to the mesh in Gel 1 and can move only with steric hindrance governed by accessible paths and network fluctuations. Gel 2 should strongly suppress long-range enzyme motion. Pre-encapsulated enzyme can remain trapped there even when enzyme added after gelation partitions poorly. The substrate diameter is 1 nm, so its ratios are about 0.10 and 0.20. Both gels should pass the substrate much more readily than the enzyme. Increasing elastically active crosslink density at fixed solvent quality and preparation strengthens the elastic retraction at a given polymer volume fraction. At the stable Flory-Rehner balance this increases equilibrium polymer volume fraction and decreases the volume swelling ratio Q = 1/phi. Bulk-water Stokes-Einstein diffusion gives a free-solution reference. In Gel 1, near-mesh confinement, network friction and path tortuosity change the effective transport. In Gel 2, connected openings and passage times can control long-range mobility. The two modulus values alone establish neither a diffusion coefficient nor an absolute cutoff.",
+          "failure_modes_and_validity_bounds": [
+            "The cube root and the factor of two follow from the assigned scaling. Absolute meshes depend on network architecture and elastic prefactors. A mesh derived from a bulk modulus has no unique pore-size distribution.",
+            "Loops, dangling ends, entanglements, a broad distribution of openings or solute association can change accessibility. Even a small substrate can exhibit reduced mobility or partitioning at sufficient polymer loading.",
+            "A numerical Q requires solvent interaction parameters, the network preparation reference and the density of elastically active strands in that reference. A measured swollen-state modulus alone does not determine that balance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Accessible mesh distribution and dynamics, PEG volume fraction, and solvent viscosity",
+              "Solute partition coefficients and gel-specific diffusivities",
+              "Solvent interaction parameter, solvent molecular volume and reference-state crosslink density for a quantitative swelling calculation"
+            ],
+            "falsifying_experiment_or_test": "Equilibrate both gels in the same solvent and measure gravimetric swelling, equilibrium partitioning and transit of a size-matched nonbinding enzyme surrogate and a 1 nm tracer. If after accounting for partitioning the large tracer has comparable long-range mobility in both gels and the small tracer shows stronger suppression, the steric-dominance hypothesis is falsified.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium plateau and separately quantify solute partitioning and mobility across the two gels."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If the proposed crosslink-density change also alters polymer-solvent affinity or solute binding, identify the chemical contribution before comparing equilibrium swelling."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T03",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the equilibrium plateau for the thermally elastic contribution, with the supplied unit prefactor in the mesh estimate.",
+              "justification_or_bound": "The input specifies neutral, permanently linked gels and equilibrium plateau moduli. The mesh estimate assumes Gaussian strand elasticity in the swollen state and relates the number density of elastically effective strands to G'/kBT.",
+              "falsifiable_if": "Low-frequency stress relaxation shows no equilibrium plateau, or an independent structural measurement shows that the elastic length fails to track the accessible pore scale."
+            },
+            {
+              "assumption": "Use hydrodynamic diameter and hold solvent quality and network reference state fixed for the Flory-Rehner comparison.",
+              "justification_or_bound": "Approximate sterics with the diameters of the globular enzyme and the substrate. The swelling comparison varies the elastically active strand density at fixed preparation.",
+              "falsifiable_if": "Size-matched probes of different chemistry exhibit different transport, or the two preparations differ in solvent affinity enough to shift equilibrium swelling."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use kBT/G' as a volume per elastically active strand, then compare its cube root to both solute diameters.",
+            "Determine the direction of the swelling response from zero osmotic pressure and distinguish gel entry, in-gel mobility and release of pre-encapsulated enzyme."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Relative modulus",
+              "expression": "G'_2/G'_1",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed temperature the effective elastic length decreases by a factor of 2."
+            },
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h/xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "Gel 1 lies in the hindered crossover and Gel 2 has stronger steric confinement."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub/xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate should remain mobile in both gels when nonspecific interactions and local crowding are weak."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ kBT/xi^3, giving xi = (kBT/G')^(1/3) under the specified prefactor.",
+              "variables_and_units": "kBT is in J, G' is in Pa = J m^-3, and xi is in m.",
+              "validity_regime": "Rubber elasticity estimate for an equilibrium, thermally elastic network with a representative strand density. The elastic length is an effective scale."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0. Pi_mix = -(kBT/v_s)[ln(1-phi)+phi+chi phi^2]. One dry-reference affine Flory-Rehner convention gives Pi_el = -nu_e kBT[phi^(1/3)-phi/2].",
+              "variables_and_units": "phi and chi are dimensionless, v_s is the solvent molecular volume in m^3, and nu_e is the number of active strands per m^3 of dry reference. Both pressures are in Pa.",
+              "validity_regime": "Neutral, incompressible polymer and solvent with a Gaussian network, constant chi and zero external osmotic pressure relative to pure solvent. The elastic expression depends on the preparation reference."
+            },
+            {
+              "equation": "D_bulk = kBT/(6 pi eta R_h).",
+              "variables_and_units": "D_bulk is in m^2/s, eta is the solvent viscosity in Pa s and R_h is in m.",
+              "validity_regime": "Stokes-Einstein diffusion of a dilute particle in a homogeneous unbounded Newtonian solvent under continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmoduli_pa = (4110.0, 32880.0)\nnm_in_m = 1e-9\nenzyme_diameter_m = 2 * 4.0 * nm_in_m\nsubstrate_diameter_m = 2 * 0.5 * nm_in_m\nmesh_1_m, mesh_2_m = [(thermal_energy_j / g)**(1 / 3) for g in moduli_pa]\nratio_1, ratio_2 = [enzyme_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)]\nsubstrate_ratio_1, substrate_ratio_2 = [\n    substrate_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)\n]\n\n# Dimensions are exponents of (kg, m, s). Pa = J/m^3.\nenergy_dimension = (1, 2, -2)\npressure_dimension = (1, -1, -2)\nvolume_dimension = tuple(e - p for e, p in zip(energy_dimension, pressure_dimension))\nassert volume_dimension == (0, 3, 0)\nassert isclose(mesh_1_m / mesh_2_m, (moduli_pa[1] / moduli_pa[0])**(1 / 3))\nassert isclose(moduli_pa[0] * mesh_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(moduli_pa[1] * mesh_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert substrate_ratio_1 < substrate_ratio_2 < ratio_1 < 1 < ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": mesh_1_m / nm_in_m,\n    \"xi_2_nm\": mesh_2_m / nm_in_m,\n    \"size_ratio_1\": ratio_1,\n    \"size_ratio_2\": ratio_2,\n}",
+          "proposed_solution": "Both sets of reported mesh and diameter ratios passed the supplied checks. Using the specified prefactor, the meshes are 10.003 and 5.002 nm. The enzyme diameter is 8 nm, giving 0.800 and 1.599. Gel 1 is in the sterically hindered crossover and Gel 2 should strongly inhibit enzyme motion if the mesh controls connectivity. The 1 nm substrate gives 0.100 and 0.200 and should pass more readily in both gels if interactions are weak. At a stable swollen equilibrium, dPi_total/dV < 0, so dPi_total/dphi > 0. In Flory-Rehner theory a higher active strand density decreases Pi_el at fixed phi, so the zero-pressure root shifts to higher phi and Q = 1/phi falls at fixed solvent quality and preparation. The bulk-water Stokes-Einstein coefficient is a free-solution reference. Network obstruction and extra drag change in-gel mobility in Gel 1, and passage through a connected pore network limits motion in Gel 2. A retention lifetime requires transport length, release conditions and in-gel diffusivity. Entry from solution additionally depends on partitioning.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic length is an effective correlation length. Network heterogeneity, solute affinity and large connected pores can alter transport near unity confinement.",
+            "The equilibrium plateau alone identifies neither numerical Q nor a diffusivity. The low substrate ratios rank steric penalties and cannot establish aqueous mobility."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Accessible mesh distribution, solute partition and intragel diffusion, network reference density and solvent interaction parameter",
+              "Sample thickness and retention time required by the design"
+            ],
+            "falsifying_experiment_or_test": "At matched bath conditions and gel thickness, measure swelling and compare release from matched preloaded gels with independent in-gel diffusivity and equilibrium partitioning of size-matched minimally interacting probes. If large tracers show comparable release and mobility despite a confirmed mesh difference, simple steric control fails.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium plateau and separately quantify solute partitioning and mobility across the two gels."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If the proposed crosslink-density change also alters polymer-solvent affinity or solute binding, identify the chemical contribution before comparing equilibrium swelling."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Gel 2 is the stronger retention candidate if swelling, substrate flux and enzyme activity meet the design targets.",
+              "physical_or_math_refutation": "The steric ranking is plausible. The listed conditions omit the retention time and loading history. For a uniform slab with diffusive escape, the internal diffusion time scales as L^2/D_gel, and pre-encapsulated enzyme can leak even when post-gel uptake is disfavored. Independent partition and mobility measurements are valuable, as C12 proposes, but absolute retention also requires an escape length and an acceptable loss over the intended duration."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T03",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the equilibrium plateau for the thermally elastic contribution, with the supplied unit prefactor in the mesh estimate.",
+              "justification_or_bound": "The input specifies neutral, permanently linked gels and equilibrium plateau moduli. The mesh estimate assumes Gaussian strand elasticity in the swollen state and relates the number density of elastically effective strands to G'/kBT.",
+              "falsifiable_if": "Low-frequency stress relaxation shows no equilibrium plateau, or an independent structural measurement shows that the elastic length fails to track the accessible pore scale."
+            },
+            {
+              "assumption": "Use hydrodynamic diameter and hold solvent quality and network reference state fixed for the Flory-Rehner comparison.",
+              "justification_or_bound": "Approximate sterics with the diameters of the globular enzyme and the substrate. The swelling comparison varies the elastically active strand density at fixed preparation.",
+              "falsifiable_if": "Size-matched probes of different chemistry exhibit different transport, or the two preparations differ in solvent affinity enough to shift equilibrium swelling."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use kBT/G' as a volume per elastically active strand, then compare its cube root to both solute diameters.",
+            "Determine the direction of the swelling response from zero osmotic pressure and distinguish gel entry, in-gel mobility and release of pre-encapsulated enzyme."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Relative modulus",
+              "expression": "G'_2/G'_1",
+              "estimated_value_or_range": "8",
+              "regime_implication": "At fixed temperature the effective elastic length decreases by a factor of 2."
+            },
+            {
+              "group_name": "Enzyme confinement",
+              "expression": "2 R_h/xi",
+              "estimated_value_or_range": "0.79974 in Gel 1 and 1.59948 in Gel 2",
+              "regime_implication": "Gel 1 lies in the hindered crossover and Gel 2 has stronger steric confinement."
+            },
+            {
+              "group_name": "Substrate confinement",
+              "expression": "2 R_sub/xi",
+              "estimated_value_or_range": "0.09997 in Gel 1 and 0.19994 in Gel 2",
+              "regime_implication": "The substrate should remain mobile in both gels when nonspecific interactions and local crowding are weak."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G' ~ kBT/xi^3, giving xi = (kBT/G')^(1/3) under the specified prefactor.",
+              "variables_and_units": "kBT is in J, G' is in Pa = J m^-3, and xi is in m.",
+              "validity_regime": "Rubber elasticity estimate for an equilibrium, thermally elastic network with a representative strand density. The elastic length is an effective scale."
+            },
+            {
+              "equation": "Pi_mix + Pi_el = 0. Pi_mix = -(kBT/v_s)[ln(1-phi)+phi+chi phi^2]. One dry-reference affine Flory-Rehner convention gives Pi_el = -nu_e kBT[phi^(1/3)-phi/2].",
+              "variables_and_units": "phi and chi are dimensionless, v_s is the solvent molecular volume in m^3, and nu_e is the number of active strands per m^3 of dry reference. Both pressures are in Pa.",
+              "validity_regime": "Neutral, incompressible polymer and solvent with a Gaussian network, constant chi and zero external osmotic pressure relative to pure solvent. The elastic expression depends on the preparation reference."
+            },
+            {
+              "equation": "D_bulk = kBT/(6 pi eta R_h).",
+              "variables_and_units": "D_bulk is in m^2/s, eta is the solvent viscosity in Pa s and R_h is in m.",
+              "validity_regime": "Stokes-Einstein diffusion of a dilute particle in a homogeneous unbounded Newtonian solvent under continuum no-slip drag."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\nthermal_energy_j = 4.114e-21\nmoduli_pa = (4110.0, 32880.0)\nnm_in_m = 1e-9\nenzyme_diameter_m = 2 * 4.0 * nm_in_m\nsubstrate_diameter_m = 2 * 0.5 * nm_in_m\nmesh_1_m, mesh_2_m = [(thermal_energy_j / g)**(1 / 3) for g in moduli_pa]\nratio_1, ratio_2 = [enzyme_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)]\nsubstrate_ratio_1, substrate_ratio_2 = [\n    substrate_diameter_m / mesh for mesh in (mesh_1_m, mesh_2_m)\n]\n\n# Dimensions are exponents of (kg, m, s). Pa = J/m^3.\nenergy_dimension = (1, 2, -2)\npressure_dimension = (1, -1, -2)\nvolume_dimension = tuple(e - p for e, p in zip(energy_dimension, pressure_dimension))\nassert volume_dimension == (0, 3, 0)\nassert isclose(mesh_1_m / mesh_2_m, (moduli_pa[1] / moduli_pa[0])**(1 / 3))\nassert isclose(moduli_pa[0] * mesh_1_m**3, thermal_energy_j, rel_tol=1e-12)\nassert isclose(moduli_pa[1] * mesh_2_m**3, thermal_energy_j, rel_tol=1e-12)\nassert substrate_ratio_1 < substrate_ratio_2 < ratio_1 < 1 < ratio_2\n\nRESULTS = {\n    \"xi_1_nm\": mesh_1_m / nm_in_m,\n    \"xi_2_nm\": mesh_2_m / nm_in_m,\n    \"size_ratio_1\": ratio_1,\n    \"size_ratio_2\": ratio_2,\n}",
+          "proposed_solution": "Both submissions passed the supplied checks. The elastic meshes are 10.003 and 5.002 nm. The 8 nm enzyme has size ratios 0.800 and 1.599, so Gel 1 is in the hindered crossover and Gel 2 is expected to confine it more strongly if accessible pore paths track the elastic mesh. For the 1 nm substrate the ratios are 0.100 and 0.200. This favors access under weak affinity while leaving the actual diffusivities open. At fixed preparation and solvent quality, the Flory-Rehner net pressure falls with increasing active strand density at fixed phi. Mechanical stability of the swollen root gives dPi_total/dphi > 0, so that root moves to higher phi and Q = 1/phi decreases. Bulk-water Stokes-Einstein includes solvent drag alone and cannot predict either gel diffusivity. C12 correctly distinguishes the direct test of the enzyme mobility prediction from a separate substrate control. A preloaded release test with fixed escape length and bath conditions establishes the retention performance. Measure partitioning and internal diffusivity independently to determine why performance changes.",
+          "failure_modes_and_validity_bounds": [
+            "The elastic length is an effective correlation length. Network heterogeneity, solute affinity and large connected pores can alter transport near unity confinement.",
+            "The equilibrium plateau alone identifies neither numerical Q nor a diffusivity. The low substrate ratios rank steric penalties and cannot establish aqueous mobility."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Accessible mesh distribution, solute partition and intragel diffusion, network reference density and solvent interaction parameter",
+              "Sample thickness and retention time required by the design"
+            ],
+            "falsifying_experiment_or_test": "Set the minimum enzyme mobility reduction relevant to retention before measuring. At matched preparation and bath conditions, use independent gels and an enzyme-sized minimally interacting tracer to estimate the intragel diffusivity ratio D_2/D_1 and its uncertainty. An interval excluding the targeted reduction challenges the predicted practical effect. Compare substrate mobility independently and measure release from identically preloaded gels.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Measure the equilibrium plateau and separately quantify solute partitioning and mobility across the two gels."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If the proposed crosslink-density change also alters polymer-solvent affinity or solute binding, identify the chemical contribution before comparing equilibrium swelling."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial falsification criterion asked for both comparable enzyme-sized tracer mobility and stronger small-tracer suppression. The second observation is unnecessary to challenge the specific mobility benefit expected for the enzyme."
+            ],
+            "transferable_insights": [
+              "C12's prespecified effect-size test separates the retention prediction from a separate substrate-access test."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    },
+    {
+      "problem_id": "S3_T01",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C12",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T01",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use the incompressible Flory-Huggins lattice free energy for a monodisperse neutral homopolymer with a composition-independent chi.",
+              "justification_or_bound": "The prompt specifies N = 100 and N_s = 1. This defines a polymer concentration variable phi and one effective energetic parameter.",
+              "falsifiable_if": "Mixing data at fixed temperature require additional composition-dependent interactions, or the effective polymer is fractionating by chain length or composition."
+            },
+            {
+              "assumption": "Assess bulk equilibrium and infinitesimal early-stage stability with a positive concentration-gradient penalty and positive mobility.",
+              "justification_or_bound": "The gradient penalty suppresses arbitrarily short wavelengths, and positive mobility makes the sign of the curvature control unstable long wavelengths.",
+              "falsifiable_if": "An infinite-volume homogeneous state with inferred negative curvature shows no growth of accessible long-wavelength concentration modes after excluding slow mobility and kinetic arrest."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Write the dimensionless mixing free energy per lattice site. Locate the spinodal from zero curvature and the critical point from simultaneous vanishing of the second and third derivatives.",
+            "At chi = 0.65 rank the bulk compositions against the spinodal roots and compare the homogeneous free energy to its convex envelope. The first test determines infinitesimal stability, and the second determines equilibrium coexistence.",
+            "The 0.05 composition lies between the two spinodal roots. The 0.02 composition lies between the dilute binodal and the dilute spinodal, so a nucleation barrier can separate the homogeneous state from the lower free-energy mixture."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction-chain product",
+              "expression": "chi N",
+              "estimated_value_or_range": "65 at chi = 0.65",
+              "regime_implication": "The chain entropy term is suppressed by 1/N. The local curvature still depends strongly on phi through 1/(N phi)."
+            },
+            {
+              "group_name": "Local curvature distance from the spinodal",
+              "expression": "f'' = 2(chi_s(phi) - chi)",
+              "estimated_value_or_range": "-0.04737 at phi = 0.05 and +0.22041 at phi = 0.02",
+              "regime_implication": "The negative sign permits amplification of long wavelengths. The positive sign gives local stability."
+            },
+            {
+              "group_name": "Composition ordering",
+              "expression": "phi_b,low < phi_2 < phi_s,low < phi_1 < phi_s,high < phi_b,high",
+              "estimated_value_or_range": "0.009768 < 0.020 < 0.038462 < 0.050 < 0.200 < 0.271968",
+              "regime_implication": "Both overall compositions lie within the coexistence interval. Only phi_1 is within the spinodal."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f(phi) = (phi/N) ln phi + ((1-phi)/N_s) ln(1-phi) + chi phi(1-phi).",
+              "variables_and_units": "f is the mixing free energy in kBT units per lattice site, and phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Incompressible Flory-Huggins mean field with uniform lattice reference, monodisperse chains and composition-independent chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi. f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2]. At the critical point f'' = f''' = 0 and f'''' > 0.",
+              "variables_and_units": "Derivatives with respect to the dimensionless phi retain the dimensionless free-energy normalization.",
+              "validity_regime": "Local thermodynamic stability for 0 < phi < 1. With positive mobility and gradient penalty, f'' < 0 destabilizes sufficiently long wavelengths."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = mu and f(phi_a) - mu phi_a = f(phi_b) - mu phi_b. For phase fraction v of the dense phase, phi_bar = (1-v) phi_a + v phi_b.",
+              "variables_and_units": "mu is the dimensionless exchange chemical potential per lattice site and the intercept equality enforces equal osmotic pressure. v and phi_bar are dimensionless.",
+              "validity_regime": "Planar bulk coexistence in the thermodynamic limit with negligible interfacial contribution per volume. The lever rule conserves polymer volume."
+            }
+          ],
+          "python_verification_code": "from math import isclose, log, log1p, sqrt\n\nn = 100.0\nns = 1.0\nchi = 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal_chi(phi):\n    return 0.5 * (1 / (n * phi) + 1 / (ns * (1 - phi)))\n\ndef free_energy(phi):\n    return phi / n * log(phi) + (1 - phi) / ns * log1p(-phi) + chi * phi * (1 - phi)\n\ndef chemical_potential(phi):\n    return (log(phi) + 1) / n - (log1p(-phi) + 1) / ns + chi * (1 - 2 * phi)\n\ndef bisect(func, lower, upper):\n    lower_value = func(lower)\n    upper_value = func(upper)\n    if lower_value == 0:\n        return lower\n    if upper_value == 0:\n        return upper\n    assert lower_value * upper_value < 0\n    for _ in range(70):\n        middle = (lower + upper) / 2\n        middle_value = func(middle)\n        if middle_value == 0:\n            return middle\n        if lower_value * middle_value > 0:\n            lower = middle\n            lower_value = middle_value\n        else:\n            upper = middle\n    return (lower + upper) / 2\n\nphi_critical = sqrt(ns) / (sqrt(n) + sqrt(ns))\nchi_critical = spinodal_chi(phi_critical)\ncritical_third = -1 / (n * phi_critical**2) + 1 / (ns * (1 - phi_critical)**2)\ncritical_fourth = 2 / (n * phi_critical**3) + 2 / (ns * (1 - phi_critical)**3)\nassert isclose(critical_third, 0.0, abs_tol=1e-12)\nassert critical_fourth > 0\nassert isclose(chi_critical, 0.5 * (1 / sqrt(n) + 1 / sqrt(ns))**2)\n\n# Multiply f'' = 0 by phi*(1-phi) to obtain the quadratic.\na, b, c = 2 * chi, 1 / ns - 1 / n - 2 * chi, 1 / n\ndiscriminant = b**2 - 4 * a * c\nspinodal_low = (-b - sqrt(discriminant)) / (2 * a)\nspinodal_high = (-b + sqrt(discriminant)) / (2 * a)\n\ndef phase_compositions(mu):\n    low = bisect(lambda phi: chemical_potential(phi) - mu, 1e-14, spinodal_low)\n    high = bisect(lambda phi: chemical_potential(phi) - mu, spinodal_high, 1 - 1e-14)\n    return low, high\n\ndef intercept_difference(mu):\n    low, high = phase_compositions(mu)\n    return (free_energy(high) - mu * high) - (free_energy(low) - mu * low)\n\nmu = bisect(intercept_difference, chemical_potential(spinodal_high),\n            chemical_potential(spinodal_low))\nbinodal_low, binodal_high = phase_compositions(mu)\nassert abs(intercept_difference(mu)) < 1e-12\nassert isclose(chemical_potential(binodal_low), chemical_potential(binodal_high),\n               abs_tol=1e-12)\nassert binodal_low < phi_2 < spinodal_low < phi_1 < spinodal_high < binodal_high\nassert spinodal_chi(phi_1) < chi < spinodal_chi(phi_2)\nfor bulk_phi in (phi_1, phi_2):\n    dense_fraction = (bulk_phi - binodal_low) / (binodal_high - binodal_low)\n    two_phase_energy = ((1 - dense_fraction) * free_energy(binodal_low)\n                        + dense_fraction * free_energy(binodal_high))\n    assert 0 < dense_fraction < 1\n    assert two_phase_energy < free_energy(bulk_phi)\n\nRESULTS = {\n    \"phi_c\": phi_critical,\n    \"chi_c\": chi_critical,\n    \"chi_s_005\": spinodal_chi(phi_1),\n    \"chi_s_002\": spinodal_chi(phi_2),\n}",
+          "proposed_solution": "The Flory-Huggins inflection condition gives sqrt(N) phi_c = sqrt(N_s)(1-phi_c), so phi_c = 0.0909091. Substituting in f'' = 0 gives chi_c = (1/sqrt(N) + 1/sqrt(N_s))^2/2 = 0.605. At phi = 0.05, chi_s = 0.6263158 and chi = 0.65 places the state inside the spinodal. At phi = 0.02, chi_s = 0.7602041 and the homogeneous state is linearly stable. To distinguish metastability from global stability, construct the common tangent by equating both the exchange chemical potential and the tangent intercept, or equivalently the osmotic pressure, on the two stable branches. At chi = 0.65 this gives binodal compositions about 0.009768 and 0.271968. Thus the 0.02 state is metastable in this model and can demix by nucleation and growth. A sample outside the binodal interval is thermodynamically homogeneous. This construction selects equilibrium compositions and cannot give a nucleation waiting time or predict whether kinetic arrest intervenes.",
+          "failure_modes_and_validity_bounds": [
+            "A scalar chi lumps sequence-specific valence, saturable sticker bonding, spacer solvation and charge effects into an average. Real systems may have multiple solutes with independently conserved concentrations, local composition dependence and salt partitioning.",
+            "Neglect of concentration fluctuations is most restrictive near the critical point. Assess a Ginzburg criterion before using mean-field critical behavior quantitatively, which requires a correlation-length or gradient-energy input.",
+            "The equilibrium binodal does not imply a liquid rheology. Network percolation, viscoelastic aging and arrested coarsening can affect what is experimentally accessible. A positive gradient coefficient, mobility and system size would be needed to calculate an unstable wavelength range or growth time."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "For a real multivalent IDP, the effective interaction dependence on composition and salt, sticker valence and chain polydispersity",
+              "Gradient free-energy coefficient, mobility and sample dimensions for instability kinetics"
+            ],
+            "falsifying_experiment_or_test": "At controlled solvent conditions, prepare homogeneous samples at both bulk compositions, follow weak long-wavelength concentration fluctuations, and test whether a sufficiently large dense-phase seed grows at 0.02. Independently estimate the phases after equilibration. Growth of controlled infinitesimal modes at 0.02, or equilibrium compositions that fail the common-tangent prediction under the assumed parameters, would falsify this model for the sample.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If predicting an actual IDP phase diagram, determine whether saturable sequence-specific sticker chemistry makes a single effective chi inadequate."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use binary Flory-Huggins mean field with constant chi and positive Cahn-Hilliard mobility and gradient coefficient.",
+              "justification_or_bound": "The prompt fixes N and N_s and asks for bulk equilibrium and infinitesimal stability.",
+              "falsifiable_if": "An independently measured phase diagram or linear growth band contradicts the predictions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Locate criticality with f'' = f''' = 0. Use the sign of f'' at each composition for bulk linear stability.",
+            "Check the common tangent on the stable branches and apply the lever rule to verify that the two-phase free energy at each overall composition is below the homogeneous value."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction-chain product",
+              "expression": "chi N",
+              "estimated_value_or_range": "65 at chi = 0.65",
+              "regime_implication": "The chain entropy term is suppressed by 1/N. The local curvature still depends strongly on phi through 1/(N phi)."
+            },
+            {
+              "group_name": "Local curvature distance from the spinodal",
+              "expression": "f'' = 2(chi_s(phi) - chi)",
+              "estimated_value_or_range": "-0.04737 at phi = 0.05 and +0.22041 at phi = 0.02",
+              "regime_implication": "The negative sign permits amplification of long wavelengths. The positive sign gives local stability."
+            },
+            {
+              "group_name": "Composition ordering",
+              "expression": "phi_b,low < phi_2 < phi_s,low < phi_1 < phi_s,high < phi_b,high",
+              "estimated_value_or_range": "0.009768 < 0.020 < 0.038462 < 0.050 < 0.200 < 0.271968",
+              "regime_implication": "Both compositions are within coexistence. Only phi_1 is within the spinodal."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f(phi) = (phi/N) ln phi + ((1-phi)/N_s) ln(1-phi) + chi phi(1-phi).",
+              "variables_and_units": "f is the mixing free energy in kBT units per lattice site, and phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Incompressible binary Flory-Huggins mean field with constant chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi. f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2]. At the critical point f'' = f''' = 0 and f'''' > 0.",
+              "variables_and_units": "Derivatives with respect to the dimensionless phi retain the dimensionless free-energy normalization.",
+              "validity_regime": "Local bulk stability for 0 < phi < 1."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = mu and f(phi_a) - mu phi_a = f(phi_b) - mu phi_b. For phase fraction v of the dense phase, phi_bar = (1-v) phi_a + v phi_b.",
+              "variables_and_units": "mu is dimensionless exchange chemical potential. Equal intercepts fix equal osmotic pressures. v is the dense phase volume fraction.",
+              "validity_regime": "Bulk coexistence at negligible interfacial free energy per sample volume."
+            },
+            {
+              "equation": "Linear Cahn-Hilliard theory gives s(q) = -M q^2[f'' + kappa q^2].",
+              "variables_and_units": "q is inverse length, M is length squared per time, and kappa is length squared with the dimensionless f. s is inverse time.",
+              "validity_regime": "Positive scalar M and kappa, small perturbations about a homogeneous well-mixed reference, and conserved polymer composition."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt\n\nn, ns, chi = 100.0, 1.0, 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal_chi(p):\n    return 0.5 * (1 / (n * p) + 1 / (ns * (1 - p)))\n\ndef f(p):\n    return p / n * log(p) + (1 - p) / ns * log1p(-p) + chi * p * (1 - p)\n\ndef slope(p):\n    return (log(p) + 1) / n - (log1p(-p) + 1) / ns + chi * (1 - 2 * p)\n\ndef bisect(func, lo, hi):\n    val_lo = func(lo)\n    assert val_lo * func(hi) <= 0\n    if val_lo == 0:\n        return lo\n    for _ in range(64):\n        mid = (lo + hi) / 2\n        if func(mid) * val_lo > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo + hi) / 2\n\npc = sqrt(ns) / (sqrt(n) + sqrt(ns))\ncc = spinodal_chi(pc)\nassert abs(-1 / (n * pc**2) + 1 / (ns * (1 - pc)**2)) < 1e-12\nassert spinodal_chi(phi_1) < chi < spinodal_chi(phi_2)\n\na, b, c = 2 * chi, 1 / ns - 1 / n - 2 * chi, 1 / n\nd = sqrt(b**2 - 4 * a * c)\nsl, sh = (-b - d) / (2 * a), (-b + d) / (2 * a)\n\ndef phases(mu):\n    return (bisect(lambda p: slope(p) - mu, 1e-14, sl),\n            bisect(lambda p: slope(p) - mu, sh, 1 - 1e-14))\n\ndef intercept_difference(mu):\n    low, high = phases(mu)\n    return f(high) - f(low) - mu * (high - low)\n\nmu = bisect(intercept_difference, slope(sh), slope(sl))\nlow, high = phases(mu)\nassert abs(intercept_difference(mu)) < 1e-12\nassert abs(slope(low) - slope(high)) < 1e-12\nassert low < phi_2 < sl < phi_1 < sh < high\nfor p in (phi_1, phi_2):\n    v = (p - low) / (high - low)\n    assert (1 - v) * f(low) + v * f(high) < f(p)\n\nRESULTS = {\"phi_c\": pc, \"chi_c\": cc, \"chi_s_005\": spinodal_chi(phi_1),\n           \"chi_s_002\": spinodal_chi(phi_2)}",
+          "proposed_solution": "Both submissions passed the supplied checks. The conditions f''' = 0 and f'' = 0 give phi_c = sqrt(N_s)/(sqrt(N)+sqrt(N_s)) = 0.0909091 and chi_c = (1/sqrt(N) + 1/sqrt(N_s))^2/2 = 0.605. Spinodal chi values are 0.6263158 at 0.05 and 0.7602041 at 0.02. At chi = 0.65, 0.05 is linearly unstable in the bulk and 0.02 is locally stable. Equal tangent slopes and intercepts give binodals of 0.009768 and 0.271968. The lever rule verifies that a phase mixture lowers the free energy at either overall composition. The 0.02 case is metastable and quiescent demixing requires a finite nucleus or seed. Outside the binodal the equilibrium is homogeneous.",
+          "failure_modes_and_validity_bounds": [
+            "Finite samples require a permitted nonzero mode with kappa q^2 < -f'' for spinodal growth. Mobility and kappa determine the kinetics.",
+            "Near criticality concentration fluctuations restrict mean-field accuracy. Scalar chi omits saturable sequence-specific valence, electrostatics and extra conserved components. Percolation, kinetic arrest and aging require separate dynamics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Gradient coefficient, mobility and geometry for fluctuation growth",
+              "Sequence-dependent and salt-dependent interactions for a real IDP"
+            ],
+            "falsifying_experiment_or_test": "Prepare homogeneous samples at both fractions, apply the same quench, and compare long-wavelength growth and equilibrated phase compositions. At 0.02 compare seeded and unseeded samples. Linear growth at 0.02 or equilibrium compositions inconsistent with the independently specified chi would falsify the model.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If predicting an actual IDP phase diagram, determine whether saturable sequence-specific sticker chemistry makes a single effective chi inadequate."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "At phi = 0.05, chi_s = 0.626316 and f'' < 0 at chi = 0.65, so the homogeneous state is linearly unstable to a band of long wavelengths.",
+              "physical_or_math_refutation": "Agreed in the bulk. The finite-sample test needs a permitted mode q_min that satisfies kappa q_min^2 < -f''. The opponent's Cahn-Hilliard equation gives this criterion directly. For a periodic box of length L, q_min = 2 pi/L. Without a gradient coefficient and geometry, a null growth result at 0.05 cannot by itself refute the calculated negative curvature."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial analysis invoked long-wavelength stability without writing the quantitative finite-sample condition."
+            ],
+            "transferable_insights": [
+              "C12 supplied the conserved-order-parameter dispersion relation, which makes the accessible-mode test precise."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T01",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use binary Flory-Huggins mean field with constant chi and positive Cahn-Hilliard mobility and gradient coefficient.",
+              "justification_or_bound": "The prompt fixes N and N_s and asks for bulk equilibrium and infinitesimal stability.",
+              "falsifiable_if": "An independently measured phase diagram or linear growth band contradicts the predictions."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Locate criticality with f'' = f''' = 0. Use the sign of f'' at each composition for bulk linear stability.",
+            "Check the common tangent on the stable branches and apply the lever rule to verify that the two-phase free energy at each overall composition is below the homogeneous value."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction-chain product",
+              "expression": "chi N",
+              "estimated_value_or_range": "65 at chi = 0.65",
+              "regime_implication": "The chain entropy term is suppressed by 1/N. The local curvature still depends strongly on phi through 1/(N phi)."
+            },
+            {
+              "group_name": "Local curvature distance from the spinodal",
+              "expression": "f'' = 2(chi_s(phi) - chi)",
+              "estimated_value_or_range": "-0.04737 at phi = 0.05 and +0.22041 at phi = 0.02",
+              "regime_implication": "The negative sign permits amplification of long wavelengths. The positive sign gives local stability."
+            },
+            {
+              "group_name": "Composition ordering",
+              "expression": "phi_b,low < phi_2 < phi_s,low < phi_1 < phi_s,high < phi_b,high",
+              "estimated_value_or_range": "0.009768 < 0.020 < 0.038462 < 0.050 < 0.200 < 0.271968",
+              "regime_implication": "Both compositions are within coexistence. Only phi_1 is within the spinodal."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f(phi) = (phi/N) ln phi + ((1-phi)/N_s) ln(1-phi) + chi phi(1-phi).",
+              "variables_and_units": "f is the mixing free energy in kBT units per lattice site, and phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Incompressible binary Flory-Huggins mean field with constant chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi. f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2]. At the critical point f'' = f''' = 0 and f'''' > 0.",
+              "variables_and_units": "Derivatives with respect to the dimensionless phi retain the dimensionless free-energy normalization.",
+              "validity_regime": "Local bulk stability for 0 < phi < 1."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = mu and f(phi_a) - mu phi_a = f(phi_b) - mu phi_b. For phase fraction v of the dense phase, phi_bar = (1-v) phi_a + v phi_b.",
+              "variables_and_units": "mu is dimensionless exchange chemical potential. Equal intercepts fix equal osmotic pressures. v is the dense phase volume fraction.",
+              "validity_regime": "Bulk coexistence at negligible interfacial free energy per sample volume."
+            },
+            {
+              "equation": "Linear Cahn-Hilliard theory gives s(q) = -M q^2[f'' + kappa q^2].",
+              "variables_and_units": "q is inverse length, M is length squared per time, and kappa is length squared with the dimensionless f. s is inverse time.",
+              "validity_regime": "Positive scalar M and kappa, small perturbations about a homogeneous well-mixed reference, and conserved polymer composition."
+            }
+          ],
+          "python_verification_code": "from math import log, log1p, sqrt\n\nn, ns, chi = 100.0, 1.0, 0.65\nphi_1, phi_2 = 0.05, 0.02\n\ndef spinodal_chi(p):\n    return 0.5 * (1 / (n * p) + 1 / (ns * (1 - p)))\n\ndef f(p):\n    return p / n * log(p) + (1 - p) / ns * log1p(-p) + chi * p * (1 - p)\n\ndef slope(p):\n    return (log(p) + 1) / n - (log1p(-p) + 1) / ns + chi * (1 - 2 * p)\n\ndef bisect(func, lo, hi):\n    val_lo = func(lo)\n    assert val_lo * func(hi) <= 0\n    if val_lo == 0:\n        return lo\n    for _ in range(64):\n        mid = (lo + hi) / 2\n        if func(mid) * val_lo > 0:\n            lo = mid\n        else:\n            hi = mid\n    return (lo + hi) / 2\n\npc = sqrt(ns) / (sqrt(n) + sqrt(ns))\ncc = spinodal_chi(pc)\nassert abs(-1 / (n * pc**2) + 1 / (ns * (1 - pc)**2)) < 1e-12\ncurvature_1 = 2 * (spinodal_chi(phi_1) - chi)\ncurvature_2 = 2 * (spinodal_chi(phi_2) - chi)\nassert curvature_1 < 0 < curvature_2\ncutoff_scaled = sqrt(-curvature_1)\nassert abs(curvature_1 + cutoff_scaled**2) < 1e-12\n\na, b, c = 2 * chi, 1 / ns - 1 / n - 2 * chi, 1 / n\nd = sqrt(b**2 - 4 * a * c)\nsl, sh = (-b - d) / (2 * a), (-b + d) / (2 * a)\n\ndef phases(mu):\n    return (bisect(lambda p: slope(p) - mu, 1e-14, sl),\n            bisect(lambda p: slope(p) - mu, sh, 1 - 1e-14))\n\ndef intercept_difference(mu):\n    low, high = phases(mu)\n    return f(high) - f(low) - mu * (high - low)\n\nmu = bisect(intercept_difference, slope(sh), slope(sl))\nlow, high = phases(mu)\nassert abs(intercept_difference(mu)) < 1e-12\nassert abs(slope(low) - slope(high)) < 1e-12\nassert low < phi_2 < sl < phi_1 < sh < high\nfor p in (phi_1, phi_2):\n    v = (p - low) / (high - low)\n    assert (1 - v) * f(low) + v * f(high) < f(p)\n\nRESULTS = {\"phi_c\": pc, \"chi_c\": cc, \"chi_s_005\": spinodal_chi(phi_1),\n           \"chi_s_002\": spinodal_chi(phi_2)}",
+          "proposed_solution": "Both supplied checks passed. The conditions f''' = 0 and f'' = 0 give phi_c = sqrt(N_s)/(sqrt(N)+sqrt(N_s)) = 0.0909091 and chi_c = (1/sqrt(N) + 1/sqrt(N_s))^2/2 = 0.605. Spinodal chi values are 0.6263158 at 0.05 and 0.7602041 at 0.02. At chi = 0.65, 0.05 is linearly unstable in the bulk and 0.02 is locally stable. Equal slopes and equal intercepts give binodals of 0.009768 and 0.271968. The lever rule verifies a lower free energy for bulk phase mixtures at both overall compositions. Thus 0.02 is metastable and demixing requires a finite nucleus or sufficiently large seed. Outside the binodal the equilibrium is homogeneous. C12 is right that positive mobility controls the growth rate and drops out of the sign criterion. At 0.05 the continuum allows 0 < q sqrt(kappa) < 0.21764. A finite periodic box requires 2 pi sqrt(kappa)/L < 0.21764 for an allowed growing mode.",
+          "failure_modes_and_validity_bounds": [
+            "Finite samples require a permitted nonzero mode with kappa q^2 < -f'' for spinodal growth. Mobility and kappa determine the kinetics.",
+            "Near criticality concentration fluctuations restrict mean-field accuracy. Scalar chi omits saturable sequence-specific valence, electrostatics and extra conserved components. Percolation, kinetic arrest and aging require separate dynamics."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Gradient coefficient, mobility and geometry for fluctuation growth",
+              "Sequence-dependent and salt-dependent interactions for a real IDP"
+            ],
+            "falsifying_experiment_or_test": "Compare early growth of controlled small-amplitude modes in both samples and independently measure equilibrium coexistence. At 0.05 verify an allowed mode in the predicted band and measurable mobility before interpreting a null result. At 0.02, use an equilibratable seed-size series to distinguish dissolution of small seeds from growth of larger seeds.",
+            "confidence_score": 0.99
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "If predicting an actual IDP phase diagram, determine whether saturable sequence-specific sticker chemistry makes a single effective chi inadequate."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial wording grouped together the inputs needed for an unstable wavelength range and for a growth time. Positive mobility sets the rate, while the continuum band depends on curvature and the gradient coefficient. Geometry selects modes in that band."
+            ],
+            "transferable_insights": [
+              "C12 supplied the conserved-order-parameter dispersion relation and called out the distinction between allowed modes and their rates."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "initial",
+          "problem_id": "S3_T01",
+          "explicit_assumptions": [
+            {
+              "assumption": "A binary incompressible lattice with constant chi and degrees of polymerization 100 and 1 represents the stated model.",
+              "justification_or_bound": "The free energy is measured per reference lattice site in k_B T units and molar compositions are represented by volume fractions.",
+              "falsifiable_if": "A homogeneous constant-chi fit cannot jointly explain independently measured coexistence compositions and small concentration perturbations."
+            },
+            {
+              "assumption": "Linear stability concerns a quiescent bulk system with positive mobility and a positive free-energy cost for concentration gradients.",
+              "justification_or_bound": "Composition conservation makes the uniform mode neutral. Negative homogeneous curvature destabilizes a long-wavelength band when it fits in the system.",
+              "falsifiable_if": "Strong finite-size effects, imposed flow, aging or a separate slow structural variable change the observed early fluctuation dynamics."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Calculate the homogeneous free-energy curvature for local stability. Use the vanishing second and third derivatives to obtain the critical point.",
+            "Check global stability with a common tangent, since a positive local curvature can coexist with a two-phase equilibrium at the same bulk composition.",
+            "Distinguish the two mechanisms experimentally through early concentration-mode evolution, seed sensitivity and independently measured coexistence compositions."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction strength",
+              "expression": "chi N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "The chain length amplifies the effect of segment-solvent incompatibility. Local instability still depends on composition."
+            },
+            {
+              "group_name": "Spinodal distance",
+              "expression": "chi - chi_s(phi)",
+              "estimated_value_or_range": "+0.023684 at phi = 0.05 and -0.110204 at phi = 0.02",
+              "regime_implication": "The first composition is unstable to suitable long-wavelength modes. The second is locally stable and requires a binodal test."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f(phi) = (phi/N) ln(phi) + ((1-phi)/N_s) ln(1-phi) + chi phi(1-phi)",
+              "variables_and_units": "f is free energy per lattice site in units of k_B T. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible, homogeneous Flory-Huggins mean field with composition-independent chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi, f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2]",
+              "variables_and_units": "Derivatives with respect to dimensionless volume fraction.",
+              "validity_regime": "Spinodal at f'' = 0. The critical point also has f''' = 0 and f'''' > 0."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = m and f(phi_a) - m phi_a = f(phi_b) - m phi_b",
+              "variables_and_units": "m is a dimensionless exchange chemical potential in the same site convention. The intercept fixes the solvent chemical potential or osmotic pressure relative to a common reference.",
+              "validity_regime": "Two bulk phases at equilibrium, with the supporting common tangent supplying the convex envelope."
+            },
+            {
+              "equation": "sigma(q) = -M q^2 [f'' + kappa q^2]",
+              "variables_and_units": "q in inverse length, kappa in length squared in normalized free-energy units, M in length squared per time and sigma in inverse time.",
+              "validity_regime": "Linearized Cahn-Hilliard dynamics for a conserved order parameter with M > 0 and kappa > 0."
+            }
+          ],
+          "python_verification_code": "from math import isclose, log, log1p, sqrt\n\nchain = 100.0\nsolvent = 1.0\nchi = 0.65\nphi_1 = 0.05\nphi_2 = 0.02\n\ndef spinodal_chi(phi):\n    return 0.5 * (1.0 / (chain * phi) + 1.0 / (solvent * (1.0 - phi)))\n\ndef free_energy(phi):\n    return phi / chain * log(phi) + (1.0 - phi) / solvent * log1p(-phi) + chi * phi * (1.0 - phi)\n\ndef slope(phi):\n    return (log(phi) + 1.0) / chain - (log1p(-phi) + 1.0) / solvent + chi * (1.0 - 2.0 * phi)\n\ndef root(function, lower, upper):\n    lower_value = function(lower)\n    upper_value = function(upper)\n    if lower_value == 0.0:\n        return lower\n    if upper_value == 0.0:\n        return upper\n    assert lower_value * upper_value < 0.0\n    for _ in range(64):\n        midpoint = (lower + upper) / 2.0\n        midpoint_value = function(midpoint)\n        if midpoint_value == 0.0:\n            return midpoint\n        if midpoint_value * lower_value > 0.0:\n            lower, lower_value = midpoint, midpoint_value\n        else:\n            upper = midpoint\n    return (lower + upper) / 2.0\n\nphi_c = sqrt(solvent) / (sqrt(chain) + sqrt(solvent))\nchi_c = 0.5 * (1.0 / sqrt(chain) + 1.0 / sqrt(solvent))**2\nchi_s_1 = spinodal_chi(phi_1)\nchi_s_2 = spinodal_chi(phi_2)\nassert isclose(chi_c, spinodal_chi(phi_c), rel_tol=1e-12)\nassert abs(-1.0 / (chain * phi_c**2) + 1.0 / (solvent * (1.0 - phi_c)**2)) < 1e-12\nassert chi_s_1 < chi < chi_s_2\n\n# At fixed chi, multiplying f'' = 0 by chain * solvent * phi * (1 - phi) gives a quadratic.\na = 2.0 * chi * chain * solvent\nb = chain - solvent - a\ndiscriminant = b**2 - 4.0 * a * solvent\nspinodal_low = (-b - sqrt(discriminant)) / (2.0 * a)\nspinodal_high = (-b + sqrt(discriminant)) / (2.0 * a)\n\ndef tangent_points(tangent_slope):\n    dilute = root(lambda phi: slope(phi) - tangent_slope, 1e-14, spinodal_low)\n    dense = root(lambda phi: slope(phi) - tangent_slope, spinodal_high, 1.0 - 1e-14)\n    return dilute, dense\n\ndef tangent_gap(tangent_slope):\n    dilute, dense = tangent_points(tangent_slope)\n    return free_energy(dense) - free_energy(dilute) - tangent_slope * (dense - dilute)\n\ncommon_slope = root(tangent_gap, slope(spinodal_high), slope(spinodal_low))\nbinodal_low, binodal_high = tangent_points(common_slope)\nassert abs(tangent_gap(common_slope)) < 1e-12\nassert abs(slope(binodal_low) - slope(binodal_high)) < 1e-12\nassert binodal_low < phi_2 < spinodal_low < phi_1 < spinodal_high < binodal_high\nassert free_energy(binodal_low) + common_slope * (phi_2 - binodal_low) < free_energy(phi_2)\n\nRESULTS = {\n    \"phi_c\": phi_c,\n    \"chi_c\": chi_c,\n    \"chi_s_005\": chi_s_1,\n    \"chi_s_002\": chi_s_2,\n}",
+          "proposed_solution": "Setting f''' = 0 gives sqrt(N) phi_c = sqrt(N_s)(1-phi_c), so phi_c = sqrt(N_s)/(sqrt(N)+sqrt(N_s)) = 0.090909. Substituting it into f'' = 0 yields chi_c = (1/sqrt(N) + 1/sqrt(N_s))^2/2 = 0.605. At phi = 0.05, chi_s = 0.626316 and f'' < 0 at chi = 0.65, so the homogeneous state is linearly unstable to a band of long wavelengths. At phi = 0.02, chi_s = 0.760204 and f'' > 0, so infinitesimal fluctuations decay in the stated model. Local stability alone does not decide the equilibrium. At chi = 0.65 the common tangent gives dilute and dense binodals of about 0.009768 and 0.271968. The bulk fraction 0.02 sits between the dilute binodal and its spinodal (0.038462). It is metastable and separation requires a finite nucleus or a seed under quiescent conditions. A bulk fraction outside the binodal interval would be a stable homogeneous phase.",
+          "failure_modes_and_validity_bounds": [
+            "Mean-field theory neglects critical concentration fluctuations and their deviations from mean-field exponents. A quantitative Ginzburg estimate needs a gradient coefficient and an appropriate coarse-graining scale.",
+            "A single, composition-independent chi and uniform chain length omit sequence-specific valency, sticker saturation, electrostatics, heterotypic components, solvent-specific effects and possible re-entrant behavior.",
+            "An equilibrium common tangent provides neither a kinetic rate nor evidence of liquid behavior. Association, gelation and aging can arrest coarsening or mimic persistent phase contrast."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "The gradient coefficient and mobility needed to predict absolute growth rates or wavelengths.",
+              "An experimentally calibrated interaction parameter and effective chain architecture for a real IDP system."
+            ],
+            "falsifying_experiment_or_test": "Prepare homogeneous samples at both fractions, apply the same quench to the test condition and track early structure-factor growth together with the late coexisting compositions. With an adequate observation window and accessible wavelengths, a reproducible growing band at 0.02 before any nucleation or an absence of growth at 0.05 would challenge the linear model. Compare matched seeded and unseeded samples and check whether the equilibrium compositions agree independently with the common tangent.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which selective association, charge interactions or sticker saturation invalidate the effective single-chi model?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve early concentration fluctuation growth and late coexisting concentrations with sufficient spatial and time resolution."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T01",
+          "explicit_assumptions": [
+            {
+              "assumption": "The specified incompressible binary lattice model has constant chi.",
+              "justification_or_bound": "N = 100 and N_s = 1 are given. The free energy uses k_B T per lattice site.",
+              "falsifiable_if": "One constant-chi fit cannot explain independently measured coexistence and small-amplitude response."
+            },
+            {
+              "assumption": "Concentration is conserved, with positive mobility and gradient cost.",
+              "justification_or_bound": "Quiescent Cahn-Hilliard dynamics describes the linear stability test.",
+              "falsifiable_if": "Flow, viscoelastic aging or another coupled slow variable controls fluctuation growth."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use f'' and f''' to find the critical point, then test local stability and verify global coexistence by the supporting common tangent.",
+            "Distinguish bulk thermodynamic instability, available finite-system modes and experimental growth rates."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction strength",
+              "expression": "chi N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "Chain mixing entropy is suppressed by 1/N."
+            },
+            {
+              "group_name": "Curvature",
+              "expression": "2(chi_s - chi)",
+              "estimated_value_or_range": "-0.04737 at 0.05 and +0.22041 at 0.02",
+              "regime_implication": "Only 0.05 admits amplification of infinitesimal modes in bulk."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f = (phi/N) ln(phi) + [(1-phi)/N_s] ln(1-phi) + chi phi(1-phi).",
+              "variables_and_units": "f is dimensionless in k_B T per site. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible Flory-Huggins mean field with constant chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi. f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2].",
+              "variables_and_units": "Derivatives with respect to dimensionless phi.",
+              "validity_regime": "Spinodal at f'' = 0. Critical point also requires f''' = 0 and f'''' > 0."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = m, with f(phi_a) - m phi_a = f(phi_b) - m phi_b.",
+              "variables_and_units": "m is dimensionless in the same site convention. The intercept fixes relative osmotic pressure.",
+              "validity_regime": "Supporting common tangent for two bulk phases at equilibrium."
+            },
+            {
+              "equation": "sigma(q) = -M q^2(f'' + kappa q^2).",
+              "variables_and_units": "q has inverse-length units, kappa length squared, M length squared per time and sigma inverse time.",
+              "validity_regime": "Linear Cahn-Hilliard dynamics, with M > 0 and kappa > 0."
+            }
+          ],
+          "python_verification_code": "from math import isclose, log, log1p, sqrt\n\nchain = 100.0\nsolvent = 1.0\nchi = 0.65\nphi_1 = 0.05\nphi_2 = 0.02\n\ndef spinodal_chi(phi):\n    return 0.5 * (1.0 / (chain * phi) + 1.0 / (solvent * (1.0 - phi)))\n\ndef free_energy(phi):\n    return phi / chain * log(phi) + (1.0 - phi) / solvent * log1p(-phi) + chi * phi * (1.0 - phi)\n\ndef slope(phi):\n    return (log(phi) + 1.0) / chain - (log1p(-phi) + 1.0) / solvent + chi * (1.0 - 2.0 * phi)\n\ndef root(function, lower, upper):\n    lower_value = function(lower)\n    upper_value = function(upper)\n    if lower_value == 0.0:\n        return lower\n    if upper_value == 0.0:\n        return upper\n    assert lower_value * upper_value < 0.0\n    for _ in range(64):\n        midpoint = (lower + upper) / 2.0\n        midpoint_value = function(midpoint)\n        if midpoint_value == 0.0:\n            return midpoint\n        if midpoint_value * lower_value > 0.0:\n            lower, lower_value = midpoint, midpoint_value\n        else:\n            upper = midpoint\n    return (lower + upper) / 2.0\n\nphi_c = sqrt(solvent) / (sqrt(chain) + sqrt(solvent))\nchi_c = 0.5 * (1.0 / sqrt(chain) + 1.0 / sqrt(solvent))**2\nchi_s_1 = spinodal_chi(phi_1)\nchi_s_2 = spinodal_chi(phi_2)\nassert isclose(chi_c, spinodal_chi(phi_c), rel_tol=1e-12)\nassert abs(-1.0 / (chain * phi_c**2) + 1.0 / (solvent * (1.0 - phi_c)**2)) < 1e-12\ncurvature_1 = 2.0 * (chi_s_1 - chi)\ncurvature_2 = 2.0 * (chi_s_2 - chi)\nassert curvature_1 < 0.0 < curvature_2\n# q_cut * sqrt(kappa) depends on curvature alone and is dimensionless.\nscaled_cutoff = sqrt(-curvature_1)\nassert isclose(scaled_cutoff**2 + curvature_1, 0.0, abs_tol=1e-12)\n\n# At fixed chi, multiplying f'' = 0 by chain * solvent * phi * (1 - phi) gives a quadratic.\na = 2.0 * chi * chain * solvent\nb = chain - solvent - a\ndiscriminant = b**2 - 4.0 * a * solvent\nspinodal_low = (-b - sqrt(discriminant)) / (2.0 * a)\nspinodal_high = (-b + sqrt(discriminant)) / (2.0 * a)\n\ndef tangent_points(tangent_slope):\n    dilute = root(lambda phi: slope(phi) - tangent_slope, 1e-14, spinodal_low)\n    dense = root(lambda phi: slope(phi) - tangent_slope, spinodal_high, 1.0 - 1e-14)\n    return dilute, dense\n\ndef tangent_gap(tangent_slope):\n    dilute, dense = tangent_points(tangent_slope)\n    return free_energy(dense) - free_energy(dilute) - tangent_slope * (dense - dilute)\n\ncommon_slope = root(tangent_gap, slope(spinodal_high), slope(spinodal_low))\nbinodal_low, binodal_high = tangent_points(common_slope)\nassert abs(tangent_gap(common_slope)) < 1e-12\nassert abs(slope(binodal_low) - slope(binodal_high)) < 1e-12\nassert binodal_low < phi_2 < spinodal_low < phi_1 < spinodal_high < binodal_high\nassert free_energy(binodal_low) + common_slope * (phi_2 - binodal_low) < free_energy(phi_2)\n\nRESULTS = {\n    \"phi_c\": phi_c,\n    \"chi_c\": chi_c,\n    \"chi_s_005\": chi_s_1,\n    \"chi_s_002\": chi_s_2,\n}",
+          "proposed_solution": "Both calculations give phi_c = 0.090909, chi_c = 0.605 and spinodal interaction parameters 0.626316 at phi = 0.05 and 0.760204 at phi = 0.02. These follow from f''' = f'' = 0 at the critical point and f'' = 0 along the spinodal. At chi = 0.65, f'' is -0.04737 and +0.22041, respectively. The common tangent, which matches both exchange chemical potential and tangent intercept, gives binodals 0.009768 and 0.271968. Thus phi = 0.05 is inside the bulk spinodal and 0.02 is metastable in this model. Outside the binodal the equilibrium is homogeneous. For phi = 0.05, the unstable continuum modes satisfy q sqrt(kappa) < 0.21764 for q > 0. For a periodic box of side L the first nonzero mode has q = 2 pi/L. No absolute growth rate follows without M and kappa.",
+          "failure_modes_and_validity_bounds": [
+            "Finite size, slow mobility and kinetic arrest can mask demixing. Equilibrium phase boundaries do not identify viscoelastic state.",
+            "Mean field misses critical fluctuations. A constant chi ignores sequence-specific multivalency, composition dependence, electrostatics and effects of additional components."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Gradient coefficient, mobility and geometry for observable kinetics.",
+              "Effective sequence, charge and interaction parameters for an actual multivalent IDP."
+            ],
+            "falsifying_experiment_or_test": "Track small-amplitude concentration modes across several wavelengths at both fractions, and independently measure equilibrium phase compositions. At phi = 0.02 use a seed-size series. Growth of an infinitesimal mode there or coexistence at compositions inconsistent with the fitted free energy would challenge the model.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which selective association, charge interactions or sticker saturation invalidate the effective single-chi model?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve early concentration fluctuation growth and late coexisting concentrations with sufficient spatial and time resolution."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "A positive gradient coefficient, mobility and system size would be needed to calculate an unstable wavelength range or growth time.",
+              "physical_or_math_refutation": "With M > 0, the continuum band is 0 < q < sqrt(-f''/kappa); mobility cancels from the sign condition. Geometry selects available modes within the band, and M sets their rates. A finite sample can lack an allowed unstable mode even inside the bulk spinodal."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My original wording did not qualify the seed size. C02 correctly specifies a sufficiently large dense-phase seed. A subcritical seed can dissolve in a metastable sample."
+            ],
+            "transferable_insights": [
+              "Compare a supercritical-seed test with growth of controlled small-amplitude modes. Their responses probe different barriers to demixing."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T01",
+          "explicit_assumptions": [
+            {
+              "assumption": "The specified incompressible binary lattice model has constant chi.",
+              "justification_or_bound": "N = 100 and N_s = 1 are given. The free energy uses k_B T per lattice site.",
+              "falsifiable_if": "One constant-chi fit cannot explain independently measured coexistence and small-amplitude response."
+            },
+            {
+              "assumption": "Concentration is conserved, with positive mobility and gradient cost.",
+              "justification_or_bound": "Quiescent Cahn-Hilliard dynamics describes the linear stability test.",
+              "falsifiable_if": "Flow, viscoelastic aging or another coupled slow variable controls fluctuation growth."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Use f'' and f''' to find the critical point, then test local stability and verify global coexistence by the supporting common tangent.",
+            "Distinguish bulk thermodynamic instability, available finite-system modes and experimental growth rates."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Interaction strength",
+              "expression": "chi N",
+              "estimated_value_or_range": "65",
+              "regime_implication": "Chain mixing entropy is suppressed by 1/N."
+            },
+            {
+              "group_name": "Curvature",
+              "expression": "2(chi_s - chi)",
+              "estimated_value_or_range": "-0.04737 at 0.05 and +0.22041 at 0.02",
+              "regime_implication": "Only 0.05 admits amplification of infinitesimal modes in bulk."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "f = (phi/N) ln(phi) + [(1-phi)/N_s] ln(1-phi) + chi phi(1-phi).",
+              "variables_and_units": "f is dimensionless in k_B T per site. phi, N, N_s and chi are dimensionless.",
+              "validity_regime": "Binary, incompressible Flory-Huggins mean field with constant chi."
+            },
+            {
+              "equation": "f'' = 1/(N phi) + 1/[N_s(1-phi)] - 2 chi. f''' = -1/(N phi^2) + 1/[N_s(1-phi)^2].",
+              "variables_and_units": "Derivatives with respect to dimensionless phi.",
+              "validity_regime": "Spinodal at f'' = 0. Critical point also requires f''' = 0 and f'''' > 0."
+            },
+            {
+              "equation": "f'(phi_a) = f'(phi_b) = m, with f(phi_a) - m phi_a = f(phi_b) - m phi_b.",
+              "variables_and_units": "m is dimensionless in the same site convention. The intercept fixes relative osmotic pressure.",
+              "validity_regime": "Supporting common tangent for two bulk phases at equilibrium."
+            },
+            {
+              "equation": "sigma(q) = -M q^2(f'' + kappa q^2).",
+              "variables_and_units": "q has inverse-length units, kappa length squared, M length squared per time and sigma inverse time.",
+              "validity_regime": "Linear Cahn-Hilliard dynamics, with M > 0 and kappa > 0."
+            }
+          ],
+          "python_verification_code": "from math import isclose, log, log1p, pi, sqrt\n\nchain = 100.0\nsolvent = 1.0\nchi = 0.65\nphi_1 = 0.05\nphi_2 = 0.02\n\ndef spinodal_chi(phi):\n    return 0.5 * (1.0 / (chain * phi) + 1.0 / (solvent * (1.0 - phi)))\n\ndef free_energy(phi):\n    return phi / chain * log(phi) + (1.0 - phi) / solvent * log1p(-phi) + chi * phi * (1.0 - phi)\n\ndef slope(phi):\n    return (log(phi) + 1.0) / chain - (log1p(-phi) + 1.0) / solvent + chi * (1.0 - 2.0 * phi)\n\ndef root(function, lower, upper):\n    lower_value = function(lower)\n    upper_value = function(upper)\n    if lower_value == 0.0:\n        return lower\n    if upper_value == 0.0:\n        return upper\n    assert lower_value * upper_value < 0.0\n    for _ in range(64):\n        midpoint = (lower + upper) / 2.0\n        midpoint_value = function(midpoint)\n        if midpoint_value == 0.0:\n            return midpoint\n        if midpoint_value * lower_value > 0.0:\n            lower, lower_value = midpoint, midpoint_value\n        else:\n            upper = midpoint\n    return (lower + upper) / 2.0\n\nphi_c = sqrt(solvent) / (sqrt(chain) + sqrt(solvent))\nchi_c = 0.5 * (1.0 / sqrt(chain) + 1.0 / sqrt(solvent))**2\nchi_s_1 = spinodal_chi(phi_1)\nchi_s_2 = spinodal_chi(phi_2)\nassert isclose(chi_c, spinodal_chi(phi_c), rel_tol=1e-12)\nassert abs(-1.0 / (chain * phi_c**2) + 1.0 / (solvent * (1.0 - phi_c)**2)) < 1e-12\ncurvature_1 = 2.0 * (chi_s_1 - chi)\ncurvature_2 = 2.0 * (chi_s_2 - chi)\nassert curvature_1 < 0.0 < curvature_2\n# q_cut * sqrt(kappa) depends on curvature alone and is dimensionless.\nscaled_cutoff = sqrt(-curvature_1)\nassert isclose(scaled_cutoff**2 + curvature_1, 0.0, abs_tol=1e-12)\n# Periodic geometry: the threshold side length in units of sqrt(kappa).\nscaled_periodic_length_threshold = 2.0 * pi / scaled_cutoff\nassert isclose((2.0 * pi / scaled_periodic_length_threshold)**2, -curvature_1, rel_tol=1e-12)\n\n# At fixed chi, multiplying f'' = 0 by chain * solvent * phi * (1 - phi) gives a quadratic.\na = 2.0 * chi * chain * solvent\nb = chain - solvent - a\ndiscriminant = b**2 - 4.0 * a * solvent\nspinodal_low = (-b - sqrt(discriminant)) / (2.0 * a)\nspinodal_high = (-b + sqrt(discriminant)) / (2.0 * a)\n\ndef tangent_points(tangent_slope):\n    dilute = root(lambda phi: slope(phi) - tangent_slope, 1e-14, spinodal_low)\n    dense = root(lambda phi: slope(phi) - tangent_slope, spinodal_high, 1.0 - 1e-14)\n    return dilute, dense\n\ndef tangent_gap(tangent_slope):\n    dilute, dense = tangent_points(tangent_slope)\n    return free_energy(dense) - free_energy(dilute) - tangent_slope * (dense - dilute)\n\ncommon_slope = root(tangent_gap, slope(spinodal_high), slope(spinodal_low))\nbinodal_low, binodal_high = tangent_points(common_slope)\nassert abs(tangent_gap(common_slope)) < 1e-12\nassert abs(slope(binodal_low) - slope(binodal_high)) < 1e-12\nassert binodal_low < phi_2 < spinodal_low < phi_1 < spinodal_high < binodal_high\nassert free_energy(binodal_low) + common_slope * (phi_2 - binodal_low) < free_energy(phi_2)\n\nRESULTS = {\n    \"phi_c\": phi_c,\n    \"chi_c\": chi_c,\n    \"chi_s_005\": chi_s_1,\n    \"chi_s_002\": chi_s_2,\n}",
+          "proposed_solution": "The agreed results are phi_c = 0.090909, chi_c = 0.605 and chi_s = 0.626316 at phi = 0.05 and 0.760204 at 0.02. At chi = 0.65 the respective curvatures are -0.04737 and +0.22041. The common tangent matches slope and intercept at phi = 0.009768 and 0.271968. Thus 0.05 is unstable in bulk and 0.02 is metastable. A sample outside the binodal is homogeneous at equilibrium. C02's finite-size condition is correct. At 0.05, growth requires 0 < q sqrt(kappa) < 0.21764. A periodic box must have L/sqrt(kappa) > 28.87 for its first nonzero mode to be unstable. That threshold applies to the stated periodic geometry. Even when a mode fits, a null result needs controls for mobility, observation time and detection sensitivity. Scalar chi and mean field omit sequence-specific associations, electrostatics and critical fluctuations. Equilibrium phase boundaries do not diagnose aging or gelation.",
+          "failure_modes_and_validity_bounds": [
+            "Finite size, slow mobility and kinetic arrest can mask demixing. Equilibrium phase boundaries do not identify viscoelastic state.",
+            "Mean field misses critical fluctuations. A constant chi ignores sequence-specific multivalency, composition dependence, electrostatics and effects of additional components."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Gradient coefficient, mobility and geometry for observable kinetics.",
+              "Effective sequence, charge and interaction parameters for an actual multivalent IDP."
+            ],
+            "falsifying_experiment_or_test": "Track small-amplitude concentration modes across several wavelengths at both fractions, and independently measure equilibrium phase compositions. At phi = 0.02 use a seed-size series. Growth of an infinitesimal mode there or coexistence at compositions inconsistent with the fitted free energy would challenge the model.",
+            "confidence_score": 0.98
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Which selective association, charge interactions or sticker saturation invalidate the effective single-chi model?"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Resolve early concentration fluctuation growth and late coexisting concentrations with sufficient spatial and time resolution."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "C02 correctly conditions the proposed growth experiment on a permitted unstable mode. I had stated the bulk instability and mentioned finite size, but did not make this experimental threshold explicit initially. C02 also correctly requires a sufficiently large seed at 0.02."
+            ],
+            "transferable_insights": [
+              "Check geometry and gradient cost before using a null growth result to test negative bulk curvature. At 0.02, a seed-size series separates subcritical dissolution from supercritical growth."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    },
+    {
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C12",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T02",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use a single-mode linear Maxwell constitutive law with a finite terminal relaxation time and zero equilibrium shear modulus.",
+              "justification_or_bound": "These are the constitutive implications of the problem statement for the supplied G_0 and tau_R.",
+              "falsifiable_if": "Extended small-strain relaxation or low-frequency rheology shows persistent elasticity, aging, yielding or additional modes governing the late fusion time."
+            },
+            {
+              "assumption": "Use condensate viscosity and droplet radius to estimate the global capillary time, assuming the interface coalesces and external drag does not control the rate.",
+              "justification_or_bound": "The requested tau_cap is the internal viscocapillary scale. It captures the late shape relaxation and has a geometry-dependent prefactor.",
+              "falsifiable_if": "Varying buffer viscosity at fixed condensate rheology strongly changes late fusion, or a persistent interfacial barrier prevents neck formation."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate the imposed oscillatory angular times from the material relaxation time. The hierarchy is 1/omega_fast = 0.10 s < tau_R = 2.0 s < 1/omega_slow = 20 s < tau_cap = 50 s. The imposed angular times are inverse frequencies, whereas the oscillation period is 2 pi/omega.",
+            "Compare the droplet radius R = 5 micrometres to l_ec = 0.2 micrometres, then compute the ratio tau_R/tau_cap. In a single Maxwell mode these two comparisons are reciprocally related through eta_0 = G_0 tau_R.",
+            "Distinguish short-time elastic response from the long-time drive to reduce interfacial area. Evaluate the equilibrium modulus or yield criterion before inferring arrest."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing",
+              "regime_implication": "Short angular times probe stored elastic response, and long angular times probe viscous loss."
+            },
+            {
+              "group_name": "Elastocapillary ratio",
+              "expression": "R/l_ec = G_0 R/gamma",
+              "estimated_value_or_range": "25",
+              "regime_implication": "The unrelaxed modulus exceeds the capillary stress scale gamma/R. The plateau modulus governs transient resistance."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Global fusion takes about 25 relaxation times, so transient shear stresses relax before late fusion is complete."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1+i omega tau_R). G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2]. G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G*, G' and G'' are in Pa, omega is in rad/s with radians dimensionless, and tau_R is in s.",
+              "validity_regime": "Single-mode Maxwell fluid under small-amplitude oscillatory shear. The given crossover is the positive angular frequency at which G' = G''."
+            },
+            {
+              "equation": "G(t) = G_0 exp(-t/tau_R). eta_0 = integral G(t) dt from zero to infinity = G_0 tau_R.",
+              "variables_and_units": "G is in Pa, t and tau_R are in s, and eta_0 is in Pa s.",
+              "validity_regime": "Linear stress relaxation and the zero-shear viscosity of a fluid whose relaxation integral is finite."
+            },
+            {
+              "equation": "l_ec = gamma/G_0. tau_cap ~ eta_0 R/gamma. De_fusion = tau_R/(eta_0 R/gamma) = gamma/(G_0 R).",
+              "variables_and_units": "gamma is in N/m = Pa m, so l_ec and R are in m, tau_cap is in s and De_fusion is dimensionless.",
+              "validity_regime": "Internal viscocapillary scaling for the overall droplet shape. The capillary stress scale is gamma/R. The size of an early neck and the buffer viscosity may set different local scales."
+            }
+          ],
+          "python_verification_code": "from math import isclose\n\ng0_pa = 50.0\ntau_r_s = 2.0\ngamma_n_per_m = 1e-5\nradius_m = 5e-6\nomega_fast, omega_slow = 10.0, 0.05\nnm_in_m = 1e-9\n\ndef maxwell_moduli(omega):\n    angular_deborah = omega * tau_r_s\n    denominator = 1 + angular_deborah**2\n    return (g0_pa * angular_deborah**2 / denominator,\n            g0_pa * angular_deborah / denominator)\n\ndef loss_tangent(omega):\n    storage, loss = maxwell_moduli(omega)\n    return loss / storage\n\neta_0 = g0_pa * tau_r_s\nomega_c = 1 / tau_r_s\nelastocapillary_length_m = gamma_n_per_m / g0_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = tau_r_s / tau_cap_s\n\n# Exponents of (kg, m, s) for N/m and Pa, respectively.\ntension_dimension = (1, 0, -2)\npressure_dimension = (1, -1, -2)\nassert tuple(t - p for t, p in zip(tension_dimension, pressure_dimension)) == (0, 1, 0)\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(de_fusion, elastocapillary_length_m / radius_m)\nassert 1 / omega_fast < tau_r_s < 1 / omega_slow < tau_cap_s\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": loss_tangent(omega_fast),\n    \"tan_delta_slow\": loss_tangent(omega_slow),\n    \"l_ec_nm\": elastocapillary_length_m / nm_in_m,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "The Maxwell parameters give eta_0 = 100 Pa s, tan(delta) = 0.05 at 10 rad/s and 10 at 0.05 rad/s. The positive-frequency crossover is omega_c = 0.50 rad/s. The elastocapillary length is 200 nm, and the estimated viscocapillary time is 50 s, giving De_fusion = 0.04. Although the unrelaxed plateau stress scale is large relative to gamma/R and the fast oscillation is storage-dominated, the Maxwell modulus decays exponentially to zero. At droplet scale the capillary drive therefore acts on a material with terminal flow. For an isolated coalesced drop with positive uniform tension, evolution toward a sphere decreases interfacial free energy at fixed condensate volume. An early neck can still exhibit transient elastic resistance. A transition to a permanent, percolated solid gel would supply an equilibrium modulus or yield threshold. Such a gel can arrest fusion if the capillary driving stress is insufficient to push it through the necessary strain or yield it. A very long but finite terminal time can produce apparent arrest during finite observation.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s value is a scaling time, with exact prefactors dependent on geometry, flow boundary conditions and viscosity ratio. It is not a prediction of the entire neck trajectory.",
+            "Rapid neck growth may involve large or nonlinear strains beyond small-amplitude Maxwell rheology. The late global Deborah number does not rule out a local early-time elastic regime.",
+            "A persistent interfacial skin, suppressed film drainage, or a pinned contact line would require separate boundary physics. Interpreting a static image as a permanent bulk gel requires independently testing long-time stress relaxation and the interface."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Buffer viscosity, interfacial mobility and the prefactor for the specified droplet geometry",
+              "Low-frequency rheology or yield threshold if the sample ages during fusion"
+            ],
+            "falsifying_experiment_or_test": "Track neck formation and late shape relaxation at several droplet radii over several nominal capillary times, while measuring long-time small-strain stress relaxation on independently prepared samples of matched age. A persistent deformation in freely suspended, demonstrably merged droplets despite full bulk stress relaxation would falsify the simple bulk Maxwell and clean-interface description.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Test whether the supplied tension remains uniform and whether interfacial skin, drainage or pinning contributes to the measured fusion dynamics."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Use stress relaxation and low-frequency rheometry to distinguish finite terminal flow from a permanent equilibrium modulus."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use linear single-mode Maxwell rheology and estimate late fusion from internal dissipation after neck formation.",
+              "justification_or_bound": "The prompt gives G_0 and tau_R. A freely suspended merged drop with constant positive tension has a capillary drive at the scale R.",
+              "falsifiable_if": "A long-time rheology measurement shows a nonzero equilibrium modulus or a change in buffer viscosity alters which dissipation controls the trajectory."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate the imposed oscillatory angular times from the material relaxation time. The hierarchy is 1/omega_fast = 0.10 s < tau_R = 2.0 s < 1/omega_slow = 20 s < tau_cap = 50 s. The imposed angular times are inverse frequencies, whereas the oscillation period is 2 pi/omega.",
+            "Use eta_0 = G_0 tau_R to relate l_ec/R to the fusion Deborah number. Separate the decay of pre-existing shear stress from the viscous stress continuously driven during fusion.",
+            "Compare the late capillary stress scale with a possible equilibrium elastic or yield response if the material solidifies."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing",
+              "regime_implication": "Short angular times probe stored elastic response, and long angular times probe viscous loss."
+            },
+            {
+              "group_name": "Elastocapillary ratio",
+              "expression": "R/l_ec = G_0 R/gamma",
+              "estimated_value_or_range": "25",
+              "regime_implication": "The unrelaxed modulus exceeds the capillary stress scale gamma/R. The plateau modulus governs transient resistance."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Global fusion takes about 25 relaxation times, so transient shear stresses relax before late fusion is complete."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1+i omega tau_R). G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2]. G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G*, G' and G'' are in Pa, omega is in rad/s with radians dimensionless, and tau_R is in s.",
+              "validity_regime": "Single-mode Maxwell fluid under small-amplitude oscillatory shear. The given crossover is the positive angular frequency at which G' = G''."
+            },
+            {
+              "equation": "l_ec = gamma/G_0. tau_cap ~ eta_0 R/gamma. De_fusion = tau_R/(eta_0 R/gamma) = gamma/(G_0 R).",
+              "variables_and_units": "gamma is in N/m = Pa m, so l_ec and R are in m, tau_cap is in s and De_fusion is dimensionless.",
+              "validity_regime": "Internal viscocapillary scaling for the overall droplet shape. The capillary stress scale is gamma/R. The size of an early neck and the buffer viscosity may set different local scales."
+            },
+            {
+              "equation": "For shear stress sigma and shear strain epsilon, sigma + tau_R d sigma/dt = eta_0 d epsilon/dt. A step strain gives G(t) = G_0 exp(-t/tau_R).",
+              "variables_and_units": "sigma, G and G_0 are in Pa, epsilon is dimensionless and eta_0 is in Pa s.",
+              "validity_regime": "Single-mode linear response. At a sustained rate, the shear stress tends to eta_0 d epsilon/dt."
+            }
+          ],
+          "python_verification_code": "from math import exp, isclose\n\ng0_pa = 50.0\ntau_r_s = 2.0\ngamma_n_per_m = 1e-5\nradius_m = 5e-6\nomega_fast, omega_slow = 10.0, 0.05\nnm_in_m = 1e-9\n\ndef maxwell_moduli(omega):\n    angular_deborah = omega * tau_r_s\n    denominator = 1 + angular_deborah**2\n    return (g0_pa * angular_deborah**2 / denominator,\n            g0_pa * angular_deborah / denominator)\n\ndef loss_tangent(omega):\n    storage, loss = maxwell_moduli(omega)\n    return loss / storage\n\neta_0 = g0_pa * tau_r_s\nomega_c = 1 / tau_r_s\nelastocapillary_length_m = gamma_n_per_m / g0_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = tau_r_s / tau_cap_s\n\n# Exponents of (kg, m, s) for N/m and Pa, respectively.\ntension_dimension = (1, 0, -2)\npressure_dimension = (1, -1, -2)\nassert tuple(t - p for t, p in zip(tension_dimension, pressure_dimension)) == (0, 1, 0)\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(de_fusion, elastocapillary_length_m / radius_m)\nassert 1 / omega_fast < tau_r_s < 1 / omega_slow < tau_cap_s\n\n# Illustrative constant shear-rate scale, not a reconstruction of neck flow.\nstrain_increment = 0.01\nforcing_rate_s_inv = strain_increment / tau_cap_s\ncapillary_stress_pa = gamma_n_per_m / radius_m\nold_step_memory = exp(-tau_cap_s / tau_r_s)\ndriven_stress_pa = eta_0 * forcing_rate_s_inv * (1 - old_step_memory)\nassert old_step_memory < 1e-8\nassert isclose(driven_stress_pa / strain_increment, capillary_stress_pa, rel_tol=1e-8)\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": loss_tangent(omega_fast),\n    \"tan_delta_slow\": loss_tangent(omega_slow),\n    \"l_ec_nm\": elastocapillary_length_m / nm_in_m,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "Both numerical solutions passed the supplied checks. The Maxwell model gives eta_0 = 100 Pa s, loss tangents 0.05 and 10, crossover 0.50 rad/s, l_ec = 200 nm, tau_cap = 50 s and De_fusion = 0.04. The fast probe measures transient elasticity and the overall fusion time spans 25 terminal relaxation times. Step-strain memory after that interval is exp(-25), while capillary-driven flow continues to produce a viscous stress. The clean, merged drop with positive uniform tension lowers interfacial energy by rounding at fixed volume. An elastic effect can still slow early neck growth. A permanent percolated gel with a load-bearing reference configuration and enough equilibrium elasticity or yield resistance to oppose the local capillary stress can retain a nonspherical shape. At scale R, gamma/R is 2 Pa and supplies an order-of-magnitude stress for that comparison. Geometry, the neck and the gel reference state determine the local arrest criterion.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s scale has a geometry-dependent prefactor, and rapid neck strains may exceed linear rheology.",
+            "A persistent interfacial barrier, wall contact or slow relaxation mode can mimic arrest on finite times. Permanent bulk arrest requires a mechanical load path and sufficient long-time resistance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Buffer viscosity, interfacial mobility and neck geometry",
+              "Equilibrium modulus, yield stress and stress-free reference configuration if the material gels"
+            ],
+            "falsifying_experiment_or_test": "Test freely suspended and demonstrably merged pairs over many capillary times, with an independent extended stress relaxation measurement. Persistent deformation after complete bulk relaxation would challenge the Maxwell clean-interface rounding prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Test whether the supplied tension remains uniform and whether interfacial skin, drainage or pinning contributes to the measured fusion dynamics."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Use stress relaxation and low-frequency rheometry to distinguish finite terminal flow from a permanent equilibrium modulus."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "regime_mismatch",
+              "quoted_claim": "The capillary drive persists after the stress has relaxed, and the model predicts continued rounding toward a sphere for freely suspended droplets.",
+              "physical_or_math_refutation": "Rounding follows after coalescence. The exp(-25) check measures step-strain memory. The Maxwell equation gives sigma = eta_0 times strain rate to leading order in late, low-De dynamics. For a sustained small strain increment e over tau_cap, the illustration gives stress approaching e times gamma/R even though the old elastic memory is negligible."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C02",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "problem_id": "S3_T02",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Use linear single-mode Maxwell rheology and estimate late fusion from internal dissipation after neck formation.",
+              "justification_or_bound": "The prompt gives G_0 and tau_R. A freely suspended merged drop with constant positive tension has a capillary drive at the scale R.",
+              "falsifiable_if": "A long-time rheology measurement shows a nonzero equilibrium modulus or a change in buffer viscosity alters which dissipation controls the trajectory."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate the imposed oscillatory angular times from the material relaxation time. The hierarchy is 1/omega_fast = 0.10 s < tau_R = 2.0 s < 1/omega_slow = 20 s < tau_cap = 50 s. The imposed angular times are inverse frequencies, whereas the oscillation period is 2 pi/omega.",
+            "Use eta_0 = G_0 tau_R to relate l_ec/R to the fusion Deborah number. Separate the decay of pre-existing shear stress from the viscous stress continuously driven during fusion.",
+            "Compare the late capillary stress scale with a possible equilibrium elastic or yield response if the material solidifies."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at fast probing and 0.10 at slow probing",
+              "regime_implication": "Short angular times probe stored elastic response, and long angular times probe viscous loss."
+            },
+            {
+              "group_name": "Elastocapillary ratio",
+              "expression": "R/l_ec = G_0 R/gamma",
+              "estimated_value_or_range": "25",
+              "regime_implication": "The unrelaxed modulus exceeds the capillary stress scale gamma/R. The plateau modulus governs transient resistance."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R/tau_cap",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "Global fusion takes about 25 relaxation times, so transient shear stresses relax before late fusion is complete."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1+i omega tau_R). G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2]. G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G*, G' and G'' are in Pa, omega is in rad/s with radians dimensionless, and tau_R is in s.",
+              "validity_regime": "Single-mode Maxwell fluid under small-amplitude oscillatory shear. The given crossover is the positive angular frequency at which G' = G''."
+            },
+            {
+              "equation": "l_ec = gamma/G_0. tau_cap ~ eta_0 R/gamma. De_fusion = tau_R/(eta_0 R/gamma) = gamma/(G_0 R).",
+              "variables_and_units": "gamma is in N/m = Pa m, so l_ec and R are in m, tau_cap is in s and De_fusion is dimensionless.",
+              "validity_regime": "Internal viscocapillary scaling for the overall droplet shape. The capillary stress scale is gamma/R. The size of an early neck and the buffer viscosity may set different local scales."
+            },
+            {
+              "equation": "For shear stress sigma and shear strain epsilon, sigma + tau_R d sigma/dt = eta_0 d epsilon/dt. A step strain gives G(t) = G_0 exp(-t/tau_R).",
+              "variables_and_units": "sigma, G and G_0 are in Pa, epsilon is dimensionless and eta_0 is in Pa s.",
+              "validity_regime": "Single-mode linear response. At a sustained rate, the shear stress tends to eta_0 d epsilon/dt."
+            }
+          ],
+          "python_verification_code": "from math import exp, isclose, pi\n\ng0_pa = 50.0\ntau_r_s = 2.0\ngamma_n_per_m = 1e-5\nradius_m = 5e-6\nomega_fast, omega_slow = 10.0, 0.05\nnm_in_m = 1e-9\n\ndef maxwell_moduli(omega):\n    angular_deborah = omega * tau_r_s\n    denominator = 1 + angular_deborah**2\n    return (g0_pa * angular_deborah**2 / denominator,\n            g0_pa * angular_deborah / denominator)\n\ndef loss_tangent(omega):\n    storage, loss = maxwell_moduli(omega)\n    return loss / storage\n\neta_0 = g0_pa * tau_r_s\nomega_c = 1 / tau_r_s\nelastocapillary_length_m = gamma_n_per_m / g0_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = tau_r_s / tau_cap_s\n\n# Exponents of (kg, m, s) for N/m and Pa, respectively.\ntension_dimension = (1, 0, -2)\npressure_dimension = (1, -1, -2)\nassert tuple(t - p for t, p in zip(tension_dimension, pressure_dimension)) == (0, 1, 0)\nassert isclose(loss_tangent(omega_c), 1.0)\nassert isclose(de_fusion, elastocapillary_length_m / radius_m)\nassert 1 / omega_fast < tau_r_s < 1 / omega_slow < tau_cap_s\n\n# Illustrative constant shear-rate scale, not a reconstruction of neck flow.\nstrain_increment = 0.01\nforcing_rate_s_inv = strain_increment / tau_cap_s\ncapillary_stress_pa = gamma_n_per_m / radius_m\nold_step_memory = exp(-tau_cap_s / tau_r_s)\ndriven_stress_pa = eta_0 * forcing_rate_s_inv * (1 - old_step_memory)\nassert old_step_memory < 1e-8\nassert isclose(driven_stress_pa / strain_increment, capillary_stress_pa, rel_tol=1e-8)\n\nfinal_radius_m = (2 * radius_m**3)**(1 / 3)\ninitial_area_m2 = 2 * 4 * pi * radius_m**2\nfinal_area_m2 = 4 * pi * final_radius_m**2\narea_reduction = 1 - final_area_m2 / initial_area_m2\nassert isclose(final_radius_m**3, 2 * radius_m**3, rel_tol=1e-12)\nassert 0 < area_reduction < 1\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": loss_tangent(omega_fast),\n    \"tan_delta_slow\": loss_tangent(omega_slow),\n    \"l_ec_nm\": elastocapillary_length_m / nm_in_m,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "Both computations passed the supplied checks. The verified viscosity is 100 Pa s, the loss tangents are 0.05 and 10, and the crossover is 0.50 rad/s. The elastocapillary length is 200 nm. The nominal internal scale tau_cap is 50 s, giving De_fusion = 0.04. C12 correctly qualifies my earlier wording. The 25 relaxation times describe the scaling estimate and provide no measured completion time. The step-strain memory over that scale is exp(-25), and ongoing capillary-driven deformation generates a viscous stress. For constant positive tension and fixed total volume, C12's useful area calculation follows because the equal-volume sphere has radius 2^(1/3)R and an area lower by 20.63%. The merged Maxwell droplet therefore has a thermodynamic drive toward a sphere. A permanent percolated elastically load-bearing gel can arrest the shape if its equilibrium stress or yield resistance suffices in the local geometry. The droplet-scale comparison stress is gamma/R = 2 Pa. The geometry and the retained network reference shape govern how it translates to an arrest criterion.",
+          "failure_modes_and_validity_bounds": [
+            "The 50 s scale has a geometry-dependent prefactor, and rapid neck strains may exceed linear rheology.",
+            "A persistent interfacial barrier, wall contact or slow relaxation mode can mimic arrest on finite times. Permanent bulk arrest requires a mechanical load path and sufficient long-time resistance."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Buffer viscosity, interfacial mobility and neck geometry",
+              "Equilibrium modulus, yield stress and stress-free reference configuration if the material gels"
+            ],
+            "falsifying_experiment_or_test": "Test freely suspended and demonstrably merged pairs over many capillary times, with an independent extended stress relaxation measurement. Persistent deformation after complete bulk relaxation would challenge the Maxwell clean-interface rounding prediction.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Test whether the supplied tension remains uniform and whether interfacial skin, drainage or pinning contributes to the measured fusion dynamics."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Use stress relaxation and low-frequency rheometry to distinguish finite terminal flow from a permanent equilibrium modulus."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My original wording assigned about 25 relaxation times to global fusion without specifying in that sentence that this was the nominal internal capillary time. An observed completion time needs the geometric prefactor, buffer drag and a completion criterion."
+            ],
+            "transferable_insights": [
+              "C12 verified the surface-area reduction at fixed volume to quantify the capillary drive independently of the kinetic timescale."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "initial",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The condensate has the stated single Maxwell mode and zero equilibrium shear modulus.",
+              "justification_or_bound": "The one relaxation mode has finite tau_R and provides the terminal viscosity used in the capillary scaling.",
+              "falsifiable_if": "A low-frequency elastic plateau or an independently measured nondecaying relaxation modulus falsifies this constitutive assumption."
+            },
+            {
+              "assumption": "The capillary scale uses a freely suspended droplet of radius R with constant positive interfacial tension.",
+              "justification_or_bound": "The estimate treats internal dissipation as dominant and the late macroscopic deformation as characterized by R.",
+              "falsifiable_if": "An external viscosity sweep, wall-distance control or interface measurements show that external drag, wetting or interfacial rheology sets the rounding time."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate the imposed oscillatory angular frequency from the timescale selected by capillary-driven fusion.",
+            "Combine the Maxwell stress-relaxation law with the capillary stress to test whether stress survives on the macroscopic fusion timescale.",
+            "Test any persistent shape against an equilibrium elastic or yield response and control for exterior drag, surface effects and pinning."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at the fast probe and 0.1 at the slow probe",
+              "regime_implication": "The oscillatory response is elastic-dominant at the fast probe and loss-dominant at the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R / tau_cap = gamma / (G_0 R) = l_ec / R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The macroscopic viscocapillary time spans 25 terminal relaxation times. A small l_ec/R is consistent with rapid terminal relaxation relative to that shape evolution."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1 + i omega tau_R), with G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2] and G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G', G'', G_0 in Pa, omega in rad/s with radians dimensionless, tau_R in s.",
+              "validity_regime": "Small-amplitude, single-mode linear Maxwell rheology."
+            },
+            {
+              "equation": "eta_0 = G_0 tau_R, tan(delta) = 1/(omega tau_R), omega_c = 1/tau_R, and G(t) = G_0 exp(-t/tau_R).",
+              "variables_and_units": "eta_0 in Pa s, omega_c in rad/s, G(t) in Pa and tan(delta) dimensionless.",
+              "validity_regime": "Single-mode Maxwell fluid under small strain, with a terminal-flow limit at low frequency."
+            },
+            {
+              "equation": "l_ec = gamma/G_0, tau_cap ~ eta_0 R/gamma, and De_fusion = tau_R/tau_cap.",
+              "variables_and_units": "gamma in N/m, l_ec and R in m, tau_cap in s, De_fusion dimensionless.",
+              "validity_regime": "Macroscopic capillary relaxation estimate with constant interfacial tension, dominant internal viscous dissipation and negligible inertia. Geometric prefactors and the earliest neck growth are beyond the estimate."
+            }
+          ],
+          "python_verification_code": "from math import exp, isclose\n\nmodulus_pa = 50.0\nrelaxation_s = 2.0\ngamma_n_per_m = 10.0e-6\nradius_m = 5.0e-6\nomega_fast = 10.0\nomega_slow = 0.05\n\ndef moduli(omega):\n    dimensionless_frequency = omega * relaxation_s\n    denominator = 1.0 + dimensionless_frequency**2\n    storage = modulus_pa * dimensionless_frequency**2 / denominator\n    loss = modulus_pa * dimensionless_frequency / denominator\n    return storage, loss\n\ndef loss_tangent(omega):\n    storage, loss = moduli(omega)\n    return loss / storage\n\neta_0 = modulus_pa * relaxation_s\nomega_c = 1.0 / relaxation_s\nl_ec_m = gamma_n_per_m / modulus_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = relaxation_s / tau_cap_s\ntan_fast = loss_tangent(omega_fast)\ntan_slow = loss_tangent(omega_slow)\n\nassert isclose(loss_tangent(omega_c), 1.0, rel_tol=1e-12)\nassert isclose(de_fusion, l_ec_m / radius_m, rel_tol=1e-12)\nassert isclose(tau_cap_s * gamma_n_per_m / radius_m, eta_0, rel_tol=1e-12)\nassert tan_fast < 1.0 < tan_slow\nassert exp(-tau_cap_s / relaxation_s) < 1e-8\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": tan_fast,\n    \"tan_delta_slow\": tan_slow,\n    \"l_ec_nm\": l_ec_m * 1e9,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "The zero-shear viscosity is 100 Pa s. The fast probe gives tan(delta) = 0.05, the slow probe gives 10, and the crossover is 0.50 rad/s. The elastocapillary length is 200 nm, the macroscopic viscocapillary scale is 50 s, and De_fusion is 0.04. A Maxwell element stores stress on short times but relaxes it exponentially with a 2 s time constant. The large instantaneous modulus relative to gamma/R can affect transient neck growth. The capillary drive persists after the stress has relaxed, and the model predicts continued rounding toward a sphere for freely suspended droplets. A permanent nonspherical state calls for mechanical or interfacial arrest capable of resisting capillarity. For example, gelation into a permanently connected network can create a nonzero equilibrium shear modulus. Arrest would still require sufficient elastic resistance or a yield threshold above the geometry-dependent capillary stress. Longer but finite relaxation can mimic arrest on the observation timescale.",
+          "failure_modes_and_validity_bounds": [
+            "The small-amplitude Maxwell modulus at 10 rad/s cannot be applied as a static elastic modulus. Real droplets may have nonlinear neck dynamics or a broader relaxation spectrum.",
+            "The macroscopic 50 s scale is an estimate, with an unspecified geometric prefactor. An initially small neck can evolve on local timescales for which elastic effects matter.",
+            "Wall pinning, a film that has yet to drain, an interfacial skin and a slow bulk relaxation mode can all produce a persistent dumbbell in a finite recording."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and wall distances affecting the geometric prefactor and dissipation.",
+              "Low-frequency response outside the supplied model, and potential interfacial aging or yield stress."
+            ],
+            "falsifying_experiment_or_test": "Track neck size and aspect ratio well beyond 50 s for freely suspended pairs at several radii and compare to long-time stress relaxation. Use wall-distance and continuous-phase viscosity controls. Continued rounding supports terminal flow. A persistent free-droplet shape over many estimated fusion times with a reproducible nonzero late-time bulk modulus supports bulk arrest. A finite record alone cannot prove permanence.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check for wetting, pinning and surface rheology that could produce apparent arrest even if the bulk flows."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Pair low-frequency rheology or step-strain stress relaxation with long-duration droplet-shape trajectories."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The condensate has the stated single Maxwell mode and zero equilibrium shear modulus.",
+              "justification_or_bound": "The one relaxation mode has finite tau_R and provides the terminal viscosity used in the capillary scaling.",
+              "falsifiable_if": "A low-frequency elastic plateau or an independently measured nondecaying relaxation modulus falsifies this constitutive assumption."
+            },
+            {
+              "assumption": "The capillary scale uses a freely suspended droplet of radius R with constant positive interfacial tension.",
+              "justification_or_bound": "The estimate treats internal dissipation as dominant and the late macroscopic deformation as characterized by R.",
+              "falsifiable_if": "An external viscosity sweep, wall-distance control or interface measurements show that external drag, wetting or interfacial rheology sets the rounding time."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate imposed oscillatory angular times from the macroscopic fusion time selected by viscous and capillary stresses.",
+            "Use long-time shear relaxation and interfacial free-energy reduction at fixed volume to test arrest, then distinguish a bulk solid from a boundary effect."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at the fast probe and 0.1 at the slow probe",
+              "regime_implication": "The oscillatory response is elastic-dominant at the fast probe and loss-dominant at the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R / tau_cap = gamma / (G_0 R) = l_ec / R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The macroscopic viscocapillary time spans 25 terminal relaxation times. A small l_ec/R is consistent with rapid terminal relaxation relative to that shape evolution."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1 + i omega tau_R), with G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2] and G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G', G'', G_0 in Pa, omega in rad/s with radians dimensionless, tau_R in s.",
+              "validity_regime": "Small-amplitude, single-mode linear Maxwell rheology."
+            },
+            {
+              "equation": "eta_0 = G_0 tau_R, tan(delta) = 1/(omega tau_R), omega_c = 1/tau_R, and G(t) = G_0 exp(-t/tau_R).",
+              "variables_and_units": "eta_0 in Pa s, omega_c in rad/s, G(t) in Pa and tan(delta) dimensionless.",
+              "validity_regime": "Single-mode Maxwell fluid under small strain, with a terminal-flow limit at low frequency."
+            },
+            {
+              "equation": "l_ec = gamma/G_0, tau_cap ~ eta_0 R/gamma, and De_fusion = tau_R/tau_cap.",
+              "variables_and_units": "gamma in N/m, l_ec and R in m, tau_cap in s, De_fusion dimensionless.",
+              "validity_regime": "Macroscopic capillary relaxation estimate with constant interfacial tension, dominant internal viscous dissipation and negligible inertia. Geometric prefactors and the earliest neck growth are beyond the estimate."
+            },
+            {
+              "equation": "A_final/A_initial = 2^(-1/3) and delta F_surface = gamma (A_final - A_initial) for two equal spherical drops merging to a sphere at fixed total volume.",
+              "variables_and_units": "A in m^2, gamma in N/m, and interfacial free energy in J.",
+              "validity_regime": "Uniform positive tension, negligible contact-area correction in the initial state, and negligible material exchange and exterior forces."
+            }
+          ],
+          "python_verification_code": "from math import exp, isclose\n\nmodulus_pa = 50.0\nrelaxation_s = 2.0\ngamma_n_per_m = 10.0e-6\nradius_m = 5.0e-6\nomega_fast = 10.0\nomega_slow = 0.05\n\ndef moduli(omega):\n    dimensionless_frequency = omega * relaxation_s\n    denominator = 1.0 + dimensionless_frequency**2\n    storage = modulus_pa * dimensionless_frequency**2 / denominator\n    loss = modulus_pa * dimensionless_frequency / denominator\n    return storage, loss\n\ndef loss_tangent(omega):\n    storage, loss = moduli(omega)\n    return loss / storage\n\neta_0 = modulus_pa * relaxation_s\nomega_c = 1.0 / relaxation_s\nl_ec_m = gamma_n_per_m / modulus_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = relaxation_s / tau_cap_s\ntan_fast = loss_tangent(omega_fast)\ntan_slow = loss_tangent(omega_slow)\n\nassert isclose(loss_tangent(omega_c), 1.0, rel_tol=1e-12)\nassert isclose(de_fusion, l_ec_m / radius_m, rel_tol=1e-12)\nassert isclose(tau_cap_s * gamma_n_per_m / radius_m, eta_0, rel_tol=1e-12)\nassert tan_fast < 1.0 < tan_slow\nassert exp(-tau_cap_s / relaxation_s) < 1e-8\n\n# Compare the two initial spheres with the volume-equivalent final sphere.\nfinal_radius_m = (radius_m**3 + radius_m**3)**(1.0 / 3.0)\nassert isclose(final_radius_m**3, 2.0 * radius_m**3, rel_tol=1e-12)\nfractional_area_reduction = 1.0 - final_radius_m**2 / (2.0 * radius_m**2)\nassert 0.0 < fractional_area_reduction < 1.0\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": tan_fast,\n    \"tan_delta_slow\": tan_slow,\n    \"l_ec_nm\": l_ec_m * 1e9,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "Both calculations give eta_0 = 100 Pa s, loss tangents 0.05 and 10, crossover 0.50 rad/s, and elastocapillary length 200 nm. The nominal internal viscocapillary scale is 50 s and De_fusion = 0.04, equal to l_ec/R for this single-mode Maxwell model. The ratio means droplet-scale shape relaxation probes terminal flow under the scaling assumptions. At fixed volume the equivalent sphere has 20.63% less surface area than two just-touching spheres, so positive tension drives a reduction in surface energy. This supplies a quantitative control on rounding after neck formation. A permanent gel can retain distortion if its equilibrium stress at the required shape change can balance the capillary stress. If invoking a yield threshold instead, show that the capillary stress is below it in the relevant geometry. A slowly evolving image alone leaves the long-time bulk response and interface unresolved.",
+          "failure_modes_and_validity_bounds": [
+            "The small-amplitude Maxwell modulus at 10 rad/s cannot be applied as a static elastic modulus. Real droplets may have nonlinear neck dynamics or a broader relaxation spectrum.",
+            "The macroscopic 50 s scale is an estimate, with an unspecified geometric prefactor. An initially small neck can evolve on local timescales for which elastic effects matter.",
+            "Wall pinning, a film that has yet to drain, an interfacial skin and a slow bulk relaxation mode can all produce a persistent dumbbell in a finite recording."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and wall distances affecting the geometric prefactor and dissipation.",
+              "Low-frequency response outside the supplied model, and potential interfacial aging or yield stress."
+            ],
+            "falsifying_experiment_or_test": "Verify that a neck connects the two liquid volumes and track total volume and surface area at several R while measuring stress relaxation on matched-age samples. For constant gamma with negligible volume exchange, freely fused drops should approach the volume-equivalent sphere. Persistent deformation with fully relaxed bulk stress should prompt a test of the clean-interface assumption, whereas a reproducible equilibrium elastic plateau plus resistive stress sufficient to balance capillarity supports bulk arrest.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check for wetting, pinning and surface rheology that could produce apparent arrest even if the bulk flows."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Pair low-frequency rheology or step-strain stress relaxation with long-duration droplet-shape trajectories."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "regime_mismatch",
+              "quoted_claim": "Global fusion takes about 25 relaxation times, so transient shear stresses relax before late fusion is complete.",
+              "physical_or_math_refutation": "The computed ratio is the internal scaling time relative to tau_R. Without the geometry-dependent prefactor, buffer drag and a definition of completion, that ratio does not predict an observed duration. C02 already states this limitation elsewhere, so the wording needs qualification and the numerical estimate stands."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R01_M01",
+          "turn_type": "rebuttal",
+          "problem_id": "S3_T02",
+          "explicit_assumptions": [
+            {
+              "assumption": "The stated single Maxwell mode controls the bulk and the late merged droplet is freely suspended with positive uniform tension.",
+              "justification_or_bound": "The nominal capillary time uses internal dissipation at scale R.",
+              "falsifiable_if": "Long-time rheology shows persistent elasticity, or buffer viscosity, pinning or interface mobility controls rounding."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Separate imposed oscillatory angular times from the macroscopic fusion time selected by viscous and capillary stresses.",
+            "Use long-time shear relaxation and interfacial free-energy reduction at fixed volume to test arrest, then distinguish a bulk solid from a boundary effect."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Oscillatory Deborah number",
+              "expression": "omega tau_R",
+              "estimated_value_or_range": "20 at the fast probe and 0.1 at the slow probe",
+              "regime_implication": "The oscillatory response is elastic-dominant at the fast probe and loss-dominant at the slow probe."
+            },
+            {
+              "group_name": "Fusion Deborah number",
+              "expression": "tau_R / tau_cap = gamma / (G_0 R) = l_ec / R",
+              "estimated_value_or_range": "0.04",
+              "regime_implication": "The macroscopic viscocapillary time spans 25 terminal relaxation times. A small l_ec/R is consistent with rapid terminal relaxation relative to that shape evolution."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "G*(omega) = G_0 i omega tau_R/(1 + i omega tau_R), with G' = G_0 (omega tau_R)^2/[1+(omega tau_R)^2] and G'' = G_0 omega tau_R/[1+(omega tau_R)^2].",
+              "variables_and_units": "G', G'', G_0 in Pa, omega in rad/s with radians dimensionless, tau_R in s.",
+              "validity_regime": "Small-amplitude, single-mode linear Maxwell rheology."
+            },
+            {
+              "equation": "eta_0 = G_0 tau_R, tan(delta) = 1/(omega tau_R), omega_c = 1/tau_R, and G(t) = G_0 exp(-t/tau_R).",
+              "variables_and_units": "eta_0 in Pa s, omega_c in rad/s, G(t) in Pa and tan(delta) dimensionless.",
+              "validity_regime": "Single-mode Maxwell fluid under small strain, with a terminal-flow limit at low frequency."
+            },
+            {
+              "equation": "l_ec = gamma/G_0, tau_cap ~ eta_0 R/gamma, and De_fusion = tau_R/tau_cap.",
+              "variables_and_units": "gamma in N/m, l_ec and R in m, tau_cap in s, De_fusion dimensionless.",
+              "validity_regime": "Macroscopic capillary relaxation estimate with constant interfacial tension, dominant internal viscous dissipation and negligible inertia. Geometric prefactors and the earliest neck growth are beyond the estimate."
+            },
+            {
+              "equation": "A_final/A_initial = 2^(-1/3) and delta F_surface = gamma (A_final - A_initial) for two equal spherical drops merging to a sphere at fixed total volume.",
+              "variables_and_units": "A in m^2, gamma in N/m, and interfacial free energy in J.",
+              "validity_regime": "Uniform positive tension, negligible contact-area correction in the initial state, and negligible material exchange and exterior forces."
+            },
+            {
+              "equation": "sigma + tau_R d sigma/dt = eta_0 d epsilon/dt. At constant strain rate, sigma approaches eta_0 d epsilon/dt.",
+              "variables_and_units": "sigma in Pa, epsilon dimensionless and t in s.",
+              "validity_regime": "Linear Maxwell response. A constant rate illustrates the distinction between stress memory and continuously driven stress."
+            }
+          ],
+          "python_verification_code": "from math import exp, expm1, isclose\n\nmodulus_pa = 50.0\nrelaxation_s = 2.0\ngamma_n_per_m = 10.0e-6\nradius_m = 5.0e-6\nomega_fast = 10.0\nomega_slow = 0.05\n\ndef moduli(omega):\n    dimensionless_frequency = omega * relaxation_s\n    denominator = 1.0 + dimensionless_frequency**2\n    storage = modulus_pa * dimensionless_frequency**2 / denominator\n    loss = modulus_pa * dimensionless_frequency / denominator\n    return storage, loss\n\ndef loss_tangent(omega):\n    storage, loss = moduli(omega)\n    return loss / storage\n\neta_0 = modulus_pa * relaxation_s\nomega_c = 1.0 / relaxation_s\nl_ec_m = gamma_n_per_m / modulus_pa\ntau_cap_s = eta_0 * radius_m / gamma_n_per_m\nde_fusion = relaxation_s / tau_cap_s\ntan_fast = loss_tangent(omega_fast)\ntan_slow = loss_tangent(omega_slow)\n\nassert isclose(loss_tangent(omega_c), 1.0, rel_tol=1e-12)\nassert isclose(de_fusion, l_ec_m / radius_m, rel_tol=1e-12)\nassert isclose(tau_cap_s * gamma_n_per_m / radius_m, eta_0, rel_tol=1e-12)\nassert tan_fast < 1.0 < tan_slow\nmemory_fraction = exp(-tau_cap_s / relaxation_s)\nassert memory_fraction < 1e-8\n\n# Illustrative constant strain rate, not a model for the neck trajectory.\nstrain_rate_per_s = 1.0 / tau_cap_s\nsteady_stress_pa = eta_0 * strain_rate_per_s\nstress_after_one_scale_pa = -steady_stress_pa * expm1(-tau_cap_s / relaxation_s)\nassert isclose(steady_stress_pa, gamma_n_per_m / radius_m, rel_tol=1e-12)\nassert isclose(stress_after_one_scale_pa / steady_stress_pa, 1.0 - memory_fraction, rel_tol=1e-12)\n\n# Compare the two initial spheres with the volume-equivalent final sphere.\nfinal_radius_m = (radius_m**3 + radius_m**3)**(1.0 / 3.0)\nassert isclose(final_radius_m**3, 2.0 * radius_m**3, rel_tol=1e-12)\nfractional_area_reduction = 1.0 - final_radius_m**2 / (2.0 * radius_m**2)\nassert 0.0 < fractional_area_reduction < 1.0\n\nRESULTS = {\n    \"eta_0_Pa_s\": eta_0,\n    \"tan_delta_fast\": tan_fast,\n    \"tan_delta_slow\": tan_slow,\n    \"l_ec_nm\": l_ec_m * 1e9,\n    \"tau_cap_s\": tau_cap_s,\n    \"de_fusion\": de_fusion,\n}",
+          "proposed_solution": "The agreed values are eta_0 = 100 Pa s, loss tangents 0.05 and 10, crossover 0.50 rad/s, and elastocapillary length 200 nm. The nominal internal capillary time is 50 s and De_fusion is 0.04. It gives a scale of 25 relaxation times, with the actual duration depending on the flow geometry and criterion for rounding. A step-strain contribution retains exp(-25) of its initial stress after that interval. As C02 notes, a sustained illustrative strain rate 1/tau_cap instead drives a viscous stress approaching eta_0/tau_cap = gamma/R = 2 Pa. The fully connected clean drop still lowers surface energy by rounding, with a spherical final area 20.63% smaller than the two just-touching spheres at fixed volume. Permanent bulk arrest requires a load-bearing network with a reference shape and enough long-time resistance to balance the local capillary stress. Test the interface and pinning if a merged drop remains distorted after the bulk shows terminal flow.",
+          "failure_modes_and_validity_bounds": [
+            "The small-amplitude Maxwell modulus at 10 rad/s cannot be applied as a static elastic modulus. Real droplets may have nonlinear neck dynamics or a broader relaxation spectrum.",
+            "The macroscopic 50 s scale is an estimate, with an unspecified geometric prefactor. An initially small neck can evolve on local timescales for which elastic effects matter.",
+            "Wall pinning, a film that has yet to drain, an interfacial skin and a slow bulk relaxation mode can all produce a persistent dumbbell in a finite recording."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "External viscosity and wall distances affecting the geometric prefactor and dissipation.",
+              "Low-frequency response outside the supplied model, and potential interfacial aging or yield stress."
+            ],
+            "falsifying_experiment_or_test": "Verify that a neck connects the two liquid volumes and track total volume and surface area at several R while measuring stress relaxation on matched-age samples. For constant gamma with negligible volume exchange, freely fused drops should approach the volume-equivalent sphere. Persistent deformation with fully relaxed bulk stress should prompt a test of the clean-interface assumption, whereas a reproducible equilibrium elastic plateau plus resistive stress sufficient to balance capillarity supports bulk arrest.",
+            "confidence_score": 0.97
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Check for wetting, pinning and surface rheology that could produce apparent arrest even if the bulk flows."
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Pair low-frequency rheology or step-strain stress relaxation with long-duration droplet-shape trajectories."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "C02 correctly distinguishes decay of stress inherited from earlier strains from sustained viscous stress. My phrase 'after the stress has relaxed' referred to the former and should have identified it explicitly."
+            ],
+            "transferable_insights": [
+              "Use a step-strain experiment to measure memory and a deformation-rate measurement to estimate the ongoing viscous stress during rounding."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "Executed cleanly with no output."
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@
 
 - Eight selected candidates competed in 12 matches over three Swiss rounds. `seat_03_C11` finished 3–0 at Elo 1272. Round 2 recorded `WARN: Elevated verbosity correlation r=0.54`. Round 3 recorded `HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.67)`. The tournament log records the human review and the pilot continuation.
 - The pilot beat both baselines on all three holdouts. Mean lifts of +4.33 and +2.33 missed the +10 and +5 thresholds. The sandbox pass rate was 100%, with zero instant-death flags. The result was `HELD` by automated gates. The user separately approved promotion, recorded in the [library index](champions/seat_03/library_index.json).
-- The user authorized seven qualifiers covering the 56 unplayed candidates, followed by a final including `seat_03_C11`. Qualifier 1's initial state and Round 1 pairings are published. The user selected isolated contestants and the current chat model as judge. Zero completed matches are recorded at initialization. The [pilot evidence and advancement rules](champions/seat_03/tournament_log.md) remain available.
+- The user authorized seven qualifiers covering the 56 unplayed candidates, followed by a final including `seat_03_C11`. The user selected isolated contestants and the current chat model as judge. Qualifier 1, Round 1, Match 1 ended 284–283 for `seat_03_C02`. All final sandbox checks passed, all three close verdicts were position-swapped, and one validated rule went into its playbook. Round 1 has three matches left. See the [Seat 3 tournament log](champions/seat_03/tournament_log.md).
 
 ## Seat 1 and Collaboration
 
