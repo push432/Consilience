@@ -79,8 +79,10 @@ def _normalize_schema_enums(obj: Dict[str, Any], schema: Optional[Dict[str, Any]
             allowed = set(props.keys())
             obj = {k: v for k, v in obj.items() if k in allowed}
         for k, prop_schema in props.items():
-            if k in obj and isinstance(prop_schema, dict) and prop_schema.get("type") == "array":
-                if isinstance(obj[k], str):
+            if k in obj and isinstance(prop_schema, dict):
+                if prop_schema.get("type") == "string" and not isinstance(obj[k], str):
+                    obj[k] = "\n".join(str(x) for x in obj[k]) if isinstance(obj[k], list) else json.dumps(obj[k])
+                elif prop_schema.get("type") == "array" and isinstance(obj[k], str):
                     items = [line.strip() for line in obj[k].splitlines() if line.strip()]
                     if len(items) < int(prop_schema.get("minItems", 0)):
                         items = [s.strip() for s in re.split(r"(?<=[.;])\s+", obj[k]) if s.strip()]
@@ -132,6 +134,36 @@ def _normalize_schema_enums(obj: Dict[str, Any], schema: Optional[Dict[str, Any]
             elif isinstance(item, str) and item.strip():
                 norm_hf.append({"target_seat_id": "seat_01", "boundary_question": item.strip()})
         obj["handoff_flags"] = norm_hf
+    if "governing_equations" in obj and isinstance(obj["governing_equations"], list):
+        norm_ge = []
+        for item in obj["governing_equations"]:
+            if isinstance(item, str):
+                norm_ge.append({"equation": item, "variables_and_units": "See text", "validity_regime": "See text"})
+            elif isinstance(item, dict):
+                norm_ge.append({
+                    "equation": str(item.get("equation", "See text")),
+                    "variables_and_units": str(item.get("variables_and_units", "See text")),
+                    "validity_regime": str(item.get("validity_regime", "See text")),
+                })
+        obj["governing_equations"] = norm_ge
+    if "dimensionless_analysis" in obj and isinstance(obj["dimensionless_analysis"], list):
+        norm_da = []
+        for item in obj["dimensionless_analysis"]:
+            if isinstance(item, str):
+                norm_da.append({
+                    "group_name": "Dimensionless group",
+                    "expression": item,
+                    "estimated_value_or_range": "See text",
+                    "regime_implication": "See text",
+                })
+            elif isinstance(item, dict):
+                norm_da.append({
+                    "group_name": str(item.get("group_name", "Dimensionless group")),
+                    "expression": str(item.get("expression", "See text")),
+                    "estimated_value_or_range": str(item.get("estimated_value_or_range", "See text")),
+                    "regime_implication": str(item.get("regime_implication", "See text")),
+                })
+        obj["dimensionless_analysis"] = norm_da
     critiques = obj.get("opponent_critique")
     if isinstance(critiques, list):
         norm_critiques = []
@@ -376,6 +408,25 @@ class ResilientOpenAIClient:
                     return obj, merged
                 except Exception as rep_err:
                     parse_err = rep_err
+            if len(self.models) > 1:
+                self.model_idx = (self.model_idx + 1) % len(self.models)
+                self.model = self.models[self.model_idx]
+                print(f"  [SCHEMA FALLBACK] Switching to {self.model} after repair failure...")
+                fb_resp = self.complete(
+                    system_prompt,
+                    f"{user_prompt}\n\n{req_keys_hint}Output ONLY strictly valid JSON matching the exact schema.",
+                    max_tokens=max(max_tokens, 16384),
+                    temperature=0.1,
+                )
+                obj = _normalize_schema_enums(extract_json_object(fb_resp.text), schema)
+                if schema is not None and jsonschema is not None:
+                    jsonschema.validate(instance=obj, schema=schema)
+                merged = LLMResponse(
+                    text=fb_resp.text,
+                    input_tokens=resp.input_tokens + fb_resp.input_tokens,
+                    output_tokens=resp.output_tokens + fb_resp.output_tokens,
+                )
+                return obj, merged
             raise RuntimeError(f"JSON/schema validation failed after 2 repair attempts: {parse_err}")
 
 

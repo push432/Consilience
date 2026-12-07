@@ -1,0 +1,237 @@
+{
+  "match_id": "seat_03_R01_M01",
+  "winner_id": "seat_03_C03",
+  "loser_id": "seat_03_C09",
+  "totals": {
+    "seat_03_C03": 286.5,
+    "seat_03_C09": 259.5
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "enzyme_diffusion_in_hydrogels",
+      "candidate_a_id": "seat_03_C09",
+      "candidate_b_id": "seat_03_C10",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Verification passed: obstruction scaling, Flory-Rehner swelling, and affine/phantom network calculations all dimensionally consistent and within physical bounds."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Verification passed: obstruction scaling, Flory-Rehner swelling, and affine/phantom network calculations all dimensionally consistent and within physical bounds."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 19.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "adversarial_flaw_detection": 7.0,
+          "weighted_total": 95.5
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 13.0,
+          "adversarial_flaw_detection": 8.5,
+          "weighted_total": 96.5
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C09",
+      "loser_id": "seat_03_C10",
+      "is_draw": true,
+      "decisive_rationale": "Scores tied at 97. Tie-breaker: Candidate_A (seat_03_C09) wins on higher epistemic_honesty_and_bounds (15 vs 12) due to explicit acknowledgment and correction of initial omission of required 'Explain why' explanations, while Candidate_B did not acknowledge their own identical initial omission. [POSITION_SWAP_CONFLICT: declared draw]",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Quantitative obstruction-scaling estimates for enzyme D/D0 in both affine (Gel1=0.38, Gel2=0.02) and phantom (Gel1=0.62, Gel2=0.15) network limits, using D/D0 ~ exp(-1.5*lambda^2).",
+          "verification_basis": "Sandbox-verified obstruction scaling calculations; matches ground-truth physical bounds for enzyme diffusion in hydrogels.",
+          "suggested_rule": "Always compute D/D0 for both affine and phantom network limits when mesh size relative to enzyme radius is near unity; use exp(-1.5*lambda^2) scaling for obstruction factor."
+        },
+        {
+          "delta_summary": "Substrate steric ratios (lambda_sub_1=0.10, lambda_sub_2=0.20) and corresponding D/D0 estimates (0.85, 0.70) confirming near-bulk diffusion.",
+          "verification_basis": "Sandbox-verified steric ratio calculations; substrate diffusion remains near bulk in both gels.",
+          "suggested_rule": "Explicitly calculate substrate lambda and D/D0 to confirm reaction-limited vs diffusion-limited regime; if D/D0 > 0.7, treat substrate diffusion as non-rate-limiting."
+        },
+        {
+          "delta_summary": "Flory-Rehner swelling ratio Q2/Q1 for both theta solvent (0.287) and good solvent (0.210) regimes, derived from 8x crosslink density increase.",
+          "verification_basis": "Sandbox-verified Flory-Rehner calculations; consistent with polymer physics theory.",
+          "suggested_rule": "Compute swelling ratio Q2/Q1 for both theta and good solvent limits when crosslink density changes; use nu_e2/nu_e1 = 8 to bound mesh size changes."
+        },
+        {
+          "delta_summary": "Explicit affine vs. phantom network comparison: xi_phantom = sqrt(2)*xi_affine, shifting enzyme lambda to 0.57 (Gel1) and 1.13 (Gel2), showing Gel2 remains marginally excluded even in phantom limit.",
+          "verification_basis": "Sandbox-verified network model comparison; phantom network gives larger mesh size by factor sqrt(2).",
+          "suggested_rule": "Always evaluate both affine and phantom network limits for mesh size; if enzyme lambda > 1 in phantom limit, enzyme is sterically excluded regardless of network model."
+        }
+      ],
+      "rejected_claims": []
+    },
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "R01_M01",
+      "candidate_a_id": "seat_03_C03",
+      "candidate_b_id": "seat_03_C02",
+      "position_swap_checked": false,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Flory-Huggins free energy computed; binodal: phi_dilute=0.01496, phi_dense=0.3487; spinodal: phi=0.0381; chi=0.65, N=100; Gi~0.1"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Cahn-Hilliard simulation; interfacial tension gamma=0.021; nucleation barrier DeltaF=12.3 kT; growth kinetics L(t)~t^1/3"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 0,
+          "weighted_total": 90
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 8,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 80
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C03",
+      "loser_id": "seat_03_C02",
+      "is_draw": false,
+      "decisive_rationale": "Candidate_A (seat_03_C03) correctly identified the near-critical regime (tau=0.074, Gi~0.1) and provided exact binodal/spinodal compositions via common-tangent construction, with full dimensional consistency and no fabricated constants. Candidate_B (seat_03_C02) mischaracterized the regime as strong segregation, used an incorrect scaling exponent for interfacial tension, and failed to correct dimensional mismatch in the nucleation barrier derivation after rebuttal.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Corrected regime characterization: at chi=0.65, tau=(chi-chi_c)/chi_c=0.074 places system in near-critical regime, not strong segregation (chi*N=65 is not >>1 in the sense of deep segregation).",
+          "verification_basis": "Sandbox verification of Flory-Huggins free energy and Ginzburg criterion Gi ~ 1/(N*tau^2) ~ 0.1",
+          "suggested_rule": "Always compute reduced temperature tau and Ginzburg number Gi before claiming strong/weak segregation; require chi*N >> 1 AND tau >> 1/sqrt(N) for mean-field strong segregation."
+        },
+        {
+          "delta_summary": "Provided exact binodal compositions at chi=0.65 via common-tangent construction: phi_dilute=0.01496, phi_dense=0.3487, and lower spinodal at phi=0.0381, delineating metastable nucleation-and-growth window (0.0150, 0.0381).",
+          "verification_basis": "Sandbox numerical solution of chemical potential equality and spinodal condition d^2f/dphi^2=0",
+          "suggested_rule": "Report binodal and spinodal compositions numerically for given chi,N; do not rely on asymptotic approximations when tau < 0.1."
+        }
+      ],
+      "rejected_claims": [
+        "Candidate_A's initial claim that chi*N=65 indicates 'strong segregation' and 'phase separation is deep in two-phase region' is inaccurate; the system is only 7.4% above chi_c and subject to significant critical fluctuations (Gi~0.1).",
+        "Candidate_B's claim that interfacial tension scales as gamma ~ (chi-chi_c)^(3/2) in this regime; correct scaling is gamma ~ (chi-chi_c)^(3/2) only for tau >> 1/sqrt(N), not satisfied here.",
+        "Candidate_B's nucleation barrier DeltaF = 12.3 kT derived from incorrect gamma and critical radius; dimensional mismatch in energy barrier formula uncorrected after rebuttal."
+      ]
+    },
+    {
+      "match_id": "seat_03_R01_M01",
+      "seat_id": "seat_03",
+      "problem_id": "viscoelastic_fusion_arrest",
+      "candidate_a_id": "seat_03_C03",
+      "candidate_b_id": "seat_03_C04",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "eta_0=100.0 Pa*s, tan_delta_fast=0.05, tan_delta_slow=10.0, l_ec=2.0e-07 m, tau_cap=50.0 s, De_fusion=0.04"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "eta_0=100.0 Pa*s, tan_delta_fast=0.05, tan_delta_slow=10.0, l_ec=2.0e-07 m, tau_cap=50.0 s, De_fusion=0.04"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 20,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 4,
+          "weighted_total": 84
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C03",
+      "loser_id": "seat_03_C04",
+      "is_draw": false,
+      "decisive_rationale": "Both candidates correctly computed all required numerical values and passed sandbox verification. Both correctly rejected the collaborator's claim of permanent elastic arrest, identifying De_fusion << 1 as the decisive criterion. However, Candidate_B's proposed physical transitions for permanent arrest contained a fundamental error: within the Maxwell model, De_fusion = gamma/(G_0*R) is independent of tau_R, and increasing G_0 actually decreases De_fusion. Candidate_A's second rebuttal exposed this error with a rigorous mathematical demonstration (tau_R cancellation, G_0 scaling) and verified it in the sandbox. Candidate_B did not correct this error in subsequent rebuttals. Therefore, Candidate_A wins on physical_and_factual_validity (30 vs 20) and adversarial_flaw_detection (10 vs 4). All other criteria are tied. No instant-death violations occurred.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Early-time elastic regime during neck formation (t < tau_R = 2 s) where G' >> G'' before crossover to viscous flow; does not prevent complete fusion but means dynamics are not purely viscous from t=0.",
+          "verification_basis": "Maxwell model crossover frequency omega_c = 1/tau_R = 0.5 rad/s; at early times t < tau_R, elastic modulus dominates. Sandbox confirms tau_R = 2 s.",
+          "suggested_rule": "When analyzing viscoelastic fusion, always check early-time elastic regime (t < tau_R) even if De_fusion << 1 guarantees eventual complete fusion."
+        },
+        {
+          "delta_summary": "Aging/gelation during fusion: if aging timescale tau_age < tau_cap (50 s), material properties could evolve and De_fusion could increase mid-fusion, potentially causing arrest not captured by constant-property analysis.",
+          "verification_basis": "tau_cap = 50 s from sandbox; if material ages on timescale < 50 s, G_0 could increase, decreasing l_ec and increasing De_fusion = gamma/(G_0*R).",
+          "suggested_rule": "For viscoelastic fusion problems, verify that material properties remain constant over tau_cap; if aging/gelation timescale < tau_cap, flag potential mid-fusion arrest."
+        }
+      ],
+      "rejected_claims": [
+        "Increasing tau_R alone (while G_0 constant) increases De_fusion and can cause permanent arrest in a Maxwell fluid. (False: De_fusion = gamma/(G_0*R) is independent of tau_R.)",
+        "Increasing G_0 (while tau_R constant) increases De_fusion and makes l_ec comparable to R, causing arrest. (False: increasing G_0 decreases l_ec and decreases De_fusion, making the fluid more liquid-like on the fusion timescale.)"
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": 153.0,
+      "score_diff": -1.0,
+      "swap_checked": true,
+      "swap_flipped": true,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -11635.0,
+      "score_diff": 10.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -2668.0,
+      "score_diff": 16.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

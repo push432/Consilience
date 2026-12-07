@@ -1,8 +1,8 @@
 {
   "run_id": "seat_03_q02_20261207_032746",
   "seat_id": "seat_03",
-  "status": "initialized",
-  "timestamp_utc": "2026-12-07T03:27:46Z",
+  "status": "in_progress",
+  "timestamp_utc": "2026-12-07T07:16:56Z",
   "rng_seed": 42,
   "bracket_size": 8,
   "format": "swiss_elo",
@@ -17,12 +17,12 @@
         "bias": "C3_crowded_physiological_realism"
       },
       "status": "active",
-      "elo": 1200.0,
-      "wins": 0,
+      "elo": 1224.0,
+      "wins": 1,
       "losses": 0,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C03_playbook.md",
-      "playbook_tokens": 1048,
-      "absorbed_deltas_count": 0
+      "playbook_tokens": 2223,
+      "absorbed_deltas_count": 8
     },
     {
       "candidate_id": "seat_03_C09",
@@ -32,9 +32,9 @@
         "bias": "C1_thermodynamic_kinetic_separator"
       },
       "status": "active",
-      "elo": 1200.0,
+      "elo": 1184.0,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C09_playbook.md",
       "playbook_tokens": 1035,
       "absorbed_deltas_count": 0
@@ -130,11 +130,21 @@
       "absorbed_deltas_count": 0
     }
   ],
-  "completed_matches": [],
+  "completed_matches": [
+    {
+      "match_id": "seat_03_R01_M01",
+      "round": 1,
+      "candidate_a": "seat_03_C03",
+      "candidate_b": "seat_03_C09",
+      "winner_id": "seat_03_C03",
+      "transcript_path": "state/seat_03_stages/qualifier_02/state/match_logs/seat_03/seat_03_R01_M01/transcript.json",
+      "verdict_path": "state/seat_03_stages/qualifier_02/state/match_logs/seat_03/seat_03_R01_M01/verdicts.json"
+    }
+  ],
   "sanity_reports": [],
   "cost_summary": {
-    "total_input_tokens": 0,
-    "total_output_tokens": 0,
+    "total_input_tokens": 327331,
+    "total_output_tokens": 137811,
     "estimated_usd": 0.0
   }
 }
