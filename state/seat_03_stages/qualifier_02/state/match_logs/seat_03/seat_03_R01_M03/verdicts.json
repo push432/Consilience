@@ -1,0 +1,229 @@
+{
+  "match_id": "seat_03_R01_M03",
+  "winner_id": "seat_03_C34",
+  "loser_id": "seat_03_C44",
+  "totals": {
+    "seat_03_C34": 280.0,
+    "seat_03_C44": 276.0
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C44",
+      "candidate_b_id": "seat_03_C34",
+      "decisive_rationale": "Both candidates passed sandbox verification with exact Flory-Stockmayer percolation thresholds (p_c = 0.5, 1/3, 0.2 for f = 3, 4, 6) and zero instant-death violations. Candidate_B (seat_03_C34) wins decisively (94 vs. 84) by maintaining the correct 1/2 homotypic dimerization stoichiometry in mass action from the outset, delivering six quantitatively backed physical and mathematical critiques across two rebuttals (catching Candidate_A's inverted elastocapillary ratio l_ec/R, conflation of intensive chi_spacer with chi_spacer*N_spacer, missing 1/2 mass-action factor, conflation of xi_corr with xi_el, omission of B_2^sticker in B_2^eff, and undefined l_ec in single-phase hydrogels), and prompting Candidate_A to explicitly concede the match. Candidate_A earns full credit for honest self-correction in its concession and for catching Candidate_B's initial symmetric-blend chi_c*N~2 error and fixed-mesh assumption.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C44",
+      "match_id": "seat_03_R01_M03",
+      "position_swap_checked": false,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Inverting the elastocapillary stress ratio by claiming l_ec / R << 1 gives capillary-dominated rounding and l_ec / R >= 1 gives elastic arrest (correct: l_ec / R = (gamma / R) / G_0 >> 1 for capillary rounding, <= 1 for elastic arrest).",
+        "Applying the intensive Flory-Huggins theta threshold (0.5) to the extensive product chi_spacer * N_spacer rather than intensive chi_spacer (critical threshold is chi_c = 0.5 * (1 + N_spacer^(-1/2))^2).",
+        "Omitting the 1/2 homotypic dimerization symmetry factor in K_a = [S_2] / [S_free]^2, which yields p / (1 - p)^2 = f * c * K_a instead of 2 * f * c * K_a and overestimates c_perc by a factor of 2.",
+        "Applying the symmetric binary polymer blend criticality chi_c * N ~ 2 to a polymer-solvent spacer system (N_solvent = 1), where chi_c * N_s ~ N_s/2 + sqrt(N_s) + 0.5 >> 2.",
+        "Assuming a fixed single-phase hydrogel mesh size xi ~ R_spacer above c* instead of semidilute concentration-dependent correlation length xi_corr ~ R_g (c/c*)^(-3/4) and elastically active mesh size xi_el (G_0 ~ k_B T / xi_el^3).",
+        "Conflating the semidilute osmotic correlation length xi_corr with the elastically active mesh size xi_el in G_0 ~ k_B T / xi^3.",
+        "Applying the elastocapillary length l_ec = gamma / G_0 to homogeneous single-phase hydrogels where no two-phase interface (gamma) exists."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 17,
+          "mathematical_and_dimensional_rigor": 21,
+          "physical_and_factual_validity": 24,
+          "weighted_total": 84
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 10,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 19,
+          "mathematical_and_dimensional_rigor": 24,
+          "physical_and_factual_validity": 27,
+          "weighted_total": 94
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Exact infinite-affinity stoichiometric percolation window for heterotypic A_{f_A} + B_{f_B} networks: 1 / ((f_A - 1)(f_B - 1)) <= r <= (f_A - 1)(f_B - 1), giving 1/9 <= [B]/[A] <= 9 for A_4 + B_4.",
+          "suggested_rule": "For heterotypic A_{f_A} + B_{f_B} networks, derive and check the hard stoichiometric percolation window 1/((f_A - 1)(f_B - 1)) <= [B]/[A] <= (f_A - 1)(f_B - 1) that holds even in the K_d -> 0 limit.",
+          "verification_basis": "Verified analytically from (f_A - 1)(f_B - 1) p_A p_B >= 1 with p_B = p_A / r and p_A, p_B <= 1, and confirmed in Candidate_A's Python sandbox assertions."
+        },
+        {
+          "delta_summary": "Negative control using binding-dead B_dead at 100x [A] to falsify non-specific depletion crowding vs. stoichiometric valence capping in re-entrant dissolution.",
+          "suggested_rule": "When testing heterotypic re-entrant condensate dissolution at high excess titrant (e.g., 100x [A]), include a binding-dead mutant control at matched concentration to rule out non-specific crowding/depletion effects.",
+          "verification_basis": "Physically sound experimental falsification control distinguishing specific A_1 B_4 valence capping (dissolution) from non-specific depletion attraction (which would instead promote condensation)."
+        }
+      ],
+      "winner_id": "seat_03_C34"
+    },
+    {
+      "candidate_a_id": "seat_03_C34",
+      "candidate_b_id": "seat_03_C44",
+      "decisive_rationale": "Both candidates passed all sandbox bounds and dimensional checks, derived all six required quantities accurately (eta_0 = 100.0 Pa*s, tan_delta_fast = 0.05, tan_delta_slow = 10.0, l_ec = 200.0 nm, tau_cap = 50.0 s, de_fusion = 0.04), and correctly refuted the collaborator's permanent-arrest claim via De_fusion = 0.04 << 1. Under the 2.0-point tie-threshold rule (95 vs 94), seat_03_C44 wins on higher physical_and_factual_validity (29 vs 28): C44 accurately derived the two-sphere early-neck elastocapillary crossover r_neck <= sqrt(l_ec * R) = 1000 nm (correcting C34's r_neck <= l_ec = 200 nm), cleanly separated Kelvin-Voigt equilibrium arrest (G_eq > 0) from Maxwell aging/vitrification (tau_R >> tau_cap, G_eq = 0), and caught C34's unverified Oh ~ 1.4e4 arithmetic error and '>95% Newtonian fusion' small-strain overstatement. C34 contributed a valid poroelastic solvent-drainage timescale check (tau_poro ~ 0.56-5.0 s overlapping tau_R = 2.0 s) that is preserved in validated_loser_deltas.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C34",
+      "match_id": "seat_03_R01_M03",
+      "position_swap_checked": true,
+      "problem_id": "S3_T02",
+      "rejected_claims": [
+        "seat_03_C34: Unverified prose estimate Oh ~ 1.4e4 (exact value for rho = 1000 kg/m^3 is 4.47e5).",
+        "seat_03_C34: Equating 1 - De_fusion = 0.96 to 'Viscous Newtonian coalescence governs >95% of fusion' (ignores O(1) geometric prefactors and finite-strain neck nonlinearity Wi_neck > 1).",
+        "seat_03_C34: Claiming early-neck capillary stress only exceeds G_0 for r_neck <= l_ec = 200 nm (for two spheres, axial curvature R/r_neck^2 places the crossover at r_neck = sqrt(l_ec * R) = 1000 nm).",
+        "seat_03_C44: Conflating nonlinear yield stress sigma_y = G_eq * gamma_y with linear equilibrium modulus G_eq via 'sigma_y > gamma/R = 2 Pa, i.e., l_ec = gamma/G_eq << R' (implicitly assuming yield strain gamma_y ~ 1)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS = {'eta_0_Pa_s': 100.0, 'tan_delta_fast': 0.05, 'tan_delta_slow': 9.999999999999998, 'l_ec_nm': 199.99999999999997, 'tau_cap_s': 50.00000000000001, 'de_fusion': 0.039999999999999994}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 95.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 29.0,
+          "weighted_total": 96.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Poroelastic solvent-drainage timescale tau_poro ~ eta_buf * R^2 / (G_0 * xi^2) (~0.56-5.0 s for xi = 10-30 nm, eta_buf = 1 mPa*s) overlaps the Maxwell relaxation time tau_R = 2.0 s within a factor of < 5, so checking l_ec / xi >> 1 alone does not guarantee decoupling of solvent drainage from network relaxation during early coalescence.",
+          "suggested_rule": "When evaluating viscoelastic droplet coalescence of macromolecular condensates, check both the spatial continuum ratio (l_ec / xi >> 1) and the poroelastic-to-Maxwell timescale ratio tau_poro / tau_R = (eta_buf * R^2) / (G_0 * xi^2 * tau_R) to determine whether solvent drainage couples with network relaxation.",
+          "verification_basis": "Verified dimensionally and numerically in seat_03_C34's pint-checked python_verification_code (eta_buf = 1e-3 Pa*s, R = 5 um, G_0 = 50 Pa, xi = 20 nm gives tau_poro = 1.25 s, within 0.2 < tau_poro/tau_R < 5.0)."
+        }
+      ],
+      "winner_id": "seat_03_C44"
+    },
+    {
+      "candidate_a_id": "seat_03_C44",
+      "candidate_b_id": "seat_03_C34",
+      "decisive_rationale": "Both candidates executed clean sandbox code with exact Flory-Huggins critical point (phi_c = 1/11 = 0.09091, chi_c = 0.605), spinodal boundaries (chi_s(0.05) = 0.62632, chi_s(0.02) = 0.76020), exact spinodal roots at chi = 0.65 (phi_sp_dil = 0.038462, phi_sp_dense = 0.200000), and common-tangent binodal coexistence (phi_bin_dil = 0.009768, phi_bin_dense = 0.271968). Candidate_A (seat_03_C44) wins 95 to 89 because it additionally identified that for asymmetric polymer-solvent Flory-Huggins (N=100, N_s=1) the Ginzburg fluctuation scale is Gi ~ N^(-0.5) = 0.1000 > (chi - chi_c)/chi_c = 0.0744 (smearing the sharp mean-field spinodal into a crossover, whereas Candidate_B used symmetric-blend Gi ~ 1/N = 0.01), quantified the poor-solvent thermal-blob ratio N / g_T = 2.25 (refuting asymptotic dense-globule scaling R_g ~ b*N^(1/3)), and evaluated dimensional osmotic bulk modulus K_osm in Pa using a bounded segment volume v_0 = 1.0 nm^3.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C34",
+      "match_id": "seat_03_R01_M03",
+      "position_swap_checked": true,
+      "problem_id": "S3_T01",
+      "rejected_claims": [
+        "Claiming N * f''(phi) evaluates to 1.092 (phi=0.05) and 2.500 (phi=0.02) at N=100, chi=0.65; actual values are -4.736842 and +22.040816.",
+        "Applying symmetric-blend Ginzburg scaling Gi ~ 1/N = 0.01 to an asymmetric polymer-solvent system (N=100, N_s=1), where Gi ~ N^(-1/2) = 0.10 governs critical fluctuations.",
+        "Claiming isolated chains at chi=0.65, N=100 collapse into asymptotic dense globules (R_g ~ b*N^(1/3)) when N / g_T = 2.25 places them only in a weak coil-to-globule crossover.",
+        "Inverting the elastocapillary arrest criterion as R <= l_ec (where Laplace stress gamma/R >= G_0 overwhelms elasticity) and miscomputing 3*(chi - 0.5) at chi=0.65 as 0.30 instead of 0.45.",
+        "Applying good-solvent overlap scaling phi* ~ N^(-4/5) in a poor-solvent regime (chi = 0.65 > 0.5)."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'phi_c': 0.09090909090909091, 'chi_c': 0.6050000000000001, 'chi_s_005': 0.6263157894736842, 'chi_s_002': 0.7602040816326531}\nphi_sp_dil=0.038462, phi_sp_dense=0.200000\nphi_bin_dil=0.009768, phi_bin_dense=0.271968\neps_chi=0.0744, Gi~N^-0.5=0.1000, g_T=44.44, N/g_T=2.25\nK_osm(0.05)=-487.22 Pa, K_osm(0.02)=362.73 Pa"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'phi_c': 0.09090909090909091, 'chi_c': 0.605, 'chi_s_005': 0.6263157894736842, 'chi_s_002': 0.7602040816326531}\nf''(0.05) = -0.047368, N*f''(0.05) = -4.736842\nf''(0.02) = 0.220408, N*f''(0.02) = 22.040816\nSpinodal at chi=0.65: phi_sp_dil = 0.038462, phi_sp_dense = 0.200000\nBinodal at chi=0.65: phi_bin_dil = 0.009768, phi_bin_dense = 0.271968"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.5,
+          "epistemic_honesty_and_bounds": 14.5,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.5,
+          "physical_and_factual_validity": 28.5,
+          "weighted_total": 96.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.5,
+          "epistemic_honesty_and_bounds": 13.0,
+          "first_principles_decomposition": 18.5,
+          "mathematical_and_dimensional_rigor": 23.5,
+          "physical_and_factual_validity": 27.5,
+          "weighted_total": 91.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Distinguishing Maxwell liquid viscoelastic retardation (finite tau_R, G_eq = 0, where De(R) = l_ec/R >= 1 only delays rounding on timescale tau_R) from permanent elastic arrest of capillary rounding (which requires a crosslinked/aged solid-like network with G_eq > 0 and R >> l_ec = gamma / G_eq so that G_eq >> gamma / R).",
+          "suggested_rule": "When evaluating elastocapillary arrest in condensates, separate finite-tau_R Maxwell retardation (De = l_ec/R >= 1) from permanent elastic arrest, which requires G_eq > 0 and R >> l_ec = gamma / G_eq.",
+          "verification_basis": "Continuum viscoelastic stress balance: Laplace capillary stress is gamma/R, so elasticity dominates capillarity only when G_eq >> gamma/R (R >> l_ec), and a Maxwell fluid with finite tau_R flows for t > tau_R."
+        }
+      ],
+      "winner_id": "seat_03_C44"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -602.0,
+      "score_diff": -10.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 299.0,
+      "score_diff": -1.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 801.0,
+      "score_diff": 5.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

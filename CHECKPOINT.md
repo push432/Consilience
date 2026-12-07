@@ -6,7 +6,7 @@
 
 ## Current Execution State
 - **Priority:** Complete the full `seat_03` bracket and holdout review before resuming the other seats.
-- **Active stage:** `seat_03` **`qualifier_01` COMPLETED** (`seat_03_C02` won `3W-0L`, Elo `1264.0`, `1036` tokens, advancing to `seat_03` Final alongside pilot winner `seat_03_C11`). **Starting `qualifier_02`** (`seat_03_C03`, `C09`, `C24`, `C30`, `C34`, `C44`, `C53`, `C63`) via OpenRouter (`nvidia/nemotron-3-ultra-550b-a55b:free` at `$0.00`).
+- **Active stage:** `seat_03` **`qualifier_02` Round 1/3 COMPLETED** (sanity `passed=True`, `pos_a_win_rate=0.455`, `flags=[]`; winners at Elo `1224.0`: `seat_03_C03`, `seat_03_C30`, `seat_03_C34`, `seat_03_C63`). **Launching `qualifier_02` Round 2/3** via subagents. Completed: `qualifier_01` (`seat_03_C02`, `3W-0L`, Elo `1264.0`).
 - **Active council playbook (1/11):** `seat_03_C11`, Elo `1272.0`, at `champions/seat_03/playbook.md`. The eight-candidate pilot finished 12 matches in three rounds. The Round 3 position-bias halt and failed lift gates are recorded. The pilot playbook was promoted with explicit sign-off and remains the active Seat 3 playbook pending review of the full run. See the [pilot log](champions/seat_03/tournament_log.md) and [pilot promotion commit](https://github.com/push432/Consilience/commit/0f13913d290771b169104f41c0fdb319d07de695).
 - **Seat 1 on hold by user request:** A local 64-candidate checkpoint at `state/seat_01_checkpoint.json` and 32 Round 1 pairings at `state/match_logs/seat_01/round_01_pairs.json` had zero completed matches. The originating checkout also contains uncommitted candidate playbook edits. Preserve these files and review the local edits before picking up this seat. The Seat 1 machine state was local at the time of this handoff.
 

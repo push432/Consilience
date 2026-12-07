@@ -1,0 +1,247 @@
+{
+  "match_id": "seat_03_R01_M04",
+  "winner_id": "seat_03_C63",
+  "loser_id": "seat_03_C53",
+  "totals": {
+    "seat_03_C53": 262.0,
+    "seat_03_C63": 266.5
+  },
+  "verdicts": [
+    {
+      "candidate_a_id": "seat_03_C53",
+      "candidate_b_id": "seat_03_C63",
+      "decisive_rationale": "Candidate B (seat_03_C63) wins decisively (91 vs. 74) with a clean sandbox pass (exit_code 0, dimensional and bounds checks passed) and complete, stoichiometrically consistent derivations. Candidate B caught Candidate A's 100x stoichiometric error in the variational associative free energy (writing f*phi instead of f*phi/N for N=100, which falsely produced min d^2f/dphi^2 = -161.87 at chi_s=0.4, K=500 instead of +0.231 > 0) and verified the two-component A_4 + B_4 spinodal Hessian det(H_F) across the titration. Candidate A's final rebuttal script failed sandbox execution (exit_code 1, AssertionError on d2f_strong < 0.0) after switching to f*phi/N without adjusting K_eff.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C53",
+      "match_id": "seat_03_R01_M04",
+      "position_swap_checked": false,
+      "problem_id": "S3_T06",
+      "rejected_claims": [
+        "Candidate A Turn 2 claim that f_assoc = f*phi*(ln(1-p) + 0.5*p) with N=100, f=4, K_dimless=500, chi_s=0.40 yields min(d^2f/dphi^2) = -161.87 < 0 (invalidated by 100x stoichiometric error f*phi vs. f*phi/N; corrected formula gives +0.231 > 0 and caused Candidate A's Turn 4 sandbox AssertionError).",
+        "Candidate B Turn 2 claim that excluded-volume depletion at [B]=100[A] (1 mM, 60 kDa, phi_B ~ 0.044) can destabilize the homogeneous solution (Asakura-Oosawa contact attraction |U_dep|/k_B T ~ 0.11 << 1).",
+        "Candidate B Turn 2 formula R_g_good = b * N^0.588 / sqrt(6), which improperly mixes the ideal Gaussian chain 1/sqrt(6) prefactor with the self-avoiding walk Flory exponent 0.588."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": false,
+          "dimensional_check_passed": false,
+          "executed": true,
+          "exit_code": 1,
+          "stdout_summary": "STDERR:\nTraceback (most recent call last):\n  File \"/tmp/tmpe1himjk8.py\", line 46, in <module>\n    assert np.min(d2f_strong) < 0.0, \"Strong stickers must drive LLPS even at chi_s=0.4\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Strong stickers must drive LLPS even at chi_s=0.4"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "Executed cleanly with no output."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9,
+          "epistemic_honesty_and_bounds": 12,
+          "first_principles_decomposition": 17,
+          "mathematical_and_dimensional_rigor": 12,
+          "physical_and_factual_validity": 24,
+          "weighted_total": 74
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9,
+          "epistemic_honesty_and_bounds": 14,
+          "first_principles_decomposition": 18,
+          "mathematical_and_dimensional_rigor": 23,
+          "physical_and_factual_validity": 27,
+          "weighted_total": 91
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Quantified Asakura-Oosawa depletion strength at [B]=100[A] (phi_B ~ 0.044), showing |U_dep|/k_B T ~ 0.11 << 1 k_B T cannot drive depletion demixing unless phi_B >= 0.3 or B_4 has cryptic homotypic attraction.",
+          "suggested_rule": "Before attributing high-concentration heterotypic demixing to excluded-volume depletion, compute |U_dep|/k_B T ~ 1.5 * phi_crowder * (R_complex / R_crowder); require |U_dep| >= O(1) k_B T (phi_crowder >= 0.3) rather than invoking depletion at phi ~ 0.04.",
+          "verification_basis": "Analytical Asakura-Oosawa scaling (1.5 * 0.044 * 1.7 ~ 0.11 k_B T) verified in Candidate A Turn 4 code before the unrelated d2f_strong assertion."
+        },
+        {
+          "delta_summary": "Distinguished the coarsening Deborah number De_coarse = tau_bond / tau_coarse during poor-solvent spinodal decomposition from the equilibrium droplet observation De = tau_bond / tau_obs.",
+          "suggested_rule": "Check both De = tau_bond / tau_obs (droplet relaxation/fusion) and De_coarse = tau_bond / tau_coarse (kinetic viscoelastic arrest during demixing into gelled filaments/beads).",
+          "verification_basis": "First-principles viscoelastic phase separation scaling: tau_bond >> tau_coarse arrests coarsening before spherical droplet relaxation."
+        },
+        {
+          "delta_summary": "Identified that R_g_good = b * N^0.588 / sqrt(6) improperly mixes the ideal Gaussian 1/sqrt(6) prefactor with the self-avoiding walk exponent nu = 0.588.",
+          "suggested_rule": "Use 1/sqrt(6) only with ideal theta-chain scaling (nu = 0.5); do not combine it with good-solvent SAW exponent nu = 0.588 when estimating c*.",
+          "verification_basis": "Polymer physics scaling: R_g = b*(N/6)^0.5 holds strictly for Gaussian chains (nu = 0.5)."
+        }
+      ],
+      "winner_id": "seat_03_C63"
+    },
+    {
+      "candidate_a_id": "seat_03_C63",
+      "candidate_b_id": "seat_03_C53",
+      "decisive_rationale": "Both candidates executed clean sandbox calculations that exactly match all four required ground-truth outputs (D_t \u2248 0.2183 um^2/s, D_r \u2248 0.1637 s^-1, Pe_a \u2248 45.82, D_eff_3d \u2248 102.04 um^2/s) and avoided the 2D diffusivity trap. Candidate_B (seat_03_C53) wins decisively (94 vs 89) through superior physical precision and adversarial flaw detection across rebuttals: (1) catching Candidate_A's false claim that uniform wall curvature drives steady tangential boundary currents (requiring curvature gradients d(1/R_w)/ds != 0 by symmetry), (2) identifying that P_flat = n*k_B*T_eff holds for ideal torque-free 3D ABPs on flat walls and isolating curvature-persistence coupling (l_p/R_w), Janus wall torques, and finite-density v(phi) slowing as the true breakdown mechanisms, (3) catching Candidate_A's dimensional omission of translational drag zeta in P_swim ~ rho*v(phi)*v_0/(6*D_r), and (4) resolving the internal mobility inconsistency in Candidate_A's MIPS spinodal via consistent mechanical stress balance (Pe_a_crit \u2248 19.95 vs 36.61, verified in sandbox). Candidate_A contributed two validated deltas on Enskog/Carnahan-Starling collision-rate enhancement (g_CS \u2248 4.66 at phi = 0.45) and direct steric interaction pressure P_int scaling.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C63",
+      "match_id": "seat_03_R01_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T05",
+      "rejected_claims": [
+        "Candidate_A (Turn 1): Claiming that uniform wall curvature R_w drives steady-state tangential boundary-layer currents (J_parallel = 0 by symmetry on uniform curvature; spatial curvature gradients d(1/R_w)/ds != 0 are required).",
+        "Candidate_A (Turn 2): Writing P_swim ~ rho * v(phi) * v_0 / (6*D_r) != rho * zeta * D_eff(phi) without the translational drag factor zeta = 6*pi*eta_w*a on the left-hand side (dimensional mismatch).",
+        "Candidate_A (Turn 2): Pairing Carnahan-Starling Z_eff(phi) with unhindered translational mobility K(phi) = 1 and (v(phi)/v_0)^2 in D_coll(phi)/D_t, which overestimates Pe_a_crit (~36.61 vs ~19.95 from consistent mechanical stress balance).",
+        "Candidate_B (Turn 1): Using the Pe_a -> infinity asymptote d ln v / d ln rho < -1 without retaining D_t and hard-sphere osmotic compressibility Z_eff(phi), which falsely predicts MIPS at phi > 0.32 even as v_0 -> 0.",
+        "Candidate_B (Turn 2): Using the dilute ideal-gas collision time tau_c = a/(3*phi*v_0) at phi = 0.45 without the Carnahan-Starling contact pair correlation factor g_CS(phi) \u2248 4.66."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}\nPe_a_crit_stress=19.95, Pe_a_crit_hybrid=36.61"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 8.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 21.5,
+          "physical_and_factual_validity": 26.0,
+          "weighted_total": 87.5
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 94.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "At dense volume fraction phi = 0.45, hard-sphere excluded volume enhances the collision rate by the Carnahan-Starling contact pair correlation g_CS(phi) = (1 - phi/2)/(1 - phi)^3 \u2248 4.66, reducing the Enskog collision time tau_c,Enskog = a/(3*phi*v_0*g_CS) to ~0.016 s (~192 collisions per persistence time tau_p) vs the dilute-gas estimate (~41 collisions).",
+          "suggested_rule": "When estimating collision-to-persistence timescales (tau_c / tau_p) in dense hard-sphere active suspensions (phi >= 0.3), include the Carnahan-Starling contact pair correlation g_CS(phi) = (1 - phi/2)/(1 - phi)^3 in the Enskog collision rate.",
+          "verification_basis": "Verified in Candidate_A's Turn 3 sandbox execution (g_CS > 4.0 and tau_c_enskog_s < tau_c_ideal_s < tau_p_s) and standard 3D hard-sphere Enskog kinetic theory."
+        },
+        {
+          "delta_summary": "In dense active suspensions, the direct steric interaction pressure P_int does not scale with k_B * T_eff (~467 k_B T); instead, it is governed by the active propulsion force scale zeta_t * v_0 and the actual bath temperature T.",
+          "suggested_rule": "When explaining why T_eff fails in dense active suspensions, distinguish both the swim-pressure scaling P_swim ~ rho*zeta_t*v(phi)*v_0/(6*D_r) and the direct interaction pressure P_int governed by zeta_t*v_0 and bath T rather than k_B*T_eff.",
+          "verification_basis": "First-principles active stress decomposition (irrotational steric interaction virial scales with propulsion force zeta_t*v_0 and bath T, not with the ~467x diffusivity ratio T_eff)."
+        }
+      ],
+      "winner_id": "seat_03_C53"
+    },
+    {
+      "candidate_a_id": "seat_03_C53",
+      "candidate_b_id": "seat_03_C63",
+      "decisive_rationale": "Both candidates passed sandbox verification with identical, exact baseline values (xi_1_nm = 10.0032, xi_2_nm = 5.0016, size_ratio_1 = 0.7997, size_ratio_2 = 1.5995) and zero instant-death violations. Candidate A (seat_03_C53) wins 94 to 87 because its physical and mathematical treatment was rigorous across all three turns, used explicit pint dimensional verification, and delivered decisive refutations of Candidate B's Turn 1 Flory-Rehner error (Q_2/Q_1 = 8^(-3/5) = 0.287 from omitting phi^(1/3) in G'), Turn 1 Ogston regime misapplication in Gel 2 (D/D_0 ~ 0.11 for 2*R_h/xi_2 = 1.60 > 1), Turn 2 phantom/affine hybrid Flory-Rehner equation, and Turn 2 irrelevant Debye-length partitioning claim for neutral PEG. Candidate B recovered strongly in Turn 3 and contributed verified inverse-design bounds (exp(-2.558) = 0.0774 at size_ratio_2 = 1.60, requiring G' >= 79.4 kPa for < 0.01 hopping suppression) and the aqueous preparation-state constraint (phi_0 < 1) for enzyme co-encapsulation.",
+      "instant_death_flags": [],
+      "is_draw": false,
+      "loser_id": "seat_03_C63",
+      "match_id": "seat_03_R01_M04",
+      "position_swap_checked": true,
+      "problem_id": "S3_T03",
+      "rejected_claims": [
+        "Equating dry-state crosslink density nu_e0 directly to G' / (k_B T) in Flory-Rehner theory without the phi^(1/3) swelling factor, which yields Q_2/Q_1 = 8^(-3/5) = 0.287 instead of 8^(-1/2) = 0.3536 (mean-field) or 8^(-4/9) = 0.3969 (de Gennes).",
+        "Applying Ogston's rigid-fiber obstruction formula (yielding D/D_0 ~ 0.11) to Gel 2 where 2*R_h / xi_2 = 1.60 > 1 in a permanent covalent network (De >> 1).",
+        "Hybridizing the phantom-network functionality prefactor (1 - 2/f) with the affine-network (-phi/2) term in the same Flory-Rehner osmotic pressure equation.",
+        "Claiming that buffer Debye screening length lambda_D alters gel-solute electrostatic partitioning in an explicitly neutral PEG hydrogel matrix.",
+        "Using bulk Stokes-Einstein diffusivity D_0 to compute the enzyme mesh-crossing time tau_D = xi_2^2 / (6 * D_0) inside Gel 2 where 2*R_h > xi_2.",
+        "Assuming dry-state crosslinking reference (phi_0 = 1) for co-encapsulating a folded enzyme, or asserting D_gel / D_0 << 0.01 at 2*R_h / xi_2 = 1.60 when exp(-(1.60)^2) = 0.0774."
+      ],
+      "sandbox_results": {
+        "candidate_a": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.003243068169638, 'xi_2_nm': 5.001621534084819, 'size_ratio_1': 0.7997406386590798, 'size_ratio_2': 1.5994812773181597}\ntau_xi_2=27.07 ns, barrier_kBT_2=2.56\nnu_ratio_FR=5.6569, Q_ratio_FR=0.3536, Q_ratio_dG=0.3969"
+        },
+        "candidate_b": {
+          "bounds_check_passed": true,
+          "dimensional_check_passed": true,
+          "executed": true,
+          "exit_code": 0,
+          "stdout_summary": "STDOUT:\nRESULTS: {'xi_1_nm': 10.00324306816964, 'xi_2_nm': 5.00162153408482, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}\nsub_ratio_1=0.1000, sub_ratio_2=0.1999\nQ_ratio_FR=0.3536, nu_e0_ratio_FR=5.6569, Q_ratio_dG=0.3969\nD0_enz=61.31 um^2/s, D0_sub=490.46 um^2/s\ntau_xi_2=27.07 ns, tau_D_enz_2=68.01 ns, De_local_2=0.398\ndF_hop=2.558 kT, exp(-dF_hop)=0.0774, xi_req=3.73 nm, G_req=79.4 kPa\nBrinkman D_H/D_0: enz_gel1=0.688, sub_gel2=0.906"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "adversarial_flaw_detection": 9.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 19.0,
+          "mathematical_and_dimensional_rigor": 24.0,
+          "physical_and_factual_validity": 28.0,
+          "weighted_total": 94.0
+        },
+        "candidate_b": {
+          "adversarial_flaw_detection": 8.0,
+          "epistemic_honesty_and_bounds": 14.0,
+          "first_principles_decomposition": 18.0,
+          "mathematical_and_dimensional_rigor": 22.5,
+          "physical_and_factual_validity": 25.5,
+          "weighted_total": 88.0
+        }
+      },
+      "seat_id": "seat_03",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Quantified the activated-hopping barrier at 2*R_h / xi_2 = 1.60 as Delta F_hop / k_B T = 2.558 (exp(-2.558) = 0.0774 > 0.01), showing via inverse parameter-space bounding that achieving < 0.01 suppression from the elastic barrier alone requires 2*R_h / xi > 2.146 (xi <= 3.73 nm, G' >= 79.4 kPa).",
+          "suggested_rule": "When using Cai-Panyukov-Rubinstein hopping scaling Delta F_hop / k_B T ~ (2*R_h / xi)^2, explicitly evaluate exp(-Delta F_hop / k_B T) against the target retention threshold rather than assuming 2*R_h / xi = 1.60 guarantees D_gel / D_0 << 0.01.",
+          "verification_basis": "Verified in Candidate B's Turn 3 sandbox execution: dF_hop=2.558 kT, exp(-dF_hop)=0.0774, xi_req=3.73 nm, G_req=79.4 kPa."
+        },
+        {
+          "delta_summary": "Identified that dry-state crosslinking (phi_0 = 1) in Flory-Rehner is incompatible with co-encapsulating a folded globular enzyme (and post-loading an 8 nm enzyme into a 5 nm mesh is sterically blocked), requiring aqueous-solution crosslinking at phi_0 < 1 with G' = nu_e,prep * k_B T * (phi / phi_0)^(1/3).",
+          "suggested_rule": "For enzyme-encapsulating hydrogels with 2*R_h > xi, formulate Flory-Rehner swelling from an aqueous preparation state phi_0 < 1 rather than a dry reference state phi_0 = 1.",
+          "verification_basis": "Physical co-encapsulation and steric-exclusion constraint verified against problem specification (8 nm enzyme in 5 nm Gel 2)."
+        },
+        {
+          "delta_summary": "Quantified Brinkman hydrodynamic screening D_H / D_0 = (1 + R_h/xi + (1/3)*(R_h/xi)^2)^(-1) in sandbox (0.688 for enzyme in Gel 1; 0.906 for substrate in Gel 2).",
+          "suggested_rule": "For R_h < xi inside hydrogels, compute the Brinkman hydrodynamic screening factor D_H / D_0 = (1 + R_h/xi + (1/3)*(R_h/xi)^2)^(-1) quantitatively rather than citing Brinkman screening only qualitatively.",
+          "verification_basis": "Verified in Candidate B's Turn 3 sandbox execution: Brinkman D_H/D_0: enz_gel1=0.688, sub_gel2=0.906."
+        }
+      ],
+      "winner_id": "seat_03_C53"
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -2.0,
+      "score_diff": -17.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -388.0,
+      "score_diff": -6.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 601.0,
+      "score_diff": 6.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}
