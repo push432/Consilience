@@ -1,0 +1,140 @@
+{
+  "run_id": "seat_03_q02_20261207_032746",
+  "seat_id": "seat_03",
+  "status": "initialized",
+  "timestamp_utc": "2026-12-07T03:27:46Z",
+  "rng_seed": 42,
+  "bracket_size": 8,
+  "format": "swiss_elo",
+  "current_round": 0,
+  "total_rounds": 3,
+  "candidates": [
+    {
+      "candidate_id": "seat_03_C03",
+      "matrix_coords": {
+        "paradigm": "P1_mean_field_thermo",
+        "decomposition": "S1_timescale_lengthscale_hierarchy",
+        "bias": "C3_crowded_physiological_realism"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C03_playbook.md",
+      "playbook_tokens": 1048,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C09",
+      "matrix_coords": {
+        "paradigm": "P1_mean_field_thermo",
+        "decomposition": "S3_failure_mode_adversarial",
+        "bias": "C1_thermodynamic_kinetic_separator"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C09_playbook.md",
+      "playbook_tokens": 1035,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C24",
+      "matrix_coords": {
+        "paradigm": "P2_scaling_blob_physics",
+        "decomposition": "S2_first_principles_variational",
+        "bias": "C4_observable_falsifiability"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C24_playbook.md",
+      "playbook_tokens": 1045,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C30",
+      "matrix_coords": {
+        "paradigm": "P2_scaling_blob_physics",
+        "decomposition": "S4_inverse_design_bounding",
+        "bias": "C2_dimensionless_exactness"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C30_playbook.md",
+      "playbook_tokens": 1026,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C34",
+      "matrix_coords": {
+        "paradigm": "P3_continuum_rheology_mechanics",
+        "decomposition": "S1_timescale_lengthscale_hierarchy",
+        "bias": "C2_dimensionless_exactness"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C34_playbook.md",
+      "playbook_tokens": 1040,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C44",
+      "matrix_coords": {
+        "paradigm": "P3_continuum_rheology_mechanics",
+        "decomposition": "S3_failure_mode_adversarial",
+        "bias": "C4_observable_falsifiability"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C44_playbook.md",
+      "playbook_tokens": 1059,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C53",
+      "matrix_coords": {
+        "paradigm": "P4_active_network_kinetics",
+        "decomposition": "S2_first_principles_variational",
+        "bias": "C1_thermodynamic_kinetic_separator"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C53_playbook.md",
+      "playbook_tokens": 1054,
+      "absorbed_deltas_count": 0
+    },
+    {
+      "candidate_id": "seat_03_C63",
+      "matrix_coords": {
+        "paradigm": "P4_active_network_kinetics",
+        "decomposition": "S4_inverse_design_bounding",
+        "bias": "C3_crowded_physiological_realism"
+      },
+      "status": "active",
+      "elo": 1200.0,
+      "wins": 0,
+      "losses": 0,
+      "playbook_path": "agents/seats/seat_03/candidates/seat_03_C63_playbook.md",
+      "playbook_tokens": 1067,
+      "absorbed_deltas_count": 0
+    }
+  ],
+  "completed_matches": [],
+  "sanity_reports": [],
+  "cost_summary": {
+    "total_input_tokens": 0,
+    "total_output_tokens": 0,
+    "estimated_usd": 0.0
+  }
+}

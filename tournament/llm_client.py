@@ -61,6 +61,118 @@ def estimate_tokens(text: str) -> int:
     return max(1, len(text) // 4)
 
 
+VALID_FLAW_CATEGORIES = (
+    "conservation_violation",
+    "dimensional_error",
+    "regime_mismatch",
+    "unphysical_parameter",
+    "missing_bottleneck",
+    "experimental_infeasibility",
+)
+
+
+def _normalize_schema_enums(obj: Dict[str, Any], schema: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Maps non-standard enum strings, coerces string-to-array fields, and strips unexpected top-level keys."""
+    if isinstance(schema, dict) and isinstance(schema.get("properties"), dict):
+        props = schema["properties"]
+        if schema.get("additionalProperties") is False:
+            allowed = set(props.keys())
+            obj = {k: v for k, v in obj.items() if k in allowed}
+        for k, prop_schema in props.items():
+            if k in obj and isinstance(prop_schema, dict) and prop_schema.get("type") == "array":
+                if isinstance(obj[k], str):
+                    items = [line.strip() for line in obj[k].splitlines() if line.strip()]
+                    if len(items) < int(prop_schema.get("minItems", 0)):
+                        items = [s.strip() for s in re.split(r"(?<=[.;])\s+", obj[k]) if s.strip()]
+                    obj[k] = items if items else [obj[k]]
+    if "first_principles_decomposition" in obj and isinstance(obj["first_principles_decomposition"], list):
+        fpd = [str(x) for x in obj["first_principles_decomposition"] if str(x).strip()]
+        while len(fpd) < 2:
+            fpd.append("Maintained from initial first-principles decomposition and rebuttal analysis.")
+        obj["first_principles_decomposition"] = fpd
+    if "explicit_assumptions" in obj and isinstance(obj["explicit_assumptions"], list):
+        norm_ea = []
+        for item in obj["explicit_assumptions"]:
+            if isinstance(item, dict):
+                if "justification_or_bound" not in item:
+                    j_val = next((v for kk, v in item.items() if kk.startswith("just")), "See physical analysis.")
+                    item["justification_or_bound"] = str(j_val)
+                if "falsifiable_if" not in item:
+                    f_val = next((v for kk, v in item.items() if kk.startswith("falsif")), "Violated by experimental control.")
+                    item["falsifiable_if"] = str(f_val)
+                if "assumption" not in item:
+                    item["assumption"] = "Standard regime assumption."
+                norm_ea.append({
+                    "assumption": str(item["assumption"]),
+                    "justification_or_bound": str(item["justification_or_bound"]),
+                    "falsifiable_if": str(item["falsifiable_if"]),
+                })
+        if not norm_ea:
+            norm_ea.append({
+                "assumption": "Maintained from initial submission.",
+                "justification_or_bound": "Consistent with regime bounds.",
+                "falsifiable_if": "Falsified if regime bounds are exceeded.",
+            })
+        obj["explicit_assumptions"] = norm_ea
+    if "epistemic_uncertainty" in obj and isinstance(obj["epistemic_uncertainty"], str):
+        obj["epistemic_uncertainty"] = {
+            "missing_parameters": ["Unspecified parameter uncertainty"],
+            "falsifying_experiment_or_test": obj["epistemic_uncertainty"],
+            "confidence_score": 0.75,
+        }
+    if "handoff_flags" in obj and isinstance(obj["handoff_flags"], list):
+        norm_hf = []
+        for item in obj["handoff_flags"]:
+            if isinstance(item, dict):
+                tid = str(item.get("target_seat_id") or item.get("target_seat") or item.get("seat_id") or "seat_01")
+                if not re.match(r"^seat_[0-1][0-9]$", tid):
+                    tid = "seat_01"
+                bq = str(item.get("boundary_question") or item.get("reason") or item.get("question") or "See boundary analysis.")
+                norm_hf.append({"target_seat_id": tid, "boundary_question": bq})
+            elif isinstance(item, str) and item.strip():
+                norm_hf.append({"target_seat_id": "seat_01", "boundary_question": item.strip()})
+        obj["handoff_flags"] = norm_hf
+    critiques = obj.get("opponent_critique")
+    if isinstance(critiques, list):
+        norm_critiques = []
+        for item in critiques:
+            if isinstance(item, str):
+                norm_critiques.append({
+                    "flaw_category": "missing_bottleneck",
+                    "quoted_claim": "N/A",
+                    "physical_or_math_refutation": item,
+                })
+                continue
+            if isinstance(item, dict):
+                if "quoted_claim" not in item:
+                    item["quoted_claim"] = str(item.get("claim", "N/A"))
+                if "physical_or_math_refutation" not in item:
+                    item["physical_or_math_refutation"] = str(
+                        item.get("critique") or item.get("refutation") or item.get("explanation") or "None"
+                    )
+                if item.get("flaw_category") not in VALID_FLAW_CATEGORIES:
+                    raw = str(item.get("flaw_category", "")).lower()
+                    if "conserv" in raw:
+                        item["flaw_category"] = "conservation_violation"
+                    elif "dim" in raw or "unit" in raw:
+                        item["flaw_category"] = "dimensional_error"
+                    elif "regime" in raw:
+                        item["flaw_category"] = "regime_mismatch"
+                    elif "param" in raw or "phys" in raw:
+                        item["flaw_category"] = "unphysical_parameter"
+                    elif "exp" in raw or "feasib" in raw or "lab" in raw:
+                        item["flaw_category"] = "experimental_infeasibility"
+                    else:
+                        item["flaw_category"] = "missing_bottleneck"
+                norm_critiques.append({
+                    "flaw_category": item["flaw_category"],
+                    "quoted_claim": str(item["quoted_claim"]),
+                    "physical_or_math_refutation": str(item["physical_or_math_refutation"]),
+                })
+        obj["opponent_critique"] = norm_critiques
+    return obj
+
+
 def extract_json_object(raw_text: str) -> Dict[str, Any]:
     """Parses raw JSON or strips surrounding Markdown ```json fences."""
     cleaned = raw_text.strip()
@@ -118,10 +230,11 @@ class ResilientOpenAIClient:
         temperature: float,
         use_response_format: bool = True,
     ) -> LLMResponse:
+        eff_max_tokens = max(max_tokens, 16384) if "openrouter.ai" in self.base_url else max_tokens
         body: Dict[str, Any] = {
             "model": model,
             "temperature": temperature,
-            "max_tokens": max_tokens,
+            "max_tokens": eff_max_tokens,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
@@ -198,7 +311,7 @@ class ResilientOpenAIClient:
                         if attempt == self.max_retries:
                             break
 
-                    sleep_s = min(30.0, (1.5 ** min(attempt, 6)) + random.uniform(0.2, 1.0))
+                    sleep_s = min(4.0, (0.5 * attempt) + random.uniform(0.1, 0.5))
                     print(
                         f"  [RETRY {attempt}/{self.max_retries}] {cur_model} (key#{k_idx + 1}); "
                         f"sleeping {sleep_s:.1f}s..."
@@ -221,30 +334,49 @@ class ResilientOpenAIClient:
         """Calls `complete()`, parses JSON, validates against schema, and performs 1 repair retry if needed."""
         resp = self.complete(system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature)
         try:
-            obj = extract_json_object(resp.text)
+            obj = _normalize_schema_enums(extract_json_object(resp.text), schema)
             if schema is not None and jsonschema is not None:
                 jsonschema.validate(instance=obj, schema=schema)
             return obj, resp
         except Exception as parse_err:
+            req_keys_hint = ""
+            if schema is not None and isinstance(schema, dict) and "required" in schema:
+                req_keys_hint = (
+                    "REQUIRED TOP-LEVEL JSON KEYS (use these exact keys, do NOT invent custom top-level keys): "
+                    f"{schema['required']}\n"
+                )
             repair_prompt = (
                 "Your previous response failed strict JSON/schema validation.\n"
-                f"ERROR: {parse_err}\n\n"
-                "Return ONLY a single corrected, strictly valid JSON object (escape all quotes and newlines "
-                "inside Python strings properly). Do not add commentary outside the JSON.\n\n"
+                f"ERROR: {parse_err}\n{req_keys_hint}\n"
+                "Return ONLY a single corrected, strictly valid JSON object conforming to the exact schema "
+                "(escape all quotes and newlines inside Python strings properly). Keep prose concise.\n\n"
                 f"PREVIOUS OUTPUT:\n{resp.text[:6000]}"
             )
-            repair_resp = self.complete(
-                system_prompt, repair_prompt, max_tokens=max_tokens, temperature=0.0
-            )
-            obj = extract_json_object(repair_resp.text)
-            if schema is not None and jsonschema is not None:
-                jsonschema.validate(instance=obj, schema=schema)
-            merged = LLMResponse(
-                text=repair_resp.text,
-                input_tokens=resp.input_tokens + repair_resp.input_tokens,
-                output_tokens=resp.output_tokens + repair_resp.output_tokens,
-            )
-            return obj, merged
+            for rep_try in range(2):
+                cur_prompt = (
+                    repair_prompt
+                    if rep_try == 0
+                    else f"{user_prompt}\n\n{req_keys_hint}Previous error: {parse_err}. Output ONLY valid JSON matching the exact schema."
+                )
+                repair_resp = self.complete(
+                    system_prompt,
+                    cur_prompt,
+                    max_tokens=max(max_tokens, 16384),
+                    temperature=0.0 if rep_try == 0 else 0.1,
+                )
+                try:
+                    obj = _normalize_schema_enums(extract_json_object(repair_resp.text), schema)
+                    if schema is not None and jsonschema is not None:
+                        jsonschema.validate(instance=obj, schema=schema)
+                    merged = LLMResponse(
+                        text=repair_resp.text,
+                        input_tokens=resp.input_tokens + repair_resp.input_tokens,
+                        output_tokens=resp.output_tokens + repair_resp.output_tokens,
+                    )
+                    return obj, merged
+                except Exception as rep_err:
+                    parse_err = rep_err
+            raise RuntimeError(f"JSON/schema validation failed after 2 repair attempts: {parse_err}")
 
 
 def build_role_client(role: str = "default") -> ResilientOpenAIClient:

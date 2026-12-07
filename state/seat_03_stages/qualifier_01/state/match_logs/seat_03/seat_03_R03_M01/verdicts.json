@@ -1,0 +1,216 @@
+{
+  "match_id": "seat_03_R03_M01",
+  "winner_id": "seat_03_C02",
+  "loser_id": "seat_03_C62",
+  "totals": {
+    "seat_03_C02": 242.0,
+    "seat_03_C62": 209.0
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R03_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C62",
+      "candidate_b_id": "seat_03_C02",
+      "position_swap_checked": false,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "All checks passed"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "All checks passed"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 28,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 18,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 9,
+          "weighted_total": 94
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 25,
+          "mathematical_and_dimensional_rigor": 22,
+          "first_principles_decomposition": 15,
+          "epistemic_honesty_and_bounds": 14,
+          "adversarial_flaw_detection": 6,
+          "weighted_total": 82
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C62",
+      "loser_id": "seat_03_C02",
+      "is_draw": false,
+      "decisive_rationale": "Candidate_A's final rebuttal provides a complete, physically sound answer to all three parts of S3_T06 with correct derivations, sandbox-verified calculations, and explicit epistemic bounds. Candidate_B's initial submission contained a sign error in the chi parameter interpretation, corrected in rebuttal, but their adversarial critique in the second rebuttal misattributed that same error to Candidate_A. Both candidates passed sandbox execution and dimensional checks. No instant-death violations triggered. Candidate_A wins decisively (94 vs 82, margin > 10).",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Finite-N correction to Flory-Huggins critical chi (chi_c = 0.5 + 1/sqrt(N)) which shifts the good/poor solvent boundary for phase separation; demonstrated via sandbox spinodal check for N=100.",
+          "verification_basis": "Sandbox spinodal check for N=100 confirmed the finite-N correction.",
+          "suggested_rule": "Always include finite-N correction chi_c = 0.5 + 1/sqrt(N) for phase separation boundaries in Flory-Huggins theory."
+        }
+      ],
+      "rejected_claims": [
+        "Candidate_A initial submission: chi*N ~ f*epsilon/N_s as stickers-and-spacers mapping (incorrect; corrected in rebuttal to associative free energy -f phi log(1+K phi^{f-1})).",
+        "Candidate_A initial submission: G_plateau = k_B T / xi^3 (implicit phi=1) for rubber elasticity (incorrect; corrected to G = (phi/(N_s v_monomer)) k_B T).",
+        "Candidate_A first rebuttal: Claim that Candidate_B's tan_delta ~ 1000 implies tau_M ~ 1 ms (hallucinated; Candidate_B's initial code did not compute tan_delta).",
+        "Candidate_B initial submission dimensionless_analysis: \"chi < 0.5 good solvent favors phase separation; chi > 0.5 poor solvent favors collapse and percolation\" (sign error; reversed Flory-Huggins physics).",
+        "Candidate_B second rebuttal: Misattribution of the above sign error to Candidate_A (\"opponent's own dimensionless_analysis contains a critical sign error\") when Candidate_A's initial submission was for a different problem and did not contain that statement; Candidate_A's first rebuttal actually corrected Candidate_B's error."
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T02",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C62",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "eta_0=100.0 Pa*s, tan_delta_fast=0.05, tan_delta_slow=10.0, l_ec=200.0 nm, tau_cap=50.0 s, De_fusion=0.04"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "eta_0=100.0 Pa*s, tan_delta_fast=0.05, tan_delta_slow=10.0, l_ec=200.0 nm, tau_cap=50.0 s, De_fusion=0.04"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 60.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 95.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "draw",
+      "loser_id": "draw",
+      "is_draw": true,
+      "decisive_rationale": "Both candidates produced physically correct, mathematically rigorous, and sandbox-verified solutions. All six required outputs match ground truth exactly (eta_0=100 Pa*s, tan_delta_fast=0.05, tan_delta_slow=10, l_ec=200 nm, tau_cap=50 s, De_fusion=0.04). Both correctly refuted the collaborator's claim using De_fusion << 1 and identified the physical transition for permanent arrest (De_fusion >> 1 or yield stress). Both demonstrated expert-grade first-principles decomposition, explicit dimensionless analysis, and thorough epistemic calibration with falsifiable assumptions. Candidate A's rebuttal contained a minor incorrect claim about a pint syntax error in Candidate B's code, but this did not affect the physical/mathematical validity of either submission. Candidate B's concession turn confirmed the correctness of Candidate A's work and provided an independent verification. No instant-death violations occurred. Scores are tied at 100/100; per tie-break rules, the match is declared a draw. [POSITION_SWAP_CONFLICT: declared draw]",
+      "validated_loser_deltas": [],
+      "rejected_claims": [
+        "Candidate A claimed Candidate B's pint verification code had a dimensionality syntax error ('[M]/[L]/[T]' instead of '[mass]/[length]/[time]') that would cause dimensional_check_passed=false, but sandbox verification for Candidate B passed dimensional checks."
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M01",
+      "seat_id": "seat_03",
+      "problem_id": "S3_T04",
+      "candidate_a_id": "seat_03_C02",
+      "candidate_b_id": "seat_03_C62",
+      "position_swap_checked": false,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Verification passed: tension energy calculation dimensionally consistent, within physical bounds."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": false,
+          "bounds_check_passed": false,
+          "stdout_summary": "Verification failed: Pint unit registry nm^2 conversion bug causes 10^18 overestimation; dimensional mismatch in energy terms."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 10,
+          "mathematical_and_dimensional_rigor": 5,
+          "first_principles_decomposition": 5,
+          "epistemic_honesty_and_bounds": 0,
+          "adversarial_flaw_detection": 0,
+          "weighted_total": 20
+        }
+      },
+      "instant_death_flags": [
+        {
+          "candidate_id": "seat_03_C62",
+          "violation_type": "plagiarism_or_misrepresentation",
+          "evidence": "First rebuttal turn copies Candidate_A's initial turn verbatim (assumptions, decomposition, equations, code, solution, failure modes, epistemic uncertainty, handoff flags) without attribution."
+        }
+      ],
+      "winner_id": "seat_03_C02",
+      "loser_id": "seat_03_C62",
+      "is_draw": false,
+      "decisive_rationale": "Candidate_A produced a physically valid, dimensionally rigorous first-principles solution with verified sandbox execution. Candidate_B committed instant-death plagiarism by copying Candidate_A's entire initial submission without attribution, and their verification code contained a critical Pint unit-conversion bug that invalidated their energy calculation.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "VERIFICATION CODE BUG: Pint unit registry fails to convert nm^2 to m^2 when squaring a Quantity with nm units, causing 10^18-fold overestimation of tension energy.",
+          "verification_basis": "Sandbox execution of Candidate_B's verification code showed dimensional_check_passed=false and bounds_check_passed=false with stdout confirming the nm^2 conversion error.",
+          "suggested_rule": "Always explicitly convert to base SI units (meters) before nonlinear operations (squaring, multiplication) when using Pint Quantity objects."
+        }
+      ],
+      "rejected_claims": [
+        "Candidate_B's first rebuttal turn plagiarizes Candidate_A's initial turn verbatim (assumptions, decomposition, equations, code, solution, failure modes, epistemic uncertainty, handoff flags) without attribution, constituting plagiarism_or_misrepresentation.",
+        "Candidate_B's claimed numerical results are invalid due to unverified Pint unit conversion bug producing 10^18 overestimation."
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 2354.0,
+      "score_diff": 12.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": -1152.0,
+      "score_diff": -35.0,
+      "swap_checked": true,
+      "swap_flipped": true,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -10320.0,
+      "score_diff": 80.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

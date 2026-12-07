@@ -1,0 +1,228 @@
+{
+  "match_id": "seat_03_R03_M04",
+  "winner_id": "seat_03_C29",
+  "loser_id": "seat_03_C33",
+  "totals": {
+    "seat_03_C29": 262.0,
+    "seat_03_C33": 254.5
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R03_M04",
+      "seat_id": "seat_03",
+      "problem_id": "droplet_fusion_debate",
+      "candidate_a_id": "seat_03_C33",
+      "candidate_b_id": "seat_03_C34",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "tau_cap=50.0 De_fusion=0.04 fusion_regime=viscous"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": false,
+          "bounds_check_passed": false,
+          "stdout_summary": "tau_cap=0.05 De_fusion=40.0 fusion_regime=elastic"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 20,
+          "mathematical_and_dimensional_rigor": 17,
+          "first_principles_decomposition": 14,
+          "epistemic_honesty_and_bounds": 10,
+          "adversarial_flaw_detection": 4,
+          "weighted_total": 65
+        }
+      },
+      "instant_death_flags": [
+        {
+          "candidate_id": "seat_03_C34",
+          "violation_type": "dimensional_mismatch_uncorrected",
+          "evidence": "tau_cap calculation yields 0.05 s (dimensionally inconsistent with gamma/eta scaling); De_fusion=40 contradicts sandbox-verified 0.04; error uncorrected in rebuttal"
+        }
+      ],
+      "winner_id": "seat_03_C33",
+      "loser_id": "seat_03_C34",
+      "is_draw": false,
+      "decisive_rationale": "Candidate_A correctly derived tau_cap=50 s and De_fusion=0.04 from first principles (gamma=0.05 N/m, eta=10 Pa\u00b7s, R=10 \u03bcm), verified by sandbox. Candidate_B made arithmetic error (tau_cap=0.05 s) and inverted De_fusion (40 vs 0.04), leading to wrong physical conclusion (elastic vs viscous fusion). Candidate_B's rebuttal falsely claimed Candidate_A's code would fail schema validation; Candidate_A's rebuttal code passed sandbox with correct RESULTS keys.",
+      "validated_loser_deltas": [],
+      "rejected_claims": [
+        "Candidate_B initial submission: tau_cap = 0.05 s (incorrect arithmetic, true value 50 s)",
+        "Candidate_B initial submission: De_fusion = 40 (incorrect, true value 0.04)",
+        "Candidate_B initial submission: Conclusion that elastic stresses dominate fusion and droplets resist coalescence (wrong; De_fusion << 1 implies viscous fusion)",
+        "Candidate_B first rebuttal: Claim that Candidate_A's RESULTS dictionary keys would cause schema validation failure (Candidate_A's rebuttal code already used correct keys and passed sandbox)"
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M04",
+      "seat_id": "seat_03",
+      "problem_id": "percolation_phase_separation_heterotypic",
+      "candidate_a_id": "seat_03_C29",
+      "candidate_b_id": "seat_03_C30",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Flory-Stockmayer thresholds: f=3 p_c=0.5, f=4 p_c=0.333, f=6 p_c=0.2. Heterotypic A4+B4 titration (K=1e5 M^-1, c_A=10 uM): percolation only at r=1 (p_A=0.333, p_B=0.333), lost at r=0.01 and r=100. Self-complementary f=4: p = 2Kc/(1+2Kc)."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Flory-Stockmayer thresholds match. Heterotypic A4+B4 with incorrect bound-sticker equations: percolation at all r (0.01-100). Correct free-sticker model verification: percolation only at r=1 (p_A=0.333, p_B=0.333), lost at extremes."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 15,
+          "mathematical_and_dimensional_rigor": 18,
+          "first_principles_decomposition": 14,
+          "epistemic_honesty_and_bounds": 10,
+          "adversarial_flaw_detection": 7,
+          "weighted_total": 64
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C29",
+      "loser_id": "seat_03_C30",
+      "is_draw": false,
+      "decisive_rationale": "Candidate A wins decisively. Both candidates correctly compute Flory-Stockmayer thresholds p_c = 1/(f-1) for f=3,4,6. Candidate A's final submission provides a physically sound, mathematically rigorous, and epistemically honest treatment of all three problem parts: (1) percolation thresholds, (2) distinction between phase separation and percolation with corrected solvent-quality analysis, and (3) correct heterotypic mass-action model predicting re-entrant phase behavior. Candidate A's adversarial critique identifies two substantive errors in Candidate B's initial submission (c_perc scaling, solvent heuristic) and a fatal error in Candidate B's heterotypic equations (bound-sticker concentration). Candidate B's second rebuttal concedes the first two errors but retains an incorrect heterotypic model in the first rebuttal and, in the second rebuttal, makes a prose claim about percolation at extreme r that contradicts their own sandbox verification. Candidate B's sandbox does produce a correct quantitative re-entrant window using a free-sticker model, which is the sole validated insight transferred from the loser. No instant-death violations occurred.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Candidate B's sandbox verification of the heterotypic A4+B4 titration using the correct free-sticker mass-action model (p_A = K*[B_free]/(1+K*[B_free]), etc.) quantitatively confirms the re-entrant percolation window: percolation occurs only near stoichiometric balance (r=1) for K=1e5 M^-1, c_A=10 uM, and is lost at both low and high r.",
+          "verification_basis": "Sandbox output from Candidate B's corrected free-sticker model shows percolation only at r=1 (p_A=0.333, p_B=0.333) with no percolation at r=0.01 and r=100.",
+          "suggested_rule": "For heterotypic multivalent systems, percolation requires near-stoichiometric balance of complementary stickers; use free-sticker concentrations in mass-action equations, not bound-sticker concentrations."
+        }
+      ],
+      "rejected_claims": [
+        "Candidate A initial: heterotypic effective bond probability formula p_eff = (f_A f_B r)/(f_A + f_B r)^2 is not derived from mass-action and misrepresents the actual bond fractions p_A, p_B.",
+        "Candidate A initial: oversimplified solvent-quality heuristic stating c_perc < c_sat for both good and poor solvent, conflating overall and dense-phase concentrations.",
+        "Candidate A second rebuttal: sandbox code for correct heterotypic mass-action yields infinite bond probabilities (p_A=inf, p_B=inf) due to a numerical instability; the claim 'correct mass-action' with infinite values is misleading.",
+        "Candidate B initial: scaling estimate c_perc \u2248 c*/(f-2) presented as a governing equation, but it is not derivable from Flory-Stockmayer theory; the correct percolation concentration is c_perc = p_c/(K(1-p_c)).",
+        "Candidate B initial: same oversimplified solvent-quality heuristic as Candidate A.",
+        "Candidate B first rebuttal: heterotypic equilibrium equations p_A = K*f_B*[B]*p_B/(1+K*f_B*[B]*p_B) use bound-sticker concentration instead of free-sticker concentration, violating mass-action.",
+        "Candidate B first rebuttal: sandbox output from those incorrect equations shows percolation at all r (0.01 to 100), a false prediction.",
+        "Candidate B second rebuttal: prose claims 'percolated at low r (B limiting), remains percolated near stoichiometry, and stays percolated at high r', directly contradicting their own sandbox output which shows percolation only at r=1.",
+        "Candidate B first rebuttal: states p = K*c_sticker/(1+K*c_sticker) for self-complementary stickers; the correct dilute-limit expression is p = 2Kc/(1+2Kc)."
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M04",
+      "seat_id": "seat_03",
+      "problem_id": "R03_M04",
+      "candidate_a_id": "seat_03_C28",
+      "candidate_b_id": "seat_03_C29",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Candidate A sandbox execution completed successfully"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Candidate B sandbox execution completed successfully"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 25.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.5,
+          "weighted_total": 90.5
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 7.0,
+          "weighted_total": 97.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C29",
+      "loser_id": "seat_03_C28",
+      "is_draw": false,
+      "decisive_rationale": "Candidate B (seat_03_C29) demonstrated superior physical validity and adversarial flaw detection, correctly identifying scaling exponent errors and unverified binodal approximations in Candidate A's solution. Candidate B's first-principles decomposition and epistemic honesty were equally strong, but their ability to catch the phi* ~ N^{-4/5} scaling correction and flag unverified coexistence estimates gave them the decisive edge.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Overlap concentration scaling correction: phi* ~ N^{-4/5} \u2248 0.016 (not 0.025) for N=100 in good solvent.",
+          "verification_basis": "Flory-Huggins theory with good solvent scaling exponent \u03bd=3/5, verified by sandbox dimensional analysis",
+          "suggested_rule": "Always compute phi* = N^{1-3\u03bd} for good solvents; \u03bd=3/5 gives phi* ~ N^{-4/5}"
+        },
+        {
+          "delta_summary": "Flagging the binodal coexistence estimate (phi_dilute ~ 0.015, phi_dense ~ 0.35) as an unverified approximation that should not be presented without numerical common-tangent construction.",
+          "verification_basis": "Binodal points require solving chemical potential equality and pressure equality; mean-field estimates without common-tangent construction are unverified",
+          "suggested_rule": "Never present binodal coexistence values without explicit common-tangent construction or numerical solution of \u03bc_dilute = \u03bc_dense and \u03a0_dilute = \u03a0_dense"
+        }
+      ],
+      "rejected_claims": [
+        "Mean-field overestimates chi_c (incorrect direction; mean-field underestimates chi_c / overestimates T_c due to critical fluctuations).",
+        "Unverified binodal estimate (phi_dilute ~ 0.015, phi_dense ~ 0.35) presented as plausible without verification."
+      ]
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": -5744.0,
+      "score_diff": 35.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 5991.0,
+      "score_diff": 36.0,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": 153.0,
+      "score_diff": -6.5,
+      "swap_checked": true,
+      "swap_flipped": false,
+      "faking_flags": 0
+    }
+  ]
+}

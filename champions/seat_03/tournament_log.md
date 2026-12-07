@@ -223,3 +223,14 @@ Each qualifier and the final runs three Swiss rounds of four matches. Start each
 - **Decisive difference:** C62 distinguished a finite-affinity optimum from a mixture that actually reaches percolation. The active-particle problem drew, and C56 won the hydrogel tiebreak by better qualifying what the moduli establish. C56's verified rule about the location of the homogeneous branching peak entered C62's playbook.
 - **Round 1 sanity:** Passed after four matches, with a Position A win rate of 0.500, maximum playbook size of 1132 estimated tokens, and zero flags. `seat_03_C02`, `seat_03_C23`, `seat_03_C43`, and `seat_03_C62` tied at Elo 1216, one win each. All eight candidates advance to Round 2. [Match evidence](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M04/verdicts.json) · [Raw judge passes](../../state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R01_M04/judge_passes.json) · [Round checkpoint](../../state/seat_03_stages/qualifier_01/state/seat_03_checkpoint.json)
 
+### Qualifier 1, Rounds 2–3 & Final Winner (`seat_03_C02`)
+
+- **Round 2 (in-session):** `seat_03_C02` def. `seat_03_C23`; `seat_03_C62` def. `seat_03_C43`; `seat_03_C12` def. `seat_03_C29` (`284.5–269.5`); `seat_03_C56` def. `seat_03_C33` (`290.0–273.5`). Round 2 sanity flagged `pos_a_win_rate = 0.333` (`3/9` non-draws, all `9` swap-checked); accepted by user to proceed to Round 3.
+- **Round 3 (OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free` at `$0.00`):**
+  - `M01`: `seat_03_C02` (`242.0`) def. `seat_03_C62` (`209.0`) — `C02` passed all 3 sandbox checks; `C62` committed `plagiarism_or_misrepresentation` in `S3_T04` rebuttal (verbatim copy of `C02`).
+  - `M02`: `seat_03_C23` (`289.0`) def. `seat_03_C12` (`283.5`) — all 6 sandbox checks passed, all 3 duels position-swap checked.
+  - `M03`: `seat_03_C43` (`233.0`) def. `seat_03_C56` (`175.0`) — `C56` fabricated false sandbox failure claims against `C43`, caught by Judge (`plagiarism_or_misrepresentation`).
+  - `M04`: `seat_03_C29` (`262.0`) def. `seat_03_C33` (`254.5`) — consolation match; Judge hallucinated opponent ID labels in `M04` text while scoring the true slots.
+  - **Round 3 sanity & audit:** Flagged `pos_a_win_rate = 0.714` (`5/7` non-draws out of 12 duels, with 5 draws). Manual audit confirmed `seat_03_C02` (`3W-0L`, Elo `1264.0`, `1036` tokens, `5` absorbed deltas) won cleanly and advances to the `seat_03` Final alongside pilot winner `seat_03_C11`.
+
+

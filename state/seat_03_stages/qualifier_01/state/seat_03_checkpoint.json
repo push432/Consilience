@@ -1,12 +1,12 @@
 {
   "run_id": "seat_03_20261206_201258",
   "seat_id": "seat_03",
-  "status": "paused_sanity_flag",
-  "timestamp_utc": "2026-12-06T21:20:59Z",
+  "status": "completed",
+  "timestamp_utc": "2026-12-07T03:26:46Z",
   "rng_seed": 42,
   "bracket_size": 8,
   "format": "swiss_elo",
-  "current_round": 2,
+  "current_round": 3,
   "total_rounds": 3,
   "candidates": [
     {
@@ -16,13 +16,13 @@
         "decomposition": "S1_timescale_lengthscale_hierarchy",
         "bias": "C2_dimensionless_exactness"
       },
-      "status": "active",
-      "elo": 1240.0,
-      "wins": 2,
+      "status": "champion",
+      "elo": 1264.0,
+      "wins": 3,
       "losses": 0,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C02_playbook.md",
       "playbook_tokens": 1036,
-      "absorbed_deltas_count": 3
+      "absorbed_deltas_count": 5
     },
     {
       "candidate_id": "seat_03_C12",
@@ -32,9 +32,9 @@
         "bias": "C4_observable_falsifiability"
       },
       "status": "active",
-      "elo": 1208.0,
+      "elo": 1200.0,
       "wins": 1,
-      "losses": 1,
+      "losses": 2,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C12_playbook.md",
       "playbook_tokens": 1054,
       "absorbed_deltas_count": 3
@@ -47,12 +47,12 @@
         "bias": "C3_crowded_physiological_realism"
       },
       "status": "active",
-      "elo": 1208.0,
-      "wins": 1,
+      "elo": 1232.0,
+      "wins": 2,
       "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C23_playbook.md",
       "playbook_tokens": 1040,
-      "absorbed_deltas_count": 0
+      "absorbed_deltas_count": 5
     },
     {
       "candidate_id": "seat_03_C29",
@@ -62,12 +62,12 @@
         "bias": "C1_thermodynamic_kinetic_separator"
       },
       "status": "active",
-      "elo": 1176.0,
-      "wins": 0,
+      "elo": 1200.0,
+      "wins": 1,
       "losses": 2,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C29_playbook.md",
       "playbook_tokens": 1025,
-      "absorbed_deltas_count": 0
+      "absorbed_deltas_count": 3
     },
     {
       "candidate_id": "seat_03_C33",
@@ -77,9 +77,9 @@
         "bias": "C1_thermodynamic_kinetic_separator"
       },
       "status": "active",
-      "elo": 1176.0,
+      "elo": 1168.0,
       "wins": 0,
-      "losses": 2,
+      "losses": 3,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C33_playbook.md",
       "playbook_tokens": 1039,
       "absorbed_deltas_count": 0
@@ -92,12 +92,12 @@
         "bias": "C3_crowded_physiological_realism"
       },
       "status": "active",
-      "elo": 1208.0,
-      "wins": 1,
+      "elo": 1232.0,
+      "wins": 2,
       "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C43_playbook.md",
       "playbook_tokens": 1054,
-      "absorbed_deltas_count": 1
+      "absorbed_deltas_count": 5
     },
     {
       "candidate_id": "seat_03_C56",
@@ -107,9 +107,9 @@
         "bias": "C4_observable_falsifiability"
       },
       "status": "active",
-      "elo": 1208.0,
+      "elo": 1200.0,
       "wins": 1,
-      "losses": 1,
+      "losses": 2,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C56_playbook.md",
       "playbook_tokens": 1073,
       "absorbed_deltas_count": 5
@@ -122,9 +122,9 @@
         "bias": "C2_dimensionless_exactness"
       },
       "status": "active",
-      "elo": 1240.0,
+      "elo": 1232.0,
       "wins": 2,
-      "losses": 0,
+      "losses": 1,
       "playbook_path": "agents/seats/seat_03/candidates/seat_03_C62_playbook.md",
       "playbook_tokens": 1055,
       "absorbed_deltas_count": 7
@@ -202,6 +202,42 @@
       "winner_id": "seat_03_C56",
       "transcript_path": "state/match_logs/seat_03/seat_03_R02_M04/transcript.json",
       "verdict_path": "state/match_logs/seat_03/seat_03_R02_M04/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R03_M01",
+      "round": 3,
+      "candidate_a": "seat_03_C02",
+      "candidate_b": "seat_03_C62",
+      "winner_id": "seat_03_C02",
+      "transcript_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M01/transcript.json",
+      "verdict_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M01/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R03_M02",
+      "round": 3,
+      "candidate_a": "seat_03_C12",
+      "candidate_b": "seat_03_C23",
+      "winner_id": "seat_03_C23",
+      "transcript_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M02/transcript.json",
+      "verdict_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M02/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R03_M03",
+      "round": 3,
+      "candidate_a": "seat_03_C43",
+      "candidate_b": "seat_03_C56",
+      "winner_id": "seat_03_C43",
+      "transcript_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M03/transcript.json",
+      "verdict_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M03/verdicts.json"
+    },
+    {
+      "match_id": "seat_03_R03_M04",
+      "round": 3,
+      "candidate_a": "seat_03_C29",
+      "candidate_b": "seat_03_C33",
+      "winner_id": "seat_03_C29",
+      "transcript_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M04/transcript.json",
+      "verdict_path": "state/seat_03_stages/qualifier_01/state/match_logs/seat_03/seat_03_R03_M04/verdicts.json"
     }
   ],
   "sanity_reports": [
@@ -220,11 +256,20 @@
       "flags": [
         "HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.33)"
       ]
+    },
+    {
+      "round": 3,
+      "passed": false,
+      "position_a_win_rate": 0.714,
+      "max_playbook_tokens": 1073,
+      "flags": [
+        "HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.71)"
+      ]
     }
   ],
   "cost_summary": {
-    "total_input_tokens": 859274,
-    "total_output_tokens": 130151,
+    "total_input_tokens": 2175294,
+    "total_output_tokens": 636148,
     "estimated_usd": 0.0
   }
 }

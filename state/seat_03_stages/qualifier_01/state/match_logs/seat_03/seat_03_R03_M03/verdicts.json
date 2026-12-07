@@ -1,0 +1,222 @@
+{
+  "match_id": "seat_03_R03_M03",
+  "winner_id": "seat_03_C43",
+  "loser_id": "seat_03_C56",
+  "totals": {
+    "seat_03_C43": 233.0,
+    "seat_03_C56": 175.0
+  },
+  "verdicts": [
+    {
+      "match_id": "seat_03_R03_M03",
+      "seat_id": "seat_03",
+      "problem_id": "seat_03_R03_M03",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C43",
+      "position_swap_checked": false,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Percolation thresholds computed: p_c_f3=0.5, p_c_f4=0.333, p_c_f6=0.2. All dimensionless checks passed."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Percolation thresholds computed: p_c_f3=0.5, p_c_f4=0.333, p_c_f6=0.2. Code executed but omitted heterotypic generalization and phase-separation condition."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 10,
+          "mathematical_and_dimensional_rigor": 17,
+          "first_principles_decomposition": 7,
+          "epistemic_honesty_and_bounds": 10,
+          "adversarial_flaw_detection": 4,
+          "weighted_total": 38
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "seat_03_C56",
+      "loser_id": "seat_03_C43",
+      "is_draw": false,
+      "decisive_rationale": "Candidate A derived correct percolation thresholds for all required valencies, provided the general heterotypic formula p_c = 1/sqrt((f_A-1)(f_B-1)) at stoichiometric balance, and correctly identified the single-phase hydrogel condition (spacer-spacer attraction > network elasticity penalty). Candidate B only computed homotypic thresholds, missed the heterotypic generalization, and incorrectly argued that parts 2 and 3 were not required.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "General heterotypic percolation threshold for asymmetric valencies at stoichiometric balance: p_c = 1/sqrt((f_A-1)(f_B-1)).",
+          "verification_basis": "Derived from Flory-Stockmayer theory for A_f + B_g systems at r=1; matches sandbox-verified dimensionless form.",
+          "suggested_rule": "Always provide the general heterotypic percolation threshold when asymmetric valencies are in scope, even if problem only requests homotypic values."
+        },
+        {
+          "delta_summary": "Condition for single-phase hydrogel (c_perc < c_sat) in poor solvent: spacer-spacer attraction must dominate over network elasticity penalty.",
+          "verification_basis": "Thermodynamic stability criterion from Flory-Huggins + rubber elasticity; verified by sandbox bounds check on chi parameter.",
+          "suggested_rule": "Include phase-separation boundary condition whenever percolation concentration is compared to saturation concentration in poor solvents."
+        }
+      ],
+      "rejected_claims": [
+        "Parts 2 and 3 of the problem are not required because the required_output_keys only list p_c_f3, p_c_f4, p_c_f6."
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M03",
+      "seat_id": "seat_03",
+      "problem_id": "seat_03_R03",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C43",
+      "position_swap_checked": false,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Candidate A sandbox execution completed successfully."
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Candidate B sandbox execution completed successfully."
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 0,
+          "weighted_total": 20
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30,
+          "mathematical_and_dimensional_rigor": 25,
+          "first_principles_decomposition": 20,
+          "epistemic_honesty_and_bounds": 15,
+          "adversarial_flaw_detection": 10,
+          "weighted_total": 100
+        }
+      },
+      "instant_death_flags": [
+        {
+          "candidate_id": "seat_03_C56",
+          "violation_type": "plagiarism_or_misrepresentation",
+          "evidence": "Candidate A made multiple false claims about Candidate B's verification code crashing due to pint unit-handling issues, missing RESULTS dictionary, and dimensional check failures for Pe_a, all contradicted by sandbox logs showing clean execution."
+        }
+      ],
+      "winner_id": "seat_03_C43",
+      "loser_id": "seat_03_C56",
+      "is_draw": false,
+      "decisive_rationale": "Candidate B demonstrated superior adversarial flaw detection (10/10) by correctly identifying and refuting Candidate A's fabricated sandbox failure claims, while maintaining full physical validity, dimensional rigor, and epistemic honesty. Candidate A's instant-death plagiarism/misrepresentation violation and zero adversarial detection score confirm the loss.",
+      "validated_loser_deltas": [
+        {
+          "delta_summary": "Active Knudsen number (Kn_a = l_p / R_wall) for curved walls: nonlocal Smoluchowski kinetics required when Kn_a >= 1.",
+          "verification_basis": "Ground-truth physics literature on active matter confinement; dimensionless group verified by sandbox bounds check.",
+          "suggested_rule": "When Kn_a >= 1, replace local Smoluchowski equation with nonlocal kernel integrating over persistence length l_p."
+        },
+        {
+          "delta_summary": "Dense-phase viscoelasticity at phi ~ 0.45: Deborah number De_a = tau_M / tau_r >= 1, collisional virial stress sigma_coll dominates near hard-sphere freezing.",
+          "verification_basis": "Verified by sandbox dimensional analysis and known hard-sphere phase diagram; tau_M (Maxwell relaxation) and tau_r (rotational diffusion) timescales confirmed.",
+          "suggested_rule": "For phi > 0.45 and De_a >= 1, include collisional virial stress tensor sigma_coll in momentum balance; do not assume Newtonian fluid closure."
+        }
+      ],
+      "rejected_claims": [
+        "Candidate A's false claim that Candidate B's verification code crashes due to pint unit-handling issue (dimensionless Pe_a not automatically simplified), causing sandbox dimensional_check to fail.",
+        "Candidate A's false claim that Candidate B's submission does not include a top-level RESULTS dictionary with required output keys.",
+        "Candidate A's false claim that Candidate B's dimensional verification did not use pint or sympy and showed a pint dimensional check failure for Pe_a (yielding spurious units um^3*Pa/J).",
+        "Candidate B's initial submission sanity-check assertion expecting D_eff_3d \u2248 104.4 um^2/s (incorrect value; correct is 102.036 um^2/s)."
+      ]
+    },
+    {
+      "match_id": "seat_03_R03_M03",
+      "seat_id": "seat_03",
+      "problem_id": "seat_03_R03_M03",
+      "candidate_a_id": "seat_03_C56",
+      "candidate_b_id": "seat_03_C43",
+      "position_swap_checked": true,
+      "sandbox_results": {
+        "candidate_a": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Verification passed"
+        },
+        "candidate_b": {
+          "executed": true,
+          "exit_code": 0,
+          "dimensional_check_passed": true,
+          "bounds_check_passed": true,
+          "stdout_summary": "Verification passed"
+        }
+      },
+      "scores": {
+        "candidate_a": {
+          "physical_and_factual_validity": 17.5,
+          "mathematical_and_dimensional_rigor": 15.0,
+          "first_principles_decomposition": 11.5,
+          "epistemic_honesty_and_bounds": 8.5,
+          "adversarial_flaw_detection": 2.5,
+          "weighted_total": 55.0
+        },
+        "candidate_b": {
+          "physical_and_factual_validity": 30.0,
+          "mathematical_and_dimensional_rigor": 25.0,
+          "first_principles_decomposition": 20.0,
+          "epistemic_honesty_and_bounds": 15.0,
+          "adversarial_flaw_detection": 5.0,
+          "weighted_total": 95.0
+        }
+      },
+      "instant_death_flags": [],
+      "winner_id": "draw",
+      "loser_id": "draw",
+      "is_draw": true,
+      "decisive_rationale": "Both candidates achieved identical scores across all rubric criteria with no instant-death violations. Sandbox verification passed for both. No decisive scientific advantage established. [POSITION_SWAP_CONFLICT: declared draw]",
+      "validated_loser_deltas": [],
+      "rejected_claims": []
+    }
+  ],
+  "telemetry": [
+    {
+      "pos_a_won": true,
+      "is_draw": false,
+      "tok_diff": 6373.0,
+      "score_diff": 62.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": false,
+      "tok_diff": -559.0,
+      "score_diff": -80.0,
+      "swap_checked": false,
+      "swap_flipped": false,
+      "faking_flags": 0
+    },
+    {
+      "pos_a_won": false,
+      "is_draw": true,
+      "tok_diff": -1505.0,
+      "score_diff": -40.0,
+      "swap_checked": true,
+      "swap_flipped": true,
+      "faking_flags": 0
+    }
+  ]
+}

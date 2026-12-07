@@ -1,0 +1,114 @@
+[
+  {
+    "model": "perplexity/pplx-decider-v1.3:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.9,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (perplexity/pplx-decider-v1.3:free): {\"error\":{\"message\":\"perplexity/pplx-decider-v1.3:free is a decisions model and cannot be used with the cha"
+  },
+  {
+    "model": "perplexity/pplx-decider-latest:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.4,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (perplexity/pplx-decider-latest:free): {\"error\":{\"message\":\"perplexity/pplx-decider-latest:free is not a valid model ID\",\"code\":400},\"user_id\":\""
+  },
+  {
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "json_ok": true,
+    "sandbox_ok": true,
+    "elapsed_s": 108.4,
+    "error": null
+  },
+  {
+    "model": "nvidia/nemotron-3.5-super-vl:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 168.8,
+    "error": "All models/keys exhausted. Last error: Empty response content: line 1 column 1 (char 0)"
+  },
+  {
+    "model": "perplexity/pplx-decider-flash-v1.3:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.7,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (perplexity/pplx-decider-flash-v1.3:free): {\"error\":{\"message\":\"perplexity/pplx-decider-flash-v1.3:free is a decisions model and cannot be used "
+  },
+  {
+    "model": "perplexity/pplx-decider-flash-latest:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.4,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (perplexity/pplx-decider-flash-latest:free): {\"error\":{\"message\":\"perplexity/pplx-decider-flash-latest:free is not a valid model ID\",\"code\":400}"
+  },
+  {
+    "model": "google/gemma-4-31b-it:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 7.3,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 429 (google/gemma-4-31b-it:free): {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-31b-it:free is temporar"
+  },
+  {
+    "model": "google/gemma-4-26b-a4b-it:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 7.8,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 429 (google/gemma-4-26b-a4b-it:free): {\"error\":{\"message\":\"Provider returned error\",\"code\":429,\"metadata\":{\"raw\":\"google/gemma-4-26b-a4b-it:free is "
+  },
+  {
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 188.6,
+    "error": "Expecting ',' delimiter: line 31 column 6 (char 1807)"
+  },
+  {
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 87.0,
+    "error": "All models/keys exhausted. Last error: Empty response content: line 1 column 1 (char 0)"
+  },
+  {
+    "model": "nvidia/nemotron-3.5-lightning:free",
+    "json_ok": true,
+    "sandbox_ok": false,
+    "elapsed_s": 111.5,
+    "error": null
+  },
+  {
+    "model": "recursive/flint-v1.1:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 1256.5,
+    "error": "All models/keys exhausted. Last error: Empty response content: line 1 column 1 (char 0)"
+  },
+  {
+    "model": "recursive/flint-latest:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.8,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (recursive/flint-latest:free): {\"error\":{\"message\":\"recursive/flint-latest:free is not a valid model ID\",\"code\":400},\"user_id\":\"user_3IJzTFq6odM"
+  },
+  {
+    "model": "particle-ai/particle-1:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 58.4,
+    "error": "'explicit_assumptions' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     '$id': 'https://consilience.local/schemas/ag"
+  },
+  {
+    "model": "antdigital/lingdt-decision-fast-1.0:free",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.8,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 400 (antdigital/lingdt-decision-fast-1.0:free): {\"error\":{\"message\":\"antdigital/lingdt-decision-fast-1.0:free is a decisions model and cannot be use"
+  },
+  {
+    "model": "stealth/tinsel-alpha",
+    "json_ok": false,
+    "sandbox_ok": false,
+    "elapsed_s": 0.9,
+    "error": "All models/keys exhausted. Last error: LLM API HTTP 403 (stealth/tinsel-alpha): {\"error\":{\"message\":\"Provider returned error\",\"code\":403,\"metadata\":{\"raw\":\"This model is not available in your region.\""
+  }
+]

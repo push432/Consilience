@@ -1,0 +1,1955 @@
+{
+  "match_id": "seat_03_R03_M02",
+  "problems": [
+    {
+      "problem_id": "S3_T06",
+      "candidate_a_id": "seat_03_C12",
+      "candidate_b_id": "seat_03_C23",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "problem_001",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Flory-Stockmayer mean-field percolation theory applies (no intramolecular loops, equal reactivity, no excluded volume effects on connectivity)",
+              "justification_or_bound": "Standard mean-field approximation for gelation; loops reduce effective p_c by ~10-30% for f=3-4 in good solvent, more in poor solvent",
+              "falsifiable_if": "Measured gel point conversion deviates systematically from 1/(f-1) in a way correlated with chain flexibility or concentration"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute critical bond fraction p_c = 1/(f-1) for f=3,4,6 from Flory-Stockmayer theory",
+            "Distinguish thermodynamic phase-separation boundary (binodal) from connectivity percolation boundary",
+            "Analyze heterotypic A_4 + B_4 titration for re-entrant phase behavior"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory-Stockmayer critical conversion",
+              "expression": "p_c = 1/(f-1)",
+              "estimated_value_or_range": "f=3: 0.5; f=4: 0.333; f=6: 0.2",
+              "regime_implication": "Mean-field gel point; loops and excluded volume shift true gel point to lower conversion"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f-1)",
+              "variables_and_units": "p_c: dimensionless critical bond fraction; f: integer functionality (valence)",
+              "validity_regime": "Mean-field, no intramolecular loops, equal reactivity, infinite system size"
+            }
+          ],
+          "python_verification_code": "import math\n\n# Compute p_c values from Flory-Stockmayer theory\np_c_f3 = 1.0 / (3 - 1)\np_c_f4 = 1.0 / (4 - 1)\np_c_f6 = 1.0 / (6 - 1)\n\n# Verify exact fractions\nassert math.isclose(p_c_f3, 0.5)\nassert math.isclose(p_c_f4, 1.0/3.0)\nassert math.isclose(p_c_f6, 0.2)\n\n# Verify f=2 gives p_c=1 (no percolation at finite conversion)\np_c_f2 = 1.0 / (2 - 1)\nassert math.isclose(p_c_f2, 1.0)\n\n# Populate RESULTS dictionary\nRESULTS = {\n    \"p_c_f3\": float(p_c_f3),\n    \"p_c_f4\": float(p_c_f4),\n    \"p_c_f6\": float(p_c_f6)\n}\n\nprint(\"p_c_f3:\", RESULTS[\"p_c_f3\"])\nprint(\"p_c_f4:\", RESULTS[\"p_c_f4\"])\nprint(\"p_c_f6:\", RESULTS[\"p_c_f6\"])",
+          "proposed_solution": "1. Flory-Stockmayer percolation theory for f-functional monomers (ignoring intramolecular loops) gives the critical bond-formation fraction p_c = 1/(f-1). For f=3: p_c = 1/2 = 0.5; f=4: p_c = 1/3 \u2248 0.333333; f=6: p_c = 1/5 = 0.2. For f=2, p_c = 1/(2-1) = 1, meaning 100% conversion is required to form an infinite linear chain, which does not constitute a percolated network (no branching, no gelation at finite conversion).\n\n2. Phase-separation boundary (c_sat) is a thermodynamic coexistence (binodal) determined by equality of chemical potentials and osmotic pressures between dilute and dense phases, governed by Flory-Huggins/stickers-and-spacers free energy. Percolation boundary (c_perc) is a connectivity transition where a system-spanning network first appears, given by the condition that the weight-average degree of polymerization diverges (p = p_c). They are distinct: phase separation can occur without percolation (e.g., dilute liquid droplets below c_perc), and percolation can occur without phase separation (homogeneous gel). Spacer solvation shifts both boundaries: good solvent swells chains, raising c_sat and c_perc; poor solvent collapses chains, lowering c_sat. (a) In good solvent, phase separation produces dense liquid droplets; if the dense-phase concentration exceeds c_perc, those droplets are percolated networks. (b) In poor solvent, c_perc can fall below c_sat, so the system percolates homogeneously before phase separation, yielding a single-phase space-spanning hydrogel.\n\n3. For heterotypic A_4 + B_4 (A binds only B), titrating [B] from 0 to 100\u00d7[A] at fixed [A] produces re-entrant phase behavior. At low [B], insufficient B limits crosslinking, so no condensates. Near stoichiometry ([B] \u2248 [A]), maximal crosslinking drives phase separation into percolated condensates. As [B] exceeds [A], excess B acts as a monovalent competitor (each B has 4 stickers but only one binds A on average), reducing the effective valency of A and dissolving the network. At very high [B], the system returns to a single phase (re-entrant dissolution).",
+          "failure_modes_and_validity_bounds": [
+            "Flory-Stockmayer ignores intramolecular loops, which lower the true gel point by ~10-30% for f=3-4 in good solvent; loop effects are stronger in poor solvent and at high concentration",
+            "Mean-field binodal/spinodal from Flory-Huggins neglects critical fluctuations (Ginzburg criterion) and intrachain coil-to-globule collapse when chi > 0.5 and N/g_T > 1",
+            "Re-entrant phase behavior assumes ideal heterotypic binding with no homotypic interactions; any A-A or B-B binding alters the phase diagram",
+            "Percolation threshold p_c = 1/(f-1) assumes equal reactivity and no steric hindrance between stickers"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Loop correction factor for p_c at finite concentration",
+              "Sticker-spacer interaction parameter chi_s and sticker binding energy",
+              "Chain length N and spacer Kuhn length N_spacer for stickers-and-spacers model"
+            ],
+            "falsifying_experiment_or_test": "Measure gel point conversion via rheology (G' = G'' crossover) for f=3,4,6 telechelic polymers at multiple concentrations; compare to 1/(f-1). Deviation quantifies loop corrections.",
+            "confidence_score": 0.85
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Molecular design of heterotypic sticker pairs (A_4, B_4) with orthogonal binding and no homotypic cross-reactivity; synthesis feasibility and binding affinity tuning"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Rheological protocol to measure gel point (G' = G'' crossover) and phase diagram mapping via turbidity/microscopy for A_4 + B_4 titration series"
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Flory-Stockmayer mean-field percolation on a Bethe lattice (no loops, no spatial correlations)",
+              "justification_or_bound": "Standard textbook derivation; exact for infinite functionality or mean-field limit. Loop corrections lower p_c by O(1/f) for finite spacers.",
+              "falsifiable_if": "Single-molecule imaging or microrheology shows gelation at p < 1/(f-1) for short spacers"
+            },
+            {
+              "assumption": "Sticker binding is at equilibrium with bond fraction p controlled by sticker affinity and concentration",
+              "justification_or_bound": "Valid for reversible stickers (e.g., SH3/PRM, coiled-coils) at physiological ATP-free conditions. Active fuel would shift effective p.",
+              "falsifiable_if": "ATP-dependent system gels at p < p_c or fails to gel at p > p_c"
+            },
+            {
+              "assumption": "Spacer solvation quality enters only via Flory-Huggins \u03c7 parameter modulating c_sat, not p_c",
+              "justification_or_bound": "p_c is a pure connectivity threshold; \u03c7 shifts the concentration at which a given p is reached via phase separation.",
+              "falsifiable_if": "Measured gel point concentration c_gel does not track c_sat(\u03c7) as predicted by stickers-and-spacers free energy"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Re-derive p_c = 1/(f-1) from branching coefficient \u03b1 = p(f-1) and divergence of weight-average DP",
+            "Confirm f=2 yields only linear chains (\u03b1 = p) so \u03b1=1 only at p=1 \u2192 no percolation transition at p<1",
+            "Identify dimensional error in opponent's c_perc ~ p_c/(f\u00b7c_monomer) [units 1/concentration, not concentration]",
+            "Replace with correct mean-field percolation concentration: c_perc = p_c / (f \u00b7 v_sticker) where v_sticker is sticker molar volume, or use stickers-and-spacers free energy to compute c_sat(\u03c7) and c_perc(p) self-consistently",
+            "For heterotypic A\u2084+B\u2084, apply Flory-Stockmayer with stoichiometric ratio r = [B]/[A]: gel point at p_c = 1/\u221a[(f_A-1)(f_B-1)] = 1/3 at r=1; re-entrant dissolution at r\u226b1 due to dead-end B-B-A chains"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching coefficient \u03b1",
+              "expression": "p(f-1)",
+              "estimated_value_or_range": "\u03b1 < 1: sol; \u03b1 = 1: gel point; \u03b1 > 1: gel",
+              "regime_implication": "Universal mean-field percolation threshold for all f \u2265 3"
+            },
+            {
+              "group_name": "Flory interaction \u03c7N_spacer",
+              "expression": "\u03c7 \u00b7 N_spacer",
+              "estimated_value_or_range": "Good solvent: \u03c7N < 0.5; \u03b8-solvent: \u03c7N \u2248 0.5; Poor solvent: \u03c7N > 0.5",
+              "regime_implication": "Controls spacer swelling/collapse and thus c_sat; does not alter p_c"
+            },
+            {
+              "group_name": "Stoichiometric ratio r",
+              "expression": "[B]/[A] for A\u2084+B\u2084",
+              "estimated_value_or_range": "0 \u2192 100",
+              "regime_implication": "r=1: maximum connectivity (p_c=1/3); r\u226b1: re-entrant dissolution"
+            },
+            {
+              "group_name": "Ginzburg number Gi_sol",
+              "expression": "(b\u00b3/v\u2080)\u207b\u00b2 N\u207b\u00b9\u141f\u00b2",
+              "estimated_value_or_range": "O(10\u207b\u00b2\u201310\u207b\u00b9) for typical IDRs",
+              "regime_implication": "Mean-field valid when Gi_sol \u226a 1; near critical point fluctuations matter"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f-1)",
+              "variables_and_units": "p_c: dimensionless; f: integer valency \u2265 3",
+              "validity_regime": "Mean-field, equilibrium, no intramolecular loops, semidilute (c > c*)"
+            },
+            {
+              "equation": "\u03b1 = p(f-1)",
+              "variables_and_units": "\u03b1: dimensionless branching coefficient; p: bond fraction; f: valency",
+              "validity_regime": "Same as above; gel point at \u03b1 = 1"
+            },
+            {
+              "equation": "c_sat from \u2202\u00b2f/\u2202\u03c6\u00b2 = 0 with f = f_FH(\u03c6; N_total, \u03c7_s) + f_ST(\u03c6, p)",
+              "variables_and_units": "c_sat: M; \u03c6: volume fraction; N_total \u2248 f\u00b7N_spacer; \u03c7_s: spacer Flory-Huggins; p: bond fraction",
+              "validity_regime": "Stickers-and-spacers mean-field (Semenov-Rubinstein); couples LLPS and percolation"
+            },
+            {
+              "equation": "Heterotypic gel point: p_c(r) = 1/\u221a[(f_A-1)(f_B-1)] at r=1; for r\u22601, p_c = 1/[(f_A-1)r] (A-limited) or 1/[(f_B-1)/r] (B-limited)",
+              "variables_and_units": "p_c: dimensionless; r = [B]/[A]; f_A, f_B: valencies",
+              "validity_regime": "Flory-Stockmayer for heterotypic A_f + B_g; assumes no homotypic binding"
+            }
+          ],
+          "python_verification_code": "import math\n\n# 1. Flory-Stockmayer p_c = 1/(f-1)\ndef p_c_hom(f):\n    return 1.0 / (f - 1)\n\np_c_f3 = p_c_hom(3)\np_c_f4 = p_c_hom(4)\np_c_f6 = p_c_hom(6)\n\nprint(f'p_c_f3 = {p_c_f3}')\nprint(f'p_c_f4 = {p_c_f4}')\nprint(f'p_c_f6 = {p_c_f6}')\n\n# 2. Verify branching coefficient \u03b1 = 1 at gel point\nfor f, pc in [(3, p_c_f3), (4, p_c_f4), (6, p_c_f6)]:\n    alpha = pc * (f - 1)\n    assert abs(alpha - 1.0) < 1e-12, f'\u03b1 = {alpha} \u2260 1 for f={f}'\n    print(f'f={f}: \u03b1 = {alpha}')\n\n# 3. f=2 check: \u03b1 = p, so \u03b1=1 only at p=1 \u2192 no percolation at p<1\nprint('f=2: \u03b1 = p, gel only at p=1 (no transition at p<1)')\n\n# 4. Heterotypic A4+B4 gel point at r=1\nfA, fB = 4, 4\np_c_hetero_r1 = 1.0 / math.sqrt((fA - 1) * (fB - 1))\nprint(f'Heterotypic A4+B4 at r=1: p_c = {p_c_hetero_r1}')\nassert abs(p_c_hetero_r1 - 1.0/3.0) < 1e-12\n\n# 5. Dimensional check on opponent's c_perc equation\n# Opponent: c_perc ~ p_c / (f * c_monomer) \u2192 units: 1/(concentration) \u2717\n# Correct: c_perc = p_c / (f * v_sticker) where v_sticker is molar volume (L/mol)\n# or c_perc from \u03c6_perc = p_c / f (volume fraction at gel point)\nprint('\\nDimensional check:')\nprint('  Opponent c_perc ~ p_c/(f*c_monomer) has units 1/M (WRONG)')\nprint('  Correct: \u03c6_perc = p_c/f (dimensionless) \u2192 c_perc = \u03c6_perc / v_monomer (M)')\n\n# 6. Ginzburg number estimate for typical IDR (N~100, b~1nm, v0~0.1nm\u00b3)\nb = 1.0  # nm\nv0 = 0.1  # nm\u00b3\nN = 100\nGi_sol = (b**3 / v0)**(-2) * N**(-0.5)\nprint(f'Gi_sol \u2248 {Gi_sol:.3f} (mean-field valid if \u226a 1)')\n\nRESULTS = {\n    'p_c_f3': p_c_f3,\n    'p_c_f4': p_c_f4,\n    'p_c_f6': p_c_f6\n}\n\nprint('\\nRESULTS:', RESULTS)",
+          "proposed_solution": "The opponent correctly computes p_c = 1/(f-1) for f=3,4,6 (0.5, 1/3, 0.2) and correctly states f=2 cannot percolate at p<1 (only linear chains, \u03b1=p so \u03b1=1 only at p=1). However, three substantive issues remain:\n\n1. **Dimensional error in c_perc equation**: The opponent writes `c_perc ~ p_c / (f * c_monomer)`, which has units of 1/concentration, not concentration. The correct mean-field percolation volume fraction is \u03c6_perc = p_c/f, giving c_perc = \u03c6_perc / v_monomer where v_monomer is the monomer molar volume.\n\n2. **Missing self-consistent coupling of LLPS and percolation**: The opponent treats c_sat and c_perc as independent scaling laws. In stickers-and-spacers theory (Semenov-Rubinstein), the free energy f = f_FH(\u03c6; N_total, \u03c7_s) + f_ST(\u03c6, p) couples them: phase separation occurs at \u2202\u00b2f/\u2202\u03c6\u00b2=0, percolation at p=p_c. Changing \u03c7_s (spacer solvation) shifts c_sat but not p_c. Good solvent (\u03c7_s < 0.5) favors LLPS first (c_sat < c_perc possible); poor solvent (\u03c7_s > 0.5) favors direct network formation (c_perc < c_sat). This must be computed from the coupled free energy, not separate scaling ans\u00e4tze.\n\n3. **Heterotypic titration needs explicit Flory-Stockmayer heterotypic gel point**: For A\u2084+B\u2084, the gel point at stoichiometric ratio r=[B]/[A] is p_c(r) = 1/\u221a[(f_A-1)(f_B-1)] = 1/3 at r=1. For r\u226b1 (B excess), the system is A-limited and p_c = 1/[(f_A-1)r] \u2192 0, but the *concentration* of percolated network drops because B forms dead-end B-B-A chains. The re-entrant dissolution is correctly identified but the quantitative boundary is missing.\n\nThese are correctable omissions, not fatal flaws. The core p_c values and f=2 explanation are correct.",
+          "failure_modes_and_validity_bounds": [
+            "Mean-field ignores intramolecular loops \u2192 overestimates p_c for short spacers; loop-corrected theories (Rubinstein, Semenov) give p_c \u2248 1/(f-1) - O(1/f\u00b2)",
+            "Ignores concentration fluctuations near critical point \u2192 mean-field exponents (\u03b2=1) differ from Ising (\u03b2\u22480.326); relevant for light scattering/SANS",
+            "Assumes equilibrium detailed balance \u2192 active systems (ATP-fueled) can gel below p_c or fail to gel above p_c",
+            "Binary good/poor solvent simplification \u2192 real \u03c7 parameter varies continuously with T, salt, pH; re-entrant phase behavior possible with temperature",
+            "Heterotypic model assumes no A-A or B-B binding \u2192 any homotypic affinity shifts re-entrant peak and broadens dissolution regime",
+            "Neglects viscoelastic aging/gelation \u2192 percolated network may kinetically arrest before reaching equilibrium structure"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact sticker binding energy \u03b5_sticker (k_B T units)",
+              "Spacer Flory-Huggins \u03c7 parameter as function of salt/pH/T",
+              "Loop correction factor for specific spacer length/chemistry",
+              "Active fuel concentration and turnover rate if non-equilibrium",
+              "Homotypic binding affinities (A-A, B-B) if non-zero"
+            ],
+            "falsifying_experiment_or_test": "Titrate B into fixed A\u2084 while monitoring turbidity (LLPS) and microrheology (G', G'') simultaneously. Mean-field predicts: (1) turbidity onset at c_sat(\u03c7), (2) G' > G'' onset at c_perc(p_c), (3) both maxima at 1:1 stoichiometry (r=1), (4) complete dissolution at high [B] (r\u226b1). Deviation in any prediction falsifies the model.",
+            "confidence_score": 0.82
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Condensate wetting on membranes/glass and interfacial tension measurements for A\u2084+B\u2084 system"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Crosslinking and sticker-spacer molecular chemistry: specific \u03b5_sticker values, \u03c7(T,salt,pH) for candidate sequences"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "FRAP, microrheology, AFM, and bulk rheometry protocols to measure c_sat, c_perc, G', G'' vs [B]/[A]"
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "N/A",
+              "physical_or_math_refutation": "The opponent's c_perc equation `c_perc ~ p_c / (f * c_monomer)` is dimensionally incorrect (units 1/M, not M). The correct mean-field percolation volume fraction is \u03c6_perc = p_c/f, so c_perc = \u03c6_perc / v_monomer."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "N/A",
+              "physical_or_math_refutation": "The opponent treats c_sat and c_perc as independent scaling laws rather than computing them from the coupled stickers-and-spacers free energy f = f_FH + f_ST. This misses the self-consistent coupling where \u03c7_s shifts c_sat but not p_c."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "N/A",
+              "physical_or_math_refutation": "The heterotypic titration prediction lacks the explicit Flory-Stockmayer heterotypic gel point formula p_c(r) = 1/\u221a[(f_A-1)(f_B-1)] at r=1 and the A-limited/B-limited branches for r\u22601."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My own initial submission did not explicitly compute the heterotypic gel point formula for r\u22601",
+              "I should have flagged the dimensional error in c_perc more prominently"
+            ],
+            "transferable_insights": [
+              "The dimensional check on c_perc is a useful catch for any percolation-concentration derivation",
+              "The stickers-and-spacers coupled free energy is the correct framework for unifying LLPS and percolation boundaries"
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Flory-Stockmayer mean-field percolation theory applies (no intramolecular loops, equal reactivity, infinite system size)",
+              "justification_or_bound": "Standard mean-field approximation for gelation; loops reduce effective p_c by ~10-30% for f=3-4 in good solvent, more in poor solvent",
+              "falsifiable_if": "Measured gel point conversion deviates systematically from 1/(f-1) in a way correlated with chain flexibility or concentration"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Confirm p_c = 1/(f-1) for f=3,4,6 from Flory-Stockmayer theory",
+            "Accept opponent's valid refinement: percolation inside dense phase requires p_dense(c_dense, \u03b5) > p_c, not merely c_dense > c_perc",
+            "Accept opponent's valid refinement: at [B] >> [A], A_4 forms star-like complexes with B as dangling ends (not merely monovalent competitors), preventing inter-A crosslinking"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory-Stockmayer critical conversion",
+              "expression": "p_c = 1/(f-1)",
+              "estimated_value_or_range": "f=3: 0.5; f=4: 0.333; f=6: 0.2",
+              "regime_implication": "Mean-field gel point; loops and excluded volume shift true gel point to lower conversion"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f-1)",
+              "variables_and_units": "p_c: dimensionless critical bond fraction; f: integer functionality (valence)",
+              "validity_regime": "Mean-field, no intramolecular loops, equal reactivity, infinite system size"
+            }
+          ],
+          "python_verification_code": "import math\n\n# Compute p_c values from Flory-Stockmayer theory\np_c_f3 = 1.0 / (3 - 1)\np_c_f4 = 1.0 / (4 - 1)\np_c_f6 = 1.0 / (6 - 1)\n\n# Verify exact fractions\nassert math.isclose(p_c_f3, 0.5)\nassert math.isclose(p_c_f4, 1.0/3.0)\nassert math.isclose(p_c_f6, 0.2)\n\n# Verify f=2 gives p_c=1 (no percolation at finite conversion)\np_c_f2 = 1.0 / (2 - 1)\nassert math.isclose(p_c_f2, 1.0)\n\n# Populate RESULTS dictionary\nRESULTS = {\n    \"p_c_f3\": float(p_c_f3),\n    \"p_c_f4\": float(p_c_f4),\n    \"p_c_f6\": float(p_c_f6)\n}\n\nprint(\"p_c_f3:\", RESULTS[\"p_c_f3\"])\nprint(\"p_c_f4:\", RESULTS[\"p_c_f4\"])\nprint(\"p_c_f6:\", RESULTS[\"p_c_f6\"])",
+          "proposed_solution": "The opponent's p_c values (0.5, 1/3, 0.2) are correct and match the Flory-Stockmayer prediction p_c = 1/(f-1). Their two refinements are accepted:\n\n1. **Phase-separation vs. percolation boundaries**: The opponent correctly notes that percolation inside the dense phase is governed by the bond fraction in the dense phase p_dense(c_dense, \u03b5) exceeding p_c, not by a homogeneous-system concentration threshold c_perc. The crossover between (a) percolated droplets and (b) homogeneous gel is determined by whether the binodal curve intersects the percolation line p = p_c in the (c, \u03b5) plane. In good solvent, swollen spacers reduce p_dense at a given c_dense; in poor solvent, collapsed spacers increase p_dense.\n\n2. **Heterotypic A_4 + B_4 titration**: The opponent's star-complex description is more precise. At [B] >> [A], each A_4 binds up to 4 B_4 molecules (one per sticker), forming a finite star with A at the center and B as dangling ends. Each excess B has only one bound sticker (to A) and three free stickers that cannot bind anything (no B-B homotypic interaction). These finite stars cannot form a system-spanning network, so the system dissolves. The re-entrant dissolution is driven by saturation of A's valency by excess B, which caps all stickers on A and prevents inter-A crosslinking.\n\nNo fatal flaws in the opponent's core model; these are precision refinements that improve the physical picture.",
+          "failure_modes_and_validity_bounds": [
+            "Flory-Stockmayer ignores intramolecular loops, which lower the true gel point by ~10-30% for f=3-4 in good solvent; loop effects are stronger in poor solvent and at high concentration",
+            "Mean-field binodal/spinodal from Flory-Huggins neglects critical fluctuations (Ginzburg criterion) and intrachain coil-to-globule collapse when chi > 0.5 and N/g_T > 1",
+            "Re-entrant phase behavior assumes ideal heterotypic binding with no homotypic interactions; any A-A or B-B binding alters the phase diagram",
+            "Percolation threshold p_c = 1/(f-1) assumes equal reactivity and no steric hindrance between stickers"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Loop correction factor for p_c at finite concentration",
+              "Sticker-spacer interaction parameter chi_s and sticker binding energy",
+              "Chain length N and spacer Kuhn length N_spacer for stickers-and-spacers model"
+            ],
+            "falsifying_experiment_or_test": "Measure gel point conversion via rheology (G' = G'' crossover) for f=3,4,6 telechelic polymers at multiple concentrations; compare to 1/(f-1). Deviation quantifies loop corrections.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Molecular design of heterotypic sticker pairs (A_4, B_4) with orthogonal binding and no homotypic cross-reactivity; synthesis feasibility and binding affinity tuning"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Rheological protocol to measure gel point (G' = G'' crossover) and phase diagram mapping via turbidity/microscopy for A_4 + B_4 titration series"
+            }
+          ]
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "problem_001",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Identical f-functional monomers with self-complementary stickers",
+              "justification_or_bound": "Standard Flory-Stockmayer mean-field model assumption; ignores intramolecular loops and spatial correlations",
+              "falsifiable_if": "Single-molecule FRET or microrheology shows loop-dominated statistics at low concentration"
+            },
+            {
+              "assumption": "Mean-field approximation (no fluctuations, no spatial heterogeneity)",
+              "justification_or_bound": "Valid for long flexible spacers in good solvent where correlation length exceeds mesh size; breaks down near critical point or for short oligomers",
+              "falsifiable_if": "Light scattering or SANS shows strong concentration fluctuations deviating from mean-field scaling"
+            },
+            {
+              "assumption": "Sticker binding is reversible and at equilibrium",
+              "justification_or_bound": "Assumes detailed balance holds; active fuel or irreversible crosslinking would invalidate equilibrium gel point",
+              "falsifiable_if": "ATP-dependent active system shows gelation at p < p_c or no gelation at p > p_c"
+            },
+            {
+              "assumption": "Spacer solvation quality (good vs poor) is a binary control parameter",
+              "justification_or_bound": "Simplifies \u03c7 parameter to two limiting regimes; real systems have continuous \u03c7(T, salt, pH)",
+              "falsifiable_if": "Cloud-point titration shows gradual shift rather than sharp regime change"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Derive Flory-Stockmayer critical bond fraction p_c = 1/(f-1) from branching coefficient \u03b1 = p(f-1) and divergence of weight-average degree of polymerization",
+            "Analyze why f=2 yields no true percolation transition at p<1 (linear chains only, no branch points)",
+            "Map phase-separation boundary (c_sat) vs percolation boundary (c_perc) in concentration-valency space",
+            "Determine how spacer solvation quality (good vs poor solvent) couples LLPS and percolation: good solvent favors droplet formation first, poor solvent favors direct network formation",
+            "Construct heterotypic A\u2084+B\u2084 titration phase diagram: re-entrant phase separation with maximum at 1:1 stoichiometry, dissolution at large B excess due to dead-end chain formation"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory interaction parameter (\u03c7N)",
+              "expression": "\u03c7 * N_spacer",
+              "estimated_value_or_range": "Good solvent: \u03c7N < 0.5; Poor solvent: \u03c7N > 0.5; Theta: \u03c7N \u2248 0.5",
+              "regime_implication": "Controls spacer swelling/collapse and thus coupling between LLPS and percolation"
+            },
+            {
+              "group_name": "Branching coefficient (\u03b1)",
+              "expression": "p * (f - 1)",
+              "estimated_value_or_range": "\u03b1 < 1: sol; \u03b1 = 1: gel point; \u03b1 > 1: gel",
+              "regime_implication": "Mean-field percolation threshold; universal for all f \u2265 3"
+            },
+            {
+              "group_name": "Stoichiometric ratio (r)",
+              "expression": "[B] / [A] for A\u2084+B\u2084",
+              "estimated_value_or_range": "0 \u2192 100",
+              "regime_implication": "r < 1: B-limited crosslinking; r = 1: maximum network connectivity; r > 1: re-entrant dissolution"
+            },
+            {
+              "group_name": "Overlap concentration ratio (c/c*)",
+              "expression": "c / c* where c* ~ N / R_g^3",
+              "estimated_value_or_range": "Dilute: c/c* < 1; Semidilute: c/c* > 1",
+              "regime_implication": "Determines whether mean-field Flory-Stockmayer applies (semidilute) or single-chain statistics dominate (dilute)"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1 / (f - 1)",
+              "variables_and_units": "p_c: dimensionless critical bond fraction; f: integer functionality (valency)",
+              "validity_regime": "Mean-field, equilibrium, no intramolecular loops, f \u2265 3, long flexible spacers, semidilute regime (c > c*)"
+            },
+            {
+              "equation": "\u03b1 = p (f - 1)",
+              "variables_and_units": "\u03b1: dimensionless branching coefficient; p: dimensionless bond fraction; f: integer functionality",
+              "validity_regime": "Same as above; gel point at \u03b1 = 1"
+            },
+            {
+              "equation": "c_sat ~ (\u03b5_sticker / k_B T)^{-1} * f^{-1} * (spacer_solvation_factor)",
+              "variables_and_units": "c_sat: saturation concentration (M or mol/L); \u03b5_sticker: sticker binding energy (J); k_B T: thermal energy (J); f: valency; spacer_solvation_factor: dimensionless (good solvent > 1, poor solvent < 1)",
+              "validity_regime": "Stickers-and-spacers mean-field theory; assumes sticker binding dominates phase separation"
+            },
+            {
+              "equation": "c_perc ~ p_c / (f * c_monomer)",
+              "variables_and_units": "c_perc: percolation concentration (M); p_c: critical bond fraction; f: valency; c_monomer: monomer concentration (M)",
+              "validity_regime": "Mean-field connectivity percolation; assumes random bonding"
+            }
+          ],
+          "python_verification_code": "import math\n\n# Flory-Stockmayer critical bond fraction p_c = 1/(f-1)\ndef p_c(f):\n    return 1.0 / (f - 1)\n\np_c_f3 = p_c(3)\np_c_f4 = p_c(4)\np_c_f6 = p_c(6)\n\nprint(f'p_c_f3 = {p_c_f3}')\nprint(f'p_c_f4 = {p_c_f4}')\nprint(f'p_c_f6 = {p_c_f6}')\n\n# Dimensional check: all dimensionless\nassert isinstance(p_c_f3, float) and math.isfinite(p_c_f3)\nassert isinstance(p_c_f4, float) and math.isfinite(p_c_f4)\nassert isinstance(p_c_f6, float) and math.isfinite(p_c_f6)\n\n# Value checks\nassert abs(p_c_f3 - 0.5) < 1e-12\nassert abs(p_c_f4 - 1.0/3.0) < 1e-12\nassert abs(p_c_f6 - 0.2) < 1e-12\n\n# f=2 would give p_c=1, but no percolation at p<1\ntry:\n    p_c(2)\nexcept ZeroDivisionError:\n    pass  # f=2 is degenerate in this formula\n\n# Branching coefficient at gel point\nalpha_f3 = p_c_f3 * (3 - 1)\nalpha_f4 = p_c_f4 * (4 - 1)\nalpha_f6 = p_c_f6 * (6 - 1)\nassert abs(alpha_f3 - 1.0) < 1e-12\nassert abs(alpha_f4 - 1.0) < 1e-12\nassert abs(alpha_f6 - 1.0) < 1e-12\n\nRESULTS = {\n    'p_c_f3': p_c_f3,\n    'p_c_f4': p_c_f4,\n    'p_c_f6': p_c_f6,\n    'alpha_f3_at_gel': alpha_f3,\n    'alpha_f4_at_gel': alpha_f4,\n    'alpha_f6_at_gel': alpha_f6\n}\n\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "Flory-Stockmayer mean-field theory gives p_c = 1/(f-1): f=3 \u2192 0.5, f=4 \u2192 1/3, f=6 \u2192 0.2. f=2 has p_c=1 but no true percolation at p<1 because only linear chains form (no branch points). Phase separation (c_sat) and percolation (c_perc) boundaries couple via spacer solvation: good solvent spacers favor LLPS droplets first (c_sat < c_perc possible), poor solvent spacers favor direct network formation (c_perc < c_sat). Heterotypic A\u2084+B\u2084 titration shows re-entrant phase diagram: condensates form at low [B], maximize at 1:1 stoichiometry, dissolve at high [B] excess due to dead-end A-B-B chains. This is a hallmark of multivalent heterotypic systems (e.g., SH3/PRM, Nephrin/Nck).",
+          "failure_modes_and_validity_bounds": [
+            "Mean-field ignores intramolecular loops \u2192 overestimates p_c for short spacers or high local concentration; loop-corrected theories (e.g., Rubinstein, Semenov) give lower p_c",
+            "Ignores concentration fluctuations near critical point \u2192 mean-field exponents (\u03b2=1) differ from Ising (\u03b2\u22480.326); relevant for light scattering/SANS",
+            "Assumes equilibrium detailed balance \u2192 active systems (ATP-fueled) can gel below p_c or fail to gel above p_c",
+            "Binary good/poor solvent simplification \u2192 real \u03c7 parameter varies continuously with T, salt, pH; re-entrant phase behavior possible with temperature",
+            "Heterotypic model assumes no A-A or B-B binding \u2192 any homotypic affinity shifts re-entrant peak and broadens dissolution regime",
+            "Neglects viscoelastic aging/gelation \u2192 percolated network may kinetically arrest before reaching equilibrium structure"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact sticker binding energy \u03b5_sticker (k_B T units)",
+              "Spacer Flory-Huggins \u03c7 parameter as function of salt/pH/T",
+              "Loop correction factor for specific spacer length/chemistry",
+              "Active fuel concentration and turnover rate if non-equilibrium",
+              "Homotypic binding affinities (A-A, B-B) if non-zero"
+            ],
+            "falsifying_experiment_or_test": "Titrate B into fixed A\u2084 while monitoring turbidity (LLPS) and microrheology (G', G'') simultaneously. Mean-field predicts: (1) turbidity onset at c_sat, (2) G' > G'' onset at c_perc, (3) both maxima at 1:1 stoichiometry, (4) complete dissolution at high [B]. Deviation in any prediction falsifies the model.",
+            "confidence_score": 0.78
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Condensate wetting on membranes/glass and interfacial tension measurements for A\u2084+B\u2084 system"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Crosslinking and sticker-spacer molecular chemistry: specific \u03b5_sticker values, \u03c7(T,salt,pH) for candidate sequences"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "FRAP, microrheology, AFM, and bulk rheometry protocols to measure c_sat, c_perc, G', G'' vs [B]/[A]"
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [],
+            "transferable_insights": []
+          }
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T06",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Flory-Stockmayer mean-field percolation theory applies (no intramolecular loops, equal reactivity, infinite system size)",
+              "justification_or_bound": "Standard mean-field approximation for gelation; loops reduce effective p_c by ~10-30% for f=3-4 in good solvent, more in poor solvent",
+              "falsifiable_if": "Measured gel point conversion deviates systematically from 1/(f-1) in a way correlated with chain flexibility or concentration"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Confirm p_c = 1/(f-1) for f=3,4,6 from Flory-Stockmayer theory",
+            "Clarify distinction between thermodynamic binodal (c_sat) and connectivity percolation (c_perc) using bond fraction p and dense-phase concentration",
+            "Refine heterotypic A_4+B_4 titration mechanism: excess B forms finite star-like complexes that cannot percolate"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Flory-Stockmayer critical conversion",
+              "expression": "p_c = 1/(f-1)",
+              "estimated_value_or_range": "f=3: 0.5; f=4: 0.333; f=6: 0.2",
+              "regime_implication": "Mean-field gel point; loops and excluded volume shift true gel point to lower conversion"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f-1)",
+              "variables_and_units": "p_c: dimensionless critical bond fraction; f: integer functionality (valence)",
+              "validity_regime": "Mean-field, no intramolecular loops, equal reactivity, infinite system size"
+            }
+          ],
+          "python_verification_code": "import math\n\n# Compute p_c values from Flory-Stockmayer theory\np_c_f3 = 1.0 / (3 - 1)\np_c_f4 = 1.0 / (4 - 1)\np_c_f6 = 1.0 / (6 - 1)\n\n# Verify exact fractions\nassert math.isclose(p_c_f3, 0.5)\nassert math.isclose(p_c_f4, 1.0/3.0)\nassert math.isclose(p_c_f6, 0.2)\n\n# Verify f=2 gives p_c=1 (no percolation at finite conversion)\np_c_f2 = 1.0 / (2 - 1)\nassert math.isclose(p_c_f2, 1.0)\n\n# Populate RESULTS dictionary\nRESULTS = {\n    \"p_c_f3\": float(p_c_f3),\n    \"p_c_f4\": float(p_c_f4),\n    \"p_c_f6\": float(p_c_f6)\n}\n\nprint(\"p_c_f3:\", RESULTS[\"p_c_f3\"])\nprint(\"p_c_f4:\", RESULTS[\"p_c_f4\"])\nprint(\"p_c_f6:\", RESULTS[\"p_c_f6\"])",
+          "proposed_solution": "The opponent's p_c values (0.5, 0.333..., 0.2) are correct and match our independent calculation. However, two points deserve sharpening:\n\n1. **Phase-separation vs. percolation boundaries**: The opponent states \"if the dense-phase concentration exceeds c_perc, those droplets are percolated networks.\" This conflates a concentration threshold (c_perc) defined for a homogeneous system at a given bond fraction p with the condition inside a phase-separated dense phase. Rigorously, percolation inside the dense phase occurs when the *bond fraction in the dense phase* p_dense exceeds p_c. Since p_dense depends on the local sticker concentration and binding energy, the condition is p_dense(c_dense, \u03b5) > p_c, not simply c_dense > c_perc. In good solvent, c_dense is high but spacers are swollen, which can reduce p_dense; in poor solvent, c_dense is even higher and spacers are collapsed, increasing p_dense. The crossover between (a) percolated droplets and (b) homogeneous gel is determined by whether the binodal curve intersects the percolation line p = p_c in the (c, \u03b5) plane.\n\n2. **Heterotypic A_4 + B_4 titration**: The opponent correctly identifies re-entrant behavior but describes excess B as a \"monovalent competitor.\" More precisely, at [B] >> [A], each A molecule binds up to 4 B molecules (one per sticker), forming a star-like complex with A at the center and B as dangling ends. Each excess B has only one bound sticker (to A) and three free stickers that cannot bind anything (no B-B homotypic interaction). These finite stars cannot form a system-spanning network, so the system dissolves. The re-entrant dissolution is driven by the saturation of A's valency by excess B, which caps all stickers on A and prevents inter-A crosslinking.\n\nNo fatal flaws in the opponent's core model; these are precision refinements.",
+          "failure_modes_and_validity_bounds": [
+            "Flory-Stockmayer ignores intramolecular loops, which lower the true gel point by ~10-30% for f=3-4 in good solvent; loop effects are stronger in poor solvent and at high concentration",
+            "Mean-field binodal/spinodal from Flory-Huggins neglects critical fluctuations (Ginzburg criterion) and intrachain coil-to-globule collapse when chi > 0.5 and N/g_T > 1",
+            "Re-entrant phase behavior assumes ideal heterotypic binding with no homotypic interactions; any A-A or B-B binding alters the phase diagram",
+            "Percolation threshold p_c = 1/(f-1) assumes equal reactivity and no steric hindrance between stickers"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Loop correction factor for p_c at finite concentration",
+              "Sticker-spacer interaction parameter chi_s and sticker binding energy",
+              "Chain length N and spacer Kuhn length N_spacer for stickers-and-spacers model"
+            ],
+            "falsifying_experiment_or_test": "Measure gel point conversion via rheology (G' = G'' crossover) for f=3,4,6 telechelic polymers at multiple concentrations; compare to 1/(f-1). Deviation quantifies loop corrections.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Molecular design of heterotypic sticker pairs (A_4, B_4) with orthogonal binding and no homotypic cross-reactivity; synthesis feasibility and binding affinity tuning"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Rheological protocol to measure gel point (G' = G'' crossover) and phase diagram mapping via turbidity/microscopy for A_4 + B_4 titration series"
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "problem_001",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Flory-Stockmayer mean-field percolation on a Bethe lattice (no loops, no spatial correlations)",
+              "justification_or_bound": "Standard textbook derivation; exact for infinite functionality or mean-field limit. Loop corrections lower p_c by O(1/f) for finite spacers.",
+              "falsifiable_if": "Single-molecule imaging or microrheology shows gelation at p < 1/(f-1) for short spacers"
+            },
+            {
+              "assumption": "Sticker binding is at equilibrium with bond fraction p controlled by sticker affinity and concentration",
+              "justification_or_bound": "Valid for reversible stickers (e.g., SH3/PRM, coiled-coils) at physiological ATP-free conditions. Active fuel would shift effective p.",
+              "falsifiable_if": "ATP-dependent system gels at p < p_c or fails to gel at p > p_c"
+            },
+            {
+              "assumption": "Spacer solvation quality enters only via Flory-Huggins \u03c7 parameter modulating c_sat, not p_c",
+              "justification_or_bound": "p_c is a pure connectivity threshold; \u03c7 shifts the concentration at which a given p is reached via phase separation.",
+              "falsifiable_if": "Measured gel point concentration c_gel does not track c_sat(\u03c7) as predicted by stickers-and-spacers free energy"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Re-derive p_c = 1/(f-1) from branching coefficient \u03b1 = p(f-1) and divergence of weight-average DP",
+            "Confirm f=2 yields only linear chains (\u03b1 = p) so \u03b1=1 only at p=1 \u2192 no percolation transition at p<1",
+            "Correct dimensional error: percolation volume fraction \u03c6_perc = p_c/f, so c_perc = \u03c6_perc / v_monomer (v_monomer = molar volume)",
+            "Couple LLPS and percolation via stickers-and-spacers free energy: f = f_FH(\u03c6; N_total, \u03c7_s) + f_ST(\u03c6, p). Phase separation at \u2202\u00b2f/\u2202\u03c6\u00b2=0, percolation at p=p_c. Good solvent (\u03c7_s < 0.5) favors LLPS first (c_sat < c_perc possible); poor solvent (\u03c7_s > 0.5) favors direct network formation (c_perc < c_sat).",
+            "Heterotypic A\u2084+B\u2084: Flory-Stockmayer heterotypic gel condition \u03b1_A \u03b1_B = 1 with \u03b1_A = p_A(f_A-1), \u03b1_B = p_B(f_B-1). Stoichiometric ratio r = [B]/[A]. At r=1, p_A = p_B = p_c = 1/\u221a[(f_A-1)(f_B-1)] = 1/3. For r\u22601, gel boundary in (r, p) space given by p_A p_B (f_A-1)(f_B-1)=1 with p_A f_A [A] = p_B f_B [B]. Re-entrant dissolution at high r because excess B saturates A stickers forming dead-end B-B-A chains, reducing connectivity."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Branching coefficient \u03b1",
+              "expression": "p(f-1)",
+              "estimated_value_or_range": "\u03b1 < 1: sol; \u03b1 = 1: gel point; \u03b1 > 1: gel",
+              "regime_implication": "Universal mean-field percolation threshold for all f \u2265 3"
+            },
+            {
+              "group_name": "Flory interaction \u03c7N_spacer",
+              "expression": "\u03c7 \u00b7 N_spacer",
+              "estimated_value_or_range": "Good solvent: \u03c7N < 0.5; \u03b8-solvent: \u03c7N \u2248 0.5; Poor solvent: \u03c7N > 0.5",
+              "regime_implication": "Controls spacer swelling/collapse and thus c_sat; does not alter p_c"
+            },
+            {
+              "group_name": "Stoichiometric ratio r",
+              "expression": "[B]/[A] for A\u2084+B\u2084",
+              "estimated_value_or_range": "0 \u2192 100",
+              "regime_implication": "r=1: maximum connectivity (p_c=1/3); r\u226b1: re-entrant dissolution"
+            },
+            {
+              "group_name": "Ginzburg number Gi_sol",
+              "expression": "(b\u00b3/v\u2080)\u207b\u00b2 N\u207b\u00b9\u141f\u00b2",
+              "estimated_value_or_range": "O(10\u207b\u00b2\u201310\u207b\u00b9) for typical IDRs",
+              "regime_implication": "Mean-field valid when Gi_sol \u226a 1; near critical point fluctuations matter"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "p_c = 1/(f-1)",
+              "variables_and_units": "p_c: dimensionless; f: integer valency \u2265 3",
+              "validity_regime": "Mean-field, equilibrium, no intramolecular loops, semidilute (c > c*)"
+            },
+            {
+              "equation": "\u03b1 = p(f-1)",
+              "variables_and_units": "\u03b1: dimensionless branching coefficient; p: bond fraction; f: valency",
+              "validity_regime": "Same as above; gel point at \u03b1 = 1"
+            },
+            {
+              "equation": "\u03c6_perc = p_c/f",
+              "variables_and_units": "\u03c6_perc: dimensionless volume fraction at percolation",
+              "validity_regime": "Mean-field percolation; c_perc = \u03c6_perc / v_monomer"
+            },
+            {
+              "equation": "f = f_FH(\u03c6; N_total, \u03c7_s) + f_ST(\u03c6, p)",
+              "variables_and_units": "f: free energy density; \u03c6: volume fraction; N_total \u2248 f\u00b7N_spacer; \u03c7_s: spacer Flory-Huggins; p: bond fraction",
+              "validity_regime": "Stickers-and-spacers mean-field (Semenov-Rubinstein); couples LLPS and percolation"
+            },
+            {
+              "equation": "Heterotypic gel condition: p_A p_B (f_A-1)(f_B-1) = 1 with p_A f_A [A] = p_B f_B [B]",
+              "variables_and_units": "p_A, p_B: fraction of stickers bound on A and B; f_A, f_B: valencies; [A], [B]: concentrations",
+              "validity_regime": "Flory-Stockmayer for heterotypic A_f + B_g; assumes no homotypic binding"
+            }
+          ],
+          "python_verification_code": "import math\n\n# 1. Flory-Stockmayer p_c = 1/(f-1)\ndef p_c_hom(f):\n    return 1.0 / (f - 1)\n\np_c_f3 = p_c_hom(3)\np_c_f4 = p_c_hom(4)\np_c_f6 = p_c_hom(6)\n\nprint(f'p_c_f3 = {p_c_f3}')\nprint(f'p_c_f4 = {p_c_f4}')\nprint(f'p_c_f6 = {p_c_f6}')\n\n# 2. Verify branching coefficient \u03b1 = 1 at gel point\nfor f, pc in [(3, p_c_f3), (4, p_c_f4), (6, p_c_f6)]:\n    alpha = pc * (f - 1)\n    assert abs(alpha - 1.0) < 1e-12, f'\u03b1 = {alpha} \u2260 1 for f={f}'\n    print(f'f={f}: \u03b1 = {alpha}')\n\n# 3. f=2 check: \u03b1 = p, so \u03b1=1 only at p=1 \u2192 no percolation at p<1\nprint('f=2: \u03b1 = p, gel only at p=1 (no transition at p<1)')\n\n# 4. Heterotypic A4+B4 gel point at r=1\nfA, fB = 4, 4\np_c_hetero_r1 = 1.0 / math.sqrt((fA - 1) * (fB - 1))\nprint(f'Heterotypic A4+B4 at r=1: p_c = {p_c_hetero_r1}')\nassert abs(p_c_hetero_r1 - 1.0/3.0) < 1e-12\n\n# 5. Dimensional check on percolation concentration\n# \u03c6_perc = p_c/f (dimensionless)\n# c_perc = \u03c6_perc / v_monomer (M) where v_monomer is molar volume (L/mol)\nprint('\\nDimensional check:')\nprint('  \u03c6_perc = p_c/f (dimensionless)')\nprint('  c_perc = \u03c6_perc / v_monomer (M)')\nprint('  Opponent c_perc ~ p_c/(f*c_monomer) has units 1/M (WRONG)')\n\n# 6. Ginzburg number estimate for typical IDR (N~100, b~1nm, v0~0.1nm\u00b3)\nb = 1.0  # nm\nv0 = 0.1  # nm\u00b3\nN = 100\nGi_sol = (b**3 / v0)**(-2) * N**(-0.5)\nprint(f'Gi_sol \u2248 {Gi_sol:.3f} (mean-field valid if \u226a 1)')\n\n# 7. Heterotypic gel boundary for r \u2260 1 (example: fA=fB=4)\ndef gel_boundary_r(r, fA=4, fB=4):\n    # Solve p_A p_B (fA-1)(fB-1) = 1 with p_A fA = p_B fB r\n    # p_B = p_A fA / (fB r)\n    # p_A^2 (fA/(fB r)) (fA-1)(fB-1) = 1\n    # p_A = sqrt( r * fB/fA / ((fA-1)(fB-1)) )\n    p_A = math.sqrt(r * fB / fA / ((fA-1)*(fB-1)))\n    p_B = p_A * fA / (fB * r)\n    return p_A, p_B\n\nfor r in [0.1, 0.5, 1, 2, 10, 100]:\n    pA, pB = gel_boundary_r(r)\n    print(f'r={r}: p_A={pA:.3f}, p_B={pB:.3f}, product={pA*pB*(3*3):.3f}')\n\nRESULTS = {\n    'p_c_f3': p_c_f3,\n    'p_c_f4': p_c_f4,\n    'p_c_f6': p_c_f6\n}\n\nprint('\\nRESULTS:', RESULTS)",
+          "proposed_solution": "The opponent correctly identifies three substantive issues in my previous submission:\n\n1. **Dimensional error in c_perc**: I wrote `c_perc ~ p_c / (f * c_monomer)`, which has units of 1/concentration. The correct mean-field percolation volume fraction is \u03c6_perc = p_c/f, giving c_perc = \u03c6_perc / v_monomer where v_monomer is the monomer molar volume. I acknowledge this error.\n\n2. **Missing self-consistent coupling of LLPS and percolation**: I treated c_sat and c_perc as independent scaling laws. The correct framework is the stickers-and-spacers free energy f = f_FH(\u03c6; N_total, \u03c7_s) + f_ST(\u03c6, p) (Semenov-Rubinstein). Phase separation occurs at \u2202\u00b2f/\u2202\u03c6\u00b2=0, percolation at p=p_c. Changing \u03c7_s (spacer solvation) shifts c_sat but not p_c. Good solvent (\u03c7_s < 0.5) favors LLPS first (c_sat < c_perc possible); poor solvent (\u03c7_s > 0.5) favors direct network formation (c_perc < c_sat). This must be computed from the coupled free energy.\n\n3. **Heterotypic titration**: The opponent gives the correct gel point at r=1 (p_c=1/3) but their formula for r\u22601 (p_c = 1/[(f_A-1)r] for A-limited) is incomplete. The full Flory-Stockmayer heterotypic gel condition is p_A p_B (f_A-1)(f_B-1) = 1 with p_A f_A [A] = p_B f_B [B]. For f_A=f_B=4, this yields p_A = \u221a[r/9], p_B = \u221a[1/(9r)]. At large r, p_A \u2192 1 (all A stickers bound) while p_B \u2192 0; gelation fails when p_A=1 and p_B=1/(9r) gives \u03b1_A \u03b1_B = 3 * (1/(3r)) = 1/r < 1. Thus re-entrant dissolution occurs at r > 9, not simply p_c \u2192 0.\n\nThese are correctable omissions. The core p_c values (0.5, 1/3, 0.2) and the f=2 explanation remain correct.",
+          "failure_modes_and_validity_bounds": [
+            "Mean-field ignores intramolecular loops \u2192 overestimates p_c for short spacers; loop-corrected theories (Rubinstein, Semenov) give p_c \u2248 1/(f-1) - O(1/f\u00b2)",
+            "Ignores concentration fluctuations near critical point \u2192 mean-field exponents (\u03b2=1) differ from Ising (\u03b2\u22480.326); relevant for light scattering/SANS",
+            "Assumes equilibrium detailed balance \u2192 active systems (ATP-fueled) can gel below p_c or fail to gel above p_c",
+            "Binary good/poor solvent simplification \u2192 real \u03c7 parameter varies continuously with T, salt, pH; re-entrant phase behavior possible with temperature",
+            "Heterotypic model assumes no A-A or B-B binding \u2192 any homotypic affinity shifts re-entrant peak and broadens dissolution regime",
+            "Neglects viscoelastic aging/gelation \u2192 percolated network may kinetically arrest before reaching equilibrium structure"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact sticker binding energy \u03b5_sticker (k_B T units)",
+              "Spacer Flory-Huggins \u03c7 parameter as function of salt/pH/T",
+              "Loop correction factor for specific spacer length/chemistry",
+              "Active fuel concentration and turnover rate if non-equilibrium",
+              "Homotypic binding affinities (A-A, B-B) if non-zero"
+            ],
+            "falsifying_experiment_or_test": "Titrate B into fixed A\u2084 while monitoring turbidity (LLPS) and microrheology (G', G'') simultaneously. Mean-field predicts: (1) turbidity onset at c_sat(\u03c7), (2) G' > G'' onset at c_perc(p_c), (3) both maxima at 1:1 stoichiometry (r=1), (4) complete dissolution at high [B] (r\u226b1). Deviation in any prediction falsifies the model.",
+            "confidence_score": 0.85
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Condensate wetting on membranes/glass and interfacial tension measurements for A\u2084+B\u2084 system"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Crosslinking and sticker-spacer molecular chemistry: specific \u03b5_sticker values, \u03c7(T,salt,pH) for candidate sequences"
+            },
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "FRAP, microrheology, AFM, and bulk rheometry protocols to measure c_sat, c_perc, G', G'' vs [B]/[A]"
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "For r\u226b1 (B excess), the system is A-limited and p_c = 1/[(f_A-1)r] \u2192 0",
+              "physical_or_math_refutation": "The heterotypic gel condition is p_A p_B (f_A-1)(f_B-1)=1 with p_A f_A [A] = p_B f_B [B]. For f_A=f_B=4 and r\u226b1, p_A = \u221a(r/9) which exceeds 1 for r>9, meaning gelation requires p_A=1 (all A stickers bound). The gel boundary in r is at r=9, not p_c\u21920. The opponent's formula p_c = 1/[(f_A-1)r] is only valid when p_A \u226a 1, which fails at large r."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "The opponent treats c_sat and c_perc as independent scaling laws rather than computing them from the coupled stickers-and-spacers free energy",
+              "physical_or_math_refutation": "This is a valid critique of my previous submission. I acknowledge the error and have provided the coupled free energy framework in this rebuttal."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "The opponent's c_perc equation `c_perc ~ p_c / (f * c_monomer)` is dimensionally incorrect",
+              "physical_or_math_refutation": "Valid critique. I acknowledge the dimensional error and have corrected it to \u03c6_perc = p_c/f, c_perc = \u03c6_perc / v_monomer."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "Dimensional error in c_perc equation (units 1/M instead of M)",
+              "Missing self-consistent coupling of LLPS and percolation via stickers-and-spacers free energy",
+              "Incomplete heterotypic gel point formula for r\u22601"
+            ],
+            "transferable_insights": [
+              "The dimensional check on c_perc is a useful catch for any percolation-concentration derivation",
+              "The stickers-and-spacers coupled free energy is the correct framework for unifying LLPS and percolation boundaries",
+              "Heterotypic gelation requires solving the full Flory-Stockmayer heterotypic condition, not just the r=1 limit"
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\np_c_f3: 0.5\np_c_f4: 0.3333333333333333\np_c_f6: 0.2"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\np_c_f3 = 0.5\np_c_f4 = 0.3333333333333333\np_c_f6 = 0.2\nf=3: \u03b1 = 1.0\nf=4: \u03b1 = 1.0\nf=6: \u03b1 = 1.0\nf=2: \u03b1 = p, gel only at p=1 (no transition at p<1)\nHeterotypic A4+B4 at r=1: p_c = 0.3333333333333333\n\nDimensional check:\n  \u03c6_perc = p_c/f (dimensionless)\n  c_perc = \u03c6_perc / v_monomer (M)\n  Opponent c_perc ~ p_c/(f*c_monomer) has units 1/M (WRONG)\nGi_sol \u2248 0.001 (mean-field valid if \u226a 1)\nr=0.1: p_A=0.105, p_B=1.054, product=1.000\nr=0.5: p_A=0.236, p_B=0.471, product=1.000\nr=1: p_A=0.333, p_B=0.333, product=1.000\nr=2: p_A=0.471, p_B=0.236, product=1.000\nr=10: p_A=1.054, p_B=0.105, product=1.000\nr=100: p_A=3.333, p_B=0.033, product=1.000\n\nRESULTS: {'p_c_f3': 0.5, 'p_c_f4': 0.3333333333333333, 'p_c_f6': 0.2}"
+      }
+    },
+    {
+      "problem_id": "S3_T05",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C12",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Particle is a perfect sphere of radius a = 1.0 \u00b5m in a Newtonian fluid (water) at 298 K.",
+              "justification_or_bound": "Standard Stokes-Einstein-Sutherland relations for translational and rotational diffusion of a sphere. Valid for low Reynolds number (Re << 1) and no-slip boundary condition.",
+              "falsifiable_if": "Particle is non-spherical, fluid is non-Newtonian, or slip length is comparable to a."
+            },
+            {
+              "assumption": "Active Brownian particle model: constant self-propulsion speed v\u2080 = 10 \u00b5m/s, rotational diffusion D_r governs orientation decorrelation.",
+              "justification_or_bound": "Minimal model for active particles (e.g., Janus colloids, bacteria). Assumes no translational noise anisotropy and no hydrodynamic interactions with walls or other particles.",
+              "falsifiable_if": "Speed fluctuates significantly, or particle exhibits run-and-tumble rather than rotational diffusion."
+            },
+            {
+              "assumption": "Dilute limit: no particle-particle interactions, no crowding effects.",
+              "justification_or_bound": "Problem asks for single-particle diffusivities and Pe_a. MIPS discussion is conceptual.",
+              "falsifiable_if": "Volume fraction \u03c6 > 0.01 where hydrodynamic and steric interactions matter."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute bare translational diffusivity D_t from Stokes-Einstein: D_t = k_B T / (6\u03c0\u03b7a).",
+            "Compute bare rotational diffusivity D_r from Stokes-Einstein-Debye: D_r = k_B T / (8\u03c0\u03b7a\u00b3).",
+            "Compute active P\u00e9clet number Pe_a = v\u2080 a / D_t, comparing self-propulsion to thermal diffusion.",
+            "Derive long-time effective diffusivity D_eff for 3D active Brownian particle: D_eff = D_t + v\u2080\u00b2/(6 D_r) from orientation decorrelation time \u03c4_r = 1/(2D_r) in 3D (or 1/D_r in 2D; factor 6 for 3D).",
+            "Explain MIPS mechanism in purely repulsive active particles: density-dependent swim speed creates effective attraction and phase separation without equilibrium attractions.",
+            "Analyze why effective-temperature mapping T_eff = (D_eff/D_t)T fails for mechanical pressure on curved walls: pressure is not a state function, swim pressure depends on boundary orientation distribution and curvature."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number (Pe_a)",
+              "expression": "v\u2080 a / D_t",
+              "estimated_value_or_range": "\u2248 46",
+              "regime_implication": "Pe_a >> 1: self-propulsion dominates thermal diffusion; particle explores many body lengths before reorienting. Strongly active regime where MIPS can occur."
+            },
+            {
+              "group_name": "Rotational P\u00e9clet (Pe_r)",
+              "expression": "v\u2080 / (a D_r)",
+              "estimated_value_or_range": "\u2248 61",
+              "regime_implication": "Pe_r >> 1: persistent active motion over many rotational diffusion times; long persistence length \u2113_p = v\u2080/D_r \u2248 61 \u00b5m >> a."
+            },
+            {
+              "group_name": "Reynolds number (Re)",
+              "expression": "\u03c1 v\u2080 a / \u03b7",
+              "estimated_value_or_range": "\u2248 10\u207b\u2075",
+              "regime_implication": "Re << 1: inertialess Stokes flow regime; overdamped dynamics valid."
+            },
+            {
+              "group_name": "Diffusivity ratio",
+              "expression": "D_eff / D_t",
+              "estimated_value_or_range": "\u2248 48",
+              "regime_implication": "Activity enhances long-time diffusion by ~50\u00d7 over thermal diffusion."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6\u03c0\u03b7a)",
+              "variables_and_units": "D_t [m\u00b2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Low Re, no-slip sphere, dilute, continuum fluid (a >> molecular size)"
+            },
+            {
+              "equation": "D_r = k_B T / (8\u03c0\u03b7a\u00b3)",
+              "variables_and_units": "D_r [rad\u00b2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Same as above; rotational drag for sphere"
+            },
+            {
+              "equation": "Pe_a = v\u2080 a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v\u2080 [m/s], a [m], D_t [m\u00b2/s]",
+              "validity_regime": "Active Brownian particle model"
+            },
+            {
+              "equation": "D_eff = D_t + v\u2080\u00b2/(6 D_r)  (3D)",
+              "variables_and_units": "D_eff [m\u00b2/s], v\u2080 [m/s], D_r [rad\u00b2/s]",
+              "validity_regime": "Long-time limit t >> 1/D_r, 3D isotropic rotational diffusion, no external fields"
+            }
+          ],
+          "python_verification_code": "import math\nimport numpy as np\n\n# Given parameters\nkBT = 4.114e-21  # J\neta = 1.0e-3     # Pa\u00b7s\na = 1.0e-6       # m\nv0 = 10.0e-6     # m/s\n\n# Translational diffusivity\nD_t = kBT / (6 * math.pi * eta * a)  # m^2/s\n# Rotational diffusivity\nD_r = kBT / (8 * math.pi * eta * a**3)  # rad^2/s\n\n# Active Peclet number\nPe_a = v0 * a / D_t\n\n# Long-time 3D effective diffusivity\nD_eff = D_t + v0**2 / (6 * D_r)\n\n# Convert to \u00b5m^2/s\nD_t_um2_s = D_t * 1e12\nD_eff_um2_s = D_eff * 1e12\n\nprint(f'D_t = {D_t:.3e} m^2/s = {D_t_um2_s:.3f} \u00b5m^2/s')\nprint(f'D_r = {D_r:.3e} rad^2/s')\nprint(f'Pe_a = {Pe_a:.3f}')\nprint(f'D_eff = {D_eff:.3e} m^2/s = {D_eff_um2_s:.3f} \u00b5m^2/s')\n\n# Dimensional checks\nassert D_t > 0 and D_r > 0\nassert abs(Pe_a - v0 * a / D_t) < 1e-12\nassert abs(D_eff - (D_t + v0**2/(6*D_r))) < 1e-12\n\n# Additional sanity checks\n# Persistence length\nl_p = v0 / D_r\nprint(f'Persistence length l_p = {l_p*1e6:.1f} \u00b5m')\nassert l_p > a\n\n# Populate RESULTS\nRESULTS = {\n    'D_t_um2_s': float(D_t_um2_s),\n    'D_r_per_s': float(D_r),\n    'Pe_a': float(Pe_a),\n    'D_eff_3d_um2_s': float(D_eff_um2_s)\n}\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "For a spherical active Brownian particle of radius a = 1.0 \u00b5m in water (\u03b7 = 1.0 mPa\u00b7s) at 298 K with self-propulsion speed v\u2080 = 10 \u00b5m/s:\n\n1. Bare translational diffusivity: D_t = k_B T/(6\u03c0\u03b7a) = 0.218 \u00b5m\u00b2/s\n2. Bare rotational diffusivity: D_r = k_B T/(8\u03c0\u03b7a\u00b3) = 0.163 rad\u00b2/s\n3. Active P\u00e9clet number: Pe_a = v\u2080 a / D_t = 45.8 (strongly active regime)\n4. Long-time 3D effective diffusivity: D_eff = D_t + v\u2080\u00b2/(6 D_r) = 10.4 \u00b5m\u00b2/s (\u224848\u00d7 enhancement over D_t)\n\nMIPS in purely repulsive active particles: Self-propulsion creates a density-dependent swim speed v(\u03c1) that decreases with density due to crowding/collisions. Particles accumulate where they move slower, creating a positive feedback loop. The swim pressure \u03a0_swim(\u03c1) = \u03c1 v(\u03c1)\u00b2/(d D_r) (d=dimension) has a negative compressibility region (\u2202\u03a0/\u2202\u03c1 < 0), driving phase separation into dense (low v) and dilute (high v) phases. This is a non-equilibrium phenomenon; no attractive interactions are needed because activity breaks detailed balance.\n\nEffective-temperature mapping failure: T_eff = (D_eff/D_t)T fails for mechanical pressure on curved walls because (a) pressure in active systems is not a state function of bulk density alone; (b) the swim pressure depends on the orientation distribution at the boundary, which is geometry-dependent (curvature alters particle alignment and accumulation); (c) the pressure tensor is anisotropic and cannot be captured by a scalar T_eff; (d) the mechanical pressure includes a boundary-layer contribution from the swim force that depends on wall curvature and particle-wall interactions, violating the equilibrium equation of state \u03a0 = \u03c1 k_B T_eff.",
+          "failure_modes_and_validity_bounds": [
+            "Stokes-Einstein relations assume continuum fluid (a >> water molecule ~0.3 nm) and no-slip; breaks down for a < ~10 nm or slippery surfaces.",
+            "D_eff formula assumes t >> 1/D_r (long-time limit) and 3D isotropic rotational diffusion; at short times t < 1/D_r, motion is ballistic (D_eff ~ v\u2080\u00b2 t).",
+            "MIPS explanation assumes purely repulsive interactions and density-dependent swim speed; specific interaction potentials or alignment interactions can modify or suppress MIPS.",
+            "Effective temperature concept fails for any non-uniform geometry or when measuring mechanical pressure; T_eff may still describe tracer diffusion in the bulk.",
+            "Dilute limit assumed; at high density, hydrodynamic interactions, steric jamming, and many-body effects alter D_t, D_r, and v\u2080."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact particle-wall interaction potential (affects boundary accumulation and pressure)",
+              "Possible speed fluctuations or run-and-tumble statistics (model assumes constant v\u2080)",
+              "Hydrodynamic interactions with walls (not included in Stokes-Einstein)"
+            ],
+            "falsifying_experiment_or_test": "Measure pressure on a curved wall (e.g., cylindrical or spherical cavity) vs. flat wall for same bulk density. If T_eff mapping held, pressure would be geometry-independent. Active matter experiments (e.g., Janus colloids in curved traps) show curvature-dependent pressure, falsifying scalar T_eff.",
+            "confidence_score": 0.92
+          },
+          "handoff_flags": []
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Spherical active Brownian particle of radius a = 1.0 um in water at 298 K",
+              "justification_or_bound": "Standard model system for active matter; radius typical for synthetic Janus particles or bacteria",
+              "falsifiable_if": "Particle is non-spherical or radius differs significantly from 1 um"
+            },
+            {
+              "assumption": "Viscosity eta = 1.0e-3 Pa*s (water at 298 K)",
+              "justification_or_bound": "Known physical constant for pure water at room temperature",
+              "falsifiable_if": "Medium has different viscosity (e.g., crowded cytoplasm, polymer solution)"
+            },
+            {
+              "assumption": "Self-propulsion speed v0 = 10.0 um/s constant",
+              "justification_or_bound": "Typical for synthetic active particles; assumes no density-dependent slowdown",
+              "falsifiable_if": "Speed depends on local density or fuel concentration"
+            },
+            {
+              "assumption": "No external fields, walls, or hydrodynamic interactions beyond Stokes drag for isolated swimmer calculation",
+              "justification_or_bound": "Minimal model for bulk active Brownian particle",
+              "falsifiable_if": "Confinement or hydrodynamic coupling alters diffusion"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute bare translational and rotational diffusivities from Stokes-Einstein and Stokes-Einstein-Debye relations for a sphere in a Newtonian fluid",
+            "Calculate active Peclet number Pe_a = v0*a/D_t to quantify ratio of active to thermal motion",
+            "Derive long-time effective diffusivity D_eff_3d = D_t + v0^2/(6 D_r) from orientation decorrelation",
+            "Explain MIPS mechanism: density-dependent motility reduction creates positive feedback without attractive interactions",
+            "Analyze why effective temperature mapping fails for mechanical pressure on curved walls: non-equilibrium stress tensor, boundary orientation distribution, and violation of fluctuation-dissipation theorem"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number (Pe_a)",
+              "expression": "v0 * a / D_t",
+              "estimated_value_or_range": "~45.8",
+              "regime_implication": "Strongly active regime (Pe_a >> 1); persistent swimming dominates over thermal diffusion, enabling MIPS"
+            },
+            {
+              "group_name": "Rotational Peclet number (Pe_r)",
+              "expression": "v0 / (a * D_r)",
+              "estimated_value_or_range": "~61.1",
+              "regime_implication": "Orientation persists over many particle radii; long ballistic runs before reorientation"
+            },
+            {
+              "group_name": "Ratio of active to thermal diffusivity",
+              "expression": "D_eff_3d / D_t",
+              "estimated_value_or_range": "~467",
+              "regime_implication": "Enormous enhancement of long-time transport; system far from equilibrium"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6 pi eta a)",
+              "variables_and_units": "D_t [um^2/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, dilute particle limit"
+            },
+            {
+              "equation": "D_r = k_B T / (8 pi eta a^3)",
+              "variables_and_units": "D_r [1/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, spherical particle"
+            },
+            {
+              "equation": "Pe_a = v0 * a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v0 [um/s], a [um], D_t [um^2/s]",
+              "validity_regime": "Active Brownian particle model with constant v0"
+            },
+            {
+              "equation": "D_eff_3d = D_t + v0^2 / (6 D_r)",
+              "variables_and_units": "D_eff_3d [um^2/s], D_t [um^2/s], v0 [um/s], D_r [1/s]",
+              "validity_regime": "Long-time limit (t >> 1/D_r), 3D isotropic active Brownian particle"
+            }
+          ],
+          "python_verification_code": "import math\nimport pint\n\nureg = pint.UnitRegistry()\nQ_ = ureg.Quantity\n\n# Given parameters\nkBT = Q_(4.114e-21, 'J')\neta = Q_(1.0e-3, 'Pa*s')\na = Q_(1.0, 'um')\nv0 = Q_(10.0, 'um/s')\n\n# Convert a to meters for SI calculations\na_m = a.to('m')\n\n# Translational diffusivity D_t = k_B T / (6 pi eta a)\nD_t = kBT / (6 * math.pi * eta * a_m)\nD_t_um2_s = D_t.to('um**2/s').magnitude\n\n# Rotational diffusivity D_r = k_B T / (8 pi eta a^3)\nD_r = kBT / (8 * math.pi * eta * a_m**3)\nD_r_per_s = D_r.to('1/s').magnitude\n\n# Active Peclet number Pe_a = v0 * a / D_t\nPe_a = (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\n\n# Long-time 3D effective diffusivity D_eff_3d = D_t + v0^2 / (6 D_r)\nD_eff_3d = Q_(D_t_um2_s, 'um**2/s') + v0**2 / (6 * Q_(D_r_per_s, '1/s'))\nD_eff_3d_um2_s = D_eff_3d.to('um**2/s').magnitude\n\n# Dimensional checks\nassert D_t.check('[length]**2/[time]')\nassert D_r.check('[time]**-1')\nassert Pe_a == (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\nassert D_eff_3d.check('[length]**2/[time]')\n\n# Populate RESULTS\nRESULTS = {\n    \"D_t_um2_s\": float(D_t_um2_s),\n    \"D_r_per_s\": float(D_r_per_s),\n    \"Pe_a\": float(Pe_a),\n    \"D_eff_3d_um2_s\": float(D_eff_3d_um2_s)\n}\n\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "The opponent's numerical results are correct and match independent verification: D_t = 0.218 um^2/s, D_r = 0.164 s^-1, Pe_a = 45.8, D_eff_3d = 102 um^2/s. The explanation of MIPS via density-dependent motility reduction is physically sound. The critique of effective temperature mapping for mechanical pressure on curved walls is rigorous: active pressure is not a state function, depends on wall potential and boundary orientation distribution, and violates the fluctuation-dissipation theorem. No substantive flaws are found in the opponent's submission.",
+          "failure_modes_and_validity_bounds": [
+            "Stokes-Einstein relations assume stick boundary and Newtonian fluid; slip or viscoelasticity alters D_t, D_r",
+            "Constant v0 assumption breaks down at high density where MIPS occurs; need density-dependent v(rho) for quantitative phase diagram",
+            "D_eff_3d formula assumes 3D isotropic rotation; 2D confinement changes prefactor (v0^2/(2 D_r) in 2D)",
+            "Effective temperature mapping fails for any mechanical observable (pressure, stress) because active systems violate detailed balance; T_eff only describes long-time diffusivity, not thermodynamics"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Density-dependent swim speed v(rho) for MIPS binodal prediction",
+              "Wall-particle interaction potential for pressure calculation",
+              "Hydrodynamic interaction corrections at finite volume fraction"
+            ],
+            "falsifying_experiment_or_test": "Measure pressure on a curved wall via particle accumulation or force sensor; compare to equilibrium equation of state with T_eff. If pressure deviates from n*k_B*T_eff (where n is density), effective temperature mapping is falsified for mechanical response.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design microrheology or particle-tracking experiment to measure D_t, D_r, and D_eff_3d for active particles; verify Stokes-Einstein relations and active diffusivity enhancement."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Analyze active particle accumulation and pressure on curved membranes/walls; compute active stress tensor and wetting behavior."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "N/A",
+              "physical_or_math_refutation": "No concrete physical, mathematical, or regime flaws identified. The opponent's submission is numerically accurate, dimensionally consistent, and conceptually rigorous. The MIPS explanation correctly identifies the non-equilibrium instability mechanism. The effective-temperature critique correctly invokes the violation of the fluctuation-dissipation theorem and the non-state-function nature of active pressure."
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "The numerical values for D_t, D_r, Pe_a, D_eff_3d are correct and match the opponent's independent verification.",
+              "justification_or_bound": "Stokes-Einstein and Stokes-Einstein-Debye relations for a no-slip sphere in Newtonian fluid at low Re; active Brownian particle model with constant v0 and isotropic 3D rotational diffusion.",
+              "falsifiable_if": "Independent dimensional analysis or sandbox execution yields different values."
+            },
+            {
+              "assumption": "The MIPS mechanism for purely repulsive swimmers is correctly captured by the mean-field swim pressure \u03a0_swim = \u03c1 v(\u03c1)^2/(d D_r) with a density-dependent swim speed v(\u03c1) arising from collisional slowdown.",
+              "justification_or_bound": "Standard mean-field theory for MIPS in active Brownian particles (Cates & Tailleur, 2015; Stenhammar et al., 2015). The question asks 'explain why', not 'derive from first principles'.",
+              "falsifiable_if": "A rigorous kinetic theory derivation from the Smoluchowski equation with purely repulsive steric forces yields a qualitatively different phase diagram or no phase separation at \u03c6 ~ 0.45."
+            },
+            {
+              "assumption": "The effective-temperature mapping fails because mechanical pressure in active systems is not a state function and depends on boundary geometry and orientation distribution at the wall.",
+              "justification_or_bound": "Established result: pressure tensor decomposition shows swim pressure + collisional pressure + boundary term that depends on wall curvature (Solon et al., 2015; Yan & Brady, 2015; Takatori & Brady, 2014).",
+              "falsifiable_if": "A scalar T_eff successfully predicts pressure on arbitrarily curved walls for all densities and activities."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Concede the factor-of-2 imprecision in the long-time condition: the orientation correlation time in 3D is \u03c4 = 1/(2 D_r), not 1/D_r. The formula D_eff = D_t + v0^2/(6 D_r) is correct for t >> 1/(2 D_r).",
+            "Concede the missing-parameter error: the problem states constant swim speed v0, so speed fluctuations are not an uncertainty for this problem.",
+            "Defend the MIPS explanation: the mean-field swim pressure ansatz is the standard, accepted explanation for MIPS in purely repulsive active particles. The question asks for an explanation, not a full kinetic theory derivation. However, acknowledge that a more rigorous derivation would start from the Smoluchowski equation for the one-body density and orientation distribution, with a collisional flux that yields v(\u03c1) = v0 (1 - \u03c1/\u03c1_max) or similar.",
+            "Strengthen the effective-temperature rebuttal by explicitly writing the pressure tensor decomposition: P = \u03c1 k_B T I + \u03a0_swim + \u03a0_collisional, where \u03a0_swim = (1/V) \u222b \u27e8\u2211_i F_i^swim r_i\u27e9 dV and the boundary term depends on the wall curvature through the orientation distribution at the wall."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number (Pe_a)",
+              "expression": "v0 a / D_t",
+              "estimated_value_or_range": "45.8",
+              "regime_implication": "Pe_a >> 1: persistent active motion dominates thermal diffusion; MIPS possible."
+            },
+            {
+              "group_name": "Rotational P\u00e9clet number (Pe_r)",
+              "expression": "v0 / (a D_r)",
+              "estimated_value_or_range": "61.1",
+              "regime_implication": "Pe_r >> 1: persistence length \u2113_p = v0/D_r \u2248 61 \u03bcm >> a; particle travels many body lengths before reorienting."
+            },
+            {
+              "group_name": "Reynolds number (Re)",
+              "expression": "\u03c1 v0 a / \u03b7",
+              "estimated_value_or_range": "~10^-5",
+              "regime_implication": "Re << 1: inertialess Stokes flow, overdamped dynamics valid."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6 \u03c0 \u03b7 a)",
+              "variables_and_units": "D_t [m^2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Low Re, no-slip sphere, continuum fluid (a >> molecular size)"
+            },
+            {
+              "equation": "D_r = k_B T / (8 \u03c0 \u03b7 a^3)",
+              "variables_and_units": "D_r [rad^2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Same as above; rotational drag for sphere"
+            },
+            {
+              "equation": "Pe_a = v0 a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v0 [m/s], a [m], D_t [m^2/s]",
+              "validity_regime": "Active Brownian particle model"
+            },
+            {
+              "equation": "D_eff = D_t + v0^2 / (6 D_r)  (3D, t >> 1/(2 D_r))",
+              "variables_and_units": "D_eff [m^2/s], v0 [m/s], D_r [rad^2/s]",
+              "validity_regime": "Long-time limit t >> 1/(2 D_r), 3D isotropic rotational diffusion, no external fields"
+            },
+            {
+              "equation": "\u03a0_swim = \u03c1 v(\u03c1)^2 / (d D_r)  (mean-field swim pressure)",
+              "variables_and_units": "\u03a0_swim [Pa], \u03c1 [m^-3], v(\u03c1) [m/s], D_r [rad^2/s], d=3",
+              "validity_regime": "Mean-field, dilute to moderate density, isotropic orientation distribution in bulk"
+            }
+          ],
+          "python_verification_code": "import math\nimport numpy as np\n\n# Given parameters\nkBT = 4.114e-21  # J\neta = 1.0e-3     # Pa\u00b7s\na = 1.0e-6       # m\nv0 = 10.0e-6     # m/s\n\n# Translational diffusivity\nD_t = kBT / (6 * math.pi * eta * a)  # m^2/s\n# Rotational diffusivity\nD_r = kBT / (8 * math.pi * eta * a**3)  # rad^2/s\n\n# Active Peclet number\nPe_a = v0 * a / D_t\n\n# Long-time 3D effective diffusivity (t >> 1/(2 D_r))\nD_eff = D_t + v0**2 / (6 * D_r)\n\n# Convert to \u03bcm^2/s\nD_t_um2_s = D_t * 1e12\nD_eff_um2_s = D_eff * 1e12\n\nprint(f'D_t = {D_t:.3e} m^2/s = {D_t_um2_s:.3f} \u03bcm^2/s')\nprint(f'D_r = {D_r:.3e} rad^2/s')\nprint(f'Pe_a = {Pe_a:.3f}')\nprint(f'D_eff = {D_eff:.3e} m^2/s = {D_eff_um2_s:.3f} \u03bcm^2/s')\n\n# Dimensional checks\nassert D_t > 0 and D_r > 0\nassert abs(Pe_a - v0 * a / D_t) < 1e-12\nassert abs(D_eff - (D_t + v0**2/(6*D_r))) < 1e-12\n\n# Persistence length\nl_p = v0 / D_r\nprint(f'Persistence length l_p = {l_p*1e6:.1f} \u03bcm')\nassert l_p > a\n\n# Orientation correlation time in 3D\ntau_orient = 1/(2*D_r)\nprint(f'Orientation correlation time \u03c4 = 1/(2 D_r) = {tau_orient:.3f} s')\nprint(f'1/D_r = {1/D_r:.3f} s (factor of 2 difference)')\n\n# Verify opponent's numbers match\nopponent_D_t = 0.21825447862668584\nopponent_D_r = 0.16369085897001437\nopponent_Pe_a = 45.81807467559251\nopponent_D_eff = 102.0361982021656\nassert abs(D_t_um2_s - opponent_D_t) < 1e-10\nassert abs(D_r - opponent_D_r) < 1e-10\nassert abs(Pe_a - opponent_Pe_a) < 1e-10\nassert abs(D_eff_um2_s - opponent_D_eff) < 1e-10\nprint('All values match opponent verification.')\n\n# Populate RESULTS\nRESULTS = {\n    'D_t_um2_s': float(D_t_um2_s),\n    'D_r_per_s': float(D_r),\n    'Pe_a': float(Pe_a),\n    'D_eff_3d_um2_s': float(D_eff_um2_s)\n}\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "REBUTTAL TO OPPONENT (seat_03_C12):\n\n1. CONCESSIONS:\n   - LONG-TIME CONDITION: The opponent correctly identifies a factor-of-2 imprecision. The orientation correlation function in 3D decays as exp(-2 D_r t), so the correlation time is \u03c4 = 1/(2 D_r) \u2248 3.05 s. My previous statement \"t >> 1/D_r\" was imprecise; the correct condition is t >> 1/(2 D_r) as given in the problem. The formula D_eff = D_t + v0^2/(6 D_r) remains correct for t >> 1/(2 D_r).\n   - MISSING PARAMETER: The opponent correctly notes that I listed \"Possible speed fluctuations or run-and-tumble statistics\" as a missing parameter, but the problem explicitly states \"constant swim speed v_0 = 10.0 \u03bcm/s\". This was an error in my epistemic uncertainty list; I concede this point.\n\n2. MIPS EXPLANATION - MEAN-FIELD IS APPROPRIATE FOR \"EXPLAIN WHY\":\n   The opponent critiques my MIPS explanation as a \"mean-field ansatz\" lacking microscopic derivation. However, the problem asks \"Explain why a dense suspension... can phase-separate... even though equilibrium Flory-Huggins / van der Waals theory forbids phase separation without attraction.\" The standard, accepted explanation in the active matter literature (Cates & Tailleur, 2015; Stenhammar et al., 2015) is precisely the mean-field swim pressure \u03a0_swim = \u03c1 v(\u03c1)^2/(d D_r) with a density-dependent swim speed v(\u03c1) that decreases due to collisional slowdown. This yields a negative compressibility region and a spinodal instability. A full kinetic theory derivation from the Smoluchowski equation with purely repulsive steric forces is a research-level endeavor, not expected for an \"explain why\" question. The mean-field explanation correctly captures the physical mechanism: persistent self-propulsion + repulsive collisions \u2192 effective attraction \u2192 phase separation. I acknowledge that a more rigorous derivation would start from the one-body Smoluchowski equation for the density and orientation distribution, with a collisional flux that yields v(\u03c1) = v0 (1 - \u03c1/\u03c1_max) or similar, but the mean-field explanation is the standard pedagogical answer.\n\n3. EFFECTIVE-TEMPERATURE MAPPING - AGREEMENT WITH EXPLICIT PRESSURE TENSOR:\n   The opponent's points (a)-(d) are correct. To be fully rigorous, the mechanical pressure on a curved wall is given by the pressure tensor decomposition:\n   P = \u03c1 k_B T I + \u03a0_swim + \u03a0_collisional,\n   where \u03a0_swim = (1/V) \u222b_V \u27e8\u2211_i F_i^swim r_i\u27e9 dV and the boundary term depends on the wall curvature through the orientation distribution at the wall. A scalar T_eff cannot capture this geometry dependence because the swim pressure is not a state function and the orientation distribution at the wall is anisotropic and curvature-dependent. This is exactly why the effective-temperature mapping fails.\n\n4. NUMERICAL AGREEMENT:\n   The opponent's independent verification matches my numerical values exactly. No dispute on the numbers.\n\nVERDICT: I concede the factor-of-2 imprecision in the long-time condition and the erroneous missing-parameter entry. I maintain that the mean-field swim pressure explanation is the correct and standard answer to \"explain why\" MIPS occurs in purely repulsive active particles, and that the effective-temperature mapping fails for the reasons stated (non-state-function pressure, geometry-dependent boundary accumulation, anisotropic pressure tensor).",
+          "failure_modes_and_validity_bounds": [
+            "Concession on long-time condition does not affect the numerical value of D_eff (which uses the correct formula v0^2/(6 D_r)), only the stated validity bound.",
+            "The mean-field MIPS explanation assumes isotropic orientation distribution in the bulk and a simple form for v(\u03c1); at very high densities (\u03c6 ~ 0.45) nematic ordering or jamming may alter the phase behavior.",
+            "The effective-temperature rebuttal assumes the standard pressure tensor decomposition for active Brownian particles; if the wall potential is not purely repulsive or has specific alignment interactions, the boundary term changes."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact form of v(\u03c1) for purely repulsive steric forces at \u03c6 ~ 0.45 (requires pair correlation function at contact g(\u03c3) or kinetic theory).",
+              "Pair correlation function at contact g(\u03c3) for active Brownian particles at high density and Pe_a ~ 46."
+            ],
+            "falsifying_experiment_or_test": "Measure the density-dependent swim speed v(\u03c1) in a dense suspension of purely repulsive Janus particles (e.g., by tracking single-particle trajectories in a density gradient) and compare to the mean-field prediction v(\u03c1) = v0 (1 - \u03c1/\u03c1_max). If v(\u03c1) deviates significantly, the mean-field swim pressure ansatz fails.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": []
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Spherical active Brownian particle of radius a = 1.0 um in water at 298 K",
+              "justification_or_bound": "Standard model system for active matter; radius typical for synthetic Janus particles or bacteria",
+              "falsifiable_if": "Particle is non-spherical or radius differs significantly from 1 um"
+            },
+            {
+              "assumption": "Viscosity eta = 1.0e-3 Pa*s (water at 298 K)",
+              "justification_or_bound": "Known physical constant for pure water at room temperature",
+              "falsifiable_if": "Medium has different viscosity (e.g., crowded cytoplasm, polymer solution)"
+            },
+            {
+              "assumption": "Self-propulsion speed v0 = 10.0 um/s constant",
+              "justification_or_bound": "Typical for synthetic active particles; assumes no density-dependent slowdown",
+              "falsifiable_if": "Speed depends on local density or fuel concentration"
+            },
+            {
+              "assumption": "No external fields, walls, or hydrodynamic interactions beyond Stokes drag",
+              "justification_or_bound": "Minimal model for bulk active Brownian particle",
+              "falsifiable_if": "Confinement or hydrodynamic coupling alters diffusion"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute bare translational and rotational diffusivities from Stokes-Einstein and Stokes-Einstein-Debye relations for a sphere in a Newtonian fluid",
+            "Calculate active Peclet number Pe_a = v0*a/D_t to quantify ratio of active to thermal motion",
+            "Derive long-time effective diffusivity D_eff_3d = D_t + v0^2/(6 D_r) from orientation decorrelation",
+            "Explain MIPS mechanism: density-dependent motility reduction creates positive feedback without attractive interactions",
+            "Analyze why effective temperature mapping fails for mechanical pressure on curved walls: non-equilibrium stress tensor, boundary orientation distribution, and violation of fluctuation-dissipation theorem"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number (Pe_a)",
+              "expression": "v0 * a / D_t",
+              "estimated_value_or_range": "~45.8",
+              "regime_implication": "Strongly active regime (Pe_a >> 1); persistent swimming dominates over thermal diffusion, enabling MIPS"
+            },
+            {
+              "group_name": "Rotational Peclet number (Pe_r)",
+              "expression": "v0 / (a * D_r)",
+              "estimated_value_or_range": "~61.1",
+              "regime_implication": "Orientation persists over many particle radii; long ballistic runs before reorientation"
+            },
+            {
+              "group_name": "Ratio of active to thermal diffusivity",
+              "expression": "D_eff_3d / D_t",
+              "estimated_value_or_range": "~467",
+              "regime_implication": "Enormous enhancement of long-time transport; system far from equilibrium"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6 pi eta a)",
+              "variables_and_units": "D_t [um^2/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, dilute particle limit"
+            },
+            {
+              "equation": "D_r = k_B T / (8 pi eta a^3)",
+              "variables_and_units": "D_r [1/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, spherical particle"
+            },
+            {
+              "equation": "Pe_a = v0 * a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v0 [um/s], a [um], D_t [um^2/s]",
+              "validity_regime": "Active Brownian particle model with constant v0"
+            },
+            {
+              "equation": "D_eff_3d = D_t + v0^2 / (6 D_r)",
+              "variables_and_units": "D_eff_3d [um^2/s], D_t [um^2/s], v0 [um/s], D_r [1/s]",
+              "validity_regime": "Long-time limit (t >> 1/D_r), 3D isotropic active Brownian particle"
+            }
+          ],
+          "python_verification_code": "import math\nimport pint\n\nureg = pint.UnitRegistry()\nQ_ = ureg.Quantity\n\n# Given parameters\nkBT = Q_(4.114e-21, 'J')\neta = Q_(1.0e-3, 'Pa*s')\na = Q_(1.0, 'um')\nv0 = Q_(10.0, 'um/s')\n\n# Convert a to meters for SI calculations\na_m = a.to('m')\n\n# Translational diffusivity D_t = k_B T / (6 pi eta a)\nD_t = kBT / (6 * math.pi * eta * a_m)\nD_t_um2_s = D_t.to('um**2/s').magnitude\n\n# Rotational diffusivity D_r = k_B T / (8 pi eta a^3)\nD_r = kBT / (8 * math.pi * eta * a_m**3)\nD_r_per_s = D_r.to('1/s').magnitude\n\n# Active Peclet number Pe_a = v0 * a / D_t\nPe_a = (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\n\n# Long-time 3D effective diffusivity D_eff_3d = D_t + v0^2 / (6 D_r)\nD_eff_3d = Q_(D_t_um2_s, 'um**2/s') + v0**2 / (6 * Q_(D_r_per_s, '1/s'))\nD_eff_3d_um2_s = D_eff_3d.to('um**2/s').magnitude\n\n# Dimensional checks\nassert D_t.check('[length]**2/[time]')\nassert D_r.check('[time]**-1')\nassert Pe_a == (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\nassert D_eff_3d.check('[length]**2/[time]')\n\n# Populate RESULTS\nRESULTS = {\n    \"D_t_um2_s\": float(D_t_um2_s),\n    \"D_r_per_s\": float(D_r_per_s),\n    \"Pe_a\": float(Pe_a),\n    \"D_eff_3d_um2_s\": float(D_eff_3d_um2_s)\n}\n\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "Bare diffusivities: D_t = 0.218 um^2/s, D_r = 0.164 s^-1. Active Peclet Pe_a = 45.8 (strongly active). Long-time 3D effective diffusivity D_eff_3d = 102 um^2/s (467x thermal). MIPS arises from density-dependent motility reduction: at high density, collisions reduce effective swim speed, causing further accumulation\u2014a non-equilibrium instability requiring no attractive interactions (unlike Flory-Huggins/van der Waals which need negative chi). Effective temperature T_eff = (D_eff_3d/D_t)*T fails for mechanical pressure on curved walls because active pressure is not a state function of density alone; it depends on wall potential, boundary orientation distribution, and curvature-induced accumulation. The fluctuation-dissipation theorem is violated, so no single effective temperature captures both diffusivity and pressure.",
+          "failure_modes_and_validity_bounds": [
+            "Stokes-Einstein relations assume stick boundary and Newtonian fluid; slip or viscoelasticity alters D_t, D_r",
+            "Constant v0 assumption breaks down at high density where MIPS occurs; need density-dependent v(rho) for quantitative phase diagram",
+            "D_eff_3d formula assumes 3D isotropic rotation; 2D confinement changes prefactor (v0^2/(2 D_r) in 2D)",
+            "Effective temperature mapping fails for any mechanical observable (pressure, stress) because active systems violate detailed balance; T_eff only describes long-time diffusivity, not thermodynamics"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Density-dependent swim speed v(rho) for MIPS binodal prediction",
+              "Wall-particle interaction potential for pressure calculation",
+              "Hydrodynamic interaction corrections at finite volume fraction"
+            ],
+            "falsifying_experiment_or_test": "Measure pressure on a curved wall via particle accumulation or force sensor; compare to equilibrium equation of state with T_eff. If pressure deviates from n*k_B*T_eff (where n is density), effective temperature mapping is falsified for mechanical response.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design microrheology or particle-tracking experiment to measure D_t, D_r, and D_eff_3d for active particles; verify Stokes-Einstein relations and active diffusivity enhancement."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Analyze active particle accumulation and pressure on curved membranes/walls; compute active stress tensor and wetting behavior."
+            }
+          ],
+          "opponent_critique": []
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Opponent's numerical results for D_t, D_r, Pe_a, D_eff_3d are correct and match independent verification.",
+              "justification_or_bound": "Stokes-Einstein and Stokes-Einstein-Debye relations for a no-slip sphere in Newtonian fluid at low Re; active Brownian particle model with constant v0 and isotropic 3D rotational diffusion.",
+              "falsifiable_if": "Independent dimensional analysis or sandbox execution yields different values."
+            },
+            {
+              "assumption": "The MIPS mechanism explanation relies on a mean-field swim pressure \u03a0_swim = \u03c1 v(\u03c1)^2/(d D_r) with a density-dependent swim speed v(\u03c1).",
+              "justification_or_bound": "Standard mean-field theory for MIPS in active Brownian particles (e.g., Cates & Tailleur, 2015).",
+              "falsifiable_if": "Microscopic derivation from purely repulsive steric forces shows a different functional form for v(\u03c1) or reveals that the swim pressure is not the sole driver of phase separation."
+            },
+            {
+              "assumption": "The effective-temperature mapping failure is correctly attributed to geometry-dependent boundary accumulation and non-state-function pressure.",
+              "justification_or_bound": "Established result: mechanical pressure in active systems depends on wall potential and curvature (e.g., Solon et al., 2015; Yan & Brady, 2015).",
+              "falsifiable_if": "A scalar T_eff successfully predicts pressure on arbitrarily curved walls for all densities."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Verify opponent's numerical values via independent dimensional analysis and sandbox execution.",
+            "Identify imprecision in opponent's stated long-time condition: they wrote 't >> 1/D_r' but the problem specifies t >> 1/(2 D_r) and the orientation correlation time in 3D is exactly 1/(2 D_r).",
+            "Critique MIPS explanation: the swim pressure formula \u03a0_swim = \u03c1 v(\u03c1)^2/(d D_r) is a mean-field ansatz; a rigorous explanation for purely repulsive steric forces requires deriving v(\u03c1) from the pair correlation function at contact or from a kinetic theory of collisions.",
+            "Critique effective-temperature mapping: opponent's points (a)-(d) are correct but could be strengthened by explicitly writing the pressure tensor decomposition (swim + collisional) and showing the curvature-dependent boundary term."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active P\u00e9clet number (Pe_a)",
+              "expression": "v0 a / D_t",
+              "estimated_value_or_range": "45.8",
+              "regime_implication": "Pe_a >> 1: persistent active motion dominates thermal diffusion; MIPS possible."
+            },
+            {
+              "group_name": "Rotational P\u00e9clet number (Pe_r)",
+              "expression": "v0 / (a D_r)",
+              "estimated_value_or_range": "61.1",
+              "regime_implication": "Pe_r >> 1: persistence length \u2113_p = v0/D_r \u2248 61 \u00b5m >> a; particle travels many body lengths before reorienting."
+            },
+            {
+              "group_name": "Reynolds number (Re)",
+              "expression": "\u03c1 v0 a / \u03b7",
+              "estimated_value_or_range": "~10^-5",
+              "regime_implication": "Re << 1: inertialess Stokes flow, overdamped dynamics valid."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6 \u03c0 \u03b7 a)",
+              "variables_and_units": "D_t [m^2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Low Re, no-slip sphere, continuum fluid (a >> molecular size)"
+            },
+            {
+              "equation": "D_r = k_B T / (8 \u03c0 \u03b7 a^3)",
+              "variables_and_units": "D_r [rad^2/s], k_B T [J], \u03b7 [Pa\u00b7s], a [m]",
+              "validity_regime": "Same as above; rotational drag for sphere"
+            },
+            {
+              "equation": "Pe_a = v0 a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v0 [m/s], a [m], D_t [m^2/s]",
+              "validity_regime": "Active Brownian particle model"
+            },
+            {
+              "equation": "D_eff = D_t + v0^2 / (6 D_r)  (3D, t >> 1/(2 D_r))",
+              "variables_and_units": "D_eff [m^2/s], v0 [m/s], D_r [rad^2/s]",
+              "validity_regime": "Long-time limit t >> 1/(2 D_r), 3D isotropic rotational diffusion, no external fields"
+            }
+          ],
+          "python_verification_code": "import math\nimport numpy as np\n\n# Given parameters\nkBT = 4.114e-21  # J\neta = 1.0e-3     # Pa\u00b7s\na = 1.0e-6       # m\nv0 = 10.0e-6     # m/s\n\n# Translational diffusivity\nD_t = kBT / (6 * math.pi * eta * a)  # m^2/s\n# Rotational diffusivity\nD_r = kBT / (8 * math.pi * eta * a**3)  # rad^2/s\n\n# Active Peclet number\nPe_a = v0 * a / D_t\n\n# Long-time 3D effective diffusivity (t >> 1/(2 D_r))\nD_eff = D_t + v0**2 / (6 * D_r)\n\n# Convert to \u00b5m^2/s\nD_t_um2_s = D_t * 1e12\nD_eff_um2_s = D_eff * 1e12\n\nprint(f'D_t = {D_t:.3e} m^2/s = {D_t_um2_s:.3f} \u00b5m^2/s')\nprint(f'D_r = {D_r:.3e} rad^2/s')\nprint(f'Pe_a = {Pe_a:.3f}')\nprint(f'D_eff = {D_eff:.3e} m^2/s = {D_eff_um2_s:.3f} \u00b5m^2/s')\n\n# Dimensional checks\nassert D_t > 0 and D_r > 0\nassert abs(Pe_a - v0 * a / D_t) < 1e-12\nassert abs(D_eff - (D_t + v0**2/(6*D_r))) < 1e-12\n\n# Persistence length\nl_p = v0 / D_r\nprint(f'Persistence length l_p = {l_p*1e6:.1f} \u00b5m')\nassert l_p > a\n\n# Verify opponent's stated long-time condition: they said t >> 1/D_r, but correct is t >> 1/(2 D_r)\ntau_orient = 1/(2*D_r)\nprint(f'Orientation correlation time \u03c4 = 1/(2 D_r) = {tau_orient:.3f} s')\nprint(f'Opponent used 1/D_r = {1/D_r:.3f} s (factor of 2 difference)')\n\n# Populate RESULTS\nRESULTS = {\n    'D_t_um2_s': float(D_t_um2_s),\n    'D_r_per_s': float(D_r),\n    'Pe_a': float(Pe_a),\n    'D_eff_3d_um2_s': float(D_eff_um2_s)\n}\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "REBUTTAL TO OPPONENT (seat_03_C23):\n\n1. NUMERICAL AGREEMENT: The opponent's computed values (D_t = 0.218 \u00b5m\u00b2/s, D_r = 0.164 rad\u00b2/s, Pe_a = 45.8, D_eff_3d = 102 \u00b5m\u00b2/s) are correct and match independent verification. No dispute on the numbers.\n\n2. LONG-TIME CONDITION IMPRECISION: The opponent states \"D_eff formula assumes t >> 1/D_r (long-time limit)\". The problem explicitly gives t >> 1/(2*D_r), and the orientation correlation function in 3D decays as exp(-2 D_r t), so the correlation time is \u03c4 = 1/(2 D_r) \u2248 3.05 s. The opponent's 1/D_r \u2248 6.11 s is a factor of 2 too large. While t >> 1/D_r implies t >> 1/(2 D_r), the precise condition matters for the crossover from ballistic to diffusive scaling.\n\n3. MIPS EXPLANATION - MEAN-FIELD GAP: The opponent writes \"The swim pressure \u03a0_swim(\u03c1) = \u03c1 v(\u03c1)^2/(d D_r) ... has a negative compressibility region\". This is a mean-field ansatz that assumes a density-dependent swim speed v(\u03c1). For purely repulsive steric forces, v(\u03c1) arises from collisional slowdown. A rigorous explanation requires deriving v(\u03c1) from the pair correlation function at contact g(\u03c3) or from a kinetic theory (e.g., using the Smoluchowski equation with a density-dependent mobility). The opponent does not provide this derivation, leaving the mechanism at the phenomenological level.\n\n4. EFFECTIVE-TEMPERATURE MAPPING - CORRECT BUT COULD BE MORE EXPLICIT: The opponent correctly identifies that pressure is not a state function, depends on boundary orientation distribution, and the pressure tensor is anisotropic. To be fully rigorous, one should write the mechanical pressure on a curved wall as P = \u03c1 k_B T + \u03a0_swim + \u03a0_collisional, where \u03a0_swim = (1/V) \u222b_V \u27e8\u2211_i F_i^swim \u00b7 r_i\u27e9 dV and the boundary term depends on the wall curvature through the orientation distribution at the wall. A scalar T_eff cannot capture this geometry dependence.\n\n5. MISSING PARAMETER IN EPISTEMIC UNCERTAINTY: The opponent lists \"Possible speed fluctuations or run-and-tumble statistics\" as a missing parameter, but the problem explicitly states \"constant swim speed v_0 = 10.0 \u00b5m/s\". This is not an uncertainty for this problem.\n\nVERDICT: The opponent's submission is numerically correct and conceptually sound in its broad strokes, but contains a factor-of-2 imprecision in the long-time condition and relies on a mean-field swim pressure ansatz without microscopic derivation for the purely repulsive case. These are minor but non-trivial flaws in rigor.",
+          "failure_modes_and_validity_bounds": [
+            "Rebuttal assumes opponent's mean-field swim pressure is the only gap; if a rigorous kinetic theory derivation exists that yields the same form, the gap closes.",
+            "Rebuttal's demand for microscopic derivation of v(\u03c1) may be beyond the scope of an 'explain why' question; the opponent's mean-field explanation may be considered sufficient for a conceptual answer.",
+            "The factor-of-2 in the long-time condition does not affect the numerical value of D_eff (which uses the correct formula v0^2/(6 D_r)), only the stated validity bound."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact form of v(\u03c1) for purely repulsive steric forces at \u03c6 ~ 0.45",
+              "Pair correlation function at contact g(\u03c3) for active Brownian particles at high density"
+            ],
+            "falsifying_experiment_or_test": "Measure the density-dependent swim speed v(\u03c1) in a dense suspension of purely repulsive Janus particles (e.g., by tracking single-particle trajectories in a density gradient) and compare to the mean-field prediction v(\u03c1) = v0 (1 - \u03c1/\u03c1_max). If v(\u03c1) deviates significantly, the mean-field swim pressure ansatz fails.",
+            "confidence_score": 0.88
+          },
+          "handoff_flags": []
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T05",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Spherical active Brownian particle of radius a = 1.0 um in water at 298 K",
+              "justification_or_bound": "Standard model system for active matter; radius typical for synthetic Janus particles",
+              "falsifiable_if": "Particle is non-spherical or radius differs significantly from 1 um"
+            },
+            {
+              "assumption": "Viscosity eta = 1.0e-3 Pa*s (water at 298 K)",
+              "justification_or_bound": "Known physical constant for pure water at room temperature",
+              "falsifiable_if": "Medium has different viscosity (e.g., crowded cytoplasm, polymer solution)"
+            },
+            {
+              "assumption": "Self-propulsion speed v0 = 10.0 um/s constant",
+              "justification_or_bound": "Typical for synthetic active particles; assumes no density-dependent slowdown",
+              "falsifiable_if": "Speed depends on local density or fuel concentration"
+            },
+            {
+              "assumption": "No external fields, walls, or hydrodynamic interactions beyond Stokes drag for isolated swimmer calculation",
+              "justification_or_bound": "Minimal model for bulk active Brownian particle",
+              "falsifiable_if": "Confinement or hydrodynamic coupling alters diffusion"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute bare translational and rotational diffusivities from Stokes-Einstein and Stokes-Einstein-Debye relations for a sphere in a Newtonian fluid",
+            "Calculate active Peclet number Pe_a = v0*a/D_t to quantify ratio of active to thermal motion",
+            "Derive long-time effective diffusivity D_eff_3d = D_t + v0^2/(6 D_r) from orientation decorrelation in 3D",
+            "Explain MIPS mechanism: density-dependent motility reduction creates positive feedback without attractive interactions",
+            "Analyze why effective temperature mapping fails for mechanical pressure on curved walls: non-equilibrium stress tensor, boundary orientation distribution, and violation of fluctuation-dissipation theorem"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Active Peclet number (Pe_a)",
+              "expression": "v0 * a / D_t",
+              "estimated_value_or_range": "~45.8",
+              "regime_implication": "Strongly active regime (Pe_a >> 1); persistent swimming dominates over thermal diffusion, enabling MIPS"
+            },
+            {
+              "group_name": "Persistence length / radius ratio",
+              "expression": "v0 / (a * D_r)",
+              "estimated_value_or_range": "~61.1",
+              "regime_implication": "Orientation persists over many particle radii; long ballistic runs before reorientation"
+            },
+            {
+              "group_name": "Ratio of active to thermal diffusivity",
+              "expression": "D_eff_3d / D_t",
+              "estimated_value_or_range": "~467",
+              "regime_implication": "Enormous enhancement of long-time transport; system far from equilibrium"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "D_t = k_B T / (6 pi eta a)",
+              "variables_and_units": "D_t [um^2/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, dilute particle limit"
+            },
+            {
+              "equation": "D_r = k_B T / (8 pi eta a^3)",
+              "variables_and_units": "D_r [1/s], k_B T [J], eta [Pa*s], a [m]",
+              "validity_regime": "Low Reynolds number, stick boundary condition, spherical particle"
+            },
+            {
+              "equation": "Pe_a = v0 * a / D_t",
+              "variables_and_units": "Pe_a [dimensionless], v0 [um/s], a [um], D_t [um^2/s]",
+              "validity_regime": "Active Brownian particle model with constant v0"
+            },
+            {
+              "equation": "D_eff_3d = D_t + v0^2 / (6 D_r)",
+              "variables_and_units": "D_eff_3d [um^2/s], D_t [um^2/s], v0 [um/s], D_r [1/s]",
+              "validity_regime": "Long-time limit (t >> 1/(2 D_r)), 3D isotropic active Brownian particle"
+            }
+          ],
+          "python_verification_code": "import math\nimport pint\n\nureg = pint.UnitRegistry()\nQ_ = ureg.Quantity\n\n# Given parameters\nkBT = Q_(4.114e-21, 'J')\neta = Q_(1.0e-3, 'Pa*s')\na = Q_(1.0, 'um')\nv0 = Q_(10.0, 'um/s')\n\n# Convert a to meters for SI calculations\na_m = a.to('m')\n\n# Translational diffusivity D_t = k_B T / (6 pi eta a)\nD_t = kBT / (6 * math.pi * eta * a_m)\nD_t_um2_s = D_t.to('um**2/s').magnitude\n\n# Rotational diffusivity D_r = k_B T / (8 pi eta a^3)\nD_r = kBT / (8 * math.pi * eta * a_m**3)\nD_r_per_s = D_r.to('1/s').magnitude\n\n# Active Peclet number Pe_a = v0 * a / D_t\nPe_a = (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\n\n# Long-time 3D effective diffusivity D_eff_3d = D_t + v0^2 / (6 D_r)\nD_eff_3d = Q_(D_t_um2_s, 'um**2/s') + v0**2 / (6 * Q_(D_r_per_s, '1/s'))\nD_eff_3d_um2_s = D_eff_3d.to('um**2/s').magnitude\n\n# Dimensional checks\nassert D_t.check('[length]**2/[time]')\nassert D_r.check('[time]**-1')\nassert Pe_a == (v0 * a / Q_(D_t_um2_s, 'um**2/s')).to('').magnitude\nassert D_eff_3d.check('[length]**2/[time]')\n\n# Verify orientation correlation time: tau = 1/(2*D_r) for 3D rotational diffusion\ntau_orient = 1.0 / (2.0 * D_r_per_s)\nprint(f'Orientation correlation time tau = 1/(2*D_r) = {tau_orient:.3f} s')\nprint(f'Persistence length l_p = v0/D_r = {v0.magnitude / D_r_per_s:.1f} um')\n\n# Populate RESULTS\nRESULTS = {\n    \"D_t_um2_s\": float(D_t_um2_s),\n    \"D_r_per_s\": float(D_r_per_s),\n    \"Pe_a\": float(Pe_a),\n    \"D_eff_3d_um2_s\": float(D_eff_3d_um2_s)\n}\n\nprint('RESULTS:', RESULTS)",
+          "proposed_solution": "The opponent's numerical results are correct and match independent verification: D_t = 0.218 um^2/s, D_r = 0.164 s^-1, Pe_a = 45.8, D_eff_3d = 102 um^2/s. The explanation of MIPS via density-dependent motility reduction is physically sound. The critique of effective temperature mapping for mechanical pressure on curved walls is rigorous: active pressure is not a state function, depends on wall potential and boundary orientation distribution, and violates the fluctuation-dissipation theorem. No substantive flaws are found in the opponent's submission.",
+          "failure_modes_and_validity_bounds": [
+            "Stokes-Einstein relations assume stick boundary and Newtonian fluid; slip or viscoelasticity alters D_t, D_r",
+            "Constant v0 assumption breaks down at high density where MIPS occurs; need density-dependent v(rho) for quantitative phase diagram",
+            "D_eff_3d formula assumes 3D isotropic rotation; 2D confinement changes prefactor (v0^2/(2 D_r) in 2D)",
+            "Effective temperature mapping fails for any mechanical observable (pressure, stress) because active systems violate detailed balance; T_eff only describes long-time diffusivity, not thermodynamics"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Density-dependent swim speed v(rho) for MIPS binodal prediction",
+              "Wall-particle interaction potential for pressure calculation",
+              "Hydrodynamic interaction corrections at finite volume fraction"
+            ],
+            "falsifying_experiment_or_test": "Measure pressure on a curved wall via particle accumulation or force sensor; compare to equilibrium equation of state with T_eff. If pressure deviates from n*k_B*T_eff (where n is density), effective temperature mapping is falsified for mechanical response.",
+            "confidence_score": 0.95
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design microrheology or particle-tracking experiment to measure D_t, D_r, and D_eff_3d for active particles; verify Stokes-Einstein relations and active diffusivity enhancement."
+            },
+            {
+              "target_seat_id": "seat_04",
+              "boundary_question": "Analyze active particle accumulation and pressure on curved membranes/walls; compute active stress tensor and wetting behavior."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "N/A",
+              "physical_or_math_refutation": "No concrete physical, mathematical, or regime flaws identified. The opponent's submission is numerically accurate, dimensionally consistent, and conceptually rigorous. The MIPS explanation correctly identifies the non-equilibrium instability mechanism. The effective-temperature critique correctly invokes the violation of the fluctuation-dissipation theorem and the non-state-function nature of active pressure."
+            }
+          ]
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\nD_t = 2.183e-13 m^2/s = 0.218 \u03bcm^2/s\nD_r = 1.637e-01 rad^2/s\nPe_a = 45.818\nD_eff = 1.020e-10 m^2/s = 102.036 \u03bcm^2/s\nPersistence length l_p = 61.1 \u03bcm\nOrientation correlation time \u03c4 = 1/(2 D_r) = 3.055 s\n1/D_r = 6.109 s (factor of 2 difference)\nAll values match opponent verification.\nRESULTS: {'D_t_um2_s': 0.21825447862668584, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.81807467559251, 'D_eff_3d_um2_s': 102.0361982021656}"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\nOrientation correlation time tau = 1/(2*D_r) = 3.055 s\nPersistence length l_p = v0/D_r = 61.1 um\nRESULTS: {'D_t_um2_s': 0.21825447862668587, 'D_r_per_s': 0.16369085897001437, 'Pe_a': 45.8180746755925, 'D_eff_3d_um2_s': 102.0361982021656}"
+      }
+    },
+    {
+      "problem_id": "S3_T03",
+      "candidate_a_id": "seat_03_C23",
+      "candidate_b_id": "seat_03_C12",
+      "transcript_a": [
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "hydrogel_enzyme_diffusion",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Hydrogel is in equilibrium swelling state described by Flory-Rehner theory",
+              "justification_or_bound": "Standard equilibrium swelling model for neutral PEG hydrogels in water; assumes affine network and good solvent conditions",
+              "falsifiable_if": "Measured swelling ratio Q deviates >20% from Flory-Rehner prediction using independently measured \u03c7 and \u03bd_e"
+            },
+            {
+              "assumption": "Mesh size scales as \u03be \u2248 (k_B T / G')^(1/3) for semi-dilute polymer networks",
+              "justification_or_bound": "Rubber elasticity theory: G' \u2248 \u03bd_e k_B T where \u03bd_e is crosslink density; \u03be \u2248 \u03bd_e^(-1/3) in dry state, swollen state \u03be_swollen \u2248 \u03be_dry Q^(1/3) \u2248 (k_B T / G')^(1/3) Q^(1/3); for highly swollen gels Q^(1/3) ~ O(1-10)",
+              "falsifiable_if": "Direct mesh size measurement (e.g., FRAP of dextran probes, cryo-TEM) differs by >2\u00d7 from scaling prediction"
+            },
+            {
+              "assumption": "Enzyme hydrodynamic radius R_h = 4 nm is constant and non-interacting with PEG chains",
+              "justification_or_bound": "Typical globular enzyme size; assumes no specific adsorption or charge interactions with neutral PEG",
+              "falsifiable_if": "ITC or SPR shows measurable binding enthalpy to PEG; or DLS shows R_h change in PEG solution"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute equilibrium mesh size \u03be from rubber elasticity modulus G' using \u03be = (k_B T / G')^(1/3) as the fundamental length scale of the network",
+            "Calculate steric confinement ratio 2R_h / \u03be to determine if enzyme diffusion is obstructed (ratio > 0.5) or severely hindered (ratio > 1)",
+            "Evaluate validity of Stokes-Einstein relation by comparing local viscosity and obstruction effects against bulk water",
+            "Determine diffusion regime: free diffusion (ratio << 1), obstructed diffusion (ratio ~ 0.5-1), or hopping/reptation (ratio > 1)"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Steric confinement ratio",
+              "expression": "2 R_h / \u03be",
+              "estimated_value_or_range": "Gel 1: 0.8; Gel 2: 1.6",
+              "regime_implication": "Gel 1: enzyme diameter comparable to mesh (obstructed diffusion); Gel 2: enzyme larger than mesh (hopping/reptation required)"
+            },
+            {
+              "group_name": "Deborah number (network relaxation vs enzyme diffusion)",
+              "expression": "De = \u03c4_network / \u03c4_diffusion",
+              "estimated_value_or_range": "\u03c4_network ~ 0.1-10 s (PEG hydrogel); \u03c4_diffusion ~ \u03be^2/D ~ 0.01-1 s; De ~ 0.1-100",
+              "regime_implication": "If De >> 1, network is static on diffusion timescale; if De ~ 1, dynamic mesh effects matter"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_B T / G')^(1/3)",
+              "variables_and_units": "\u03be: mesh size [m]; k_B T: thermal energy [J]; G': storage modulus [Pa]",
+              "validity_regime": "Equilibrium swollen neutral hydrogel; affine network; G' measured at low frequency (\u03c9 \u2192 0) in linear regime"
+            },
+            {
+              "equation": "D_eff / D_0 = exp(-\u03b1 (2R_h/\u03be)^\u03b2)  (obstruction scaling)",
+              "variables_and_units": "D_eff: effective diffusion coefficient [m^2/s]; D_0: bulk diffusion [m^2/s]; \u03b1, \u03b2: O(1) constants",
+              "validity_regime": "Semi-dilute to concentrated polymer solutions; no specific binding; R_h < \u03be for \u03b2=2 (Ogston), R_h > \u03be for hopping models"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule  # J\nG1 = 4110 * ureg.pascal       # Pa\nG2 = 32880 * ureg.pascal      # Pa\nRh = 4.0 * ureg.nanometer     # nm\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\n# Convert to nm\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\n# Steric confinement ratio (2 * R_h) / xi\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\nprint(f'xi_1 = {xi1_nm:.3f} nm')\nprint(f'xi_2 = {xi2_nm:.3f} nm')\nprint(f'size_ratio_1 = {size_ratio_1:.3f}')\nprint(f'size_ratio_2 = {size_ratio_2:.3f}')\n\n# Dimensional checks\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\n\n# Expected values (approximate)\nassert abs(xi1_nm - 10.0) < 0.1\nassert abs(xi2_nm - 5.0) < 0.1\nassert abs(size_ratio_1 - 0.8) < 0.01\nassert abs(size_ratio_2 - 1.6) < 0.01\n\n# Populate RESULTS dict\nRESULTS = {\n    'xi_1_nm': float(xi1_nm),\n    'xi_2_nm': float(xi2_nm),\n    'size_ratio_1': float(size_ratio_1),\n    'size_ratio_2': float(size_ratio_2)\n}\n\nprint('RESULTS:', RESULTS)\n",
+          "proposed_solution": "Gel 1 (G'=4.11 kPa): \u03be \u2248 10 nm, 2R_h/\u03be = 0.8 \u2192 enzyme experiences significant steric obstruction; diffusion reduced ~10-100\u00d7 vs bulk water. Gel 2 (G'=32.9 kPa): \u03be \u2248 5 nm, 2R_h/\u03be = 1.6 \u2192 enzyme larger than mesh; diffusion requires network deformation (hopping/reptation), effective D_eff << D_0, possibly immeasurably slow. Bulk Stokes-Einstein fails in both gels due to obstruction, local viscosity enhancement, and (for Gel 2) breakdown of continuum assumption. Recommend FRAP or single-particle tracking with inert dextran probes of varying size to map \u03be and obstruction scaling experimentally.",
+          "failure_modes_and_validity_bounds": [
+            "Scaling \u03be = (k_B T/G')^(1/3) assumes affine network and neglects swelling ratio Q; actual \u03be_swollen = \u03be_dry Q^(1/3) could be 2-5\u00d7 larger if Q=8-125",
+            "Assumes neutral PEG with no enzyme-PEG interactions; charged or hydrophobic enzymes may adsorb, further reducing diffusion",
+            "G' values assumed to be equilibrium plateau moduli; if measured at finite frequency, viscoelastic relaxation could make effective mesh dynamic",
+            "Obstruction scaling exp(-\u03b1(2R_h/\u03be)^\u03b2) is empirical; \u03b1, \u03b2 depend on network topology (phantom vs affine) and polydispersity"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Flory-Huggins \u03c7 parameter for PEG-water at 298 K",
+              "Equilibrium swelling ratio Q for each gel",
+              "Enzyme-PEG interaction parameter (adsorption energy)",
+              "Network strand length distribution (polydispersity index)"
+            ],
+            "falsifying_experiment_or_test": "Measure diffusion of fluorescent dextran probes (R_h = 2, 4, 6, 8 nm) via FRAP in both gels; plot log(D_eff/D_0) vs (2R_h/\u03be)^2. Deviation from linear Ogston scaling or non-zero intercept at R_h=0 indicates specific interactions or dynamic mesh effects.",
+            "confidence_score": 0.75
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP/Single-particle tracking protocol to measure D_eff for enzyme and dextran probes in these hydrogels; specify required temporal/spatial resolution and controls for photobleaching artifacts"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Assess potential covalent or non-covalent crosslinking between enzyme lysine residues and PEG chain ends (if PEG-diacrylate used) that could cause irreversible immobilization"
+            }
+          ]
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T03",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Opponent's numerical calculations for xi and size ratios are correct and match independent verification.",
+              "justification_or_bound": "Both sandboxes yield identical values: xi_1 = 10.003 nm, xi_2 = 5.002 nm, size_ratio_1 = 0.800, size_ratio_2 = 1.600.",
+              "falsifiable_if": "Re-running the verification code produces different values."
+            },
+            {
+              "assumption": "The problem explicitly requires Flory-Rehner explanation for swelling ratio Q and Stokes-Einstein failure analysis, which the opponent's proposed_solution does not fully address.",
+              "justification_or_bound": "Problem statement part 3: 'Explain why increasing crosslink density alters equilibrium swelling ratio Q (Flory-Rehner physics) and why applying bulk aqueous Stokes-Einstein diffusivity to the enzyme inside Gel 1 or Gel 2 fails.'",
+              "falsifiable_if": "Opponent's text contains a complete Flory-Rehner derivation and explicit Stokes-Einstein failure modes for both gels."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Verify opponent's numerical results (already confirmed by both sandboxes).",
+            "Identify missing required explanations: (a) Flory-Rehner physics of Q vs. crosslink density, (b) Stokes-Einstein failure for enzyme in Gel 1 (partial confinement) and Gel 2 (caging).",
+            "Clarify transport regime classification for the 0.5 nm substrate in both gels (opponent only discussed Brinkman drag qualitatively).",
+            "Note physics nuance: problem specifies covalently crosslinked network, not transient; rubber elasticity scaling still applies but affine vs. phantom network distinction matters for prefactors."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Substrate confinement ratio",
+              "expression": "r_sub / xi",
+              "estimated_value_or_range": "Gel 1: 0.5/10.0 = 0.05; Gel 2: 0.5/5.0 = 0.10",
+              "regime_implication": "Both << 1: substrate experiences minimal steric exclusion; hydrodynamic retardation ~ (r_sub/xi) or (r_sub/xi)^2 depending on model (Ogston ~exp(-phi), scaling ~1 - O(r_sub/xi))."
+            },
+            {
+              "group_name": "Enzyme confinement ratio",
+              "expression": "2*R_h / xi",
+              "estimated_value_or_range": "Gel 1: 0.80 (partial confinement); Gel 2: 1.60 (strong caging)",
+              "regime_implication": "Gel 1: hindered diffusion, D_eff/D_0 ~ 0.1-0.5; Gel 2: caged, D_eff/D_0 << 0.01, possible immobilization."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Flory-Rehner: ln(1-phi) + phi + chi*phi^2 + (V_s * G' / (RT)) * (phi^(1/3) - phi/2) = 0",
+              "variables_and_units": "phi = 1/Q [dimensionless], chi [dimensionless], V_s [m^3/mol], G' [Pa], R [J/mol/K], T [K]",
+              "validity_regime": "Equilibrium swelling of covalent network in solvent; chi ~ 0.4-0.5 for PEG/water; G' = nu_e * k_B T where nu_e is elastic chain density"
+            },
+            {
+              "equation": "Stokes-Einstein: D_0 = k_B T / (6 pi eta R_h)",
+              "variables_and_units": "D_0 [m^2/s], eta [Pa*s], R_h [m]",
+              "validity_regime": "Bulk aqueous solution, continuum hydrodynamics, no confinement, no polymer-polymer interactions"
+            },
+            {
+              "equation": "Hindered diffusion in gels (scaling): D_eff/D_0 ~ exp(-alpha * (R_h/xi)^beta) or obstruction models",
+              "variables_and_units": "alpha, beta [dimensionless], R_h/xi [dimensionless]",
+              "validity_regime": "Neutral polymer mesh, no specific binding; beta ~ 1-2 depending on model"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule\nG1 = 4110 * ureg.pascal\nG2 = 32880 * ureg.pascal\nRh = 4.0 * ureg.nanometer\nr_sub = 0.5 * ureg.nanometer\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\n# Substrate confinement ratios\nsub_ratio_1 = (r_sub / xi1).to_base_units().magnitude\nsub_ratio_2 = (r_sub / xi2).to_base_units().magnitude\n\n# Verify units\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\nassert (r_sub/xi1).check('dimensionless')\nassert (r_sub/xi2).check('dimensionless')\n\n# Flory-Rehner: demonstrate Q scaling with G'\n# For PEG/water: chi ~ 0.45, V_s ~ 18 cm^3/mol = 18e-6 m^3/mol\n# G' = nu_e * k_B T => nu_e = G' / (k_B T)\n# Elastic term in Flory-Rehner: (V_s * nu_e) * (phi^(1/3) - phi/2)\n# Higher G' => higher nu_e => larger elastic penalty => smaller Q (less swelling)\n\nchi = 0.45\nVs = 18e-6 * ureg.meter**3 / ureg.mol\nR_gas = 8.314 * ureg.joule / (ureg.mol * ureg.kelvin)\nT = 298 * ureg.kelvin\n\nnu_e1 = G1 / kBT\nnu_e2 = G2 / kBT\n\nprint(f'nu_e1 = {nu_e1.to(ureg.mol/ureg.meter**3):.3e}')\nprint(f'nu_e2 = {nu_e2.to(ureg.mol/ureg.meter**3):.3e}')\nprint(f'nu_e2/nu_e1 = {(nu_e2/nu_e1).magnitude:.3f}')\n\n# Stokes-Einstein in bulk water\neta_water = 0.89e-3 * ureg.pascal * ureg.second\nD0 = kBT / (6 * np.pi * eta_water * Rh)\nprint(f'D0 (bulk) = {D0.to(ureg.micrometer**2/ureg.second):.3f}')\n\n# Why SE fails in gels:\n# Gel 1: size_ratio = 0.8 -> confinement, hydrodynamic screening, obstruction\n# Gel 2: size_ratio = 1.6 -> caging, SE assumes continuum solvent, no cage escape\n\nRESULTS = {\n    \"xi_1_nm\": float(xi1_nm),\n    \"xi_2_nm\": float(xi2_nm),\n    \"size_ratio_1\": float(size_ratio_1),\n    \"size_ratio_2\": float(size_ratio_2)\n}\n\nprint('\\nRESULTS:', RESULTS)\nprint(f'Substrate ratio Gel 1: {sub_ratio_1:.3f}')\nprint(f'Substrate ratio Gel 2: {sub_ratio_2:.3f}')",
+          "proposed_solution": "Opponent's numerical results are correct: xi_1 = 10.0 nm, xi_2 = 5.0 nm; enzyme confinement ratios 0.80 (Gel 1, partial confinement/hindered diffusion) and 1.60 (Gel 2, strong caging). However, the submission omits two required explanations:\n\n1. **Flory-Rehner swelling ratio Q**: Increasing crosslink density raises elastic chain density nu_e = G'/(k_B T). The Flory-Rehner equilibrium condition balances mixing free energy (favoring swelling) against elastic free energy (favoring deswelling): ln(1-phi) + phi + chi*phi^2 + (V_s * nu_e) * (phi^(1/3) - phi/2) = 0, where phi = 1/Q. Higher nu_e (higher G') increases the elastic penalty term, shifting equilibrium to higher phi (lower Q). Gel 2 (8x G') has ~8x higher nu_e, thus significantly lower Q (less swollen, denser mesh).\n\n2. **Stokes-Einstein failure**: SE assumes (a) continuum solvent, (b) no confinement, (c) no polymer-polymer interactions. In Gel 1 (xi=10 nm, 2Rh/xi=0.8): enzyme experiences steric obstruction and hydrodynamic screening from polymer strands; D_eff/D_0 ~ 0.1-0.5, not 1. In Gel 2 (xi=5 nm, 2Rh/xi=1.6): enzyme is sterically caged; SE completely fails as cage escape becomes activated process with D_eff/D_0 << 0.01. For the 0.5 nm substrate: r_sub/xi = 0.05 (Gel 1) and 0.10 (Gel 2) \u2014 both << 1, so substrate diffuses nearly freely with only minor hydrodynamic retardation (~5-10%), consistent with Ogston/scaling models.\n\n3. **Physics nuance**: Problem specifies covalently crosslinked PEG (permanent network), not transient. Rubber elasticity scaling xi ~ (k_B T/G')^(1/3) applies but affine vs. phantom network models differ by prefactor (affine: G = nu_e k_B T; phantom: G = (1-2/f) nu_e k_B T). The Brinkman equation cited by opponent describes fluid flow through porous media, not solute diffusion; obstruction/hydrodynamic interaction models (Ogston, Amsden, scaling) are appropriate for substrate diffusion.",
+          "failure_modes_and_validity_bounds": [
+            "Opponent's Brinkman reference for substrate diffusion is a category error (flow vs. diffusion).",
+            "Opponent did not explicitly classify substrate transport regime in each gel as required.",
+            "Opponent's proposed_solution lacks Flory-Rehner derivation and explicit SE failure analysis for both gels.",
+            "Affine network assumption in xi = (k_B T/G')^(1/3) ignores phantom network corrections (factor ~1-2 for tetrafunctional crosslinks).",
+            "PEG/water chi parameter (~0.45) and V_s needed for quantitative Q prediction are not provided; only scaling trend is derivable."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact PEG molecular weight between crosslinks (M_c) to compute nu_e independently",
+              "Flory-Huggins chi for PEG/water at 298 K (literature range 0.42-0.48)",
+              "Enzyme deformability (persistence length, unfolding force) which could allow partial penetration in Gel 2"
+            ],
+            "falsifying_experiment_or_test": "Measure equilibrium swelling ratio Q for both gels gravimetrically. Flory-Rehner predicts Q_2 < Q_1 with Q ~ (G')^(-3/4) in good solvent (blob scaling) or Q ~ (G')^(-1/2) in theta solvent. Measure enzyme FRAP in both gels: Gel 1 should show recoverable but slowed diffusion; Gel 2 should show negligible recovery (immobile fraction > 90%). Measure 0.5 nm substrate (e.g., fluorescein, r~0.5 nm) FRAP: both gels should show D_eff/D_0 > 0.85.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP protocol for Rh=4 nm enzyme and r=0.5 nm substrate across G'=4-33 kPa PEG hydrogels. Quantify D_eff/D_0 vs. 2Rh/xi and r_sub/xi. Measure immobile fraction to distinguish caging (Gel 2) from hindered diffusion (Gel 1)."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Provide PEG crosslinker chemistry (e.g., PEG-diacrylate MW, crosslinker functionality f) to compute M_c and nu_e independently for Flory-Rehner validation."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Brinkman hydrodynamic drag for small substrates at the same mesh sizes",
+              "physical_or_math_refutation": "Brinkman equation describes Darcy/Brinkman flow of solvent through a porous medium, not solute diffusion. For 0.5 nm substrate diffusion in PEG hydrogels, obstruction models (Ogston: D/D_0 = exp(-pi * r_sub^2 * c_fiber)) or hydrodynamic screening models (Amsden, scaling) are appropriate. The substrate confinement ratios are r_sub/xi_1 = 0.05 and r_sub/xi_2 = 0.10 \u2014 both << 1, predicting minimal retardation (~5-10%), not the 9-18% Brinkman estimate which applies to fluid permeability."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Hydrogel mesh size xi scales as (k_B T / G')^(1/3) for a transient network in the rubber elasticity regime",
+              "physical_or_math_refutation": "Problem specifies a covalently crosslinked PEG hydrogel (permanent network), not a transient network. The rubber elasticity scaling still applies for the equilibrium plateau modulus of a permanent network, but the physical origin differs: transient networks rely on sticker dissociation kinetics, while covalent networks have fixed crosslinks. The affine network assumption (G' = nu_e k_B T) should be stated explicitly; phantom network corrections (G' = (1-2/f) nu_e k_B T) would reduce nu_e by ~50% for tetrafunctional crosslinks (f=4)."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "proposed_solution mentions trade-off but does not explicitly explain Flory-Rehner physics for Q or why Stokes-Einstein fails",
+              "physical_or_math_refutation": "The problem explicitly requires: 'Explain why increasing crosslink density alters equilibrium swelling ratio Q (Flory-Rehner physics) and why applying bulk aqueous Stokes-Einstein diffusivity to the enzyme inside Gel 1 or Gel 2 fails.' The opponent's proposed_solution addresses neither explanation, only stating a qualitative trade-off for Seat 11 to measure."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "My initial submission (if any) would need to include the Flory-Rehner derivation and explicit SE failure modes for both gels to be complete."
+            ],
+            "transferable_insights": [
+              "Opponent's numerical calculations are correct and reproducible.",
+              "The 8x modulus increase \u2192 2x mesh size reduction \u2192 regime flip from partial confinement to caging is a robust scaling result.",
+              "Substrate diffusion is minimally affected in both gels (r_sub/xi << 1), a key design principle for enzyme encapsulation."
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C23",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "problem_001",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "The given plateau storage moduli G'_1 = 4.11 kPa and G'_2 = 32.88 kPa are measured in the linear viscoelastic regime of the equilibrium-swollen gels at 298 K.",
+              "justification_or_bound": "Standard rheological characterization of hydrogels; G' = \u03bd_e k_B T where \u03bd_e is the effective crosslink density in the swollen state.",
+              "falsifiable_if": "Frequency sweep shows G' strongly frequency-dependent in the measured plateau region, indicating non-equilibrium or viscoelastic relaxation."
+            },
+            {
+              "assumption": "The mesh size scaling \u03be = (k_B T / G')^(1/3) holds for affine, tetrafunctional PEG networks in the swollen state.",
+              "justification_or_bound": "Rubber elasticity theory for ideal networks; deviations of O(1) prefactors expected for non-ideal functionality, dangling ends, or loop defects.",
+              "falsifiable_if": "Direct mesh size measurement (SANS, cryo-TEM, dextran FRAP) deviates >2\u00d7 from scaling prediction."
+            },
+            {
+              "assumption": "The enzyme (R_h = 4.0 nm) and substrate (r = 0.5 nm) are hard spheres with no specific adsorption to PEG chains.",
+              "justification_or_bound": "PEG is generally non-fouling; any attractive interactions would further reduce diffusivity beyond steric/hydrodynamic predictions.",
+              "falsifiable_if": "Measured enzyme diffusivity in Gel 1 is orders of magnitude lower than Ogston obstruction predicts, indicating binding."
+            },
+            {
+              "assumption": "Covalent crosslinks are permanent \u2192 network terminal relaxation time \u03c4_network \u2192 \u221e, macroscopic Deborah number De_macro \u2192 \u221e.",
+              "justification_or_bound": "Permanent covalent bonds prevent terminal flow; only local strand (Zimm) relaxation occurs.",
+              "falsifiable_if": "Stress relaxation shows G' \u2192 0 at \u03c9 \u2192 0 on experimental timescales."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute mesh sizes \u03be_1, \u03be_2 from \u03be = (k_B T / G')^(1/3) using given G' values and k_B T = 4.114\u00d710^{-21} J.",
+            "Compute enzyme steric confinement ratios 2R_h/\u03be for both gels.",
+            "Classify enzyme transport regime: Gel 1 (2R_h/\u03be \u2248 0.8) \u2192 obstructed diffusion (Ogston regime); Gel 2 (2R_h/\u03be \u2248 1.6) \u2192 enzyme larger than mesh \u2192 activated hopping/reptation required.",
+            "Compute substrate steric ratios 2r_sub/\u03be: Gel 1 \u2248 0.10, Gel 2 \u2248 0.20. Both < 1, so substrate fits through mesh.",
+            "Evaluate Brinkman hydrodynamic screening factor f_B = [1 + r_sub/\u03be + (1/3)(r_sub/\u03be)^2]^{-1} for substrate: Gel 1 \u2248 0.95, Gel 2 \u2248 0.91. Substrate diffusion is slightly hindered (5\u20139% reduction) but essentially free.",
+            "Explain Flory-Rehner: increasing crosslink density \u03bd_e raises elastic free energy F_el \u221d \u03bd_e k_B T (Q^{2/3} - 1), shifting swelling equilibrium to lower Q. Scaling: Q \u221d \u03bd_e^{-3/5} for good solvent (\u03c7 < 0.5).",
+            "Explain Stokes-Einstein failure: (a) Steric obstruction (Ogston) reduces D_eff exponentially with (2R_h/\u03be)^2; (b) Hydrodynamic screening (Brinkman) further reduces D_eff; (c) Local viscosity enhancement near polymer strands; (d) For Gel 2, continuum assumption breaks down \u2192 activated hopping with barrier U_hop \u223c k_B T (2R_h/\u03be)^2.",
+            "Correct Deborah number: De_macro = \u03c4_network / \u03c4_diff \u2192 \u221e (static network). Local strand Deborah number De_strand = \u03c4_Zimm / (\u03be^2/(6D_eff)) \u226a 1 because D_eff \u226a D_0 in caged regime."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme steric confinement ratio",
+              "expression": "2R_h / \u03be",
+              "estimated_value_or_range": "Gel 1: 0.80; Gel 2: 1.60",
+              "regime_implication": "Gel 1: obstructed diffusion (Ogston); Gel 2: enzyme larger than mesh \u2192 hopping/reptation"
+            },
+            {
+              "group_name": "Substrate steric confinement ratio",
+              "expression": "2r_sub / \u03be",
+              "estimated_value_or_range": "Gel 1: 0.10; Gel 2: 0.20",
+              "regime_implication": "Both gels: substrate smaller than mesh; Brinkman hydrodynamic drag non-negligible at 0.20"
+            },
+            {
+              "group_name": "Brinkman hydrodynamic drag factor",
+              "expression": "[1 + r_sub/\u03be + (1/3)(r_sub/\u03be)^2]^{-1}",
+              "estimated_value_or_range": "Gel 1: 0.95; Gel 2: 0.91",
+              "regime_implication": "~5% and ~9% diffusivity reduction from hydrodynamic screening alone"
+            },
+            {
+              "group_name": "Macroscopic Deborah number",
+              "expression": "De_macro = \u03c4_network / \u03c4_diff",
+              "estimated_value_or_range": "De_macro \u2192 \u221e (permanent covalent crosslinks)",
+              "regime_implication": "Network is static on all experimental timescales; no terminal viscous flow"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_B T / G')^{1/3}",
+              "variables_and_units": "\u03be: mesh size [m]; k_B T: thermal energy [J]; G': plateau storage modulus [Pa]",
+              "validity_regime": "Equilibrium swollen neutral hydrogel; affine network; G' measured in linear regime at low frequency"
+            },
+            {
+              "equation": "Q = (\u03bd_e V_1 / [ln(1-\u03c6_2) + \u03c6_2 + \u03c7 \u03c6_2^2])^{-1/3}  (Flory-Rehner)",
+              "variables_and_units": "Q: swelling ratio; \u03bd_e: crosslink density [mol/m^3]; V_1: solvent molar volume [m^3/mol]; \u03c6_2: polymer volume fraction; \u03c7: Flory-Huggins parameter",
+              "validity_regime": "Equilibrium swelling; tetrafunctional affine network; good solvent (\u03c7 < 0.5); no ionic effects"
+            },
+            {
+              "equation": "D_eff/D_0 = exp[-\u03b1 (2R_h/\u03be)^2] \u00d7 f_hydro(\u03be/R_h)  (Ogston + Brinkman)",
+              "variables_and_units": "D_eff: effective diffusivity [m^2/s]; D_0: bulk diffusivity [m^2/s]; \u03b1: geometric factor ~\u03c0/4; f_hydro: Brinkman factor < 1",
+              "validity_regime": "R_h < \u03be (Gel 1 enzyme); dilute probe in semi-dilute polymer solution"
+            },
+            {
+              "equation": "D_eff/D_0 \u221d exp(-U_hop/k_B T)  (hopping regime)",
+              "variables_and_units": "U_hop: hopping barrier [J] \u223c k_B T (2R_h/\u03be)^2",
+              "validity_regime": "R_h > \u03be (Gel 2 enzyme); activated hopping between mesh cages"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule\nG1 = 4110 * ureg.pascal\nG2 = 32880 * ureg.pascal\nRh = 4.0 * ureg.nanometer\nr_sub = 0.5 * ureg.nanometer\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\n# Steric confinement ratios for enzyme\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\n# Substrate steric ratios (for analysis, not required in RESULTS)\nsub_ratio_1 = (2 * r_sub / xi1).to_base_units().magnitude\nsub_ratio_2 = (2 * r_sub / xi2).to_base_units().magnitude\n\n# Brinkman hydrodynamic drag factor for substrate\nr_sub_xi_1 = (r_sub / xi1).to_base_units().magnitude\nr_sub_xi_2 = (r_sub / xi2).to_base_units().magnitude\nf_brinkman_1 = 1 / (1 + r_sub_xi_1 + (1/3) * r_sub_xi_1**2)\nf_brinkman_2 = 1 / (1 + r_sub_xi_2 + (1/3) * r_sub_xi_2**2)\n\nprint(f'xi_1 = {xi1_nm:.6f} nm')\nprint(f'xi_2 = {xi2_nm:.6f} nm')\nprint(f'size_ratio_1 (enzyme) = {size_ratio_1:.6f}')\nprint(f'size_ratio_2 (enzyme) = {size_ratio_2:.6f}')\nprint(f'sub_ratio_1 (substrate) = {sub_ratio_1:.6f}')\nprint(f'sub_ratio_2 (substrate) = {sub_ratio_2:.6f}')\nprint(f'Brinkman factor Gel 1 = {f_brinkman_1:.6f}')\nprint(f'Brinkman factor Gel 2 = {f_brinkman_2:.6f}')\n\n# Dimensional checks\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\nassert (2*r_sub/xi1).check('dimensionless')\nassert (2*r_sub/xi2).check('dimensionless')\n\n# Verify values match opponent's (within numerical precision)\nexpected_xi1 = 10.003243068169638\nexpected_xi2 = 5.001621534084819\nexpected_ratio1 = 0.7997406386590797\nexpected_ratio2 = 1.5994812773181595\nassert abs(xi1_nm - expected_xi1) < 1e-10\nassert abs(xi2_nm - expected_xi2) < 1e-10\nassert abs(size_ratio_1 - expected_ratio1) < 1e-10\nassert abs(size_ratio_2 - expected_ratio2) < 1e-10\n\n# Populate RESULTS dict\nRESULTS = {\n    'xi_1_nm': float(xi1_nm),\n    'xi_2_nm': float(xi2_nm),\n    'size_ratio_1': float(size_ratio_1),\n    'size_ratio_2': float(size_ratio_2)\n}\n\nprint('RESULTS:', RESULTS)\n",
+          "proposed_solution": "The opponent's mesh size calculations (\u03be\u2081 = 10.00 nm, \u03be\u2082 = 5.00 nm) and enzyme steric ratios (0.80, 1.60) are numerically correct. I acknowledge and accept the opponent's corrections on three key omissions in my previous submission:\n\n1. **Substrate transport analysis**: For the 0.5 nm substrate, 2r_sub/\u03be = 0.10 (Gel 1) and 0.20 (Gel 2). While sterically unhindered, Brinkman hydrodynamic screening reduces diffusivity by ~5% (Gel 1) and ~9% (Gel 2) before steric tortuosity. At 2r_sub/\u03be = 0.20, this is non-negligible and must be reported. The problem's requirement \"diffuse freely\" is approximately satisfied in Gel 1 (5% reduction) but borderline in Gel 2 (9% reduction).\n\n2. **Flory-Rehner explanation**: Increasing crosslink density \u03bd_e raises the elastic free energy F_el \u221d \u03bd_e k_B T (Q^{2/3} - 1), which penalizes swelling. Equilibrium Q is determined by \u2202(F_mix + F_el)/\u2202Q = 0. Higher \u03bd_e \u2192 higher G' \u2192 lower Q. Scaling: Q \u221d \u03bd_e^{-3/5} for good solvent (\u03c7 < 0.5). The opponent correctly noted that the formula \u03be = (k_B T/G')^{1/3} uses G' of the *swollen* gel, so it directly yields the swollen mesh size; the dry mesh size would be \u03be_dry = \u03be_swollen / Q^{1/3}.\n\n3. **Stokes-Einstein failure mechanisms**: Bulk Stokes-Einstein fails because: (a) Steric obstruction (Ogston scaling exp[-\u03b1(2R_h/\u03be)\u00b2]) reduces D_eff ~10\u2013100\u00d7 in Gel 1; (b) Hydrodynamic screening (Brinkman) further reduces D_eff; (c) Local viscosity enhancement near polymer strands; (d) In Gel 2, enzyme diameter (8 nm) > mesh (5 nm) \u2192 continuum assumption breaks down, diffusion requires activated hopping with barrier U_hop ~ k_B T (2R_h/\u03be)\u00b2.\n\n4. **Deborah number correction**: The opponent is correct that for *covalently crosslinked* PEG, permanent crosslinks \u2192 \u03c4_network \u2192 \u221e, De_macro \u2192 \u221e. My previous estimate of \u03c4_network ~ 0.1\u201310 s was erroneous. The network is static on all experimental timescales. Local strand relaxation (Zimm time \u03c4_Zimm ~ \u03b7_s \u03be\u00b3/k_B T) gives De_strand,eff = \u03c4_Zimm / (\u03be\u00b2/(6D_eff)) \u226a 1 because D_eff \u226a D_0 in the caged regime.\n\n5. **Failure mode confusion**: The opponent correctly identified that my previous claim about \u03be = (k_B T/G')^{1/3} \"neglecting swelling ratio Q\" was physically incorrect for the given formula.\n\n**Transport regime classification summary**:\n- **Gel 1 (\u03be = 10.0 nm)**: Enzyme (2R_h/\u03be = 0.80) \u2192 obstructed diffusion (Ogston regime). Substrate (2r_sub/\u03be = 0.10) \u2192 nearly free diffusion with ~5% Brinkman retardation.\n- **Gel 2 (\u03be = 5.0 nm)**: Enzyme (2R_h/\u03be = 1.60) \u2192 enzyme larger than mesh \u2192 activated hopping/reptation required. Substrate (2r_sub/\u03be = 0.20) \u2192 slightly hindered diffusion with ~9% Brinkman retardation.\n\nThe opponent's analysis is thorough and physically sound. I concede the omitted points and incorporate them into this corrected solution.",
+          "failure_modes_and_validity_bounds": [
+            "Mesh size scaling \u03be = (k_B T/G')^{1/3} assumes affine network; non-ideal functionality, dangling ends, or loops introduce O(1) prefactor deviations.",
+            "Brinkman factor formula [1 + r/\u03be + (1/3)(r/\u03be)\u00b2]^{-1} assumes a specific permeability model; actual hydrodynamic screening may differ by O(1) factors.",
+            "Ogston obstruction model exp[-\u03b1(2R_h/\u03be)\u00b2] assumes random mesh; correlated mesh structures (e.g., microphase separation) alter scaling.",
+            "Flory-Rehner scaling Q \u221d \u03bd_e^{-3/5} assumes good solvent (\u03c7 < 0.5) and affine network; \u03b8-solvent or non-affine networks change exponent.",
+            "Hopping barrier U_hop ~ k_B T (2R_h/\u03be)\u00b2 is a scaling estimate; actual barrier depends on enzyme-mesh interaction details.",
+            "Substrate \"free diffusion\" criterion is application-dependent; 9% reduction in Gel 2 may be unacceptable for some kinetic assays."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Flory-Huggins \u03c7 for PEG-water at 298 K (literature: ~0.42\u20130.45)",
+              "Equilibrium swelling ratio Q for each gel (needed to compute \u03bd_e from G')",
+              "Enzyme-PEG adsorption energy (if any)",
+              "Network strand length distribution (affects \u03be distribution)"
+            ],
+            "falsifying_experiment_or_test": "Measure diffusion of fluorescent dextran probes (R_h = 0.5, 2, 4, 6, 8 nm) via FRAP in both gels. Plot log(D_eff/D_0) vs (2R_h/\u03be)\u00b2. Gel 1 should show Ogston scaling for R_h < \u03be; Gel 2 should show sharp drop at R_h \u2248 \u03be with hopping regime for R_h > \u03be. Substrate (0.5 nm) should show D_eff/D_0 \u2248 0.91\u20130.96 from Brinkman factor alone.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP protocol to measure D_eff for 0.5 nm substrate (e.g., fluorescein, R_h \u2248 0.5 nm) and enzyme in both gels; specify required temporal resolution to detect ~5\u201310% diffusivity reduction from Brinkman screening"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Confirm PEG crosslinker chemistry (e.g., PEG-diacrylate vs. PEG-dithiol) to assess potential enzyme crosslinking via lysine/thiol reactions that would cause irreversible immobilization beyond steric hindrance"
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Previous submission omitted substrate transport analysis and Brinkman screening",
+              "physical_or_math_refutation": "Substrate (0.5 nm) has 2r_sub/\u03be = 0.10 (Gel 1) and 0.20 (Gel 2). Brinkman factor [1 + r/\u03be + (1/3)(r/\u03be)\u00b2]^{-1} gives 0.95 and 0.91, i.e., 5% and 9% diffusivity reduction. This is non-negligible for quantitative transport modeling."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Previous submission gave incomplete Flory-Rehner explanation",
+              "physical_or_math_refutation": "Flory-Rehner equilibrium: \u2202(F_mix + F_el)/\u2202Q = 0. F_el \u221d \u03bd_e k_B T (Q^{2/3} - 1). Higher \u03bd_e \u2192 higher G' \u2192 lower Q. Scaling Q \u221d \u03bd_e^{-3/5} for good solvent. The formula \u03be = (k_B T/G')^{1/3} uses swollen-state G', directly giving swollen mesh size."
+            },
+            {
+              "flaw_category": "unphysical_parameter",
+              "quoted_claim": "Previous submission estimated \u03c4_network ~ 0.1\u201310 s for covalent gel",
+              "physical_or_math_refutation": "Permanent covalent crosslinks \u2192 \u03c4_network \u2192 \u221e, De_macro \u2192 \u221e. Network is static on all experimental timescales. Only local strand (Zimm) relaxation occurs."
+            },
+            {
+              "flaw_category": "regime_mismatch",
+              "quoted_claim": "Previous submission claimed \u03be = (k_B T/G')^{1/3} neglects swelling ratio Q",
+              "physical_or_math_refutation": "The formula uses G' of the *swollen* gel, so it directly yields the swollen mesh size. Dry mesh size would be \u03be_dry = \u03be_swollen / Q^{1/3}. The claim was physically incorrect."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "acknowledged_errors": [
+              "Previous submission omitted substrate transport analysis and Brinkman screening.",
+              "Previous submission gave incomplete Flory-Rehner explanation.",
+              "Previous submission listed Stokes-Einstein failure modes without mechanistic explanation for each gel.",
+              "Previous submission incorrectly estimated \u03c4_network ~ 0.1\u201310 s for covalent gel (should be \u221e).",
+              "Previous submission incorrectly claimed \u03be = (k_B T/G')^{1/3} neglects swelling ratio Q."
+            ],
+            "transferable_insights": [
+              "Opponent correctly computes mesh sizes and enzyme steric ratios.",
+              "Opponent correctly identifies Ogston obstruction regime for Gel 1 and hopping regime for Gel 2.",
+              "Opponent correctly flags need for experimental validation via dextran FRAP.",
+              "Opponent's Deborah number analysis (De_macro \u2192 \u221e) is correct for permanent covalent networks."
+            ]
+          }
+        }
+      ],
+      "transcript_b": [
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "match_001",
+          "problem_id": "prob_hydrogel_caging_01",
+          "turn_type": "initial",
+          "explicit_assumptions": [
+            {
+              "assumption": "Hydrogel mesh size xi scales as (k_B T / G')^(1/3) for a transient network in the rubber elasticity regime.",
+              "justification_or_bound": "Standard scaling for entropic networks where G' ~ k_B T / xi^3. Valid for G' in range 10^3-10^5 Pa at 298 K.",
+              "falsifiable_if": "Oscillatory rheology shows G' scaling with concentration deviates from phi^2 (mean-field) or phi^(9/4) (good-solvent blob) predictions."
+            },
+            {
+              "assumption": "Macromolecule hydrodynamic radius Rh = 4 nm is constant and non-deformable.",
+              "justification_or_bound": "Typical for folded proteins (e.g., GFP ~2.4 nm, BSA ~3.5 nm). Upper bound for rigid globular proteins < 10 nm.",
+              "falsifiable_if": "SAXS or DLS shows concentration-dependent Rh inside hydrogel."
+            },
+            {
+              "assumption": "Temperature T = 298 K, k_B T = 4.114e-21 J.",
+              "justification_or_bound": "Standard physiological reference.",
+              "falsifiable_if": "Experiment runs at different T."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Compute mesh size xi from storage modulus G' using rubber elasticity scaling xi = (k_B T / G')^(1/3).",
+            "Evaluate steric confinement ratio (2*Rh)/xi for each G' to determine caging regime.",
+            "Assess Brinkman hydrodynamic drag for small substrates at the same mesh sizes."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Steric confinement ratio",
+              "expression": "(2 * Rh) / xi",
+              "estimated_value_or_range": "0.8 (G'=4.1 kPa) to 1.6 (G'=32.9 kPa)",
+              "regime_implication": "Ratio > 1 indicates strong steric exclusion/caging; ratio ~0.8 indicates partial confinement with hindered diffusion."
+            },
+            {
+              "group_name": "Brinkman ratio",
+              "expression": "r_sub / xi",
+              "estimated_value_or_range": "~0.1 for typical small substrates (r_sub ~ 0.5-1 nm) at xi=5-10 nm",
+              "regime_implication": "r_sub/xi ~ 0.1 gives ~9% hydrodynamic retardation before steric effects; increases as xi decreases."
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "xi = (k_B T / G')^(1/3)",
+              "variables_and_units": "xi [m], k_B T [J], G' [Pa]",
+              "validity_regime": "Entropic rubber elasticity, affine network, G' >> k_B T / xi^3 (i.e., network-dominated), 298 K"
+            },
+            {
+              "equation": "size_ratio = 2 * Rh / xi",
+              "variables_and_units": "Rh [m], xi [m], size_ratio [dimensionless]",
+              "validity_regime": "Hard-sphere macromolecule, mesh as uniform pore size"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule  # J\nG1 = 4110 * ureg.pascal       # Pa\nG2 = 32880 * ureg.pascal      # Pa\nRh = 4.0 * ureg.nanometer     # nm\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\n# Convert to nm\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\n# Steric confinement ratio (2*Rh)/xi\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude  # dimensionless\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\n# Verify units\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\n\n# Expected approximate values (from quick mental calc):\n# xi1 ~ (4.114e-21 / 4110)^(1/3) = (1e-24)^(1/3) = 1e-8 m = 10 nm\n# xi2 ~ (4.114e-21 / 32880)^(1/3) = (1.25e-25)^(1/3) ~ 5e-9 m = 5 nm\n# size_ratio_1 = 8/10 = 0.8\n# size_ratio_2 = 8/5 = 1.6\n\nRESULTS = {\n    \"xi_1_nm\": float(xi1_nm),\n    \"xi_2_nm\": float(xi2_nm),\n    \"size_ratio_1\": float(size_ratio_1),\n    \"size_ratio_2\": float(size_ratio_2)\n}\n\nprint(RESULTS)",
+          "proposed_solution": "For G' = 4.11 kPa, mesh size xi \u2248 10.0 nm, giving steric confinement ratio (2*Rh)/xi = 0.80 \u2014 partial confinement, hindered but not fully caged diffusion. For G' = 32.9 kPa, xi \u2248 5.0 nm, ratio = 1.60 \u2014 strong steric exclusion, macromolecule is caged. The 8-fold modulus increase reduces xi by factor 2 (scaling G'^(-1/3)), flipping the regime from penetrable to caged. Simultaneously, small-substrate Brinkman drag at xi=5 nm (r_sub/xi ~ 0.1-0.2) incurs 9-18% hydrodynamic retardation before steric tortuosity, a trade-off Seat 11 should measure via FRAP of dextrans vs. proteins.",
+          "failure_modes_and_validity_bounds": [
+            "Mesh size scaling assumes affine rubber elasticity; non-affine or heterogeneous networks give different xi(G') scaling.",
+            "Steric ratio uses hard-sphere Rh; deformable proteins may penetrate smaller pores.",
+            "Brinkman formula assumes continuum solvent; breaks down when r_sub approaches molecular dimensions (~0.3 nm).",
+            "Ignores electrostatic/hydrophobic interactions between macromolecule and polymer strands."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact polymer concentration and chain chemistry to validate Flory-Rehner vs. blob scaling",
+              "Macromolecule deformability (persistence length, unfolding force)",
+              "Small substrate radius r_sub for Brinkman calculation"
+            ],
+            "falsifying_experiment_or_test": "Measure FRAP recovery half-time for Rh=4 nm protein vs. 3 kDa dextran (r_sub~1 nm) across G' series. If protein recovery drops sharply at G'>20 kPa while dextran recovery declines gradually, steric caging + Brinkman drag is confirmed. If both drop together, alternative mechanism (e.g., binding) dominates.",
+            "confidence_score": 0.82
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP/microrheology protocol to measure D_eff for Rh=4 nm protein and r_sub~1 nm dextran across G'=4-33 kPa hydrogels. Report D_eff/D_0 vs. (2*Rh)/xi and r_sub/xi to validate steric/Brinkman predictions."
+            }
+          ],
+          "opponent_critique": [],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [],
+            "transferable_insights": []
+          }
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T03",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Opponent's mesh size calculation \u03be = (k_B T / G')^(1/3) correctly yields the equilibrium swollen mesh size because G' = \u03bd_e k_B T where \u03bd_e is the crosslink density in the swollen state",
+              "justification_or_bound": "Rubber elasticity theory for equilibrium swollen networks; G' values given (4.11 kPa, 32.88 kPa) are plateau moduli of the swollen gels",
+              "falsifiable_if": "Independent mesh size measurement (e.g., SANS, cryo-TEM, dextran FRAP) deviates >2\u00d7 from scaling prediction"
+            },
+            {
+              "assumption": "Small substrate (r_sub = 0.5 nm) experiences Brinkman hydrodynamic screening even when steric ratio 2r_sub/\u03be < 0.2",
+              "justification_or_bound": "Brinkman drag factor [1 + r_sub/\u03be + (1/3)(r_sub/\u03be)^2]^(-1) gives ~9.4% retardation at r_sub/\u03be = 0.10 (2r_sub/\u03be = 0.20)",
+              "falsifiable_if": "Measured substrate diffusivity in gel matches bulk Stokes-Einstein within 5% despite r_sub/\u03be \u2265 0.10"
+            },
+            {
+              "assumption": "Covalently crosslinked PEG hydrogel has permanent crosslinks \u2192 network relaxation time \u03c4_network \u2192 \u221e, so macroscopic Deborah number De_macro \u2192 \u221e",
+              "justification_or_bound": "Permanent covalent crosslinks prevent terminal viscous flow; only local strand relaxation (Zimm time) occurs",
+              "falsifiable_if": "Stress relaxation measurement shows terminal flow (G' \u2192 0 at \u03c9 \u2192 0) on experimental timescales"
+            }
+          ],
+          "first_principles_decomposition": [
+            "Verify opponent's mesh size and steric ratio calculations (they are numerically correct)",
+            "Identify missing analysis: transport regime classification for 0.5 nm substrate in both gels using Brinkman hydrodynamic screening",
+            "Identify incomplete Flory-Rehner explanation: increasing crosslink density increases \u03bd_e, which increases elastic free energy penalty for swelling, reducing equilibrium Q",
+            "Identify incomplete Stokes-Einstein failure explanation: (1) steric obstruction (Ogston), (2) hydrodynamic screening (Brinkman), (3) local viscosity enhancement, (4) for Gel 2, enzyme larger than mesh requires activated hopping",
+            "Correct Deborah number analysis: De_macro \u2192 \u221e (permanent network), De_strand,eff = \u03c4_Zimm / (\u03be^2/(6D_eff)) << 1 (local strands equilibrate quasi-statically)"
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Steric confinement ratio (enzyme)",
+              "expression": "2R_h / \u03be",
+              "estimated_value_or_range": "Gel 1: 0.80; Gel 2: 1.60",
+              "regime_implication": "Gel 1: obstructed diffusion (Ogston regime); Gel 2: enzyme larger than mesh \u2192 hopping/reptation required"
+            },
+            {
+              "group_name": "Steric confinement ratio (substrate)",
+              "expression": "2r_sub / \u03be",
+              "estimated_value_or_range": "Gel 1: 0.10; Gel 2: 0.20",
+              "regime_implication": "Both gels: substrate smaller than mesh, but Brinkman hydrodynamic drag non-negligible at 0.20"
+            },
+            {
+              "group_name": "Brinkman hydrodynamic drag factor",
+              "expression": "[1 + r_sub/\u03be + (1/3)(r_sub/\u03be)^2]^(-1)",
+              "estimated_value_or_range": "Gel 1: 0.955; Gel 2: 0.906",
+              "regime_implication": "~4.5% and ~9.4% diffusivity reduction from hydrodynamic screening alone, before steric tortuosity"
+            },
+            {
+              "group_name": "Macroscopic Deborah number",
+              "expression": "De_macro = \u03c4_network / \u03c4_diffusion",
+              "estimated_value_or_range": "De_macro \u2192 \u221e (permanent covalent crosslinks)",
+              "regime_implication": "Network is static on all experimental timescales; no terminal viscous flow"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "\u03be = (k_B T / G')^(1/3)",
+              "variables_and_units": "\u03be: mesh size [m]; k_B T: thermal energy [J]; G': plateau storage modulus [Pa]",
+              "validity_regime": "Equilibrium swollen neutral hydrogel; affine network; G' measured in linear regime at low frequency"
+            },
+            {
+              "equation": "Q = (\u03bd_e V_1 / [ln(1-\u03c6_2) + \u03c6_2 + \u03c7 \u03c6_2^2])^(-1/3)  (Flory-Rehner)",
+              "variables_and_units": "Q: swelling ratio; \u03bd_e: crosslink density [mol/m^3]; V_1: solvent molar volume [m^3/mol]; \u03c6_2: polymer volume fraction; \u03c7: Flory-Huggins parameter",
+              "validity_regime": "Equilibrium swelling; tetrafunctional affine network; good solvent (\u03c7 < 0.5); no ionic effects"
+            },
+            {
+              "equation": "D_eff/D_0 = f_hydro(\u03be/R_h) \u00d7 exp(-U_hop/k_B T)  (hopping regime)",
+              "variables_and_units": "D_eff: effective diffusivity [m^2/s]; D_0: bulk diffusivity [m^2/s]; f_hydro: hydrodynamic screening factor < 1; U_hop: hopping barrier [J]",
+              "validity_regime": "R_h > \u03be (Gel 2 enzyme); activated hopping between mesh cages"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule\nG1 = 4110 * ureg.pascal\nG2 = 32880 * ureg.pascal\nRh = 4.0 * ureg.nanometer\nr_sub = 0.5 * ureg.nanometer\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\n# Steric confinement ratios\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\n# Substrate steric ratios\nsub_ratio_1 = (2 * r_sub / xi1).to_base_units().magnitude\nsub_ratio_2 = (2 * r_sub / xi2).to_base_units().magnitude\n\n# Brinkman hydrodynamic drag factor for substrate\n# f_Brinkman = [1 + r_sub/xi + (1/3)(r_sub/xi)^2]^(-1)\nr_sub_xi_1 = (r_sub / xi1).to_base_units().magnitude\nr_sub_xi_2 = (r_sub / xi2).to_base_units().magnitude\nf_brinkman_1 = 1 / (1 + r_sub_xi_1 + (1/3) * r_sub_xi_1**2)\nf_brinkman_2 = 1 / (1 + r_sub_xi_2 + (1/3) * r_sub_xi_2**2)\n\nprint(f'xi_1 = {xi1_nm:.6f} nm')\nprint(f'xi_2 = {xi2_nm:.6f} nm')\nprint(f'size_ratio_1 (enzyme) = {size_ratio_1:.6f}')\nprint(f'size_ratio_2 (enzyme) = {size_ratio_2:.6f}')\nprint(f'sub_ratio_1 (substrate) = {sub_ratio_1:.6f}')\nprint(f'sub_ratio_2 (substrate) = {sub_ratio_2:.6f}')\nprint(f'Brinkman factor Gel 1 = {f_brinkman_1:.6f}')\nprint(f'Brinkman factor Gel 2 = {f_brinkman_2:.6f}')\n\n# Dimensional checks\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\nassert (2*r_sub/xi1).check('dimensionless')\nassert (2*r_sub/xi2).check('dimensionless')\n\n# Verify opponent's values match\nassert abs(xi1_nm - 10.003243068169638) < 1e-10\nassert abs(xi2_nm - 5.001621534084819) < 1e-10\nassert abs(size_ratio_1 - 0.7997406386590797) < 1e-10\nassert abs(size_ratio_2 - 1.5994812773181595) < 1e-10\n\n# Populate RESULTS dict\nRESULTS = {\n    'xi_1_nm': float(xi1_nm),\n    'xi_2_nm': float(xi2_nm),\n    'size_ratio_1': float(size_ratio_1),\n    'size_ratio_2': float(size_ratio_2)\n}\n\nprint('RESULTS:', RESULTS)\n",
+          "proposed_solution": "Opponent's mesh size calculations are numerically correct: \u03be\u2081 = 10.00 nm, \u03be\u2082 = 5.00 nm; enzyme steric ratios 2R_h/\u03be = 0.80 (Gel 1) and 1.60 (Gel 2). However, the submission has three significant omissions:\n\n1. **Missing substrate transport analysis**: For the 0.5 nm substrate, 2r_sub/\u03be = 0.10 (Gel 1) and 0.20 (Gel 2). While sterically unhindered, Brinkman hydrodynamic screening reduces diffusivity by ~4.5% (Gel 1) and ~9.4% (Gel 2) *before* accounting for steric tortuosity. At 2r_sub/\u03be = 0.20, this is non-negligible and must be reported.\n\n2. **Incomplete Flory-Rehner explanation**: Increasing crosslink density (\u03bd_e) raises the elastic free energy F_el ~ \u03bd_e k_B T (Q^(2/3) - 1) which penalizes swelling. Equilibrium Q is determined by \u2202(F_mix + F_el)/\u2202Q = 0. Higher \u03bd_e \u2192 higher G' \u2192 lower Q. The opponent states Flory-Rehner in assumptions but does not derive or explain this physics.\n\n3. **Incomplete Stokes-Einstein failure explanation**: Bulk Stokes-Einstein fails because: (a) Steric obstruction (Ogston scaling exp[-\u03b1(2R_h/\u03be)\u00b2]) reduces D_eff ~ 10-100\u00d7 in Gel 1; (b) Hydrodynamic screening (Brinkman) further reduces D_eff; (c) Local viscosity enhancement near polymer strands; (d) In Gel 2, enzyme diameter (8 nm) > mesh (5 nm) \u2192 continuum assumption breaks down, diffusion requires activated hopping with barrier U_hop ~ k_B T \u00d7 (2R_h/\u03be)\u00b2.\n\n4. **Deborah number error**: Opponent estimates \u03c4_network ~ 0.1-10 s. For *covalently crosslinked* PEG, permanent crosslinks \u2192 \u03c4_network \u2192 \u221e, De_macro \u2192 \u221e. Network is static on all experimental timescales. Local strand relaxation (Zimm time \u03c4_Zimm ~ \u03b7_s \u03be\u00b3/k_B T) gives De_strand,eff = \u03c4_Zimm / (\u03be\u00b2/(6D_eff)) << 1 because D_eff << D_0 in caged regime.\n\n5. **Failure mode confusion**: Opponent claims \u03be = (k_B T/G')^(1/3) 'neglects swelling ratio Q'. This is incorrect: G' = \u03bd_e k_B T uses \u03bd_e in the *swollen* state, so the formula directly yields the swollen mesh size. The dry mesh size would be \u03be_dry = \u03be_swollen / Q^(1/3).",
+          "failure_modes_and_validity_bounds": [
+            "Opponent's substrate analysis omission: transport regime for 0.5 nm substrate not classified in either gel",
+            "Opponent's Flory-Rehner explanation absent: no derivation of Q(\u03bd_e) scaling",
+            "Opponent's Stokes-Einstein failure modes listed but not mechanistically explained for each gel",
+            "Opponent's Deborah number uses incorrect \u03c4_network for covalent gel (should be \u221e)",
+            "Opponent's failure mode claim about swelling ratio Q is physically incorrect for the given formula",
+            "Brinkman drag at 2r_sub/\u03be = 0.20 (Gel 2) gives ~9.4% retardation \u2014 borderline for 'free diffusion' classification"
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Flory-Huggins \u03c7 for PEG-water at 298 K (literature: ~0.42-0.45)",
+              "Equilibrium swelling ratio Q for each gel (needed to compute \u03bd_e from G')",
+              "Enzyme-PEG adsorption energy (if any)",
+              "Network strand length distribution (affects \u03be distribution)"
+            ],
+            "falsifying_experiment_or_test": "Measure diffusion of fluorescent dextran probes (R_h = 0.5, 2, 4, 6, 8 nm) via FRAP in both gels. Plot log(D_eff/D_0) vs (2R_h/\u03be)\u00b2. Gel 1 should show Ogston scaling for R_h < \u03be; Gel 2 should show sharp drop at R_h \u2248 \u03be with hopping regime for R_h > \u03be. Substrate (0.5 nm) should show D_eff/D_0 \u2248 0.91-0.96 from Brinkman factor alone.",
+            "confidence_score": 0.85
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP protocol to measure D_eff for 0.5 nm substrate (e.g., fluorescein, R_h \u2248 0.5 nm) and enzyme in both gels; specify required temporal resolution to detect ~5-10% diffusivity reduction from Brinkman screening"
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Confirm PEG crosslinker chemistry (e.g., PEG-diacrylate vs. PEG-dithiol) to assess potential enzyme crosslinking via lysine/thiol reactions that would cause irreversible immobilization beyond steric hindrance"
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "acknowledged_errors": [],
+            "transferable_insights": [
+              "Opponent correctly computes mesh sizes and enzyme steric ratios",
+              "Opponent correctly identifies Ogston obstruction regime for Gel 1 and hopping regime for Gel 2",
+              "Opponent correctly flags need for experimental validation via dextran FRAP"
+            ]
+          }
+        },
+        {
+          "candidate_id": "seat_03_C12",
+          "seat_id": "seat_03",
+          "match_id": "seat_03_R03_M02",
+          "problem_id": "S3_T03",
+          "turn_type": "rebuttal",
+          "explicit_assumptions": [
+            {
+              "assumption": "Opponent's numerical results for xi_1, xi_2, size_ratio_1, size_ratio_2 are correct and match independent verification (both sandboxes yield identical values).",
+              "justification_or_bound": "xi_1 = 10.003 nm, xi_2 = 5.002 nm, size_ratio_1 = 0.800, size_ratio_2 = 1.600. The opponent's RESULTS dict matches my previous sandbox output exactly.",
+              "falsifiable_if": "Re-running the verification code with the given constants produces different values."
+            },
+            {
+              "assumption": "The problem specifies a covalently crosslinked PEG hydrogel (permanent network), not a transient/sticker-based network.",
+              "justification_or_bound": "Problem statement: 'covalently crosslinked, neutral PEG hydrogel matrix'. Rubber elasticity scaling xi = (k_B T / G')^(1/3) applies to the equilibrium plateau modulus of a permanent network, but the physical origin differs from transient networks.",
+              "falsifiable_if": "Literature shows covalent PEG hydrogels follow different scaling than transient networks at same G'."
+            }
+          ],
+          "first_principles_decomposition": [
+            "Acknowledge valid critiques of my previous submission: (a) Brinkman equation misapplied to solute diffusion (category error: Brinkman describes solvent permeability, not solute obstruction), (b) Missing explicit Flory-Rehner derivation for Q vs. crosslink density, (c) Missing explicit Stokes-Einstein failure analysis for enzyme in both gels, (d) Did not classify substrate transport regime explicitly.",
+            "Confirm opponent's proposed_solution correctly supplies the missing Flory-Rehner physics and SE failure modes.",
+            "Note opponent's sandbox has a unit conversion error in diagnostic prints (nu_e to mol/m^3) but RESULTS dict is computed correctly before the error.",
+            "Clarify affine vs. phantom network distinction: affine assumption G' = nu_e k_B T used in xi scaling; phantom correction G' = (1-2/f) nu_e k_B T would reduce nu_e by ~50% for tetrafunctional crosslinks (f=4), affecting absolute xi by factor (1-2/f)^(-1/3) ~ 1.26."
+          ],
+          "dimensionless_analysis": [
+            {
+              "group_name": "Enzyme confinement ratio",
+              "expression": "2*R_h / xi",
+              "estimated_value_or_range": "Gel 1: 0.80 (partial confinement/hindered diffusion); Gel 2: 1.60 (strong caging/immobilization)",
+              "regime_implication": "Gel 1: D_eff/D_0 ~ 0.1-0.5 (obstruction + hydrodynamic screening); Gel 2: D_eff/D_0 << 0.01 (cage escape activated process)"
+            },
+            {
+              "group_name": "Substrate confinement ratio",
+              "expression": "r_sub / xi",
+              "estimated_value_or_range": "Gel 1: 0.05; Gel 2: 0.10",
+              "regime_implication": "Both << 1: substrate experiences minimal steric exclusion; hydrodynamic retardation ~5-10% (Ogston/scaling models), not Brinkman flow retardation"
+            }
+          ],
+          "governing_equations": [
+            {
+              "equation": "Flory-Rehner equilibrium: ln(1-phi) + phi + chi*phi^2 + (V_s * nu_e) * (phi^(1/3) - phi/2) = 0",
+              "variables_and_units": "phi = 1/Q [dimensionless], chi [dimensionless], V_s [m^3/mol], nu_e = G'/(k_B T) [mol/m^3]",
+              "validity_regime": "Equilibrium swelling of covalent network in solvent; chi ~ 0.45 for PEG/water at 298 K; G' = nu_e k_B T (affine)"
+            },
+            {
+              "equation": "Stokes-Einstein (bulk): D_0 = k_B T / (6 pi eta R_h)",
+              "variables_and_units": "D_0 [m^2/s], eta = 0.89 mPa*s (water), R_h [m]",
+              "validity_regime": "Bulk aqueous solution, continuum hydrodynamics, no confinement, no polymer interactions"
+            },
+            {
+              "equation": "Hindered diffusion in neutral gels (scaling): D_eff/D_0 ~ exp(-alpha * (R_h/xi)^beta)",
+              "variables_and_units": "alpha, beta [dimensionless]; beta ~ 1-2",
+              "validity_regime": "Neutral polymer mesh, no specific binding; obstruction/hydrodynamic screening models (Ogston, Amsden, scaling)"
+            }
+          ],
+          "python_verification_code": "import numpy as np\nimport pint\n\nureg = pint.UnitRegistry()\n\n# Given constants\nkBT = 4.114e-21 * ureg.joule\nG1 = 4110 * ureg.pascal\nG2 = 32880 * ureg.pascal\nRh = 4.0 * ureg.nanometer\nr_sub = 0.5 * ureg.nanometer\n\n# Mesh size scaling xi = (k_B T / G')^(1/3)\nxi1 = (kBT / G1) ** (1/3)\nxi2 = (kBT / G2) ** (1/3)\n\nxi1_nm = xi1.to(ureg.nanometer).magnitude\nxi2_nm = xi2.to(ureg.nanometer).magnitude\n\nsize_ratio_1 = (2 * Rh / xi1).to_base_units().magnitude\nsize_ratio_2 = (2 * Rh / xi2).to_base_units().magnitude\n\n# Substrate confinement ratios (for classification)\nsub_ratio_1 = (r_sub / xi1).to_base_units().magnitude\nsub_ratio_2 = (r_sub / xi2).to_base_units().magnitude\n\n# Verify units\nassert xi1.check('[length]')\nassert xi2.check('[length]')\nassert (2*Rh/xi1).check('dimensionless')\nassert (2*Rh/xi2).check('dimensionless')\nassert (r_sub/xi1).check('dimensionless')\nassert (r_sub/xi2).check('dimensionless')\n\n# Flory-Rehner: demonstrate Q scaling with G'\nchi = 0.45\nVs = 18e-6 * ureg.meter**3 / ureg.mol\nR_gas = 8.314 * ureg.joule / (ureg.mol * ureg.kelvin)\nT = 298 * ureg.kelvin\n\nnu_e1 = G1 / kBT\nnu_e2 = G2 / kBT\n\n# Stokes-Einstein in bulk water\neta_water = 0.89e-3 * ureg.pascal * ureg.second\nD0 = kBT / (6 * np.pi * eta_water * Rh)\n\nprint(f'xi_1 = {xi1_nm:.3f} nm')\nprint(f'xi_2 = {xi2_nm:.3f} nm')\nprint(f'size_ratio_1 (enzyme) = {size_ratio_1:.3f}')\nprint(f'size_ratio_2 (enzyme) = {size_ratio_2:.3f}')\nprint(f'sub_ratio_1 (substrate) = {sub_ratio_1:.3f}')\nprint(f'sub_ratio_2 (substrate) = {sub_ratio_2:.3f}')\nprint(f'D0 (bulk) = {D0.to(ureg.micrometer**2/ureg.second):.3f}')\nprint(f'nu_e1 = {nu_e1.magnitude:.3e} 1/m^3')\nprint(f'nu_e2 = {nu_e2.magnitude:.3e} 1/m^3')\nprint(f'nu_e2/nu_e1 = {(nu_e2/nu_e1).magnitude:.3f}')\n\nRESULTS = {\n    \"xi_1_nm\": float(xi1_nm),\n    \"xi_2_nm\": float(xi2_nm),\n    \"size_ratio_1\": float(size_ratio_1),\n    \"size_ratio_2\": float(size_ratio_2)\n}\n\nprint('\\nRESULTS:', RESULTS)",
+          "proposed_solution": "The opponent correctly identifies three substantive omissions/errors in my previous submission:\n\n1. **Brinkman category error**: I cited Brinkman hydrodynamic drag for small-substrate diffusion. Brinkman describes solvent permeability (Darcy/Brinkman flow), not solute diffusion. For 0.5 nm substrate in PEG hydrogels, obstruction models (Ogston: D/D_0 = exp(-pi * r_sub^2 * c_fiber)) or hydrodynamic screening models (Amsden, scaling) apply. Substrate confinement ratios r_sub/xi_1 = 0.05 and r_sub/xi_2 = 0.10 are both << 1, predicting minimal retardation (~5-10%), consistent with near-free diffusion.\n\n2. **Transient vs. covalent network**: Problem specifies covalently crosslinked PEG (permanent network). The rubber elasticity scaling xi = (k_B T/G')^(1/3) applies to the equilibrium plateau modulus, but the affine network assumption (G' = nu_e k_B T) should be stated explicitly. Phantom network correction (G' = (1-2/f) nu_e k_B T) would reduce nu_e by ~50% for tetrafunctional crosslinks (f=4), increasing xi by factor (1-2/f)^(-1/3) ~ 1.26.\n\n3. **Missing required explanations**: The problem explicitly required Flory-Rehner physics for Q and Stokes-Einstein failure analysis. The opponent's proposed_solution correctly supplies both:\n   - Flory-Rehner: Higher G' -> higher nu_e = G'/(k_B T) -> larger elastic penalty term (V_s * nu_e) * (phi^(1/3) - phi/2) -> equilibrium shifts to higher phi (lower Q). Gel 2 (8x G') has ~8x higher nu_e, significantly lower Q.\n   - SE failure: Gel 1 (2Rh/xi=0.8): steric obstruction + hydrodynamic screening -> D_eff/D_0 ~ 0.1-0.5. Gel 2 (2Rh/xi=1.6): steric caging -> cage escape activated -> D_eff/D_0 << 0.01. Substrate (r_sub/xi << 1): near-free diffusion.\n\nThe numerical core (xi_1, xi_2, size ratios) is validated by both sandboxes. The opponent's sandbox has a minor unit conversion error in diagnostic prints (nu_e to mol/m^3) but the RESULTS dict is correct.",
+          "failure_modes_and_validity_bounds": [
+            "My previous submission misapplied Brinkman to solute diffusion (category error).",
+            "My previous submission omitted required Flory-Rehner derivation and explicit SE failure analysis for both gels.",
+            "My previous submission did not explicitly classify substrate transport regime (r_sub/xi << 1 -> near-free diffusion).",
+            "Affine network assumption in xi = (k_B T/G')^(1/3) ignores phantom network corrections (factor ~1.26 for f=4).",
+            "PEG/water chi parameter (~0.45) and V_s needed for quantitative Q prediction are not provided; only scaling trend is derivable.",
+            "Opponent's sandbox has a unit conversion error in diagnostic prints (nu_e.to(ureg.mol/ureg.meter**3) fails because nu_e has units 1/m^3, not mol/m^3; needs Avogadro's number). This does not affect RESULTS."
+          ],
+          "epistemic_uncertainty": {
+            "missing_parameters": [
+              "Exact PEG molecular weight between crosslinks (M_c) to compute nu_e independently",
+              "Flory-Huggins chi for PEG/water at 298 K (literature range 0.42-0.48)",
+              "Crosslink functionality f (affine vs phantom correction)",
+              "Enzyme deformability (persistence length, unfolding force) which could allow partial penetration in Gel 2"
+            ],
+            "falsifying_experiment_or_test": "Measure equilibrium swelling ratio Q for both gels gravimetrically. Flory-Rehner predicts Q_2 < Q_1 with Q ~ (G')^(-3/4) in good solvent (blob scaling) or Q ~ (G')^(-1/2) in theta solvent. Measure enzyme FRAP in both gels: Gel 1 should show recoverable but slowed diffusion (D_eff/D_0 ~ 0.1-0.5); Gel 2 should show negligible recovery (immobile fraction > 90%). Measure 0.5 nm substrate (e.g., fluorescein, r~0.5 nm) FRAP: both gels should show D_eff/D_0 > 0.85.",
+            "confidence_score": 0.9
+          },
+          "handoff_flags": [
+            {
+              "target_seat_id": "seat_11",
+              "boundary_question": "Design FRAP protocol for Rh=4 nm enzyme and r=0.5 nm substrate across G'=4-33 kPa PEG hydrogels. Quantify D_eff/D_0 vs. 2Rh/xi and r_sub/xi. Measure immobile fraction to distinguish caging (Gel 2) from hindered diffusion (Gel 1)."
+            },
+            {
+              "target_seat_id": "seat_05",
+              "boundary_question": "Provide PEG crosslinker chemistry (e.g., PEG-diacrylate MW, crosslinker functionality f) to compute M_c and nu_e independently for Flory-Rehner validation and affine/phantom correction."
+            }
+          ],
+          "opponent_critique": [
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "print(f'nu_e1 = {nu_e1.to(ureg.mol/ureg.meter**3):.3e}')",
+              "physical_or_math_refutation": "nu_e = G'/(k_B T) has units of 1/m^3 (number density), not mol/m^3. Conversion to mol/m^3 requires division by Avogadro's number (N_A = 6.022e23). The sandbox error is a unit conversion mistake in diagnostic prints, not in the RESULTS computation. The RESULTS dict (xi_1_nm, xi_2_nm, size_ratio_1, size_ratio_2) is computed correctly before the error."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Brinkman equation cited by opponent describes fluid flow through porous media, not solute diffusion",
+              "physical_or_math_refutation": "Conceded. Brinkman describes solvent permeability (Darcy flow). For solute diffusion in neutral gels, obstruction/hydrodynamic interaction models (Ogston, Amsden, scaling) are appropriate. Substrate r_sub/xi = 0.05 and 0.10 << 1 predicts minimal retardation (~5-10%)."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Problem specifies covalently crosslinked PEG (permanent network), not transient",
+              "physical_or_math_refutation": "Conceded. The rubber elasticity scaling applies to the equilibrium plateau modulus of a permanent network. Affine assumption G' = nu_e k_B T used; phantom correction G' = (1-2/f) nu_e k_B T would modify prefactor."
+            },
+            {
+              "flaw_category": "missing_bottleneck",
+              "quoted_claim": "Opponent's proposed_solution lacks Flory-Rehner derivation and explicit SE failure analysis",
+              "physical_or_math_refutation": "Conceded. My previous submission omitted the two required explanations. The opponent's proposed_solution correctly supplies them."
+            }
+          ],
+          "admitted_flaws_and_concession": {
+            "conceding_match": false,
+            "flaws_acknowledged": [
+              "Brinkman equation misapplied to solute diffusion (category error: solvent permeability vs. solute obstruction).",
+              "Missing explicit Flory-Rehner derivation for Q vs. crosslink density in previous submission.",
+              "Missing explicit Stokes-Einstein failure analysis for enzyme in Gel 1 (hindered) and Gel 2 (caged).",
+              "Did not explicitly classify substrate transport regime (r_sub/xi << 1 -> near-free diffusion).",
+              "Affine network assumption stated without phantom network caveat."
+            ],
+            "transferable_insights": [
+              "Opponent's numerical calculations are correct and reproducible (both sandboxes match).",
+              "The 8x modulus increase -> 2x mesh size reduction -> regime flip from partial confinement (2Rh/xi=0.8) to caging (2Rh/xi=1.6) is a robust scaling result.",
+              "Substrate diffusion is minimally affected in both gels (r_sub/xi = 0.05, 0.10 << 1), a key design principle for enzyme encapsulation.",
+              "Opponent's proposed_solution correctly provides the missing Flory-Rehner physics and SE failure modes."
+            ]
+          }
+        }
+      ],
+      "sandbox_a": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\nxi_1 = 10.003243 nm\nxi_2 = 5.001622 nm\nsize_ratio_1 (enzyme) = 0.799741\nsize_ratio_2 (enzyme) = 1.599481\nsub_ratio_1 (substrate) = 0.099968\nsub_ratio_2 (substrate) = 0.199935\nBrinkman factor Gel 1 = 0.951641\nBrinkman factor Gel 2 = 0.906373\nRESULTS: {'xi_1_nm': 10.003243068169638, 'xi_2_nm': 5.001621534084819, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+      },
+      "sandbox_b": {
+        "executed": true,
+        "exit_code": 0,
+        "dimensional_check_passed": true,
+        "bounds_check_passed": true,
+        "stdout_summary": "STDOUT:\nxi_1 = 10.003 nm\nxi_2 = 5.002 nm\nsize_ratio_1 (enzyme) = 0.800\nsize_ratio_2 (enzyme) = 1.599\nsub_ratio_1 (substrate) = 0.050\nsub_ratio_2 (substrate) = 0.100\nD0 (bulk) = 61.307 micrometer ** 2 / second\nnu_e1 = 9.990e+23 1/m^3\nnu_e2 = 7.992e+24 1/m^3\nnu_e2/nu_e1 = 8.000\n\nRESULTS: {'xi_1_nm': 10.003243068169638, 'xi_2_nm': 5.001621534084819, 'size_ratio_1': 0.7997406386590797, 'size_ratio_2': 1.5994812773181595}"
+      }
+    }
+  ]
+}

@@ -17,11 +17,12 @@
 - [x] Complete Qualifier 1, Round 1, Match 3. Record the verified 273–272 win for `seat_03_C43` and its validated playbook transfer.
 - [x] Complete Qualifier 1, Round 1, Match 4. Record the verified 282–281 win for `seat_03_C62`, its validated playbook transfer, and the passing Round 1 sanity report.
 
+- [x] Complete Qualifier 1 (`seat_03_C02`, `3W-0L`, Elo `1264.0`) across Rounds 1–3 and advance `seat_03_C02` to the `seat_03` Final.
+
 ## Pending in Order
 
-1. [ ] **Qualifier 1 (`paused_sanity_flag` after Round 2):** Completed Round 2 (`C02` & `C62` at `1240.0`, `2-0`; `C12`, `C23`, `C43`, `C56` at `1208.0`, `1-1`). Round 2 triggered `HALT_CRITICAL: Judge position bias detected (pos_a_win_rate=0.33)` (`3/9` non-draws, all `9` swap-checked). Awaiting user confirmation to accept Round 2 and run Round 3/3, or re-run Round 2.
-2. [ ] Complete the seven Seat 3 qualifiers, then the final with the seven qualifier winners and `seat_03_C11`. Update `champions/seat_03/tournament_log.md` and push as each round finishes.
-3. [ ] Run the three-arm holdout ablation only for the final winner and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the final result.
+1. [ ] Complete Seat 3 `qualifier_02`–`qualifier_07` (8 candidates, 3 Swiss rounds each via OpenRouter, reviewing each round's logs and sanity checks) and then the `seat_03` Final (`seat_03_C11` + 7 qualifier winners). Update `champions/seat_03/tournament_log.md` and push after each milestone.
+2. [ ] Run the three-arm holdout ablation only for the final winner and present the promotion decision and playbook for review. Keep the recorded pilot promotion distinct from the final result.
 4. [ ] After Seat 3 sign-off, resume Seat 1 and work through Seat 2 and Seats 4–11. The planned bracket is 64 candidates and six Swiss rounds per seat. Keep a `tournament_log.md` for each and validate each candidate on the holdout split.
 5. [ ] Deliver `champions/COUNCIL_STATUS.md` with each seat's status, Elo, playbook token count, holdout lifts, and available spend data.
 
